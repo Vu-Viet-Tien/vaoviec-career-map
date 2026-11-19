@@ -431,6 +431,9 @@ if (location.hash === '#restart') {
   history.replaceState(null, '', location.pathname + location.search);
   setTimeout(() => window.vvToast?.('Đã bắt đầu lại nhiệm vụ. Các bản đã nộp vẫn ở Hồ sơ trải nghiệm.', 'success'), 300);
 }
+// Mở lại một lượt đang làm (kể cả lượt kéo về từ tài khoản): báo mission_started nếu lượt đó chưa từng báo.
+// analytics.js chỉ gửi một lần cho mỗi attempt_id nên mở lại nhiều lần không bị đếm trùng.
+if (s.introSeen && s.attemptId) track('mission_started');
 render();
 if (location.hash.startsWith('#result=') && s.introSeen) {
   viewVersion = decodeURIComponent(location.hash.slice(8));

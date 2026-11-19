@@ -25,7 +25,26 @@
 
   // Sự kiện nhiệm vụ: mission_started | mission_submitted | mission_completed | mission_resubmitted.
   // Mỗi sự kiện có mission_id, anon_id (người duy nhất), session_id (phiên duyệt web), attempt_id (lượt chơi) và ts.
+  // Lượt chơi đã báo mission_started từ trình duyệt này. Lượt cũ (tạo trước khi có kho thống kê, hoặc kéo về
+  // từ tài khoản khi đăng nhập) chưa từng gửi mission_started → trang /thong-ke không thấy lượt đó.
+  // Vì vậy: mission_started chỉ gửi một lần cho mỗi attempt_id, và sự kiện nào của một lượt chưa báo
+  // thì gửi kèm mission_started trước.
+  const STARTED_KEY = "vaoviec-tracked-attempts";
+  const startedList = () => { try { return JSON.parse(localStorage.getItem(STARTED_KEY) || "[]"); } catch { return []; } };
+  const markStarted = id => { try { localStorage.setItem(STARTED_KEY, JSON.stringify([...startedList().filter(x => x !== id), id].slice(-300))); } catch { /* bỏ qua */ } };
+
   window.vvTrack = (name, data = {}) => {
+    const attempt = data.attempt_id ?? "";
+    if (attempt && data.mission_id) {
+      const known = startedList().includes(attempt);
+      if (name === "mission_started" && known) return;
+      markStarted(attempt);
+      if (name !== "mission_started" && !known) send("mission_started", { mission_id: data.mission_id, attempt_id: attempt, mode: data.mode ?? "" });
+    }
+    send(name, data);
+  };
+
+  function send(name, data) {
     const event = {
       mission_id: data.mission_id ?? "",
       anon_id: stored(localStorage, "vaoviec-anon-id"),
@@ -48,5 +67,5 @@
         sessionStorage.setItem("vaoviec-events-debug", JSON.stringify(log.slice(-50)));
       } catch { /* bỏ qua */ }
     }
-  };
+  }
 })();

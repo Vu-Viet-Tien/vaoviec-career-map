@@ -1244,6 +1244,8 @@ if(location.hash==='#restart'){
   const id=decodeURIComponent(location.hash.slice(8)),index=allSubmissions().findIndex(x=>String(x.id)===id);
   if(index>=0){viewVersion=index;overlay='feedback';}
 }
+// Mở lại lượt đang làm (kể cả lượt kéo về từ tài khoản): báo mission_started nếu lượt này chưa từng báo (analytics.js bỏ trùng).
+if(s.introSeen&&s.attemptId)track('mission_started');
 render();
 setInterval(refreshDeliveryUI,250);
 // Bấm "Hồ sơ thực hành" trong menu tài khoản khi đang ở Workspace: chỉ đổi hash, nên mở Hồ sơ trải nghiệm tại chỗ.

@@ -40,6 +40,8 @@ tfoot td{font-weight:700;border-bottom:0}
 .empty{color:var(--mute);text-align:center;padding:30px 10px}
 .login{max-width:380px;margin:12vh auto 0}.login form{display:grid;gap:10px;margin-top:14px}.err{color:var(--bad);font-size:13.5px;min-height:1.2em}
 .defs{color:var(--mute);font-size:12.5px;margin-top:14px}
+.recent td small{color:var(--mute)}.recent .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:var(--line);white-space:nowrap}
+#updated{white-space:nowrap}
 @media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -76,8 +78,9 @@ tfoot td{font-weight:700;border-bottom:0}
       <div class="card"><h2>Theo từng nhiệm vụ</h2><div class="tw"><table id="table"></table></div></div>
       <div class="card"><h2>Phễu (theo lượt chơi)</h2><div id="funnel"></div></div>
     </div>
-    <div class="card"><h2>Lượt bắt đầu theo ngày</h2><div class="days" id="days"></div></div>
-    <p class="defs">Người dùng duy nhất = số anon_id khác nhau (mỗi trình duyệt một mã, xoá dữ liệu trình duyệt sẽ thành mã mới). Lượt chơi = số attempt_id khác nhau có mission_started. Nộp bài / Có kết quả = số lượt chơi có ít nhất một lần nộp / nhận kết quả AI. Nộp lại = số sự kiện mission_resubmitted. Thời gian tính theo giờ Việt Nam.</p>
+    <div class="card"><h2>Lượt chơi theo ngày</h2><div class="days" id="days"></div></div>
+    <div class="card"><h2>Hoạt động gần nhất</h2><div class="tw"><table class="recent" id="recent"></table></div></div>
+    <p class="defs">Người dùng duy nhất = số anon_id khác nhau (mỗi trình duyệt một mã, xoá dữ liệu trình duyệt sẽ thành mã mới). Lượt chơi = số attempt_id khác nhau có ít nhất một sự kiện (lượt làm tiếp từ trước hoặc kéo về từ tài khoản vẫn được tính). Nộp bài / Có kết quả = số lượt chơi có ít nhất một lần nộp / nhận kết quả AI. Nộp lại = số sự kiện mission_resubmitted. Thời gian tính theo giờ Việt Nam.</p>
   </section>
 </main>
 <script src="/career-data.js"></script>
@@ -110,8 +113,11 @@ tfoot td{font-weight:700;border-bottom:0}
   }
 
   function summarize(list) {
-    const attempts = name => new Set(list.filter(e => e.name === name).map(e => e.attempt_id || e.session_id + e.mission_id));
-    const started = attempts("mission_started"), submitted = attempts("mission_submitted"), completed = attempts("mission_completed");
+    const key = e => e.attempt_id || e.session_id + e.mission_id;
+    const attempts = name => new Set(list.filter(e => e.name === name).map(key));
+    // Lượt có nộp bài / có kết quả chắc chắn đã bắt đầu, kể cả khi thiếu mission_started
+    // (lượt tạo trước khi có kho thống kê, hoặc kéo về từ tài khoản ở máy khác).
+    const started = new Set(list.map(key)), submitted = attempts("mission_submitted"), completed = attempts("mission_completed");
     return {
       users: new Set(list.map(e => e.anon_id)).size,
       started: started.size, submitted: submitted.size, completed: completed.size,
@@ -123,12 +129,12 @@ tfoot td{font-weight:700;border-bottom:0}
   function draw() {
     const list = filtered();
     const t = summarize(list);
-    $("#meta").textContent = `${list.length} sự kiện trong khoảng đã chọn · tổng ${all.length} sự kiện đã lưu`;
+    $("#meta").innerHTML = `${list.length} sự kiện trong khoảng đã chọn · tổng ${all.length} sự kiện đã lưu · <span id="updated">cập nhật lúc ${new Date().toLocaleTimeString("vi-VN")}, tự làm mới mỗi 30 giây</span>`;
     $("#notes").innerHTML = (store === "memory" ? '<p class="note">Đang dùng bộ nhớ tạm (chạy local). Trên Vercel cần nối Upstash Redis để lưu thật.</p>' : "") +
       (!all.length ? '<p class="note">Chưa có sự kiện nào. Số liệu bắt đầu có khi người dùng vào Workspace trên bản live.</p>' : "");
     $("#kpis").innerHTML = [
       ["Người dùng duy nhất", t.users, "anon_id khác nhau"],
-      ["Lượt chơi", t.started, "mission_started"],
+      ["Lượt chơi", t.started, "attempt_id khác nhau"],
       ["Tỷ lệ nộp bài", pct(t.submitted, t.started), `${t.submitted} lượt có nộp`],
       ["Nộp lại sau feedback", pct(t.resubAttempts, t.submitted), `${t.resubmitted} lần nộp lại`]
     ].map(([a, b, c]) => `<div class="card kpi"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join("");
@@ -144,13 +150,24 @@ tfoot td{font-weight:700;border-bottom:0}
       .map(([n, v, c]) => `<div class="f"><div class="l"><span>${n}</span><span><b>${v}</b> <small>${pct(v, t.started)}</small></span></div><i style="width:${v / max * 100}%;background:${c}"></i></div>`).join("");
 
     const byDay = {};
-    for (const e of list) if (e.name === "mission_started") byDay[dayKey(e.ts)] = (byDay[dayKey(e.ts)] || 0) + 1;
+    const firstSeen = {}; // mỗi lượt tính vào ngày có sự kiện đầu tiên của lượt đó
+    for (const e of list) { const k = e.attempt_id || e.session_id + e.mission_id; if (!firstSeen[k] || e.ts < firstSeen[k]) firstSeen[k] = e.ts; }
+    for (const ts of Object.values(firstSeen)) byDay[dayKey(ts)] = (byDay[dayKey(ts)] || 0) + 1;
     const keys = Object.keys(byDay).sort();
     if (keys.length) { // điền cả ngày không có lượt nào
       const out = []; for (let d = new Date(keys[0]); d <= new Date(keys.at(-1)); d.setUTCDate(d.getUTCDate() + 1)) out.push(d.toISOString().slice(0, 10));
       const top = Math.max(...Object.values(byDay));
       $("#days").innerHTML = out.slice(-60).map(k => `<div class="day" title="${k}: ${byDay[k] || 0} lượt"><b>${byDay[k] || ""}</b><i style="height:${(byDay[k] || 0) / top * 120}px"></i>${k.slice(8)}/${k.slice(5, 7)}</div>`).join("");
-    } else $("#days").innerHTML = '<p class="empty" style="width:100%">Chưa có lượt bắt đầu trong khoảng này.</p>';
+    } else $("#days").innerHTML = '<p class="empty" style="width:100%">Chưa có lượt chơi trong khoảng này.</p>';
+
+    const EV = { mission_started: "Bắt đầu", mission_submitted: "Nộp bài", mission_completed: "Có kết quả", mission_resubmitted: "Nộp lại" };
+    const vn = iso => { const d = new Date(new Date(iso).getTime() + 7 * 36e5).toISOString(); return `${d.slice(8, 10)}/${d.slice(5, 7)} ${d.slice(11, 16)}`; };
+    const at = e => e.received_at || e.ts;
+    const recent = [...list].sort((a, b) => at(b).localeCompare(at(a))).slice(0, 15);
+    $("#recent").innerHTML = recent.length
+      ? "<thead><tr><th>Lúc (giờ VN)</th><th>Sự kiện</th><th>Nhiệm vụ</th><th>Lượt</th><th>Người</th></tr></thead><tbody>" +
+        recent.map(e => `<tr><td>${esc(vn(at(e)))}</td><td><span class="tag">${esc(EV[e.name] || e.name)}</span></td><td>${esc(label(e.mission_id))}</td><td><small>${esc(String(e.attempt_id || "–").slice(0, 8))}</small></td><td><small>${esc(String(e.anon_id || "–").slice(0, 8))}</small></td></tr>`).join("") + "</tbody>"
+      : '<tbody><tr><td class="empty">Chưa có hoạt động.</td></tr></tbody>';
   }
 
   function csv() {
@@ -176,6 +193,10 @@ tfoot td{font-weight:700;border-bottom:0}
   $("#mission").addEventListener("change", e => { mission = e.target.value; draw(); });
   $("#reload").addEventListener("click", () => load().catch(err => alert(err.message)));
   $("#csv").addEventListener("click", csv);
+  // Tự làm mới khi trang đang mở để thấy ngay lượt vừa chạy; quay lại tab cũng tải lại.
+  const live = () => { if (!$("#dash").hidden && document.visibilityState === "visible") load().catch(() => {}); };
+  setInterval(live, 30000);
+  addEventListener("visibilitychange", live);
   if (pw) load().catch(() => { try { sessionStorage.removeItem("vv-stats-pw"); } catch {} $("#login").hidden = false; });
 })();
 </script>
