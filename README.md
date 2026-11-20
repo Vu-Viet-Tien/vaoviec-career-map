@@ -128,3 +128,13 @@ Bật đăng nhập Google: tạo OAuth Client ID (Web) trong Google Cloud Conso
 - Hướng dẫn người mới (xem lại ở chân trang hoặc phím `?`), phím tắt `g` + `k/w/h/n`, nút lên đầu trang.
 
 Dữ liệu người dùng lưu ở localStorage `vaoviec-user-*` (object có `updatedAt`), đồng bộ lên tài khoản cùng tiến độ nhiệm vụ. Chưa có: lọc theo cấp độ (dữ liệu nghề ghi `varies_by_jd`), thông báo đẩy từ máy chủ, quên mật khẩu qua email.
+
+## Bổ sung UX 20/11 (không đổi luồng cũ)
+
+| Trang | File | Nội dung |
+|---|---|---|
+| Bài mô phỏng (11 nhiệm vụ engine chung) | `workspace/mission-engine.js` | Thanh 3 giai đoạn sáng theo bước đang mở; "Việc tiếp theo" theo bước hiện tại; nút "Sang bước sau" tô đỏ ô thiếu + lý do cụ thể (vẫn có link bỏ qua, danh sách bước bên trái vẫn đi tự do) |
+| Bài mô phỏng (cả 12) | `workspace/case-tools.js/.css` | Ngăn kéo "Xem nhanh dữ liệu" (không chặn ô đang gõ), Sổ nháp (ghi chú `vaoviec-user-scratch`, máy tính % tăng/giảm, bấm giờ), đồng hồ tự đo ở cột bước khi chọn Thử sức |
+| Workspace | `hub-extras.js`, `hub.js` | Gợi ý "Nên sửa trước" trên thẻ ≤ nửa tiêu chí Đạt, so sánh phiên bản, Ẩn / Lưu trữ thẻ đang làm (`vaoviec-user-hub`), lọc theo chế độ |
+| Hồ sơ | `hub-extras.js`, `hub.js`, `ux.js`, `lib/accounts.js` | Ẩn từng bài khỏi hồ sơ công khai; bài 0 tiêu chí Đạt không hiện công khai; bài nổi bật xem được nội dung bài nộp + nhận xét AI (cả `/ho-so-cong-khai`); "Kỹ năng đã thể hiện qua mô phỏng" từ `skill-map.js` (không phải chứng chỉ) |
+| Career Map | `map-extras.js/.css`, `market-data.js`, `skill-groups.js`, `api/vote.js` | Khối lương & thị trường (**nhóm điền số liệu có nguồn vào `market-data.js`**, chưa có thì ghi Đang cập nhật), ngành học gợi ý theo lĩnh vực, "Phù hợp X% kỹ năng lõi" theo nhóm kỹ năng, đề xuất làm mô phỏng (Redis `vv:votes:<slug>`, bảng trên `/thong-ke`), lọc công cụ / ngành học, trắc nghiệm 4 câu gợi ý 3 nghề |
