@@ -291,15 +291,17 @@ function versionDetail(v, url) {
 function profileSnapshot() {
   const p = window.vv ? vv.profile() : {};
   const prefs = pfPrefs();
-  const items = playableMissions().filter(x => x.info.everSubmitted);
-  const versions = items.reduce((n, x) => n + x.info.versions.length + x.info.pastVersions, 0);
   const best = x => { const all = [...x.info.past, ...x.info.versions].filter(v => v.score); return all.sort((a, b) => b.score.pass - a.score.pass || b.at - a.at)[0]; };
+  // Người xem ngoài chỉ thấy bài đã nộp, có ít nhất 1 tiêu chí Đạt và không bị người dùng ẩn (hub-extras.js).
+  const items = playableMissions().filter(x => x.info.everSubmitted && (best(x)?.score.pass ?? 0) > 0 && !window.hubX?.isHidden(x.mission.storageKey));
+  const versions = items.reduce((n, x) => n + x.info.versions.length + x.info.pastVersions, 0);
   const order = x => { const i = prefs.featured.indexOf(x.mission.storageKey); return i < 0 ? 999 : i; };
   const projects = items.sort((a, b) => order(a) - order(b) || b.info.lastSubmittedAt - a.info.lastSubmittedAt).map(x => {
     const v = best(x);
-    return { title: x.role.role_name, company: x.mission.company, caseName: x.mission.caseName, field: x.tone.label, pass: v?.score.pass ?? 0, total: v?.score.total ?? 0, summary: v?.score.summary ?? "", versions: x.info.versions.length + x.info.pastVersions, at: x.info.lastSubmittedAt, minutes: minutesOf(x.mission), featured: prefs.featured.includes(x.mission.storageKey) };
+    return { title: x.role.role_name, company: x.mission.company, caseName: x.mission.caseName, field: x.tone.label, pass: v?.score.pass ?? 0, total: v?.score.total ?? 0, summary: v?.score.summary ?? "", versions: x.info.versions.length + x.info.pastVersions, at: x.info.lastSubmittedAt, minutes: minutesOf(x.mission), featured: prefs.featured.includes(x.mission.storageKey),
+      ...(prefs.featured.includes(x.mission.storageKey) && v?.sub && window.hubX ? { detail: hubX.detailOf(v.sub) } : {}) };
   });
-  return { name: window.vv ? vv.displayName() : "", avatar: window.vv ? vv.avatarSrc() : "", cover: p.cover ?? "", bio: p.bio ?? "", university: p.university ?? "", major: p.major ?? "", cohort: p.cohort ?? "", skills: p.skills ?? [], links: p.links ?? {}, stats: { submitted: items.length, fields: new Set(items.map(x => x.role.industry_id)).size, versions }, projects };
+  return { name: window.vv ? vv.displayName() : "", avatar: window.vv ? vv.avatarSrc() : "", cover: p.cover ?? "", bio: p.bio ?? "", university: p.university ?? "", major: p.major ?? "", cohort: p.cohort ?? "", skills: p.skills ?? [], links: p.links ?? {}, stats: { submitted: items.length, fields: new Set(items.map(x => x.role.industry_id)).size, versions }, projects, shown: window.hubX ? hubX.shownSkills(items) : [] };
 }
 
 function renderProfile() {
@@ -329,11 +331,13 @@ function renderProfile() {
       : info.updatedAt ? `<p class="pf-when">Cập nhật ${ago(info.updatedAt)}</p>` : "";
     const key = mission.storageKey;
     const isFav = prefs.favorites.includes(key), isFeat = prefs.featured.includes(key);
-    return `<article class="pf-card${isFeat ? " is-featured" : ""}" style="--tone:${tone.hue};--tone-soft:${tone.soft}">
+    const isPriv = !!window.hubX?.isHidden(key);
+    const noPass = info.everSubmitted && !all.some(v => v.score?.pass > 0);
+    return `<article class="pf-card${isFeat ? " is-featured" : ""}${isPriv ? " is-private" : ""}" style="--tone:${tone.hue};--tone-soft:${tone.soft}">
       <div class="pf-head">
         ${illus(mission, id)}
         <div class="pf-title">
-          <div class="hub-chips">${isFeat ? `<span class="hub-pill feat">${vvOk ? vv.icon(vv.I.star) : ""}Nổi bật</span>` : ""}${chip(tone.label, tone)}${status}${info.mode ? chip("Chế độ " + MODE_LABELS[info.mode]) : ""}</div>
+          <div class="hub-chips">${isFeat ? `<span class="hub-pill feat">${vvOk ? vv.icon(vv.I.star) : ""}Nổi bật</span>` : ""}${isPriv ? `<span class="hub-pill">Ẩn khỏi công khai</span>` : noPass ? `<span class="hub-pill" title="Bài chưa đạt tiêu chí nào nên không hiện với người xem ngoài">Chưa hiện công khai</span>` : ""}${chip(tone.label, tone)}${status}${info.mode ? chip("Chế độ " + MODE_LABELS[info.mode]) : ""}</div>
           <h3>${escape(role.role_name)}</h3>
           <p class="hub-sub">${escape(mission.company)} · ${escape(mission.caseName)}</p>
           ${when}
@@ -343,6 +347,7 @@ function renderProfile() {
       <div class="pf-tools pf-noprint">
         <button type="button" class="pf-tool${isFav ? " on" : ""}" data-pf-fav="${escape(key)}" aria-pressed="${isFav}">${vvOk ? vv.icon(vv.I.star) : ""}${isFav ? "Đã yêu thích" : "Yêu thích"}</button>
         ${info.everSubmitted ? `<button type="button" class="pf-tool${isFeat ? " on" : ""}" data-pf-feat="${escape(key)}" aria-pressed="${isFeat}">${vvOk ? vv.icon(vv.I.pin) : ""}${isFeat ? "Bỏ nổi bật" : "Đánh dấu nổi bật"}</button>` : ""}
+        ${info.everSubmitted && window.hubX ? `<button type="button" class="pf-tool${isPriv ? " on" : ""}" data-pf-hide="${escape(key)}" aria-pressed="${isPriv}"><svg viewBox="0 0 24 24" aria-hidden="true" class="pf-eye"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.2A9.6 9.6 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13 13 0 0 1-2.7 3.8M6.2 6.2C4.3 7.6 3 9.6 2.5 12c1 2.5 4.5 7 9.5 7a9.4 9.4 0 0 0 4.6-1.2"/></svg>${isPriv ? "Hiện trên hồ sơ công khai" : "Ẩn khỏi hồ sơ công khai"}</button>` : ""}
         ${featured && total > 1 ? `<span class="pf-order"><button type="button" class="vv-icon-btn sm" data-pf-move="${escape(key)}" data-dir="-1" ${idx === 0 ? "disabled" : ""} aria-label="Đưa ${escape(role.role_name)} lên trên">${vvOk ? vv.icon(vv.I.up) : "↑"}</button><button type="button" class="vv-icon-btn sm" data-pf-move="${escape(key)}" data-dir="1" ${idx === total - 1 ? "disabled" : ""} aria-label="Đưa ${escape(role.role_name)} xuống dưới">${vvOk ? vv.icon(vv.I.down) : "↓"}</button></span>` : ""}
       </div>
       ${info.status === "progress" ? progressBar(info) : ""}
@@ -359,6 +364,7 @@ function renderProfile() {
         ${info.status === "progress"
           ? `<a class="hub-btn" href="${escape(url)}">Tiếp tục <span aria-hidden="true">→</span></a>`
           : `<a class="hub-btn" href="${escape(url)}#result">Xem nhận xét chi tiết</a><a class="hub-link" href="${escape(url)}">Sửa & nộp lại</a>`}
+        ${featured && chosen?.sub && window.hubX ? `<button type="button" class="hub-link pf-detail-btn" data-pf-detail="${escape(key)}">Xem bài nộp như người xem hồ sơ</button>` : ""}
         <a class="hub-link" href="#/roles/${escape(role.role_slug)}">Về nghề này</a>
         ${restartButton(mission, role)}
       </div>
@@ -425,6 +431,7 @@ function renderProfile() {
       <li><b>${versions}</b><span>phiên bản đã nộp</span></li>
       <li><b>${fields.size}<small>/${Object.keys(INDUSTRY_TONES).length}</small></b><span>lĩnh vực đã thử</span></li>
     </ul>
+    ${shownSkillsHtml(everSubmitted)}
     ${tried.length ? "" : `<div class="vv-empty hub-empty"><strong>Portfolio của bạn đang trống.</strong><span>Hoàn thành một mô phỏng, kết quả và nhận xét sẽ tự xuất hiện ở đây.</span><a class="hub-btn" href="#/workspace">Chọn mô phỏng đầu tiên</a></div>`}
     ${featuredItems.length ? `<section class="hub-section pf-featured" aria-labelledby="pf-feat"><h2 id="pf-feat">Dự án nổi bật <span class="hub-count">${featuredItems.length}</span><span class="hub-meta pf-noprint">Dùng ↑ ↓ để sắp xếp thứ tự hiển thị khi chia sẻ.</span></h2><div class="pf-list">${featuredItems.map((x, i) => card(x, true, i, featuredItems.length)).join("")}</div></section>` : ""}
     ${tried.length > featuredItems.length ? `<section class="hub-section" aria-labelledby="pf-all"><h2 id="pf-all">${featuredItems.length ? "Bài làm khác" : "Bài làm gần đây"} <span class="hub-count">${rest.length}</span></h2>
@@ -439,6 +446,16 @@ function renderProfile() {
     ${untried.length ? `<section class="hub-section pf-noprint" aria-labelledby="pf-next"><h2 id="pf-next">Nghề bạn chưa thử</h2>
       <div class="pf-next">${untried.map(({ mission, role, tone }) => `<a href="${escape(workspacePath(mission, role))}" style="--tone:${tone.hue};--tone-soft:${tone.soft}"><i aria-hidden="true"></i><span><strong>${escape(role.role_name)}</strong><small>${escape(tone.label)} · ${escape(mission.duration)}</small></span><span aria-hidden="true">→</span></a>`).join("")}</div></section>` : ""}
     <p class="pf-note pf-noprint">${account?.id ? "Hồ sơ, ảnh và bài làm được lưu trên trình duyệt và đồng bộ với tài khoản." : "Hồ sơ được lưu trên trình duyệt này. Đổi máy hoặc xoá dữ liệu trình duyệt sẽ làm mất hồ sơ, trừ khi bạn đăng nhập."}</p>`;
+}
+
+// Kỹ năng đã thể hiện qua mô phỏng: từ tiêu chí đạt "Đạt" (skill-map.js). Không phải chứng chỉ.
+function shownSkillsHtml(items) {
+  const list = window.hubX ? hubX.shownSkills(items) : [];
+  if (!list.length) return "";
+  const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  return `<section class="hub-section pf-skills" aria-labelledby="pf-shown"><h2 id="pf-shown">Kỹ năng đã thể hiện qua mô phỏng <span class="hub-count">${list.length}</span></h2>
+    <p class="hub-meta">Tổng hợp từ các tiêu chí bạn đạt “Đạt” trong bài mô phỏng do AI của VAOVIEC. đánh giá. Đây là kết quả luyện tập, không phải chứng chỉ.</p>
+    <ul>${list.map(s => `<li title="${escape(s.missions.join(", "))}">${tick}${escape(s.skill)}${s.missions.length > 1 ? ` <small>· ${s.missions.length} mô phỏng</small>` : ""}</li>`).join("")}</ul></section>`;
 }
 
 // Vẽ lại hồ sơ mà không nhảy trang, rồi trả focus về đúng nút vừa bấm.
@@ -465,10 +482,10 @@ async function pfShare() {
   const paint = shareId => {
     const url = shareId ? `${location.origin}/ho-so-cong-khai?id=${shareId}` : "";
     dlg.innerHTML = `<div class="vv-dialog-body"><header class="vv-dialog-head"><h2>${vv.icon(vv.I.share)} Chia sẻ hồ sơ</h2><button type="button" class="vv-icon-btn" data-x aria-label="Đóng">${vv.icon(vv.I.close)}</button></header>
-      <div class="pf-share-body">${shareId ? `<p>Ai có liên kết này đều xem được hồ sơ công khai của bạn: ảnh, giới thiệu, kỹ năng, liên kết và các bài đã nộp kèm kết quả. <strong>Không gồm email và CV.</strong></p>
+      <div class="pf-share-body">${shareId ? `<p>Ai có liên kết này đều xem được hồ sơ công khai của bạn: ảnh, giới thiệu, kỹ năng, liên kết và các bài đã nộp kèm kết quả; riêng bài nổi bật hiện cả nội dung bài nộp và nhận xét AI. Bài bạn ẩn hoặc chưa đạt tiêu chí nào không hiện. <strong>Không gồm email và CV.</strong></p>
         <div class="pf-share-url"><input readonly value="${escape(url)}" aria-label="Liên kết công khai"><button type="button" class="vv-btn vv-btn-primary" data-act="copy">${vv.icon(vv.I.link)} Sao chép</button></div>
         <p class="vv-hint">Liên kết hiển thị hồ sơ tại thời điểm bấm “Cập nhật”. Sửa hồ sơ xong, bấm “Cập nhật nội dung” để người xem thấy bản mới.</p>`
-        : `<p>Tạo một liên kết để gửi hồ sơ thực hành cho nhà tuyển dụng, giảng viên hoặc bạn bè. Liên kết chỉ hiện những gì bạn thấy trong “Xem như người khác”, <strong>không gồm email và CV</strong>.</p>`}</div>
+        : `<p>Tạo một liên kết để gửi hồ sơ thực hành cho nhà tuyển dụng, giảng viên hoặc bạn bè. Liên kết chỉ hiện những gì bạn thấy trong “Xem như người khác” (bài nổi bật hiện cả nội dung bài nộp), <strong>không gồm email và CV</strong>.</p>`}</div>
       <p class="vv-error" role="alert" hidden></p>
       <footer class="vv-dialog-foot">${shareId ? `<button type="button" class="vv-btn vv-btn-text danger" data-act="off">Tắt chia sẻ</button><span></span><a class="vv-btn vv-btn-ghost" href="${escape(url)}" target="_blank" rel="noopener">Mở trang công khai</a><button type="button" class="vv-btn vv-btn-primary" data-act="publish">Cập nhật nội dung</button>`
         : `<span></span><button type="button" class="vv-btn vv-btn-ghost" data-x>Để sau</button><button type="button" class="vv-btn vv-btn-primary" data-act="publish">Tạo liên kết công khai</button>`}</footer></div>`;
@@ -546,6 +563,20 @@ document.addEventListener("click", event => {
   const pfs = event.target.closest("[data-pf-status]");
   if (pfs) { pfState.status = pfs.dataset.pfStatus; rerenderProfile(`[data-pf-status="${pfs.dataset.pfStatus}"]`); return; }
   if (event.target.closest("[data-pf-reset]")) { Object.assign(pfState, { q: "", field: "", status: "all" }); rerenderProfile("#pf-q"); return; }
+  const pfh = event.target.closest("[data-pf-hide]");
+  if (pfh && window.hubX) {
+    const on = hubX.toggleHidden(pfh.dataset.pfHide);
+    rerenderProfile(`[data-pf-hide="${CSS.escape(pfh.dataset.pfHide)}"]`);
+    window.vvToast?.(on ? "Đã ẩn bài này khỏi hồ sơ công khai. Nếu đã chia sẻ, bấm “Cập nhật nội dung” để áp dụng." : "Bài này sẽ hiện trên hồ sơ công khai.", "success");
+    return;
+  }
+  const pfd = event.target.closest("[data-pf-detail]");
+  if (pfd && window.hubX) {
+    const x = playableMissions().find(m => m.mission.storageKey === pfd.dataset.pfDetail);
+    const pr = x && profileSnapshot().projects.find(p => p.detail && p.title === x.role.role_name);
+    if (pr) hubX.openDeliverable(pr); else window.vvToast?.("Bài này chưa hiện công khai (đang bị ẩn hoặc chưa đạt tiêu chí nào).", "info");
+    return;
+  }
   const pff = event.target.closest("[data-pf-fav]");
   if (pff) {
     const k = pff.dataset.pfFav, list = pfPrefs().favorites, on = !list.includes(k);

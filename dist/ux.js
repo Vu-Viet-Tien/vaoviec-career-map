@@ -529,11 +529,21 @@
 
 
   // ---------- Thẻ hồ sơ công khai (Xem như người khác, trang công khai, in) ----------
+  // Bài nổi bật có detail → nút "Xem bài nộp và nhận xét AI" mở hộp thoại (hubX.openDeliverable trong hub-extras.js).
+  let lastPublic = null;
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-pp-detail]");
+    if (!b || !lastPublic) return;
+    const pr = lastPublic.projects?.[Number(b.dataset.ppDetail)];
+    if (pr?.detail) window.hubX?.openDeliverable(pr);
+  });
   const LINK_LABEL = { linkedin: "LinkedIn", github: "GitHub", portfolio: "Portfolio" };
   function publicCard(s, { heading = "h2" } = {}) {
     const headline = [s.major, s.university, s.cohort].filter(Boolean).join(" · ");
     const av = s.avatar ? `<span class="vv-avatar"><img src="${esc(s.avatar)}" alt="Ảnh đại diện ${esc(s.name)}"></span>` : `<span class="vv-avatar${s.name ? "" : " is-empty"}">${s.name ? esc(initialsOf(s.name)) : icon(I.user)}</span>`;
     const projects = s.projects ?? [];
+    lastPublic = s;
+    const shown = s.shown ?? [];
     return `<article class="pp-card">
       <div class="pp-cover"${s.cover ? ` style="background-image:url('${esc(s.cover)}')"` : ""}></div>
       <div class="pp-main">
@@ -541,13 +551,15 @@
         ${s.bio ? `<p class="pp-bio">${esc(s.bio)}</p>` : ""}
         ${s.skills?.length ? `<div class="pp-skills">${s.skills.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
         ${Object.entries(s.links ?? {}).some(([, v]) => v) ? `<div class="pp-links">${Object.entries(s.links).filter(([, v]) => v).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener noreferrer nofollow">${icon(I.link)}${LINK_LABEL[k] ?? k}</a>`).join("")}</div>` : ""}
+        ${shown.length ? `<div class="pp-shown"><h3>Kỹ năng đã thể hiện qua mô phỏng</h3><ul>${shown.map(x => `<li title="${esc(x.missions.join(", "))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${esc(x.skill)}</li>`).join("")}</ul><p class="vv-hint">Theo đánh giá của AI trong bài mô phỏng VAOVIEC., không phải chứng chỉ.</p></div>` : ""}
         <ul class="pp-stats"><li><b>${s.stats?.submitted ?? 0}</b><span>mô phỏng đã hoàn thành</span></li><li><b>${s.stats?.fields ?? 0}</b><span>lĩnh vực đã thử</span></li><li><b>${s.stats?.versions ?? 0}</b><span>phiên bản đã nộp</span></li></ul>
-        ${projects.length ? `<div class="pp-projects">${projects.map(pr => `<div class="pp-project${pr.featured ? " featured" : ""}">
+        ${projects.length ? `<div class="pp-projects">${projects.map((pr, i) => `<div class="pp-project${pr.featured ? " featured" : ""}">
           ${pr.featured ? `<span class="pp-tag">${icon(I.star)}Dự án nổi bật</span>` : `<span class="pp-tag" style="color:var(--vv-muted)">${esc(pr.field)}</span>`}
           ${pr.total ? `<span class="pp-score">${pr.pass}/${pr.total}</span>` : ""}
           <h3>${esc(pr.title)}</h3><p>${esc(pr.company)} · ${esc(pr.caseName)}</p>
           <p>${pr.versions} phiên bản${pr.minutes ? ` · làm trong ${pr.minutes} phút` : ""}${pr.at ? ` · ${new Date(pr.at).toLocaleDateString("vi-VN")}` : ""}</p>
           ${pr.summary ? `<p class="pp-sum">“${esc(pr.summary)}”</p>` : ""}
+          ${pr.detail ? `<button type="button" class="vv-btn vv-btn-ghost pp-detail-btn" data-pp-detail="${i}">Xem bài nộp và nhận xét AI</button>` : ""}
         </div>`).join("")}</div>` : `<p class="vv-hint" style="margin-top:14px">Chưa có mô phỏng nào được nộp.</p>`}
       </div>
     </article>`;
