@@ -1,0 +1,85 @@
+/* Công cụ hỗ trợ bài mô phỏng (case-tools.js) + đánh dấu ô còn thiếu (mission-engine.js). Cùng hệ màu với mission.css / ds.css. */
+
+/* Ô còn thiếu khi bấm "Sang bước sau" hoặc gửi bài */
+.eb-main .is-invalid { border-color: #d64545 !important; box-shadow: 0 0 0 3px #d6454526 !important; }
+.eb-main :is(fieldset, .eb-pillars, details).is-invalid { border: 1.5px solid #d64545; border-radius: 16px; }
+.eb-main .eb-pillars.is-invalid { padding: 6px; }
+.eb-error ul { margin: 6px 0 4px; padding-left: 20px; font-weight: 500; }
+.eb-error .link { color: inherit; text-decoration: underline; font-weight: 600; padding: 0; background: none; border: 0; cursor: pointer; font: inherit; }
+
+/* Nút "Xem nhanh dữ liệu" ở góc trên các bước viết */
+.eb-head { position: relative; }
+.ct-quick { float: right; margin: 4px 0 8px 12px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border: 1px solid #c3d3ea; border-radius: 999px; background: #fff; color: #1b4fc4; font-family: inherit; font-weight: 600; font-size: 13.5px; line-height: 1.2; cursor: pointer; }
+.ct-quick::before { content: ''; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M9 10v10'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M9 10v10'/%3E%3C/svg%3E") center/contain no-repeat; }
+.ct-quick:hover { background: #e8f0fe; }
+.ct-quick:focus-visible, .ct-btn:focus-visible, .ct-fab:focus-visible, .ct-x:focus-visible, .ct-tabs button:focus-visible { outline: none; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #2f6fe0; }
+
+/* Ngăn kéo dữ liệu: bên phải, không chặn ô đang gõ */
+.ct-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 60; width: min(460px, 94vw); display: flex; flex-direction: column; background: #fff; border-left: 1px solid #dce6f4; box-shadow: -24px 0 60px #0b1f4d29; transform: translateX(100%); transition: transform .22s cubic-bezier(.2, .7, .3, 1); }
+.ct-drawer.open { transform: none; }
+.ct-drawer header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #dce6f4; }
+.ct-drawer h2 { margin: 0; font-size: 17px; outline: none; }
+.ct-drawer-body { overflow: auto; padding: 6px 18px 24px; }
+.ct-src { padding: 14px 0; border-bottom: 1px solid #e7eef8; }
+.ct-src:last-child { border-bottom: 0; }
+.ct-src h3 { margin: 0; font-size: 15px; }
+.ct-meta { margin: 2px 0 10px; color: #5b6b86; font-size: 12.5px; }
+.ct-drawer .eb-table { font-size: 13px; }
+.ct-drawer .eb-table th, .ct-drawer .eb-table td { padding: 7px 8px; }
+.ct-drawer .eb-source-body, .ct-drawer table { display: block; overflow-x: auto; }
+@media (min-width: 1180px) { body.ct-has-drawer .eb-page, body.ct-has-drawer > main { margin-right: 460px; transition: margin .22s; } }
+
+/* Nút sổ nháp (góc trái, trên nút "Lên đầu trang") */
+.ct-fab { position: fixed; left: 18px; bottom: 72px; z-index: 41; display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px 10px 12px; border: 1px solid #dce6f4; border-radius: 999px; background: #fff; color: #1b4fc4; font-family: inherit; font-weight: 600; font-size: 13.5px; line-height: 1; box-shadow: 0 4px 12px #0b1f4d0f, 0 12px 32px #0b1f4d14; cursor: pointer; }
+.ct-fab svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.ct-fab:hover, .ct-fab[aria-expanded="true"] { background: #1b4fc4; color: #fff; }
+.ct-pad { position: fixed; left: 18px; bottom: 122px; z-index: 55; width: min(340px, calc(100vw - 36px)); max-height: min(520px, calc(100vh - 150px)); display: flex; flex-direction: column; background: #fff; border: 1px solid #dce6f4; border-radius: 18px; box-shadow: 0 24px 60px #0b1f4d29; }
+.ct-pad header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 12px 12px 10px 16px; border-bottom: 1px solid #e7eef8; }
+.ct-tabs { display: flex; gap: 2px; padding: 3px; background: #f3f7fe; border-radius: 999px; justify-self: start; }
+.ct-tabs button { border: 0; background: none; padding: 5px 9px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 12.5px; line-height: 1.2; color: #5b6b86; cursor: pointer; }
+.ct-tabs button[aria-selected="true"] { background: #fff; color: #12223f; box-shadow: 0 1px 2px #0b1f4d1a; }
+.ct-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; font-size: 22px; line-height: 1; color: #5b6b86; cursor: pointer; }
+.ct-x:hover { background: #f3f7fe; }
+.ct-tabs button { white-space: nowrap; }
+.ct-pad header { padding-left: 14px; gap: 8px; }
+.ct-pane { padding: 12px 16px 16px; overflow: auto; }
+.ct-pane textarea { width: 100%; box-sizing: border-box; min-height: 170px; resize: vertical; padding: 10px 12px; border: 1px solid #dce6f4; border-radius: 12px; font-family: inherit; font-size: 14px; line-height: 1.5; }
+.ct-pane textarea:focus, .ct-calc input:focus { outline: none; border-color: #2f6fe0; box-shadow: 0 0 0 3px #2f6fe026; }
+.ct-hint { display: block; margin-top: 6px; color: #5b6b86; font-size: 12.5px; }
+.ct-calc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ct-calc label { display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; color: #5b6b86; }
+.ct-calc input { padding: 9px 10px; border: 1px solid #dce6f4; border-radius: 10px; font-family: inherit; font-size: 15px; font-variant-numeric: tabular-nums; min-width: 0; }
+.ct-result { margin-top: 12px; display: grid; gap: 6px; }
+.ct-result p { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 8px 10px; background: #f3f7fe; border-radius: 10px; font-size: 13.5px; }
+.ct-result strong { font-variant-numeric: tabular-nums; }
+.ct-result .up { color: #136c3f; }
+.ct-result .down { color: #b42318; }
+
+/* Đồng hồ */
+.ct-timer { margin-top: 6px; padding: 10px 12px; border-radius: 12px; background: #f3f7fe; display: grid; gap: 8px; }
+.ct-clock { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ct-label { color: #5b6b86; font-size: 12.5px; font-weight: 600; }
+.ct-clock strong { font-size: 18px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.ct-clock.on strong { color: #1b4fc4; }
+.ct-clock-btns { display: flex; gap: 6px; }
+.ct-btn { flex: 1; padding: 7px 10px; border: 0; border-radius: 999px; background: #1b4fc4; color: #fff; font-family: inherit; font-weight: 600; font-size: 13px; line-height: 1.2; cursor: pointer; }
+.ct-btn.ghost { background: #fff; color: #1b4fc4; border: 1px solid #c3d3ea; }
+[data-ct-timer="full"] .ct-clock strong { font-size: 30px; }
+[data-ct-timer="full"] { display: grid; gap: 12px; }
+
+@media (max-width: 720px) {
+  .ct-fab span { display: none; }
+  .ct-fab { padding: 11px; }
+  .ct-quick { float: none; margin: 0 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .ct-drawer, body.ct-has-drawer .eb-page { transition: none; } }
+
+/* Chế độ tối */
+html[data-theme="dark"] :is(.ct-drawer, .ct-pad, .ct-fab, .ct-quick) { background: #121b2e; color: #e6edf8; border-color: #2a3a5c; }
+html[data-theme="dark"] :is(.ct-drawer header, .ct-pad header, .ct-src) { border-color: #24324d; }
+html[data-theme="dark"] :is(.ct-tabs, .ct-result p, .ct-timer) { background: #0f1729; }
+html[data-theme="dark"] .ct-tabs button[aria-selected="true"] { background: #1a2d55; color: #e6edf8; }
+html[data-theme="dark"] :is(.ct-pane textarea, .ct-calc input) { background: #0f1729; border-color: #33466b; color: #e6edf8; }
+html[data-theme="dark"] :is(.ct-quick, .ct-fab, .ct-clock.on strong) { color: #9cc2ff; }
+html[data-theme="dark"] .ct-btn.ghost { background: transparent; color: #9cc2ff; border-color: #33466b; }
+html[data-theme="dark"] :is(.ct-meta, .ct-hint, .ct-label, .ct-x) { color: #9fb0cc; }

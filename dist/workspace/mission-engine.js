@@ -72,11 +72,65 @@ function nextStep() {
   for (const [id, label] of TABS) if (!done[id]()) return [id, label];
   return null;
 }
+// Bước chưa xong gần nhất SAU bước đang mở (vòng lại từ đầu nếu phía sau đã xong hết).
+function nextAfter(tab) {
+  const i = TABS.findIndex(([id]) => id === tab);
+  return [...TABS.slice(i + 1), ...TABS.slice(0, i)].find(([id]) => !done[id]()) ?? null;
+}
+
+// Thanh 3 giai đoạn: giai đoạn sáng = giai đoạn của bước đang mở (khớp danh sách 6 bước bên trái);
+// dấu ✓ = giai đoạn đã làm xong, không phụ thuộc bước đang mở.
+const TAB_STAGE = { brief: 0, data: 0, evp: 1, post: 1, plan: 2, handoff: 2 };
+const stageDone = [() => done.brief() && done.data(), () => done.evp() && done.post(), () => !!s.submission];
+
+// ---------- Kiểm tra trước khi sang bước sau ----------
+// Mỗi mục: ô cần sửa (selector trong .eb-main) + thông báo cụ thể. Không chặn điều hướng tự do bằng danh sách bước bên trái.
+let marks = {};
+function issues(tab) {
+  const W = UI.write, list = [];
+  if (tab === 'data') for (const src of CASE.sources) if (!s.read[src.id]) list.push({ sel: `[data-source="${src.id}"]`, msg: `Chưa mở “${src.title}”.` });
+  if (tab === 'evp') {
+    const n = chosen().length;
+    if (n < PICK) list.push({ sel: '.eb-pillars', msg: `Chọn đủ ${PICK} mục (đang chọn ${n}).` });
+    for (const p of chosen()) {
+      const len = (s.pillars[p.id].evidence ?? '').trim().length;
+      if (len < MIN_EVIDENCE) list.push({ sel: `[data-bind="evidence"][data-id="${p.id}"]`, msg: `“${p.label}”: phần ${UI.pick.placeholder.split(':')[0].toLowerCase()} cần tối thiểu ${MIN_EVIDENCE} ký tự (đang có ${len}).` });
+    }
+  }
+  if (tab === 'post') {
+    if (!s.post.channel) list.push({ sel: '.eb-form fieldset', msg: `Chưa chọn “${W.channelLegend}”.` });
+    const t = s.post.title.trim().length, b = s.post.body.trim().length;
+    if (t < 10) list.push({ sel: '[data-bind="post-title"]', msg: `${W.titleLabel} cần tối thiểu 10 ký tự (đang có ${t}).` });
+    if (b < MIN_POST) list.push({ sel: '[data-bind="post-body"]', msg: `${W.bodyLabel} cần tối thiểu ${MIN_POST} ký tự (đang có ${b}).` });
+  }
+  if (tab === 'plan') {
+    if (!s.plan.channels.length) list.push({ sel: '.eb-plan fieldset:nth-of-type(1)', msg: `Chọn ít nhất 1 mục trong “${UI.plan.channelLegend}”.` });
+    if (s.plan.kpis.length !== KPI_N) list.push({ sel: '.eb-plan fieldset:nth-of-type(2)', msg: `Chọn đúng ${KPI_N} mục trong “${UI.plan.kpiLegend}” (đang chọn ${s.plan.kpis.length}).` });
+  }
+  if (tab === 'handoff' && errors.handoff && s.recommendation.trim().length < MIN_REC) list.push({ sel: '#eb-rec', msg: errors.handoff });
+  return list;
+}
+// Hộp lỗi cụ thể của một bước: hiện khi vừa bấm "Sang bước sau" (marks) hoặc khi gửi bài còn thiếu (errors).
+function errorBox(tab) {
+  if (!marks[tab] && !errors[tab]) return '';
+  const list = issues(tab);
+  if (!list.length) return '';
+  const next = TABS[TABS.findIndex(([id]) => id === tab) + 1];
+  return `<div class="eb-error" role="alert"><strong>${marks[tab] ? 'Chưa đủ để sang bước sau:' : 'Cần hoàn thành trước khi gửi:'}</strong><ul>${list.map(x => `<li>${esc(x.msg)}</li>`).join('')}</ul>
+    ${marks[tab] && next ? `<button type="button" class="link" data-do="tab" data-id="${next[0]}">Vẫn sang ${esc(next[1])}, làm phần này sau</button>` : ''}</div>`;
+}
+function applyMarks() {
+  if (!marks[s.tab] && !errors[s.tab]) return;
+  for (const x of issues(s.tab)) app.querySelectorAll(x.sel).forEach(el => { el.classList.add('is-invalid'); el.setAttribute('aria-invalid', 'true'); });
+}
 
 // ---------- Khung chung ----------
 function stagesBar() {
-  const now = stage();
-  $('.case-stages').innerHTML = CASE.stages.map(([, label], i) => `<li class="${i < now ? 'done' : i === now ? 'current' : ''}"><span>${i < now ? '✓' : i + 1}</span>${esc(label)}</li>`).join('');
+  const now = TAB_STAGE[s.tab] ?? 0;
+  $('.case-stages').innerHTML = CASE.stages.map(([, label], i) => {
+    const ok = stageDone[i]?.() ?? false;
+    return `<li class="${[ok ? 'done' : '', i === now ? 'current' : ''].join(' ').trim()}"${i === now ? ' aria-current="step"' : ''}><span>${ok ? '✓' : i + 1}</span>${esc(label)}</li>`;
+  }).join('');
   const chip = $('.case-mode');
   chip.hidden = !s.mode;
   chip.textContent = s.mode ? `Chế độ: ${MODES[s.mode].label}` : '';
@@ -88,12 +142,26 @@ function sidebar() {
       ${id === 'data' ? `<small>${readCount()}/${CASE.sources.length}</small>` : id === 'evp' ? `<small>${chosen().length}/${PICK}</small>` : ''}
     </button>`).join('')}
     <div class="eb-deadline"><span>Hạn gửi</span><strong>${esc(CASE.deadline)}</strong></div>
+    ${s.mode === 'self' && !s.submission ? '<div class="ct-timer" data-ct-timer></div>' : ''}
   </nav>`;
 }
+// Thanh "Việc tiếp theo": bám theo bước đang mở. Bước này chưa xong → nói đang làm gì và việc sau đó;
+// đã xong → gợi ý bước chưa xong gần nhất phía sau.
 function taskBar() {
-  const next = nextStep();
-  const text = s.submission ? 'Đã gửi đề xuất. Xem nhận xét, sửa và nộp lại nếu cần.' : next ? `Việc tiếp theo: ${next[1]}` : `Sẵn sàng gửi đề xuất cho ${CASE.managerShort}.`;
-  const action = s.submission ? `<button class="primary" data-do="feedback">Xem kết quả</button>` : next && next[0] !== s.tab ? `<button class="primary" data-do="tab" data-id="${next[0]}">Mở ${esc(next[1])} →</button>` : '';
+  if (s.submission) return `<footer class="eb-task"><span>Đã gửi đề xuất. Xem nhận xét, sửa và nộp lại nếu cần.</span><button class="primary" data-do="feedback">Xem kết quả</button></footer>`;
+  const cur = TABS.find(([id]) => id === s.tab);
+  const next = nextAfter(s.tab);
+  let text, action = '';
+  if (s.tab === 'handoff') {
+    const missing = TABS.slice(0, 5).find(([id]) => !done[id]());
+    text = missing ? `Còn thiếu: ${missing[1]}` : `Sẵn sàng gửi đề xuất cho ${CASE.managerShort}.`;
+    if (missing) action = `<button class="primary" data-do="tab" data-id="${missing[0]}">Mở ${esc(missing[1])} →</button>`;
+  } else if (!done[s.tab]()) {
+    text = `Đang làm: ${cur[1]}${next ? ` · Sau đó: ${next[1]}` : ''}`;
+  } else {
+    text = next ? `Việc tiếp theo: ${next[1]}` : `Sẵn sàng gửi đề xuất cho ${CASE.managerShort}.`;
+    action = `<button class="primary" data-do="tab" data-id="${next ? next[0] : 'handoff'}">Mở ${esc(next ? next[1] : UI.tabs.handoff)} →</button>`;
+  }
   return `<footer class="eb-task"><span>${esc(text)}</span>${action}</footer>`;
 }
 
@@ -122,15 +190,16 @@ function sourceBody(src) {
 }
 function dataView() {
   return `<div class="eb-head"><h2>${esc(UI.tabs.data)}</h2><p>${esc(UI.dataLead)} Đã đọc ${readCount()}/${CASE.sources.length}.</p></div>
+    ${errorBox('data')}
     <div class="eb-sources">${CASE.sources.map(src => `<details class="eb-card eb-source" data-source="${src.id}" ${s.read[src.id] ? '' : ''}>
       <summary><span class="eb-dot ${s.read[src.id] ? 'ok' : ''}">${s.read[src.id] ? '✓' : ''}</span><span><strong>${esc(src.title)}</strong><small>${esc(src.meta)}</small></span></summary>
       <div class="eb-source-body">${sourceBody(src)}</div></details>`).join('')}</div>
-    <div class="eb-actions"><button class="primary" data-do="tab" data-id="evp">Sang ${esc(UI.tabs.evp)} →</button></div>`;
+    <div class="eb-actions"><button class="primary" data-do="next" data-id="evp">Sang ${esc(UI.tabs.evp)} →</button></div>`;
 }
 function evpView() {
   const n = chosen().length;
-  return `<div class="eb-head"><h2>${esc(UI.tabs.evp)}</h2><p>${esc(UI.pick.lead)} Đã chọn ${n}/${PICK}.</p></div>
-    ${errors.evp ? `<p class="eb-error" role="alert">${esc(errors.evp)}</p>` : ''}
+  return `<div class="eb-head">${quickDataBtn()}<h2>${esc(UI.tabs.evp)}</h2><p>${esc(UI.pick.lead)} Đã chọn ${n}/${PICK}.</p></div>
+    ${errorBox('evp')}
     <div class="eb-pillars">${CASE.pillars.map(p => {
       const st = s.pillars[p.id] ?? {};
       const off = !st.on && n >= PICK;
@@ -140,7 +209,7 @@ function evpView() {
         <small class="${(st.evidence ?? '').trim().length >= MIN_EVIDENCE ? 'ok' : ''}">${(st.evidence ?? '').trim().length >= MIN_EVIDENCE ? '✓ Đủ để chấm' : `Tối thiểu ${MIN_EVIDENCE} ký tự`}</small>` : ''}
       </div>`;
     }).join('')}</div>
-    <div class="eb-actions"><button class="primary" data-do="tab" data-id="post">Sang ${esc(UI.tabs.post)} →</button></div>`;
+    <div class="eb-actions"><button class="primary" data-do="next" data-id="post">Sang ${esc(UI.tabs.post)} →</button></div>`;
 }
 function previewBody(text) {
   return esc(text).replace(/\n/g, '<br>');
@@ -164,8 +233,8 @@ function postView() {
         ${quote ? `<blockquote>“${esc(quote.text)}”<cite>— ${esc(quote.name)}, ${esc(quote.role)}</cite></blockquote>` : ''}
         <footer><span>👍 Thích</span><span>💬 Bình luận</span><span>↗ Chia sẻ</span></footer>
       </div>`;
-  return `<div class="eb-head"><h2>${esc(UI.tabs.post)}</h2><p>${esc(W.lead)}</p></div>
-    ${errors.post ? `<p class="eb-error" role="alert">${esc(errors.post)}</p>` : ''}
+  return `<div class="eb-head">${quickDataBtn()}<h2>${esc(UI.tabs.post)}</h2><p>${esc(W.lead)}</p></div>
+    ${errorBox('post')}
     <div class="eb-post">
       <div class="eb-card eb-form">
         <fieldset><legend>${esc(W.channelLegend)}</legend>${CASE.postChannels.map(([id, label]) => `<label class="eb-radio"><input type="radio" name="post-channel" data-bind="post-channel" value="${id}" ${p.channel === id ? 'checked' : ''}><span>${esc(label)}</span></label>`).join('')}</fieldset>
@@ -176,22 +245,22 @@ function postView() {
       </div>
       <div class="eb-preview" aria-label="Xem trước">${preview}</div>
     </div>
-    <div class="eb-actions"><button class="primary" data-do="tab" data-id="plan">Sang ${esc(UI.tabs.plan)} →</button></div>`;
+    <div class="eb-actions"><button class="primary" data-do="next" data-id="plan">Sang ${esc(UI.tabs.plan)} →</button></div>`;
 }
 function planView() {
   const pl = s.plan, P = UI.plan;
-  return `<div class="eb-head"><h2>${esc(UI.tabs.plan)}</h2><p>${esc(P.lead)}</p></div>
-    ${errors.plan ? `<p class="eb-error" role="alert">${esc(errors.plan)}</p>` : ''}
+  return `<div class="eb-head">${quickDataBtn()}<h2>${esc(UI.tabs.plan)}</h2><p>${esc(P.lead)}</p></div>
+    ${errorBox('plan')}
     <div class="eb-plan">
       <fieldset class="eb-card"><legend>${esc(P.channelLegend)} <small>${pl.channels.length}/${MAX_CH}</small></legend>${CASE.planChannels.map(([id, label]) => `<label class="eb-check"><input type="checkbox" data-bind="plan-channel" value="${id}" ${pl.channels.includes(id) ? 'checked' : ''} ${!pl.channels.includes(id) && pl.channels.length >= MAX_CH ? 'disabled' : ''}><span>${esc(label)}</span></label>`).join('')}</fieldset>
       <fieldset class="eb-card"><legend>${esc(P.kpiLegend)} <small>${pl.kpis.length}/${KPI_N}</small></legend>${CASE.kpis.map(([id, label]) => `<label class="eb-check"><input type="checkbox" data-bind="plan-kpi" value="${id}" ${pl.kpis.includes(id) ? 'checked' : ''} ${!pl.kpis.includes(id) && pl.kpis.length >= KPI_N ? 'disabled' : ''}><span>${esc(label)}</span></label>`).join('')}
         <label class="eb-target">${esc(P.targetLabel)}<input data-bind="plan-target" maxlength="160" value="${esc(pl.target)}" placeholder="${esc(P.targetPlaceholder)}"></label></fieldset>
     </div>
-    <div class="eb-actions"><button class="primary" data-do="tab" data-id="handoff">Sang ${esc(UI.tabs.handoff)} →</button></div>`;
+    <div class="eb-actions"><button class="primary" data-do="next" data-id="handoff">Sang ${esc(UI.tabs.handoff)} →</button></div>`;
 }
 function handoffView() {
   const missing = TABS.slice(2, 5).filter(([id]) => !done[id]());
-  return `<div class="eb-head"><h2>Bàn giao đề xuất</h2><p>Kiểm tra lại rồi gửi cho ${esc(CASE.managerShort)}.</p></div>
+  return `<div class="eb-head">${quickDataBtn()}<h2>Bàn giao đề xuất</h2><p>Kiểm tra lại rồi gửi cho ${esc(CASE.managerShort)}.</p></div>
     ${missing.length ? `<div class="eb-warning">Còn thiếu: ${missing.map(([id, label]) => `<button class="link" data-do="tab" data-id="${id}">${esc(label)}</button>`).join(', ')}.</div>` : ''}
     <form class="eb-card eb-handoff" data-form="handoff" novalidate>
       <dl><dt>Người nhận</dt><dd>${esc(CASE.manager)}</dd><dt>Tiêu đề</dt><dd>${esc(CASE.handoff.subject)}</dd></dl>
@@ -313,12 +382,22 @@ function assistantView() {
     <p class="eb-note">Muốn hỏi thêm? Bấm VaVi ở góc phải dưới.</p>`;
 }
 
+// ---------- Cầu nối cho công cụ hỗ trợ (case-tools.js): ngăn kéo dữ liệu, sổ nháp, đồng hồ ----------
+const quickDataBtn = () => `<button type="button" class="ct-quick" data-ct="data" aria-haspopup="dialog">Xem nhanh dữ liệu</button>`;
+window.caseTools = Object.assign(window.caseTools ?? {}, {
+  id: CASE.id,
+  mode: () => s.mode,
+  dataHtml: () => CASE.sources.filter(src => src.id !== UI.write.quoteSource).map(src => `<section class="ct-src"><h3>${esc(src.title)}</h3><p class="ct-meta">${esc(src.meta)}</p>${sourceBody(src)}</section>`).join('')
+});
+
 // ---------- Render ----------
 function render() {
   stagesBar();
   const views = { brief: briefView, data: dataView, evp: evpView, post: postView, plan: planView, handoff: handoffView };
   const focus = document.activeElement?.dataset?.bind ? { bind: document.activeElement.dataset.bind, id: document.activeElement.dataset.id, start: document.activeElement.selectionStart } : null;
   app.innerHTML = `<div class="eb-app">${sidebar()}<section class="eb-main" aria-live="polite">${views[s.tab]()}</section></div>${taskBar()}`;
+  applyMarks();
+  window.caseTools?.refresh?.();
   if (focus) {
     const el = app.querySelector(`[data-bind="${focus.bind}"]${focus.id ? `[data-id="${focus.id}"]` : ''}`);
     if (el && el.type !== 'checkbox' && el.type !== 'radio') { el.focus(); try { el.setSelectionRange(focus.start, focus.start); } catch { /* select */ } }
@@ -335,12 +414,23 @@ function renderModal() {
 function open(o) { overlay = o; renderModal(); }
 
 // ---------- Sự kiện ----------
+function goTab(id) { s.tab = id; if (id === 'brief') s.read.brief = true; errors = {}; marks = {}; overlay = ''; renderModal(); save(); render(); scrollTo({ top: 0, behavior: 'smooth' }); }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-do]');
   if (!el) return;
   const { do: action, id } = el.dataset;
   switch (action) {
-    case 'tab': s.tab = id; if (id === 'brief') s.read.brief = true; errors = {}; overlay = ''; renderModal(); save(); render(); scrollTo({ top: 0, behavior: 'smooth' }); return;
+    case 'tab': goTab(id); return;
+    case 'next': {
+      // Bấm "Sang bước sau": bước hiện tại chưa đủ thì giữ nguyên, tô đỏ ô thiếu và nói rõ thiếu gì.
+      const list = issues(s.tab);
+      if (!list.length) return goTab(id);
+      marks = { [s.tab]: true }; render();
+      const first = app.querySelector('.is-invalid');
+      first?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      (first?.matches('input, textarea, select') ? first : first?.querySelector('input:not([disabled]), textarea, summary'))?.focus({ preventScroll: true });
+      return;
+    }
     case 'intro-company': case 'intro-mode': open(action); return;
     case 'mode': s.mode = id; save(); renderModal(); stagesBar(); return;
     case 'intro-enter': s.introSeen = true; s.read.brief = true; if (!s.attemptId) startAttempt(); save(); overlay = location.hash === '#profile' ? 'portfolio' : ''; renderModal(); render(); return;
@@ -396,6 +486,7 @@ document.addEventListener('submit', e => {
     const first = ['evp', 'post', 'plan'].find(k => errors[k]);
     if (first && !errors.handoff) s.tab = first;
     render();
+    app.querySelector('.is-invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
   if (!s.attemptId) s.attemptId = window.vvNewId?.() ?? String(Date.now());
