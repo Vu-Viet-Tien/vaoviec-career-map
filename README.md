@@ -79,6 +79,18 @@ Tháng 10 lỗ 20 triệu thay vì lãi 350 triệu. Người học đọc báo 
 
 Chứng khoán An Phát (giả lập) theo dõi cổ phiếu GDV (giả lập), báo lãi quý 3 tăng 87%. Người học đọc KQKD, thuyết minh, so sánh ngành, ghi chép ban lãnh đạo, bài diễn đàn và quy định phòng Phân tích; chọn 3 luận điểm, viết bản tin cập nhật, chọn cơ sở định giá và 2 chỉ số, khuyến nghị Mua / Nắm giữ / Bán cho chị Thu. Đáp án: 64 tỷ lãi bán đất một lần nên lợi nhuận lõi chỉ +5%, P/E lõi 13,3 lần ngang ngành, tồn kho +35% là rủi ro → Nắm giữ. Bẫy: "P/E 11 lần rẻ", tin sáp nhập, tăng trưởng 87% bền vững, cổ tức chắc chắn, thông tin chưa công bố của Giám đốc tài chính, gửi khách/diễn đàn/báo chí trước khi duyệt, theo dõi giá hằng ngày hoặc độ "hot". Rubric M07-A (bản nháp). Case học nghề, không phải khuyến nghị đầu tư thật.
 
+## MISSION_008–012 (20/11): mỗi lĩnh vực có nhiệm vụ
+
+Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, chờ nhóm chuyên môn duyệt) trong `lib/review-simple.js`. Chạy thử AI: bài tốt 4/4 Đạt, bài dính bẫy 0/4 ở cả năm.
+
+| Nhiệm vụ | Nghề (Career Map) | Case | Đáp án chính · bẫy |
+|---|---|---|---|
+| MISSION_008 `/workspace/procurement` | OPS_009 Mua hàng (Chuỗi cung ứng) | Chọn nhà cung cấp 1.200 nồi chiên cho Tết, chị Hằng | Minh An (948 tr, giao 20/12). Bẫy: Sun Home "rẻ hơn 66 tr" (thật ra 21 tr, không đạt BH/CR, trả trước 100%), voucher 5 tr của KitchenPro, gửi báo giá cho nhà cung cấp khác |
+| MISSION_009 `/workspace/performance-marketing` | MKT_003 Marketing hiệu suất | Chia 300 tr quảng cáo tháng 12, anh Khoa | Nền tảng báo 1.720 đơn, thật 1.150; Meta 4,5 → 1,8; video Tết 0,8 đã mỏi; Google gần trần. Bẫy: +100 tr Meta, dồn hết Google, tắt hẳn TikTok, gửi danh sách khách cho agency |
+| MISSION_010 `/workspace/ecommerce-operations` | OPS_004 Vận hành TMĐT | Kiểm tra 6 SKU trước flash sale 12/12, chị Ngọc | NV-103 nhập 25k thay vì 199k (lỗ ~47,5 tr), NV-102 vượt tồn (huỷ 8,8% > 3%), NV-106 sai xuất xứ, NV-105 giá sale > giá thường. Bẫy: thêm NV-107 chưa có hàng, "giá đã duyệt" |
+| MISSION_011 `/workspace/credit-analyst` | FIN_003 Phân tích tín dụng | Ngân hàng An Tâm (giả lập) thẩm định khoản vay 5 tỷ của Bao Bì Xanh Việt, anh Tuấn | Số ngày thu tiền 65 → 126, Đại Lộc quá hạn 5,1 tỷ, Nợ vay/EBITDA 3,9 > 3,5, tài sản đã thế chấp → chưa duyệt 5 tỷ, xem xét ~2 tỷ có điều kiện. Bẫy: tăng 29% (2024), LOI xuất khẩu, chưa nợ xấu, quan hệ |
+| MISSION_012 `/workspace/business-analyst` | OPS_001 Phân tích nghiệp vụ phần mềm (Dữ liệu) | Yêu cầu tính năng đổi trả trên app trong 2 sprint, chị Phương | Khách tự gửi yêu cầu + ảnh (3,9/6,5 ngày chờ ảnh), kiểm tra 7 ngày/còn tem, hoàn đúng phương thức. Bẫy: chatbot AI, bỏ 7 ngày, hoàn vào ví, làm lại giao diện |
+
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
 `dist/analytics.js` cung cấp `window.vvTrack(name, data)`. Bốn sự kiện nhiệm vụ, bắn từ `workspace/mission-engine.js` (MISSION_002–006) và `workspace/talent-acquisition-assets/app.js` (MISSION_001):

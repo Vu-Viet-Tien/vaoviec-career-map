@@ -76,6 +76,56 @@ const missions = {
       photo: "/reviewers/vu-thi-thuy-linh.jpg?v=2",
       linkedin: "https://www.linkedin.com/in/linh-vu-thi-thuy-219110b0/"
     }
+  },
+  MISSION_008: {
+    company: "NOVA Commerce",
+    caseName: "Chọn nhà cung cấp nồi chiên cho mùa Tết",
+    description: "Cần 1.200 nồi chiên về kho trước 10/01: so sánh 3 báo giá theo tổng chi phí, yêu cầu bắt buộc và lịch sử giao hàng, viết email đề xuất nhà cung cấp và chốt điều kiện trước khi đặt hàng.",
+    duration: "15–20 phút",
+    deliverable: "3 căn cứ có số liệu, 1 email đề xuất nhà cung cấp gửi trưởng phòng, việc cần làm trước khi đặt hàng kèm 2 chỉ số theo dõi.",
+    url: "/workspace/procurement",
+    // Trùng CASE.ui.storageKey trong workspace/procurement-assets/case.js.
+    storageKey: "vaoviec-workspace-mission-008-v1"
+  },
+  MISSION_009: {
+    company: "NOVA Commerce",
+    caseName: "Phân bổ 300 triệu quảng cáo tháng 12",
+    description: "Agency muốn dồn thêm 100 triệu vào Meta vì ROAS 4,5: đối chiếu số nền tảng tự báo với đơn thật, tìm nhóm quảng cáo đang lỗ, viết email đề xuất và chia ngân sách tháng 12.",
+    duration: "15–20 phút",
+    deliverable: "3 nhận định có số liệu, 1 email đề xuất phân bổ ngân sách, các điều chỉnh kèm 2 chỉ số đo hiệu quả thật.",
+    url: "/workspace/performance-marketing",
+    // Trùng CASE.ui.storageKey trong workspace/performance-marketing-assets/case.js.
+    storageKey: "vaoviec-workspace-mission-009-v1"
+  },
+  MISSION_010: {
+    company: "NOVA Commerce",
+    caseName: "Kiểm tra gian hàng trước flash sale 12/12",
+    description: "Còn vài giờ trước khi sàn khoá đăng ký flash sale: kiểm tra giá, tồn kho và trang sản phẩm của 6 SKU, tìm lỗi gây thiệt hại lớn nhất, báo cáo và sửa kịp trước 18:00.",
+    duration: "15–20 phút",
+    deliverable: "3 lỗi nghiêm trọng kèm số liệu, 1 tin nhắn báo cáo cho trưởng nhóm, việc sửa ưu tiên kèm 2 chỉ số theo dõi ngày sale.",
+    url: "/workspace/ecommerce-operations",
+    // Trùng CASE.ui.storageKey trong workspace/ecommerce-operations-assets/case.js.
+    storageKey: "vaoviec-workspace-mission-010-v1"
+  },
+  MISSION_011: {
+    company: "Ngân hàng An Tâm",
+    caseName: "Thẩm định khoản vay 5 tỷ của Bao Bì Xanh Việt",
+    description: "Doanh nghiệp bao bì xin vay 5 tỷ vốn lưu động, chi nhánh muốn duyệt nhanh: đọc báo cáo tài chính, công nợ và tài sản đảm bảo, viết tờ trình và đề xuất hạn mức kèm điều kiện.",
+    duration: "15–20 phút",
+    deliverable: "3 điểm rủi ro có số liệu, 1 tờ trình tóm tắt gửi trưởng phòng, điều kiện kèm theo và 2 chỉ số giám sát khoản vay.",
+    url: "/workspace/credit-analyst",
+    // Trùng CASE.ui.storageKey trong workspace/credit-analyst-assets/case.js.
+    storageKey: "vaoviec-workspace-mission-011-v1"
+  },
+  MISSION_012: {
+    company: "NOVA Commerce",
+    caseName: "Yêu cầu cho tính năng đổi trả trên app",
+    description: "Tổng đài quá tải vì khách gọi để đổi trả: đọc số liệu, quy trình và phỏng vấn, chọn yêu cầu cốt lõi, viết user story kèm tiêu chí nghiệm thu và chọn phạm vi cho 2 sprint.",
+    duration: "15–20 phút",
+    deliverable: "3 yêu cầu cốt lõi có căn cứ, 1 user story kèm tiêu chí nghiệm thu, phạm vi bản đầu kèm 2 chỉ số đo thành công.",
+    url: "/workspace/business-analyst",
+    // Trùng CASE.ui.storageKey trong workspace/business-analyst-assets/case.js.
+    storageKey: "vaoviec-workspace-mission-012-v1"
   }
 };
 

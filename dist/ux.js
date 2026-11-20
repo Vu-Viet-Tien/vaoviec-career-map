@@ -183,6 +183,7 @@
   const CATS = { result: { label: "Kết quả", ic: "trophy" }, mission: { label: "Nhiệm vụ", ic: "laptop" }, profile: { label: "Hồ sơ", ic: "user" }, system: { label: "Hệ thống", ic: "spark" } };
   // Cập nhật sản phẩm thật (không phải thông báo giả): nhiệm vụ / dữ liệu mới đã lên web.
   const ANNOUNCEMENTS = [
+    { id: "ann-missions-008-012", cat: "mission", at: Date.parse("2026-11-20T09:00:00+07:00"), title: "5 nhiệm vụ mới: Mua hàng, Performance Marketing, Vận hành TMĐT, Phân tích tín dụng, Business Analyst", body: "Mỗi lĩnh vực trên Career Map giờ đều có nhiệm vụ để thử. Chọn nghề và bắt đầu trong 15–20 phút.", url: "/#/workspace" },
     { id: "ann-mission-007", cat: "mission", at: Date.parse("2026-11-18T10:00:00+07:00"), title: "Nhiệm vụ mới: Equity Research", body: "Đọc báo cáo tài chính, tách lãi bất thường và viết bản tin khuyến nghị cổ phiếu. Đã được chuyên gia CFA rà soát.", url: "/#/roles/equity-research-analyst" },
     { id: "ann-careermap-82", cat: "system", at: Date.parse("2026-11-18T23:30:00+07:00"), title: "Career Map mở rộng lên 82 nghề", body: "Thêm lĩnh vực Chuỗi cung ứng & Logistics, chức danh và nguồn tham khảo cho từng nghề.", url: "/#/career-map" }
   ];
