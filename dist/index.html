@@ -14,12 +14,15 @@
 <script src="/ui.js" defer></script><script src="/site-header.js" defer></script><script src="/analytics.js" defer></script><script src="/ux.js" defer></script>
 <script src="./career-data.js" defer></script>
 <script src="./skill-map.js" defer></script>
+<script src="./market-data.js" defer></script>
+<script src="./skill-groups.js" defer></script>
+<script src="./map-extras.js" defer></script>
 <script src="./hub-extras.js" defer></script>
 <script src="./hub.js" defer></script>
 <script src="./app.js" defer></script>
 <link rel="stylesheet" href="/nova/nova.css">
 <script type="module" src="/nova/nova-assistant.js"></script>
-<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
 <body>
 <header class="site-header"></header>
 <main id="home">
@@ -308,12 +311,12 @@
   </div>
 </section>
 <main id="explore" hidden>
-<h1>Bản đồ nghề nghiệp</h1>
+<div class="mx-head"><h1>Bản đồ nghề nghiệp</h1><button type="button" id="compass-open" class="mx-compass-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Gợi ý nghề phù hợp trong 2 phút</button></div>
 <nav id="tabs" aria-label="Lĩnh vực"></nav>
 <div id="map-recent" class="map-recent" hidden></div>
 <div class="layout">
 <section class="map" aria-label="Các vị trí trong ngành">
-<div class="toolbar"><strong>Các vị trí trong ngành</strong><button id="playable-filter" class="filter-chip" type="button" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.6v6.8L9.4 6Z"/></svg>Có thể trải nghiệm <b>0</b></button><button id="saved-filter" class="filter-chip saved-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>Đã lưu <b>0</b></button><input id="search" type="search" placeholder="Tìm trong tất cả lĩnh vực…" aria-label="Tìm vị trí trong tất cả lĩnh vực"><input id="skill-filter" type="search" list="skill-options" placeholder="Lọc theo kỹ năng…" aria-label="Lọc nghề theo kỹ năng"><datalist id="skill-options"></datalist></div>
+<div class="toolbar"><strong>Các vị trí trong ngành</strong><button id="playable-filter" class="filter-chip" type="button" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.6v6.8L9.4 6Z"/></svg>Có thể trải nghiệm <b>0</b></button><button id="saved-filter" class="filter-chip saved-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>Đã lưu <b>0</b></button><input id="search" type="search" placeholder="Tìm trong tất cả lĩnh vực…" aria-label="Tìm vị trí trong tất cả lĩnh vực"><input id="skill-filter" type="search" list="skill-options" placeholder="Lọc theo kỹ năng…" aria-label="Lọc nghề theo kỹ năng"><datalist id="skill-options"></datalist><select id="tool-filter" class="mx-select" aria-label="Lọc theo công cụ thường dùng"><option value="">Mọi công cụ</option></select><select id="major-filter" class="mx-select" aria-label="Lọc theo ngành học gợi ý"><option value="">Mọi ngành học</option></select></div>
 <div id="tree"></div>
 </section>
 <aside class="detail" id="detail" aria-label="Chi tiết nghề" tabindex="-1"></aside>

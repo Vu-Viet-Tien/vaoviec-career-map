@@ -80,6 +80,7 @@ tfoot td{font-weight:700;border-bottom:0}
     </div>
     <div class="card"><h2>Lượt chơi theo ngày</h2><div class="days" id="days"></div></div>
     <div class="card"><h2>Hoạt động gần nhất</h2><div class="tw"><table class="recent" id="recent"></table></div></div>
+    <div class="card"><h2>Nghề được đề xuất làm mô phỏng</h2><div class="tw"><table class="recent" id="votes"></table></div></div>
     <p class="defs">Người dùng duy nhất = số anon_id khác nhau (mỗi trình duyệt một mã, xoá dữ liệu trình duyệt sẽ thành mã mới). Lượt chơi = số attempt_id khác nhau có ít nhất một sự kiện (lượt làm tiếp từ trước hoặc kéo về từ tài khoản vẫn được tính). Nộp bài / Có kết quả = số lượt chơi có ít nhất một lần nộp / nhận kết quả AI. Nộp lại = số sự kiện mission_resubmitted. Thời gian tính theo giờ Việt Nam.</p>
   </section>
 </main>
@@ -105,6 +106,23 @@ tfoot td{font-weight:700;border-bottom:0}
     $("#mission").innerHTML = '<option value="">Tất cả nhiệm vụ</option>' + ids.map(id => `<option value="${esc(id)}"${id === mission ? " selected" : ""}>${esc(id.replace("MISSION_", "M"))} · ${esc(label(id))}</option>`).join("");
     $("#login").hidden = true; $("#dash").hidden = false;
     draw();
+    loadVotes();
+  }
+
+  // Nghề được người dùng đề xuất làm mô phỏng (nút trên Career Map, /api/vote). Không lọc theo ngày.
+  async function loadVotes() {
+    const box = $("#votes");
+    if (!box || typeof careerData === "undefined") return;
+    const open = careerData.roles.filter(r => !r.mission_id);
+    try {
+      const res = await fetch("/api/vote?roles=" + open.map(r => r.role_slug).join(","), { headers: { "x-stats-password": pw }, cache: "no-store" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      const rows = open.map(r => ({ r, n: data.counts?.[r.role_slug] ?? 0 })).filter(x => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 15);
+      box.innerHTML = rows.length
+        ? "<thead><tr><th>Nghề</th><th>Lĩnh vực</th><th>Lượt đề xuất</th></tr></thead><tbody>" + rows.map(({ r, n }) => `<tr><td>${esc(r.role_name)} <small style="color:var(--mute)">${esc(r.role_name_vi)}</small></td><td>${esc(r.industry_group)}</td><td><b>${n}</b></td></tr>`).join("") + "</tbody>"
+        : '<tbody><tr><td class="empty">Chưa có lượt đề xuất nào.</td></tr></tbody>';
+    } catch { box.innerHTML = '<tbody><tr><td class="empty">Chưa đọc được lượt đề xuất.</td></tr></tbody>'; }
   }
 
   function filtered() {
