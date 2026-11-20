@@ -102,6 +102,8 @@ body { font-family: var(--vv-font); -webkit-font-smoothing: antialiased; text-re
    và đặt nền rõ ràng cho mọi hộp thoại; theme-dark.css vẫn ghi đè màu tối như cũ. */
 html[data-theme="light"] { color-scheme: light; }
 dialog { background-color: var(--vv-surface, #fff); color: var(--vv-ink, #12223f); }
+/* Nút dạng liên kết (vd. "Xoá lịch sử"): bỏ nền mặc định của trình duyệt, nếu không máy để chế độ tối sẽ tô nút màu đen. */
+button.text-link { background: none; border: 0; padding: 0; font: inherit; color: var(--vv-blue, #2255bb); font-weight: 700; cursor: pointer; }
 
 /* ---------- Hộp xác nhận ---------- */
 dialog.vv-confirm { width: min(420px, calc(100vw - 32px)); max-height: none; padding: 0; border: 0; border-radius: var(--vv-r-lg); box-shadow: var(--vv-shadow-lg); color: var(--vv-ink); font: 15px/1.55 var(--vv-font); animation: vv-pop .22s var(--vv-ease); }

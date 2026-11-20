@@ -547,7 +547,7 @@ function renderRecentRoles() {
   box.hidden = !seen.length;
   if (!seen.length) return;
   box.innerHTML = `<span class="map-recent-title">Đã xem gần đây</span>
-    <div class="map-recent-list">${seen.slice(0, 6).map(({ role }) => `<a href="${escape(rolePath(role))}" data-role="${escape(role.role_id)}"${role === selected ? ' aria-current="true"' : ""}>${escape(role.role_name)}</a>`).join("")}</div>
+    <div class="map-recent-list">${seen.slice(0, 4).map(({ role }) => `<a href="${escape(rolePath(role))}" data-role="${escape(role.role_id)}"${role === selected ? ' aria-current="true"' : ""}>${escape(role.role_name)}</a>`).join("")}</div>
     <span class="map-recent-meta">Đã khám phá <b>${seen.length}</b>/${roles.length} nghề</span>
     <button type="button" class="text-link map-recent-clear" data-clear-recent-roles>Xoá lịch sử</button>`;
 }
