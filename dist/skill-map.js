@@ -1,0 +1,18 @@
+// Kỹ năng thể hiện qua từng tiêu chí chấm (C1–C4) của 12 mô phỏng.
+// Dùng cho mục "Kỹ năng đã thể hiện qua mô phỏng" trên Hồ sơ: tiêu chí đạt "Đạt" → kỹ năng tương ứng.
+// Đây là kết quả do AI chấm trong bài mô phỏng, không phải chứng chỉ. Tên kỹ năng dùng chung giữa các nghề
+// để một kỹ năng thể hiện ở nhiều mô phỏng được gộp lại. Sửa bảng này khi rubric thay đổi.
+const SKILL_MAP = {
+  MISSION_001: { C1: "Viết tin tuyển dụng", C2: "Sàng lọc hồ sơ theo tiêu chí", C3: "Lập luận có căn cứ", C4: "Đề xuất cho người quản lý" },
+  MISSION_002: { C1: "Xây dựng thông điệp có căn cứ", C2: "Viết nội dung trung thực, đúng người đọc", C3: "Chọn kênh và chỉ số đo lường", C4: "Đề xuất cho người quản lý" },
+  MISSION_003: { C1: "Phân tích và chọn khách hàng tiềm năng", C2: "Viết email chuyên nghiệp", C3: "Chọn kênh và chỉ số đo lường", C4: "Đề xuất cho người quản lý" },
+  MISSION_004: { C1: "Xây dựng thông điệp có căn cứ", C2: "Viết nội dung trung thực, đúng người đọc", C3: "Chọn kênh và chỉ số đo lường", C4: "Đề xuất cho người quản lý" },
+  MISSION_005: { C1: "Phân tích số liệu tìm nguyên nhân", C2: "Viết báo cáo ngắn gọn, bảo mật dữ liệu", C3: "Chọn kênh và chỉ số đo lường", C4: "Đề xuất cho người quản lý" },
+  MISSION_006: { C1: "Phân tích số liệu tìm nguyên nhân", C2: "Viết báo cáo ngắn gọn, bảo mật dữ liệu", C3: "Đề xuất hành động kèm chỉ số", C4: "Đề xuất cho người quản lý" },
+  MISSION_007: { C1: "Đọc báo cáo tài chính", C2: "Viết báo cáo ngắn gọn, bảo mật dữ liệu", C3: "Định giá và chọn chỉ số theo dõi", C4: "Đề xuất cho người quản lý" },
+  MISSION_008: { C1: "So sánh phương án theo tổng chi phí", C2: "Viết email chuyên nghiệp", C3: "Nhận diện và kiểm soát rủi ro", C4: "Đề xuất cho người quản lý" },
+  MISSION_009: { C1: "Phân tích số liệu tìm nguyên nhân", C2: "Viết email chuyên nghiệp", C3: "Đề xuất hành động kèm chỉ số", C4: "Đề xuất cho người quản lý" },
+  MISSION_010: { C1: "Kiểm tra dữ liệu, phát hiện lỗi", C2: "Viết báo cáo ngắn gọn, bảo mật dữ liệu", C3: "Nhận diện và kiểm soát rủi ro", C4: "Đề xuất cho người quản lý" },
+  MISSION_011: { C1: "Đọc báo cáo tài chính", C2: "Viết báo cáo ngắn gọn, bảo mật dữ liệu", C3: "Nhận diện và kiểm soát rủi ro", C4: "Đề xuất cho người quản lý" },
+  MISSION_012: { C1: "Phân tích yêu cầu nghiệp vụ", C2: "Viết user story và tiêu chí nghiệm thu", C3: "Ưu tiên phạm vi công việc", C4: "Đề xuất cho người quản lý" }
+};

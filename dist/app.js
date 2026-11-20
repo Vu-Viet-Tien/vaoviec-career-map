@@ -140,12 +140,15 @@ const scoreOf = sub => {
     effort: r.effort_level ?? "",
     summary: r.overall_summary ?? "",
     priority: r.priority_action ?? "",
-    criteria: r.criteria.map(c => ({ ok: c.status === "Đạt", title: r.criteria_titles?.[c.id] ?? c.id }))
+    criteria: r.criteria.map(c => ({ id: c.id, ok: c.status === "Đạt", title: r.criteria_titles?.[c.id] ?? c.id })),
+    // Gợi ý ngắn cho thẻ Workspace: phần "Gợi ý" của tiêu chí chưa đạt đầu tiên.
+    tip: r.criteria.find(c => c.status !== "Đạt")?.improvement ?? ""
   };
 };
 const versionOf = (sub, i, extra = {}) => ({
   id: String(sub.id ?? i), version: sub.version ?? i + 1, at: sub.at ?? sub.submittedAt ?? 0,
-  score: scoreOf(sub), pending: sub.ai?.status === "pending", failed: sub.ai?.status === "error", ...extra
+  score: scoreOf(sub), pending: sub.ai?.status === "pending", failed: sub.ai?.status === "error", ...extra,
+  sub // bài nộp gốc: dùng để so sánh phiên bản và xem chi tiết (hub-extras.js)
 });
 function missionInfo(mission) {
   const state = readJSON(mission.storageKey);
