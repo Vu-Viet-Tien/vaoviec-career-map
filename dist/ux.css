@@ -92,6 +92,8 @@ dialog.vv-dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dv
 dialog.vv-dialog::backdrop { background: #0b1d3d73; backdrop-filter: blur(3px); }
 .vv-dialog-body { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); margin: 0; }
 .vv-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 16px 12px 20px; border-bottom: 1px solid var(--vv-line); }
+/* styles.css (trang chủ) tô mọi <header> nền trắng, cao 68px: phần đầu hộp thoại và bảng thông báo không dùng quy tắc đó. */
+:is(.vv-dialog-head, .nt-panel header) { height: auto; background: transparent; }
 .vv-dialog-head h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .vv-dialog-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 16px 16px 20px; border-top: 1px solid var(--vv-line); }
 .vv-dialog-foot > .vv-hint:first-child, .vv-dialog-foot > span:empty { margin-right: auto; }
