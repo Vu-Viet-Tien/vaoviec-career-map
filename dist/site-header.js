@@ -230,6 +230,7 @@ function openAccountDialog(mode = "login") {
   const legacyName = !account?.id ? account?.name ?? "" : "";
   accountDialog ??= document.body.appendChild(document.createElement("dialog"));
   accountDialog.className = "account-dialog";
+  if (mode === "forgot" || mode === "reset") return openResetDialog(mode);
   const edit = mode === "edit";
   const reg = mode === "register";
   const nameField = `<label><span class="lbl">Họ và tên <i aria-hidden="true">*</i></span><input name="fullname" maxlength="60" autocomplete="name" value="${escapeHeader(edit ? account.name : legacyName)}" required></label>`;
@@ -242,7 +243,7 @@ function openAccountDialog(mode = "login") {
   const foot = edit
     ? `<p class="account-foot">Email đăng nhập: <strong>${escapeHeader(account.email)}</strong></p>`
     : `<p class="account-foot">${reg ? 'Đã có tài khoản? <button type="button" class="text-switch" data-account="login">Đăng nhập</button>' : 'Chưa có tài khoản? <button type="button" class="text-switch" data-account="register">Tạo tài khoản</button>'}</p>
-      <p class="account-fine">${reg ? "Tiến độ đang có trên máy này sẽ được lưu vào tài khoản mới. " : ""}Quên mật khẩu? Đăng nhập bằng Google với cùng email, hoặc liên hệ nhóm VAOVIEC.</p>`;
+      <p class="account-fine">${reg ? "Tiến độ đang có trên máy này sẽ được lưu vào tài khoản mới." : '<button type="button" class="text-switch" data-account="forgot">Quên mật khẩu?</button> Nhận link đặt lại qua email, hoặc đăng nhập bằng Google với cùng email.'}</p>`;
   accountDialog.innerHTML = `<form class="account-form" novalidate>
       <button type="button" class="account-close" data-account="cancel" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <h2>${edit ? "Sửa thông tin" : reg ? "Tạo tài khoản VAOVIEC." : "Đăng nhập VAOVIEC."}</h2>
@@ -288,6 +289,64 @@ function openAccountDialog(mode = "login") {
   (f.fullname && !f.fullname.value ? f.fullname : f.email ?? f.fullname)?.focus();
   if (!edit) setupGoogle(form, fail);
 }
+// Quên mật khẩu: "forgot" nhập email để nhận link; "reset" mở từ link trong email (?reset=...) để đặt mật khẩu mới.
+let resetToken = "";
+function openResetDialog(mode) {
+  const forgot = mode === "forgot";
+  accountDialog.innerHTML = `<form class="account-form" novalidate>
+      <button type="button" class="account-close" data-account="cancel" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h2>${forgot ? "Quên mật khẩu" : "Đặt mật khẩu mới"}</h2>
+      <p class="account-lead">${forgot ? "Nhập email đã đăng ký. VAOVIEC. sẽ gửi link đặt lại mật khẩu, dùng được 1 lần trong 30 phút." : "Chọn mật khẩu mới cho tài khoản. Xong là bạn được đăng nhập luôn."}</p>
+      ${forgot
+        ? `<label><span class="lbl">Email</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required></label>`
+        : `<label><span class="lbl">Mật khẩu mới <small>(ít nhất 8 ký tự)</small></span><span class="account-pass"><input name="password" type="password" maxlength="200" autocomplete="new-password" required><button type="button" class="account-eye" data-account="eye" aria-label="Hiện mật khẩu" aria-pressed="false">${eyeIcon}</button></span></label>`}
+      <p class="account-note" data-sent hidden></p>
+      <p class="account-error" role="alert" hidden></p>
+      <button type="submit" class="account-save">${forgot ? "Gửi link đặt lại" : "Lưu mật khẩu mới"}</button>
+      <p class="account-foot"><button type="button" class="text-switch" data-account="login">Quay lại đăng nhập</button></p>
+    </form>`;
+  const form = accountDialog.querySelector("form");
+  const error = form.querySelector(".account-error");
+  const sent = form.querySelector("[data-sent]");
+  const submit = form.querySelector(".account-save");
+  const fail = text => { error.hidden = false; error.textContent = text; };
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    error.hidden = true;
+    const f = form.elements;
+    if (forgot && !/^\S+@\S+\.\S+$/.test(f.email.value.trim())) return fail("Nhập email đúng định dạng, ví dụ ban@gmail.com.");
+    if (!forgot && f.password.value.length < 8) return fail("Mật khẩu cần ít nhất 8 ký tự.");
+    submit.disabled = true; submit.classList.add("is-busy");
+    try {
+      if (forgot) {
+        await authApi("forgot", { email: f.email.value.trim() });
+        sent.hidden = false;
+        sent.textContent = `Nếu ${f.email.value.trim()} đã có tài khoản, link đặt lại mật khẩu đang được gửi tới. Kiểm tra cả mục Spam/Quảng cáo nhé.`;
+        submit.textContent = "Gửi lại";
+      } else {
+        const { user } = await authApi("reset", { token: resetToken, password: f.password.value });
+        resetToken = "";
+        window.vvToast?.("Đã đổi mật khẩu.", "success");
+        await afterSignIn(user, false);
+      }
+    } catch (err) { fail(err.message); }
+    finally { submit.disabled = false; submit.classList.remove("is-busy"); }
+  });
+  accountDialog.showModal();
+  form.querySelector("input")?.focus();
+}
+// Mở từ link trong email: lấy token rồi xoá khỏi thanh địa chỉ (không để lại trong lịch sử).
+(() => {
+  const params = new URLSearchParams(location.search);
+  const token = params.get("reset");
+  if (!token) return;
+  resetToken = token;
+  params.delete("reset");
+  history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : "") + location.hash);
+  const go = () => openAccountDialog("reset");
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+
 async function setupGoogle(form, fail) {
   const clientId = await loadGoogle();
   if (!clientId || !form.isConnected) return;
@@ -315,7 +374,7 @@ document.addEventListener("click", event => {
   const target = event.target.closest("[data-account]");
   if (!target) { if (!event.target.closest(".account-menu")) closeAccountMenu(); return; }
   const action = target.dataset.account;
-  if (action === "login" || action === "register" || action === "edit") { closeAccountMenu(); openAccountDialog(action); }
+  if (["login", "register", "edit", "forgot"].includes(action)) { closeAccountMenu(); openAccountDialog(action); }
   if (action === "cancel") accountDialog?.close();
   if (action === "eye") {
     const input = target.previousElementSibling;

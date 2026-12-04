@@ -1,7 +1,8 @@
 import {
   AuthError, register, login, googleLogin, updateProfile, loadUser, publicUser,
   createSession, endSession, sessionUserId, rateLimit, loadData, saveData,
-  saveCv, loadCv, deleteCv, publishShare, stopShare, loadShare, publishProof, stopProof, loadProof
+  saveCv, loadCv, deleteCv, publishShare, stopShare, loadShare, publishProof, stopProof, loadProof,
+  requestReset, resetPassword
 } from '../lib/accounts.js';
 
 // Một endpoint cho mọi việc tài khoản: /api/auth?action=...
@@ -42,6 +43,18 @@ export default async function handler(req, res) {
     if (action === 'register' || action === 'login' || action === 'google') {
       await rateLimit(req, action, action === 'register' ? 10 : 20, 600);
       const user = action === 'register' ? await register(body) : action === 'login' ? await login(body) : await googleLogin(body.credential);
+      await createSession(res, user.id);
+      return res.status(200).json({ user: publicUser(user) });
+    }
+    if (action === 'forgot') {
+      await rateLimit(req, 'forgot', 5, 900);
+      const proto = String(req.headers['x-forwarded-proto'] ?? (process.env.VERCEL ? 'https' : 'http')).split(',')[0];
+      await requestReset(body.email, process.env.APP_URL || `${proto}://${req.headers.host}`);
+      return res.status(200).json({ ok: true });
+    }
+    if (action === 'reset') {
+      await rateLimit(req, 'reset', 10, 900);
+      const user = await resetPassword(body);
       await createSession(res, user.id);
       return res.status(200).json({ user: publicUser(user) });
     }
