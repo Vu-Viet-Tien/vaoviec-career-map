@@ -1,7 +1,7 @@
 import {
   AuthError, register, login, googleLogin, updateProfile, loadUser, publicUser,
   createSession, endSession, sessionUserId, rateLimit, loadData, saveData,
-  saveCv, loadCv, deleteCv, publishShare, stopShare, loadShare
+  saveCv, loadCv, deleteCv, publishShare, stopShare, loadShare, publishProof, stopProof, loadProof
 } from '../lib/accounts.js';
 
 // Một endpoint cho mọi việc tài khoản: /api/auth?action=...
@@ -16,6 +16,12 @@ export default async function handler(req, res) {
       if (action === 'public') {
         const snap = await loadShare(new URL(req.url, 'http://x').searchParams.get('id'));
         if (!snap) throw new AuthError(404, 'Liên kết hồ sơ không tồn tại hoặc đã tắt chia sẻ.');
+        return res.status(200).json(snap);
+      }
+      // Link minh chứng một bài làm (đề xuất 4a): ai có liên kết đều xem được.
+      if (action === 'proof') {
+        const snap = await loadProof(new URL(req.url, 'http://x').searchParams.get('id'));
+        if (!snap) throw new AuthError(404, 'Link minh chứng không tồn tại hoặc đã bị tắt.');
         return res.status(200).json(snap);
       }
       const uid = await sessionUserId(req);
@@ -49,6 +55,8 @@ export default async function handler(req, res) {
     if (action === 'cv-delete') { await deleteCv(uid); return res.status(200).json({ ok: true }); }
     if (action === 'share') return res.status(200).json(await publishShare(uid, body.snapshot));
     if (action === 'share-off') { await stopShare(uid); return res.status(200).json({ ok: true }); }
+    if (action === 'proof') return res.status(200).json(await publishProof(uid, body.key, body.snapshot));
+    if (action === 'proof-off') { await stopProof(uid, body.key); return res.status(200).json({ ok: true }); }
     throw new AuthError(404, 'Không có thao tác này.');
   } catch (error) {
     if (error instanceof AuthError) return res.status(error.status).json({ error: error.message });

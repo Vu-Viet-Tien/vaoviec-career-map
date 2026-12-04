@@ -151,6 +151,20 @@ const CASE = {
     ['total', 'Tổng chi phí thấp hơn ngân sách'],
     ['lines', 'Số khoản mục trong báo cáo']
   ],
+  // Biến cố giữa nhiệm vụ (đề xuất 3, thí điểm): hiện khi người học mở bước Bàn giao lần đầu. Đáp án tham chiếu nằm ở server (lib/review-simple.js).
+  event: {
+    id: 'E06-gia-moi',
+    at: '16:40',
+    from: 'Chị Vân',
+    subject: 'Cập nhật giá đối tác B và câu hỏi thêm từ ban giám đốc',
+    body: [
+      'Em ơi, đối tác vận chuyển B vừa gửi báo giá chính thức: 39.000đ/đơn (không phải 37.000đ như bản nháp lần trước), áp dụng nếu ký trước 25/11.',
+      'Ban giám đốc cũng hỏi thêm: trong 370 triệu thiếu hụt tháng 10, khoản nào sẽ KHÔNG lặp lại ở tháng 11? Em cập nhật giúp chị trước khi gửi nhé.'
+    ],
+    prompt: 'Em điều chỉnh gì trong đề xuất và con số ước tính?',
+    hint: 'Gợi ý: tính lại tác động với giá mới, và nêu khoản nào là một lần hoặc tạm thời.',
+    min: 60
+  },
   handoff: {
     subject: 'Kết luận chênh lệch tháng 10 và đề xuất quý IV',
     question: 'Nếu chỉ đề xuất một hành động để bảo vệ lợi nhuận quý IV, em chọn gì? Tác động ước tính khoảng bao nhiêu?',

@@ -18,7 +18,7 @@
 <script src="./skill-groups.js" defer></script>
 <script src="./map-extras.js" defer></script>
 <script src="./hub-extras.js" defer></script>
-<script src="./hub.js" defer></script>
+<script src="./qr.js" defer></script><script src="./hub.js" defer></script>
 <script src="./app.js" defer></script>
 <link rel="stylesheet" href="/nova/nova.css">
 <script type="module" src="/nova/nova-assistant.js"></script>
@@ -51,6 +51,17 @@
     <p>VAOVIEC. giúp sinh viên thử công việc trước khi ứng tuyển, đồng thời giúp doanh nghiệp kết nối với ứng viên thông qua minh chứng thực hành.</p>
     <a class="home-action" href="#/career-map">Khám phá nghề <span aria-hidden="true">→</span></a>
     <p id="home-continue" class="home-continue" hidden></p>
+    <!-- Đề xuất 4b: khách lần đầu thấy ngay nhiệm vụ trông thế nào và vào thẳng, không cần đăng ký. Ẩn khi đã có lượt làm (app.js). -->
+    <aside id="home-try" class="home-try" aria-labelledby="home-try-title">
+      <p class="home-try-eyebrow" id="home-try-title">Email đầu ngày của bạn ở vị trí Data Analyst</p>
+      <article class="home-try-mail">
+        <header><span class="home-try-avatar" aria-hidden="true">H</span><div><strong>Anh Hùng</strong><small>Trưởng phòng Thương mại điện tử · NOVA Commerce</small></div><time>08:45</time></header>
+        <h3>Doanh thu tuần 45 giảm 18%, em xem giúp anh</h3>
+        <p>Báo cáo sáng nay: doanh thu tuần 45 giảm 18%. Ban giám đốc rất lo. Anh Đức bên Kinh doanh muốn giảm giá 20% toàn sàn ngay tuần này… Em kiểm tra giúp anh, cần trước 15:00 nhé.</p>
+      </article>
+      <a class="home-try-btn" href="/workspace/data-analyst?from=data-analyst">Thử 15 phút, không cần đăng ký <span aria-hidden="true">→</span></a>
+      <small class="home-try-note">Doanh nghiệp giả lập · nhận nhận xét theo 4 tiêu chí ngay sau khi gửi</small>
+    </aside>
   </section>
   <ul class="home-features">
     <li>

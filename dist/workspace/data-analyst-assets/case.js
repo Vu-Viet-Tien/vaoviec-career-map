@@ -139,6 +139,20 @@ const CASE = {
     ['visits', 'Tổng lượt truy cập'],
     ['charts', 'Số biểu đồ trên dashboard']
   ],
+  // Biến cố giữa nhiệm vụ (đề xuất 3, thí điểm): hiện khi người học mở bước Bàn giao lần đầu. Đáp án tham chiếu nằm ở server (lib/review-simple.js).
+  event: {
+    id: 'E05-hop-som',
+    at: '13:20',
+    from: 'Anh Hùng',
+    subject: 'Gấp: họp sớm lúc 14:00, và số tuần 44 vừa được sửa',
+    body: [
+      'Em ơi, ban giám đốc dời họp lên 14:00. Anh chỉ có khoảng 1 phút nói về doanh thu, nên anh cần em tóm lại đúng 3 gạch đầu dòng ngắn để anh đọc.',
+      'Thêm nữa: chị Lan bên Kế toán vừa xác nhận 180 đơn app ghi trùng ở tuần 44 (khoảng 90 triệu) đã được loại khỏi dashboard mới. Em xem số liệu này có làm thay đổi kết luận của em không nhé.'
+    ],
+    prompt: 'Em điều chỉnh gì? Viết 3 gạch đầu dòng anh Hùng sẽ đọc trong họp',
+    hint: 'Gợi ý: con số so sánh có đổi không, điều gì vẫn giữ nguyên, và một việc cần làm ngay.',
+    min: 60
+  },
   handoff: {
     subject: 'Kết luận phân tích doanh thu tuần 45',
     question: 'Nếu tuần này chỉ được làm một việc để đưa doanh thu về mức bình thường, em đề xuất việc gì? Căn cứ vào số liệu nào?',

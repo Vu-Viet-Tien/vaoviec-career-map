@@ -379,6 +379,9 @@ function renderHomeContinue() {
   const active = pick("progress"), done = pick("submitted");
   const top = active[0] ?? done[0];
   slot.hidden = !top;
+  // Khối "Thử 15 phút" chỉ dành cho người chưa làm nhiệm vụ nào.
+  const tryBox = document.querySelector("#home-try");
+  if (tryBox) tryBox.hidden = !!top;
   if (!top) return;
   const action = missionActions(missions[top.role.mission_id], top.role);
   const step = top.info.status === "progress" && top.info.progress ? ` · ${escape(top.info.progress.label)}` : "";

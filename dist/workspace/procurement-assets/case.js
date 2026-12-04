@@ -136,6 +136,20 @@ const CASE = {
     ['emails', 'Số email đã trao đổi với nhà cung cấp'],
     ['quotes', 'Số báo giá thu thập được']
   ],
+  // Biến cố giữa nhiệm vụ (đề xuất 3, thí điểm): hiện khi người học mở bước Bàn giao lần đầu. Đáp án tham chiếu nằm ở server (lib/review-simple.js).
+  event: {
+    id: 'E08-giao-2-dot',
+    at: '15:10',
+    from: 'Chị Hằng',
+    subject: 'Minh An báo giao hàng thành 2 đợt',
+    body: [
+      'Em ơi, Minh An vừa gọi: do thiếu linh kiện, họ chỉ giao được 800 chiếc ngày 20/12, 400 chiếc còn lại giao ngày 06/01. Giá và các điều khoản khác giữ nguyên.',
+      'Anh Long nghe tin liền bảo "thế thì chuyển hết sang Sun Home cho chắc". Em xem lại đề xuất giúp chị trước 16:00 nhé.'
+    ],
+    prompt: 'Em điều chỉnh đề xuất thế nào sau tin này?',
+    hint: 'Gợi ý: hạn 10/01 còn đáp ứng không, cần chốt thêm điều kiện gì, có cần phương án dự phòng không.',
+    min: 60
+  },
   handoff: {
     subject: 'Đề xuất nhà cung cấp nồi chiên 5L cho Tết',
     question: 'Em chọn nhà cung cấp nào cho đơn 1.200 nồi chiên? Em trả lời anh Long thế nào khi anh ấy muốn chọn bên rẻ nhất?',

@@ -178,7 +178,7 @@ tfoot td{font-weight:700;border-bottom:0}
       $("#days").innerHTML = out.slice(-60).map(k => `<div class="day" title="${k}: ${byDay[k] || 0} lượt"><b>${byDay[k] || ""}</b><i style="height:${(byDay[k] || 0) / top * 120}px"></i>${k.slice(8)}/${k.slice(5, 7)}</div>`).join("");
     } else $("#days").innerHTML = '<p class="empty" style="width:100%">Chưa có lượt chơi trong khoảng này.</p>';
 
-    const EV = { mission_started: "Bắt đầu", mission_submitted: "Nộp bài", mission_completed: "Có kết quả", mission_resubmitted: "Nộp lại" };
+    const EV = { mission_started: "Bắt đầu", mission_submitted: "Nộp bài", mission_completed: "Có kết quả", mission_resubmitted: "Nộp lại", interview_started: "Bắt đầu hỏi lại", interview_completed: "Xong hỏi lại", fit_rated: "Chấm hợp nghề" };
     const vn = iso => { const d = new Date(new Date(iso).getTime() + 7 * 36e5).toISOString(); return `${d.slice(8, 10)}/${d.slice(5, 7)} ${d.slice(11, 16)}`; };
     const at = e => e.received_at || e.ts;
     const recent = [...list].sort((a, b) => at(b).localeCompare(at(a))).slice(0, 15);

@@ -34,6 +34,7 @@ const hubX = (() => {
       const rows = Object.entries(p.decisions).map(([who, d]) => `${who}: ${[d?.decision ?? d?.status ?? "", d?.reason ?? ""].filter(Boolean).join(" — ")}`).filter(r => !/:\s*$/.test(r));
       if (rows.length) out.push(["Quyết định sàng lọc", rows.join("\n")]);
     }
+    if (p.event?.answer) out.push(["Xử lý thay đổi giữa chừng", p.event.answer]);
     const rec = p.recommendation ?? sub?.recommendation;
     if (rec) out.push(["Khuyến nghị cho quản lý", rec]);
     return out;

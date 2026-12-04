@@ -222,3 +222,49 @@ html[data-theme="dark"] .case-restart { background: #121b2e; border-color: #3346
 .eb-main, .eb-sources, .eb-sources > * { min-width: 0; }
 .eb-source-body { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (max-width: 560px) { .eb-table { font-size: 12.5px; } .eb-table th, .eb-table td { padding: 6px 7px; } }
+
+/* Thẻ "Hợp nghề" và "Sếp hỏi lại" trong hộp kết quả */
+.pill.mid { background: #eef4ff; color: var(--blue); }
+.eb-fit { margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #fbfdff; }
+.eb-fit h3 { margin: 0 0 6px; font-size: 15.5px; }
+.eb-fit h3 small { display: block; color: var(--muted); font-weight: 500; font-size: 12.5px; }
+.eb-fit-q { margin: 10px 0 6px; font-weight: 600; font-size: 14px; }
+.eb-fit-q small { color: var(--muted); font-weight: 500; }
+.eb-fit-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.eb-fit-opts button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; }
+.eb-fit-opts button:is([aria-checked=true], [aria-pressed=true]) { background: var(--blue); border-color: var(--blue); color: #fff; }
+.eb-fit-ok { margin: 10px 0 0; color: var(--ok); font-size: 13px; font-weight: 600; }
+.eb-iv-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: linear-gradient(135deg, #eaf2ff, #f6f0ff); border: 1px solid #c9d7ec; }
+.eb-iv-cta > div { flex: 1 1 320px; }
+.eb-iv-cta p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+.eb-iv { display: grid; gap: 16px; padding: 0; margin: 12px 0; list-style: none; }
+.eb-iv li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.eb-iv-q { margin: 8px 0; font-weight: 650; }
+.eb-iv textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.eb-iv small { color: var(--muted); }
+.eb-iv blockquote { margin: 6px 0; padding: 8px 12px; border-left: 3px solid var(--line); color: var(--muted); white-space: pre-wrap; }
+.eb-star { margin: 14px 0; padding: 14px 16px; border-radius: 14px; background: var(--ok-bg); }
+.eb-star p { margin: 6px 0; white-space: pre-wrap; }
+html[data-theme="dark"] .eb-page :is(.eb-fit, .eb-iv li, .eb-iv-cta, .eb-star) { background: #16213a; border-color: #2f4778; }
+html[data-theme="dark"] .eb-page .eb-fit-opts button:not([aria-checked=true]):not([aria-pressed=true]) { background: #121b2e; border-color: #33466b; color: #c9d6ea; }
+
+/* Biến cố giữa nhiệm vụ */
+.eb-event { margin: 14px 0; padding: 14px 16px; border-radius: 14px; border: 1.5px solid #f0b55a; background: #fff8ec; }
+.eb-event h3 { margin: 0 0 6px; font-size: 15px; color: var(--warn); }
+.eb-event details { margin: 0 0 10px; }
+.eb-event summary { cursor: pointer; font-weight: 650; }
+.eb-event label { display: block; margin-top: 6px; font-weight: 700; }
+.eb-event textarea { width: 100%; box-sizing: border-box; margin-top: 6px; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.eb-event small { color: var(--muted); }
+.eb-event small.ok { color: var(--ok); font-weight: 700; }
+.eb-event-flag { margin: 0 0 10px; font-weight: 700; color: var(--warn); }
+.eb-event-mail { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.eb-event-mail header { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.eb-event-mail header small { display: block; color: var(--muted); }
+.eb-event-mail time { color: var(--muted); font-size: 13px; }
+.eb-event-mail h3 { margin: 10px 0 4px; font-size: 16px; color: var(--ink); }
+html[data-theme="dark"] .eb-page .eb-event { background: #2b2212; border-color: #8a6420; }
+html[data-theme="dark"] .eb-page .eb-event-mail { background: #16213a; border-color: #2f4778; }
+.eb-login-invite { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #eef4ff; font-size: 13.5px; }
+.eb-login-invite span { flex: 1 1 300px; }
+html[data-theme="dark"] .eb-page .eb-login-invite { background: #16213a; }

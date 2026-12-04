@@ -258,6 +258,38 @@ function planView() {
     </div>
     <div class="eb-actions"><button class="primary" data-do="next" data-id="handoff">Sang ${esc(UI.tabs.handoff)} →</button></div>`;
 }
+// ---------- Biến cố giữa nhiệm vụ (đề xuất 3) ----------
+// Case nào khai báo CASE.event thì khi mở bước Bàn giao lần đầu, Inbox nhận thêm 1 email thay đổi yêu cầu.
+// Người học phải trả lời "Em điều chỉnh gì?"; phần này được chấm cùng tiêu chí khuyến nghị (C4) ở server.
+const EV = CASE.event ?? null;
+const EV_MIN = EV?.min ?? 40;
+function maybeEvent() {
+  if (!EV || s.event?.shownAt) return;
+  s.event = { id: EV.id, shownAt: Date.now(), answer: '' };
+  save();
+  open('event');
+}
+function eventMail() {
+  return `<article class="eb-event-mail"><header><span class="eb-avatar">${esc(EV.from.trim().split(/\s+/).pop()[0])}</span><div><strong>${esc(EV.from)}</strong><small>${esc(CASE.manager)}</small></div><time>${esc(EV.at)}</time></header>
+    <h3>${esc(EV.subject)}</h3>${EV.body.map(x => `<p>${esc(x)}</p>`).join('')}</article>`;
+}
+function eventView() {
+  return `<p class="eb-event-flag">📩 Tin mới trong lúc bạn đang hoàn thiện bài</p>${eventMail()}
+    <p class="eb-note">Ở chỗ làm thật, yêu cầu hay thay đổi giữa chừng. Bạn trả lời phần “Em điều chỉnh gì?” ngay trong bước Bàn giao; phần này được xét cùng tiêu chí khuyến nghị.</p>
+    <div class="actions"><button class="primary" data-do="close">Về bước Bàn giao</button></div>`;
+}
+function eventBox() {
+  if (!EV || !s.event?.shownAt) return '';
+  const n = (s.event.answer ?? '').trim().length;
+  return `<div class="eb-event"><h3>📩 Thay đổi từ ${esc(CASE.managerShort)} lúc ${esc(EV.at)}</h3>
+    <details><summary>${esc(EV.subject)}</summary>${eventMail()}</details>
+    <label for="eb-ev">${esc(EV.prompt)} <span aria-hidden="true">*</span></label>
+    <textarea id="eb-ev" data-bind="event-answer" rows="4" maxlength="1000" aria-describedby="eb-ev-hint">${esc(s.event.answer ?? '')}</textarea>
+    <small id="eb-ev-hint" class="${n >= EV_MIN ? 'ok' : ''}">${esc(EV.hint)} · ${n}/${EV_MIN} ký tự tối thiểu</small>
+    ${errors.event ? `<p class="eb-error" role="alert">${esc(errors.event)}</p>` : ''}
+  </div>`;
+}
+
 function handoffView() {
   const missing = TABS.slice(2, 5).filter(([id]) => !done[id]());
   return `<div class="eb-head">${quickDataBtn()}<h2>Bàn giao đề xuất</h2><p>Kiểm tra lại rồi gửi cho ${esc(CASE.managerShort)}.</p></div>
@@ -271,6 +303,7 @@ function handoffView() {
         <li><strong>${esc(UI.plan.summaryChannels)}:</strong> ${s.plan.channels.map(id => esc(CASE.planChannels.find(c => c[0] === id)[1])).join(', ') || '<em>chưa chọn</em>'}</li>
         <li><strong>${esc(UI.plan.summaryKpis)}:</strong> ${s.plan.kpis.map(id => esc(CASE.kpis.find(c => c[0] === id)[1])).join('; ') || '<em>chưa chọn</em>'}</li>
       </ul>
+      ${eventBox()}
       <div class="eb-question"><h3>💬 Câu hỏi từ ${esc(CASE.managerShort)}</h3><p>“${esc(CASE.handoff.question)}”</p>
         <label for="eb-rec">Khuyến nghị của em <span aria-hidden="true">*</span></label>
         <textarea id="eb-rec" data-bind="recommendation" rows="5" maxlength="1200" aria-describedby="eb-rec-hint">${esc(s.recommendation)}</textarea>
@@ -288,7 +321,8 @@ function payload() {
     pillars: chosen().map(p => ({ id: p.id, label: p.label, evidence: s.pillars[p.id].evidence })),
     post: { ...s.post, channelLabel: CASE.postChannels.find(c => c[0] === s.post.channel)?.[1] ?? '' },
     plan: { channels: s.plan.channels, kpis: s.plan.kpis, target: s.plan.target },
-    recommendation: s.recommendation
+    recommendation: s.recommendation,
+    ...(EV && s.event?.shownAt ? { event: { id: EV.id, answer: s.event.answer ?? '' } } : {})
   };
 }
 // Nhận xét nhanh dựng sẵn khi không gọi được AI: nhiệm vụ nào có CASE.report thì dùng hàm đó.
@@ -345,6 +379,124 @@ function reviewHtml(sub) {
     ${r.strengths?.length ? `<h4>Điểm làm tốt</h4><ul>${r.strengths.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     <div class="eb-callout"><strong>Ưu tiên sửa:</strong> ${esc(r.priority_action)}</div>`;
 }
+// ---------- Thẻ "Hợp nghề" (đề xuất 2): hứng thú × làm tốt ----------
+// Lưu chung khoá {storageKey}-interest với nút hứng thú ở Hồ sơ (hub.js) để hai nơi luôn khớp và được đồng bộ tài khoản.
+const FIT_KEY = KEY + '-interest';
+const INTEREST_LEVELS = ['Rất hứng thú', 'Khá hứng thú', 'Muốn tìm hiểu thêm', 'Chưa phù hợp với mình'];
+// Loại việc chung cho mọi nghề (khớp các bước của nhiệm vụ) để Hồ sơ gợi ý nghề có loại việc tương tự.
+const WORK_TYPES = [['data', 'Đọc & phân tích dữ liệu'], ['pick', 'Chọn ưu tiên có căn cứ'], ['write', 'Viết nội dung, email, báo cáo'], ['plan', 'Lên kế hoạch & chọn chỉ số'], ['advise', 'Đưa khuyến nghị, thuyết phục quản lý']];
+const fit = () => read(FIT_KEY, {}) ?? {};
+function fitHtml() {
+  const f = fit(), liked = f.liked ?? [];
+  return `<section class="eb-fit" aria-labelledby="eb-fit-h">
+    <h3 id="eb-fit-h">Bạn thấy công việc này thế nào? <small>10 giây · giúp Hồ sơ gợi ý nghề hợp với bạn</small></h3>
+    <p class="eb-fit-q">Nếu đây là công việc hằng ngày của bạn, bạn thấy:</p>
+    <div class="eb-fit-opts" role="radiogroup" aria-label="Mức độ hứng thú">${INTEREST_LEVELS.map(l => `<button type="button" role="radio" aria-checked="${f.level === l}" data-do="fit-level" data-id="${esc(l)}">${esc(l)}</button>`).join('')}</div>
+    <p class="eb-fit-q">Phần nào bạn thích nhất? <small>(chọn 1–2)</small></p>
+    <div class="eb-fit-opts">${WORK_TYPES.map(([id, l]) => `<button type="button" aria-pressed="${liked.includes(id)}" data-do="fit-like" data-id="${id}">${esc(l)}</button>`).join('')}</div>
+    ${f.level ? `<p class="eb-fit-ok">✓ Đã lưu vào Hồ sơ. <a href="/#/ho-so">Xem thẻ Hợp nghề →</a></p>` : ''}
+  </section>`;
+}
+function setFit(patch) {
+  const next = { ...fit(), ...patch, updatedAt: Date.now() };
+  if (!next.level) delete next.level;
+  write(FIT_KEY, next);
+  if (patch.level) track('fit_rated');
+  renderModal();
+}
+
+// ---------- "Sếp hỏi lại" (đề xuất 1): 3 câu hỏi về chính bài vừa nộp ----------
+// s.interview = { subId, status: 'loading'|'asking'|'grading'|'done'|'error', questions, answers, result, error, fallback }
+const iv = () => (s.interview?.subId === s.submission?.id ? s.interview : null);
+function interviewCta() {
+  const cur = iv();
+  const label = cur?.status === 'done' ? 'Xem lại buổi trao đổi' : cur ? 'Tiếp tục buổi trao đổi' : `${CASE.managerShort[0].toUpperCase()}${CASE.managerShort.slice(1)} muốn hỏi em vài câu (5 phút)`;
+  return `<div class="eb-iv-cta"><div><strong>🗣 Bảo vệ bài làm như ở vòng phỏng vấn</strong><p>${esc(CASE.managerShort)} đã đọc bài và sẽ hỏi 3 câu về chính những gì em vừa làm. Xong buổi này, em có sẵn một câu trả lời phỏng vấn mẫu từ bài của mình.</p></div><button class="primary" data-do="interview">${esc(label)}</button></div>`;
+}
+const KIND_LABEL = { dao_sau: 'Hỏi sâu', phan_bien: 'Phản biện', star: 'Kể lại khi phỏng vấn' };
+// Câu hỏi dựng sẵn khi không gọi được AI: vẫn dựa trên bài làm (tiêu chí chưa đạt, khuyến nghị đã gửi).
+function fallbackQuestions() {
+  const r = s.submission?.ai?.review;
+  const weak = r?.criteria?.find(c => c.status !== 'Đạt');
+  const title = weak ? (r.criteria_titles?.[weak.id] ?? weak.id) : null;
+  return [
+    { kind: 'dao_sau', question: weak ? `${CASE.managerShort.split(" ")[0][0].toUpperCase()}${CASE.managerShort.split(" ")[0].slice(1)} thấy phần “${title}” trong bài em còn mỏng. Nếu làm lại, em sẽ dựa vào số liệu hay dữ kiện nào cụ thể?` : `Trong ${UI.pick.summary.toLowerCase()} em chọn, mục nào em chắc nhất và dữ kiện nào làm em chắc như vậy?`, hint: 'Nêu một dữ kiện cụ thể trong dữ liệu đã đọc.' },
+    { kind: 'phan_bien', question: `Giả sử có người trong nhóm không đồng ý với khuyến nghị của em và muốn làm theo hướng khác. Em sẽ thuyết phục họ thế nào?`, hint: 'Thừa nhận lo ngại của họ, rồi đưa căn cứ và phương án dự phòng.' },
+    { kind: 'star', question: `Nếu nhà tuyển dụng hỏi “Kể về một lần em phải ra quyết định từ dữ liệu chưa đầy đủ”, em sẽ kể nhiệm vụ ${CASE.role} này thế nào?`, hint: 'Tình huống – Nhiệm vụ – Hành động – Kết quả, khoảng 1 phút nói.' }
+  ];
+}
+async function ivCall(body) {
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 45000);
+  try {
+    const res = await fetch('/api/interview', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mission: CASE.id, payload: s.submission.payload, ...body }), signal: ctrl.signal });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Chưa kết nối được.');
+    return data;
+  } finally { clearTimeout(t); }
+}
+async function startInterview() {
+  if (iv()) return open('interview');
+  s.interview = { subId: s.submission.id, status: 'loading', answers: ['', '', ''] }; save();
+  track('interview_started');
+  open('interview');
+  const r = s.submission.ai?.review;
+  try {
+    const data = await ivCall({ step: 'questions', review: { criteria: (r?.criteria ?? []).map(c => ({ id: c.id, status: c.status, improvement: c.improvement })) } });
+    Object.assign(s.interview, { status: 'asking', questions: data.questions });
+  } catch {
+    Object.assign(s.interview, { status: 'asking', questions: fallbackQuestions(), fallback: true });
+  }
+  save(); if (overlay === 'interview') renderModal();
+}
+// Nhận xét dựng sẵn khi không gọi được AI: kiểm tra các yếu tố một câu trả lời phỏng vấn tốt thường có.
+function fallbackFeedback(answers) {
+  const items = answers.map(a => {
+    const t = a.trim(), notes = [];
+    if (t.length < 80) notes.push('câu trả lời còn ngắn, thử nói đủ bối cảnh và lý do');
+    if (!/\d/.test(t)) notes.push('chưa có con số hay dữ kiện cụ thể từ dữ liệu');
+    if (!/(vì|do|bởi|căn cứ|dựa)/i.test(t)) notes.push('chưa nói rõ "vì sao"');
+    return { verdict: notes.length === 0 ? 'Tạm được' : notes.length === 1 ? 'Tạm được' : 'Chưa thuyết phục', comment: notes.length ? `Bộ kiểm tra nhanh thấy ${notes.join('; ')}.` : 'Có dữ kiện và lý do. Khi AI hoạt động lại, bạn sẽ nhận nhận xét chi tiết hơn.', better: 'Mở đầu bằng kết luận, sau đó 1–2 dữ kiện, cuối cùng là việc em sẽ làm tiếp.' };
+  });
+  return { items, star_answer: '', closing: 'Hôm nay AI chưa phản hồi nên đây là nhận xét nhanh. Bạn có thể thử lại để nhận câu trả lời mẫu theo STAR.', fallback: true };
+}
+async function gradeInterview() {
+  const cur = iv();
+  if (!cur) return;
+  if (cur.answers.every(a => a.trim().length < 15)) { cur.error = 'Hãy trả lời ít nhất một câu (vài câu ngắn là đủ).'; return renderModal(); }
+  cur.status = 'grading'; cur.error = ''; save(); renderModal();
+  try {
+    cur.result = await ivCall({ step: 'feedback', questions: cur.questions.map(q => q.question), answers: cur.answers });
+  } catch {
+    cur.result = fallbackFeedback(cur.answers);
+  }
+  cur.status = 'done'; save();
+  track('interview_completed');
+  if (overlay === 'interview') renderModal();
+}
+function interviewView() {
+  const cur = iv();
+  if (!cur || cur.status === 'loading') return `<div role="status"><p class="vv-skeleton-label">${esc(CASE.managerShort)} đang đọc lại bài của em để chuẩn bị câu hỏi…</p><div class="vv-skeleton" aria-hidden="true"><i></i><i></i><i class="card"></i></div></div>`;
+  const qs = cur.questions;
+  const who = CASE.manager;
+  if (cur.status === 'asking' || cur.status === 'grading') {
+    const busy = cur.status === 'grading';
+    return `<p class="eb-note">${esc(who)} · trao đổi 1-1 sau khi đọc bài. Trả lời như đang nói chuyện thật, 3–6 câu mỗi ý là đủ.${cur.fallback ? ' <em>(Câu hỏi dựng sẵn vì AI đang bận.)</em>' : ''}</p>
+      <ol class="eb-iv">${qs.map((q, i) => `<li><span class="tag">${esc(KIND_LABEL[q.kind] ?? 'Câu hỏi')}</span><p class="eb-iv-q">“${esc(q.question)}”</p>
+        <textarea data-bind="iv-answer" data-id="${i}" rows="4" maxlength="1500" ${busy ? 'disabled' : ''} placeholder="Em trả lời…">${esc(cur.answers[i])}</textarea>
+        ${q.hint ? `<small>Gợi ý: ${esc(q.hint)}</small>` : ''}</li>`).join('')}</ol>
+      ${cur.error ? `<p class="eb-error" role="alert">${esc(cur.error)}</p>` : ''}
+      <div class="actions"><button data-do="close">Để sau</button><button class="primary" data-do="interview-send" ${busy ? 'disabled' : ''}>${busy ? 'Đang nhận xét…' : 'Gửi câu trả lời'}</button></div>`;
+  }
+  const r = cur.result;
+  const tone = v => ({ 'Thuyết phục': '', 'Tạm được': 'mid', 'Chưa thuyết phục': 'warn' })[v] ?? 'warn';
+  return `<ol class="eb-iv done">${qs.map((q, i) => { const it = r.items?.[i] ?? {}; return `<li><span class="tag">${esc(KIND_LABEL[q.kind] ?? 'Câu hỏi')}</span><p class="eb-iv-q">“${esc(q.question)}”</p>
+      <blockquote>${esc(cur.answers[i] || '(bỏ trống)')}</blockquote>
+      <p><span class="pill ${tone(it.verdict)}">${esc(it.verdict ?? '')}</span> ${esc(it.comment ?? '')}</p>${it.better ? `<p><strong>Nói tốt hơn:</strong> ${esc(it.better)}</p>` : ''}</li>`; }).join('')}</ol>
+    ${r.star_answer ? `<div class="eb-star"><strong>Câu trả lời phỏng vấn mẫu từ bài của bạn</strong><p>${esc(r.star_answer)}</p><button class="link" data-do="copy-star">Sao chép</button></div>` : ''}
+    ${r.closing ? `<p class="eb-callout">${esc(r.closing)}</p>` : ''}
+    <div class="actions"><button data-do="interview-redo">Trả lời lại</button><button class="primary" data-do="feedback">Về kết quả chấm</button></div>`;
+}
+
 function feedbackView() {
   const subs = allSubs();
   const sub = viewVersion != null ? subs.find(x => x.id === viewVersion) ?? s.submission : s.submission;
@@ -352,7 +504,9 @@ function feedbackView() {
   const gate = cvGate(sub);
   return `<p class="eyebrow">Phiên bản ${sub.version} · gửi lúc ${new Date(sub.at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</p>
     ${reviewHtml(sub)}
+    ${sub.ai?.status === 'done' && sub.id === s.submission?.id ? fitHtml() + interviewCta() : ''}
     <div class="eb-cvline">${gate.open ? `<strong>Gợi ý ghi vào CV</strong><p>${esc(CASE.cvLine)}</p>` : `<strong>🔒 Gợi ý ghi vào CV</strong><p>${esc(gate.why)}</p>`}</div>
+    ${sub.ai?.status === 'done' && typeof readAccount === 'function' && !readAccount()?.id ? `<div class="eb-login-invite"><span><strong>Lưu bài này vào tài khoản?</strong> Hiện bài và nhận xét chỉ nằm trên trình duyệt này. Đăng nhập để giữ khi đổi máy, tạo link minh chứng gửi nhà tuyển dụng.</span><button type="button" data-do="close" data-account="login">Đăng nhập</button></div>` : ''}
     ${subs.length > 1 ? `<p class="eb-versions">Các phiên bản: ${subs.map(x => `<button class="link ${x.id === sub.id ? 'on' : ''}" data-do="version" data-id="${x.id}">Bản ${x.version}${passCount(x) != null ? ` (${passCount(x)}/4)` : ''}</button>`).join(' · ')}</p>` : ''}
     <div class="actions"><button data-do="revise">Sửa bài</button><button class="primary" data-do="close">Đóng</button></div>`;
 }
@@ -405,16 +559,16 @@ function render() {
 }
 function renderModal() {
   if (!overlay) { if (modal.open) modal.close(); return; }
-  const titles = { 'intro-role': 'Vai trò', 'intro-company': 'Về công ty', 'intro-mode': 'Chế độ', feedback: `Phản hồi từ ${CASE.managerShort} · AI`, portfolio: 'Hồ sơ trải nghiệm', assistant: 'Trợ lý công việc' };
-  const body = overlay.startsWith('intro') ? introView() : { feedback: feedbackView, portfolio: portfolioView, assistant: assistantView }[overlay]();
-  modal.className = overlay === 'feedback' ? 'wide' : '';
+  const titles = { 'intro-role': 'Vai trò', 'intro-company': 'Về công ty', 'intro-mode': 'Chế độ', feedback: `Phản hồi từ ${CASE.managerShort} · AI`, portfolio: 'Hồ sơ trải nghiệm', assistant: 'Trợ lý công việc', interview: `${CASE.managerShort[0].toUpperCase()}${CASE.managerShort.slice(1)} hỏi lại`, event: 'Email mới' };
+  const body = overlay.startsWith('intro') ? introView() : { feedback: feedbackView, portfolio: portfolioView, assistant: assistantView, interview: interviewView, event: eventView }[overlay]();
+  modal.className = overlay === 'feedback' || overlay === 'interview' ? 'wide' : '';
   modal.innerHTML = `<div class="modal-head"><h2>${esc(titles[overlay])}</h2>${overlay.startsWith('intro') ? '' : '<button data-do="close" aria-label="Đóng">×</button>'}</div><div class="modal-body">${body}</div>`;
   if (!modal.open) modal.showModal();
 }
 function open(o) { overlay = o; renderModal(); }
 
 // ---------- Sự kiện ----------
-function goTab(id) { s.tab = id; if (id === 'brief') s.read.brief = true; errors = {}; marks = {}; overlay = ''; renderModal(); save(); render(); scrollTo({ top: 0, behavior: 'smooth' }); }
+function goTab(id) { s.tab = id; if (id === 'brief') s.read.brief = true; errors = {}; marks = {}; overlay = ''; renderModal(); save(); render(); scrollTo({ top: 0, behavior: 'smooth' }); if (id === 'handoff') { maybeEvent(); if (s.event?.shownAt) render(); } }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-do]');
   if (!el) return;
@@ -440,6 +594,12 @@ document.addEventListener('click', e => {
     case 'workspace': case 'close': overlay = ''; renderModal(); return;
     case 'version': viewVersion = id; open('feedback'); return;
     case 'retry': if (s.submission) aiReview(s.submission); renderModal(); return;
+    case 'fit-level': setFit({ level: fit().level === id ? '' : id }); return;
+    case 'fit-like': { const l = fit().liked ?? []; setFit({ liked: l.includes(id) ? l.filter(x => x !== id) : [...l, id].slice(-2) }); return; }
+    case 'interview': if (s.submission) startInterview(); return;
+    case 'interview-send': gradeInterview(); return;
+    case 'interview-redo': { const cur = iv(); if (cur) { cur.status = 'asking'; cur.result = null; save(); renderModal(); } return; }
+    case 'copy-star': { const t = iv()?.result?.star_answer; if (t) navigator.clipboard?.writeText(t).then(() => window.vvToast?.('Đã sao chép câu trả lời mẫu.', 'success')); return; }
     case 'revise': overlay = ''; renderModal(); s.tab = 'evp'; save(); render(); return;
     case 'reset': {
       const ask = window.vvConfirm
@@ -461,6 +621,7 @@ document.addEventListener('toggle', e => {
 document.addEventListener('input', e => {
   const el = e.target, b = el.dataset.bind;
   if (!b) return;
+  if (b === 'iv-answer') { const cur = iv(); if (cur) { cur.answers[+el.dataset.id] = el.value; cur.error = ''; save(); } return; }
   const rerender = ['pillar', 'post-channel', 'plan-channel', 'plan-kpi', 'post-quote'].includes(b);
   if (b === 'pillar') { const p = (s.pillars[el.dataset.id] ??= {}); p.on = el.checked; }
   if (b === 'evidence') s.pillars[el.dataset.id].evidence = el.value;
@@ -471,6 +632,11 @@ document.addEventListener('input', e => {
   if (b === 'plan-channel' || b === 'plan-kpi') { const list = b === 'plan-channel' ? s.plan.channels : s.plan.kpis; const i = list.indexOf(el.value); if (el.checked && i < 0) list.push(el.value); if (!el.checked && i >= 0) list.splice(i, 1); }
   if (b === 'plan-target') s.plan.target = el.value;
   if (b === 'recommendation') { s.recommendation = el.value; delete errors.handoff; }
+  if (b === 'event-answer' && s.event) {
+    s.event.answer = el.value; delete errors.event;
+    const hint = app.querySelector('#eb-ev-hint'), n = el.value.trim().length;
+    if (hint) { hint.textContent = `${EV.hint} · ${n}/${EV_MIN} ký tự tối thiểu`; hint.classList.toggle('ok', n >= EV_MIN); }
+  }
   save();
   if (rerender || b === 'evidence' || b === 'post-title' || b === 'post-body') render(); else stagesBar();
 });
@@ -481,12 +647,13 @@ document.addEventListener('submit', e => {
   if (!done.evp()) errors.evp = UI.pick.error.replace('{min}', MIN_EVIDENCE);
   if (!done.post()) errors.post = UI.write.error.replace('{min}', MIN_POST);
   if (!done.plan()) errors.plan = UI.plan.error;
+  if (EV && s.event?.shownAt && (s.event.answer ?? '').trim().length < EV_MIN) errors.event = `Trả lời phần “${EV.prompt}” (tối thiểu ${EV_MIN} ký tự) trước khi gửi.`;
   if (s.recommendation.trim().length < MIN_REC) errors.handoff = `Viết khuyến nghị cho ${CASE.managerShort} (tối thiểu ${MIN_REC} ký tự): việc ưu tiên, căn cứ và con số theo dõi.`;
   if (Object.keys(errors).length) {
     const first = ['evp', 'post', 'plan'].find(k => errors[k]);
-    if (first && !errors.handoff) s.tab = first;
+    if (first && !errors.handoff && !errors.event) s.tab = first;
     render();
-    app.querySelector('.is-invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    (app.querySelector('.is-invalid') ?? (errors.event ? app.querySelector('#eb-ev') : null))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
   if (!s.attemptId) s.attemptId = window.vvNewId?.() ?? String(Date.now());
@@ -534,5 +701,6 @@ else if (!s.introSeen) open('intro-role');
 else if (!s.mode) open('intro-mode');
 else if (location.hash === '#profile') open('portfolio');
 else if (location.hash === '#result' && s.submission) open('feedback');
+else if (s.tab === 'handoff' && !s.submission && EV && !s.event?.shownAt) { maybeEvent(); render(); }
 // Bài đã nộp nhưng tải lại trang khi đang chấm: chấm lại.
 if (s.submission && (!s.submission.ai || s.submission.ai.status === 'pending')) aiReview(s.submission);

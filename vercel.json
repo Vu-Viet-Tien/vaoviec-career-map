@@ -2,7 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "regions": ["sin1"],
+  "regions": [
+    "sin1"
+  ],
   "functions": {
     "api/review.js": {
       "maxDuration": 60,
@@ -11,6 +13,10 @@
     "api/assistant.js": {
       "maxDuration": 30,
       "includeFiles": "dist/{career-data.js,workspace/*-assets/case.js}"
+    },
+    "api/interview.js": {
+      "maxDuration": 60,
+      "includeFiles": "dist/workspace/*-assets/case.js"
     }
   }
 }

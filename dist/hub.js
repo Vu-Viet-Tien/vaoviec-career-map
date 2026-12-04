@@ -356,6 +356,7 @@ function renderProfile() {
         <div class="pf-versions" role="group" aria-label="Chọn phiên bản để xem">${all.map(v => `<button type="button" class="pf-version${v.past ? " past" : ""}" aria-pressed="${v === chosen}" data-pick-version="${escape(v.id)}" data-key="${escape(key)}">${v.past ? "Lượt trước · " : ""}Bản ${v.version}<b>${v.score ? `${v.score.pass}/${v.score.total}` : v.pending ? "…" : "–"}</b></button>`).join("")}</div>
         <div class="pf-vdetail" aria-live="polite">${versionDetail(chosen, url)}</div>
       </div>` : ""}
+      ${(() => { const iv = readJSON(mission.storageKey)?.interview; const t = iv?.status === "done" ? iv.result?.star_answer : ""; return t ? `<details class="pf-star"><summary>Câu trả lời phỏng vấn mẫu từ bài này</summary><p>${escape(t)}</p><button type="button" class="hub-link" data-pf-copy="${escape(t)}">Sao chép</button></details>` : ""; })()}
       <div class="pf-interest pf-noprint">
         <span>Bạn thấy công việc này thế nào?</span>
         <div role="radiogroup" aria-label="Mức độ hứng thú với ${escape(role.role_name)}">${INTEREST_LEVELS.map(level => `<button type="button" role="radio" aria-checked="${info.interest === level}" data-interest="${escape(level)}" data-key="${escape(key)}">${escape(level)}</button>`).join("")}</div>
@@ -365,6 +366,7 @@ function renderProfile() {
           ? `<a class="hub-btn" href="${escape(url)}">Tiếp tục <span aria-hidden="true">→</span></a>`
           : `<a class="hub-btn" href="${escape(url)}#result">Xem nhận xét chi tiết</a><a class="hub-link" href="${escape(url)}">Sửa & nộp lại</a>`}
         ${featured && chosen?.sub && window.hubX ? `<button type="button" class="hub-link pf-detail-btn" data-pf-detail="${escape(key)}">Xem bài nộp như người xem hồ sơ</button>` : ""}
+        ${proofCandidate({ info }) ? `<button type="button" class="hub-link pf-proof-btn" data-pf-proof="${escape(key)}">${(typeof readAccount === "function" ? readAccount() : null)?.proofs?.[key] ? "Link minh chứng" : "Tạo link minh chứng"}</button>` : ""}
         <a class="hub-link" href="#/roles/${escape(role.role_slug)}">Về nghề này</a>
         ${restartButton(mission, role)}
       </div>
@@ -432,6 +434,7 @@ function renderProfile() {
       <li><b>${fields.size}<small>/${Object.keys(INDUSTRY_TONES).length}</small></b><span>lĩnh vực đã thử</span></li>
     </ul>
     ${shownSkillsHtml(everSubmitted)}
+    ${fitHtml(tried)}
     ${tried.length ? "" : `<div class="vv-empty hub-empty"><strong>Portfolio của bạn đang trống.</strong><span>Hoàn thành một mô phỏng, kết quả và nhận xét sẽ tự xuất hiện ở đây.</span><a class="hub-btn" href="#/workspace">Chọn mô phỏng đầu tiên</a></div>`}
     ${featuredItems.length ? `<section class="hub-section pf-featured" aria-labelledby="pf-feat"><h2 id="pf-feat">Dự án nổi bật <span class="hub-count">${featuredItems.length}</span><span class="hub-meta pf-noprint">Dùng ↑ ↓ để sắp xếp thứ tự hiển thị khi chia sẻ.</span></h2><div class="pf-list">${featuredItems.map((x, i) => card(x, true, i, featuredItems.length)).join("")}</div></section>` : ""}
     ${tried.length > featuredItems.length ? `<section class="hub-section" aria-labelledby="pf-all"><h2 id="pf-all">${featuredItems.length ? "Bài làm khác" : "Bài làm gần đây"} <span class="hub-count">${rest.length}</span></h2>
@@ -449,6 +452,69 @@ function renderProfile() {
 }
 
 // Kỹ năng đã thể hiện qua mô phỏng: từ tiêu chí đạt "Đạt" (skill-map.js). Không phải chứng chỉ.
+// ---------- Thẻ "Hợp nghề" (đề xuất 2): hứng thú × làm tốt ----------
+// Trục ngang: tỉ lệ tiêu chí Đạt của bản tốt nhất. Trục dọc: mức hứng thú người dùng tự chọn (ở cuối bài hoặc trên thẻ hồ sơ).
+// "liked" = loại việc người dùng thích nhất (chọn ở hộp kết quả trong Workspace) → gợi ý nghề có loại việc tương tự.
+const INTEREST_Y = { "Rất hứng thú": 1, "Khá hứng thú": 0.68, "Muốn tìm hiểu thêm": 0.36, "Chưa phù hợp với mình": 0.04 };
+const WORK_TYPE_LABELS = { data: "đọc & phân tích dữ liệu", pick: "chọn ưu tiên có căn cứ", write: "viết nội dung, email, báo cáo", plan: "lên kế hoạch & chọn chỉ số", advise: "đưa khuyến nghị, thuyết phục" };
+// Mô phỏng nào dùng nhiều loại việc nào (theo đề và rubric từng case). Sửa khi thêm case mới.
+const WORK_TYPE_MISSIONS = {
+  data: ["MISSION_005", "MISSION_006", "MISSION_009", "MISSION_011", "MISSION_007", "MISSION_010"],
+  pick: ["MISSION_003", "MISSION_008", "MISSION_012", "MISSION_001", "MISSION_002"],
+  write: ["MISSION_004", "MISSION_002", "MISSION_003", "MISSION_001", "MISSION_007"],
+  plan: ["MISSION_009", "MISSION_010", "MISSION_012", "MISSION_004", "MISSION_006"],
+  advise: ["MISSION_003", "MISSION_008", "MISSION_011", "MISSION_006", "MISSION_012"]
+};
+function fitHtml(items) {
+  const best = x => { const all = [...x.info.past, ...x.info.versions].filter(v => v.score); return all.sort((a, b) => b.score.pass - a.score.pass || b.at - a.at)[0]; };
+  const fitOf = x => readJSON(x.mission.storageKey + "-interest") ?? {};
+  const dots = items.map(x => ({ x, b: best(x), f: fitOf(x) })).filter(d => d.b && INTEREST_Y[d.f.level] != null);
+  const rated = items.filter(x => fitOf(x).level || fitOf(x).liked?.length);
+  if (!rated.length) {
+    const done = items.filter(x => x.info.everSubmitted).length;
+    if (!done) return "";
+    return `<section class="hub-section pf-fit pf-noprint" aria-labelledby="pf-fit-h"><h2 id="pf-fit-h">Hợp nghề</h2>
+      <p class="hub-meta">Chọn “Bạn thấy công việc này thế nào?” trên thẻ bài làm bên dưới (hoặc ở cuối mỗi bài), VAOVIEC sẽ so các nghề bạn đã thử theo hai trục <strong>thích</strong> và <strong>làm tốt</strong>, rồi gợi ý nghề nên thử tiếp.</p></section>`;
+  }
+  // Gợi ý nghề tiếp theo: chưa thử; cộng điểm khi cùng loại việc người dùng thích, cùng lĩnh vực với nghề hứng thú cao; trừ điểm khi cùng lĩnh vực với nghề "chưa phù hợp".
+  const liked = {};
+  for (const x of rated) for (const t of fitOf(x).liked ?? []) liked[t] = (liked[t] ?? 0) + 1;
+  const hot = new Set(rated.filter(x => (INTEREST_Y[fitOf(x).level] ?? 0) >= 0.68).map(x => x.role.industry_id));
+  const cold = new Set(rated.filter(x => fitOf(x).level === "Chưa phù hợp với mình").map(x => x.role.industry_id));
+  const untried = playableMissions().filter(x => x.info.status === "new" && !x.info.everSubmitted);
+  const scored = untried.map(x => {
+    let score = 0; const why = [];
+    for (const [t, n] of Object.entries(liked)) if (WORK_TYPE_MISSIONS[t]?.includes(x.id)) { score += 2 * n; why.push(WORK_TYPE_LABELS[t]); }
+    if (hot.has(x.role.industry_id)) { score += 2; why.push(`cùng lĩnh vực ${INDUSTRY_TONES[x.role.industry_id]?.label ?? ""} bạn hứng thú`); }
+    if (cold.has(x.role.industry_id)) score -= 3;
+    return { x, score, why };
+  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 2);
+  // Câu chốt: so nghề "thích × làm tốt" cao nhất với nghề thấp nhất.
+  const val = d => d.b.score.pass / d.b.score.total + INTEREST_Y[d.f.level];
+  const sorted = dots.slice().sort((a, b) => val(b) - val(a));
+  let verdict = "";
+  if (sorted.length >= 2 && val(sorted[0]) - val(sorted.at(-1)) >= 0.3) verdict = `Đến giờ, bạn vừa làm tốt vừa thích <strong>${escape(sorted[0].x.role.role_name)}</strong> hơn <strong>${escape(sorted.at(-1).x.role.role_name)}</strong>.`;
+  else if (sorted.length === 1) verdict = `Mới có 1 nghề đủ dữ liệu. Thử thêm 1–2 nghề nữa để so sánh.`;
+  else if (sorted.length >= 2) verdict = `Các nghề bạn đã thử đang khá ngang nhau. Thử thêm nghề khác lĩnh vực để thấy rõ khác biệt.`;
+  const quad = (px, py) => py >= 0.5 ? (px >= 0.5 ? "Thích & làm tốt" : "Thích, cần luyện thêm") : (px >= 0.5 ? "Làm được, chưa thích" : "Có thể chưa hợp");
+  return `<section class="hub-section pf-fit" aria-labelledby="pf-fit-h"><h2 id="pf-fit-h">Hợp nghề <span class="hub-count">${dots.length}</span></h2>
+    <p class="hub-meta">Mỗi chấm là một nghề bạn đã thử. Ngang: số tiêu chí Đạt ở bản tốt nhất. Dọc: mức hứng thú bạn tự chọn. Đây là gợi ý để khám phá, không phải kết luận về năng lực.</p>
+    ${verdict ? `<p class="pf-fit-verdict">${verdict}</p>` : ""}
+    <div class="pf-fit-wrap">
+      ${dots.length ? `<div class="pf-fit-grid" role="img" aria-label="Ma trận hứng thú và kết quả của ${dots.length} nghề">
+        <span class="q q1">Thích, cần luyện thêm</span><span class="q q2">Thích &amp; làm tốt</span><span class="q q3">Có thể chưa hợp</span><span class="q q4">Làm được, chưa thích</span>
+        ${dots.map(d => { const px = d.b.score.pass / d.b.score.total, py = INTEREST_Y[d.f.level], t = toneOf(d.x.id); return `<a class="dot" href="#/roles/${escape(d.x.role.role_slug)}" style="left:${(6 + px * 88).toFixed(1)}%;bottom:${(6 + py * 88).toFixed(1)}%;--tone:${t.hue}" title="${escape(d.x.role.role_name)}: ${d.b.score.pass}/${d.b.score.total} tiêu chí Đạt · ${escape(d.f.level)} · ${quad(px, py)}"><i></i><span>${escape(d.x.role.role_name)}</span></a>`; }).join("")}
+        <span class="ax ax-x">Làm tốt →</span><span class="ax ax-y">Thích →</span>
+      </div>` : `<p class="hub-meta">Chọn mức hứng thú cho một bài đã có kết quả để thấy ma trận.</p>`}
+      <div class="pf-fit-next">
+        <h3>Nên thử tiếp</h3>
+        ${scored.length ? scored.map(r => `<a class="pf-fit-sug" href="${escape(workspacePath(r.x.mission, r.x.role))}" style="--tone:${toneOf(r.x.id).hue}"><strong>${escape(r.x.role.role_name)}</strong><small>Vì bạn thích ${escape([...new Set(r.why)].slice(0, 2).join(" và "))}</small></a>`).join("")
+          : `<p class="hub-meta">${untried.length ? "Chọn “Phần nào bạn thích nhất?” ở cuối một bài làm để nhận gợi ý." : "Bạn đã thử hết các mô phỏng hiện có. Tuyệt!"}</p>`}
+        ${Object.keys(liked).length ? `<p class="hub-meta">Bạn thích nhất: ${Object.entries(liked).sort((a, b) => b[1] - a[1]).map(([t]) => escape(WORK_TYPE_LABELS[t] ?? t)).join(", ")}.</p>` : ""}
+      </div>
+    </div></section>`;
+}
+
 function shownSkillsHtml(items) {
   const list = window.hubX ? hubX.shownSkills(items) : [];
   if (!list.length) return "";
@@ -467,6 +533,91 @@ function rerenderProfile(selector, keepCaret = false) {
   const el = document.querySelector(selector);
   el?.focus({ preventScroll: true });
   if (caret != null && el?.setSelectionRange) el.setSelectionRange(caret, caret);
+}
+
+// ---------- Link minh chứng (đề xuất 4a) ----------
+// Một trang gọn cho MỘT bài làm (bản tốt nhất, đạt ≥2 tiêu chí, không bị đánh giá "Làm cho có"): tóm tắt đề, bài nộp,
+// kết quả từng tiêu chí, thời gian, chế độ, kèm mã QR để dán vào CV. Cần đăng nhập vì link lưu trên máy chủ.
+function proofCandidate(x) {
+  const all = [...x.info.past, ...x.info.versions].filter(v => v.score && v.sub && !v.past);
+  const v = all.sort((a, b) => b.score.pass - a.score.pass || b.at - a.at)[0];
+  return v && v.score.pass >= 2 && v.score.effort !== "Làm cho có" ? v : null;
+}
+function proofSnapshot(x, v) {
+  const d = window.hubX ? hubX.detailOf(v.sub) : { sections: [], criteria: [], summary: "" };
+  const st = readJSON(x.mission.storageKey);
+  const mode = st?.mode ?? v.sub?.payload?.mode ?? "";
+  return {
+    title: x.role.role_name, company: x.mission.company, caseName: x.mission.caseName, field: x.tone.label,
+    brief: x.mission.description ?? "", deliverable: x.mission.deliverable ?? "",
+    mode, minutes: minutesOf(x.mission), at: v.at, version: v.version, revised: v.version > 1,
+    pass: v.score.pass, total: v.score.total, effort: v.score.effort, summary: v.score.summary,
+    criteria: d.criteria.map(c => ({ title: c.title, ok: c.ok, comment: c.comment })), sections: d.sections
+  };
+}
+async function pfProof(key) {
+  const x = playableMissions().find(y => y.mission.storageKey === key);
+  const v = x && proofCandidate(x);
+  if (!v) return;
+  const account = typeof readAccount === "function" ? readAccount() : null;
+  if (!account?.id) {
+    window.vvToast?.("Đăng nhập để tạo link minh chứng (link được lưu trên tài khoản).", "info");
+    document.querySelector('[data-account="login"]')?.click();
+    return;
+  }
+  const post = (action, body) => fetch("/api/auth?action=" + action, { method: "POST", credentials: "same-origin", headers: { "x-vaoviec": "1", "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(body) }).then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || "Không kết nối được máy chủ."); return d; });
+  const dlg = document.createElement("dialog");
+  dlg.className = "vv-dialog";
+  const paint = id => {
+    const url = id ? `${location.origin}/minh-chung?id=${id}` : "";
+    let qr = "";
+    try { qr = id && window.vvQR ? vvQR.svg(url, { size: 156, label: "Mã QR mở link minh chứng" }) : ""; } catch { qr = ""; }
+    dlg.innerHTML = `<div class="vv-dialog-body"><header class="vv-dialog-head"><h2>Link minh chứng · ${escape(x.role.role_name)}</h2><button type="button" class="vv-icon-btn" data-x aria-label="Đóng">${vv.icon(vv.I.close)}</button></header>
+      <div class="pf-share-body">${id ? `<div class="pf-proof-row">${qr ? `<div class="pf-proof-qr">${qr}</div>` : ""}<div>
+          <p>Gửi link này kèm CV hoặc dán mã QR vào CV. Người xem thấy: tóm tắt đề, <strong>bài bạn đã nộp (bản ${v.version})</strong>, kết quả từng tiêu chí, thời gian làm và chế độ. Không có email, CV hay các bài khác.</p>
+          <div class="pf-share-url"><input readonly value="${escape(url)}" aria-label="Link minh chứng"><button type="button" class="vv-btn vv-btn-primary" data-act="copy">${vv.icon(vv.I.link)} Sao chép</button></div>
+          <p class="vv-hint">Nội dung chụp tại lúc bấm. Nộp bản tốt hơn thì bấm “Cập nhật” (link giữ nguyên).</p></div></div>`
+        : `<p>Tạo một trang gọn cho bài <strong>${escape(x.role.role_name)}</strong> (bản ${v.version}, ${v.score.pass}/${v.score.total} tiêu chí Đạt) để nhà tuyển dụng đọc trong 1 phút: đề bài, bài nộp, kết quả theo tiêu chí. Trang ghi rõ đây là <strong>bài mô phỏng</strong>, không phải kinh nghiệm làm việc thật.</p>`}</div>
+      <p class="vv-error" role="alert" hidden></p>
+      <footer class="vv-dialog-foot">${id ? `<button type="button" class="vv-btn vv-btn-text danger" data-act="off">Tắt link</button><span></span>${qr ? `<button type="button" class="vv-btn vv-btn-ghost" data-act="qr">Tải mã QR</button>` : ""}<a class="vv-btn vv-btn-ghost" href="${escape(url)}" target="_blank" rel="noopener">Mở trang</a><button type="button" class="vv-btn vv-btn-primary" data-act="publish">Cập nhật</button>`
+        : `<span></span><button type="button" class="vv-btn vv-btn-ghost" data-x>Để sau</button><button type="button" class="vv-btn vv-btn-primary" data-act="publish">Tạo link minh chứng</button>`}</footer></div>`;
+  };
+  paint(account.proofs?.[key]);
+  document.body.append(dlg);
+  const close = () => { dlg.close(); dlg.remove(); rerenderProfile("body"); };
+  const fail = m => { const e = dlg.querySelector(".vv-error"); e.hidden = false; e.textContent = m; };
+  dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });
+  dlg.addEventListener("click", async e => {
+    if (e.target.closest("[data-x]")) return close();
+    const act = e.target.closest("[data-act]")?.dataset.act;
+    if (!act) return;
+    if (act === "copy") return vv.copy(dlg.querySelector("input").value, "Đã sao chép link minh chứng.");
+    if (act === "qr") {
+      const blob = new Blob([dlg.querySelector(".vv-qr").outerHTML.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')], { type: "image/svg+xml" });
+      const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `minh-chung-${x.role.role_slug}.svg` });
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      return;
+    }
+    const btn = e.target.closest("button");
+    btn.disabled = true; btn.classList.add("is-busy");
+    try {
+      if (act === "publish") {
+        const d = await post("proof", { key, snapshot: proofSnapshot(x, v) });
+        const acc = readAccount(); writeAccount({ ...acc, proofs: { ...(acc.proofs ?? {}), [key]: d.proofId } });
+        paint(d.proofId);
+        window.vvToast?.("Đã cập nhật link minh chứng.", "success");
+      }
+      if (act === "off") {
+        const ok = await window.vvConfirm({ title: "Tắt link minh chứng?", message: "Ai đang giữ link này sẽ không mở được nữa. Bạn có thể tạo lại sau (link mới).", confirmLabel: "Tắt link", tone: "danger" });
+        if (!ok) { btn.disabled = false; btn.classList.remove("is-busy"); return; }
+        await post("proof-off", { key });
+        const acc = readAccount(); const proofs = { ...(acc.proofs ?? {}) }; delete proofs[key]; writeAccount({ ...acc, proofs });
+        paint("");
+        window.vvToast?.("Đã tắt link minh chứng.", "success");
+      }
+    } catch (ex) { fail(ex.message); btn.disabled = false; btn.classList.remove("is-busy"); }
+  });
+  dlg.showModal();
 }
 
 async function pfShare() {
@@ -599,6 +750,10 @@ document.addEventListener("click", event => {
     pfSave({ featured: list });
     rerenderProfile(`[data-pf-move="${CSS.escape(k)}"][data-dir="${mv.dataset.dir}"]`); return;
   }
+  const copyBtn = event.target.closest("[data-pf-copy]");
+  if (copyBtn) { navigator.clipboard?.writeText(copyBtn.dataset.pfCopy).then(() => window.vvToast?.("Đã sao chép câu trả lời mẫu.", "success")); return; }
+  const proofBtn = event.target.closest("[data-pf-proof]");
+  if (proofBtn && window.vv) { pfProof(proofBtn.dataset.pfProof); return; }
   const pf = event.target.closest("[data-pf]");
   if (pf && window.vv) {
     const a = pf.dataset.pf;
@@ -620,8 +775,10 @@ document.addEventListener("click", event => {
     const level = btn.dataset.interest;
     const current = readJSON(key)?.level;
     try {
-      if (current === level) localStorage.removeItem(key);
-      else localStorage.setItem(key, JSON.stringify({ level, updatedAt: Date.now() }));
+      // Giữ "liked" (loại việc thích nhất, chọn trong Workspace) khi đổi hoặc bỏ mức hứng thú.
+      const { level: _old, ...rest } = readJSON(key) ?? {};
+      const next = current === level ? rest : { ...rest, level, updatedAt: Date.now() };
+      if (Object.keys(next).filter(k => k !== "updatedAt").length) localStorage.setItem(key, JSON.stringify(next)); else localStorage.removeItem(key);
     } catch { /* Trình duyệt chặn lưu. */ }
     rerenderProfile(`#profile [data-key="${CSS.escape(btn.dataset.key)}"][data-interest="${CSS.escape(level)}"]`);
     window.vvToast?.(current === level ? "Đã bỏ chọn mức hứng thú." : "Đã ghi nhận cảm nhận của bạn.", "success");

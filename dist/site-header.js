@@ -84,7 +84,7 @@ async function authApi(action, body) {
   if (!res.ok) throw Object.assign(new Error(data.error || "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại."), { status: res.status });
   return data;
 }
-const remember = user => writeAccount({ id: user.id, name: user.name, email: user.email, school: user.school, picture: user.picture, providers: user.providers, shareId: user.shareId || undefined });
+const remember = user => writeAccount({ id: user.id, name: user.name, email: user.email, school: user.school, picture: user.picture, providers: user.providers, shareId: user.shareId || undefined, proofs: user.proofs && Object.keys(user.proofs).length ? user.proofs : undefined });
 
 // ---- Đồng bộ tiến độ ----
 let syncState = "idle"; // idle | saving | saved | offline

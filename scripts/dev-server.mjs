@@ -10,6 +10,7 @@ if (fs.existsSync('.env')) process.loadEnvFile('.env');
 const api = {
   '/api/review': (await import('../api/review.js')).default,
   '/api/assistant': (await import('../api/assistant.js')).default,
+  '/api/interview': (await import('../api/interview.js')).default,
   '/api/track': (await import('../api/track.js')).default,
   '/api/stats': (await import('../api/stats.js')).default,
   '/api/auth': (await import('../api/auth.js')).default,

@@ -268,3 +268,23 @@
 .home-features li:hover { transform: translateY(-3px); box-shadow: 0 14px 30px #1b4fc41f; border-color: #9cbcf0; }
 .home-feature-link { position: absolute; inset: 0; border-radius: inherit; }
 .home-feature-link:focus-visible { outline: 3px solid #7198ec; outline-offset: 3px; }
+
+/* Đề xuất 4b: xem trước nhiệm vụ + vào thẳng không cần đăng ký */
+.home-try { width: min(100%, 560px); margin: 22px auto 0; text-align: left; }
+.home-try[hidden] { display: none; }
+.home-try-eyebrow { margin: 0 0 8px; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #3b5b8f; text-transform: uppercase; }
+.home-try-mail { padding: 16px 18px; border-radius: 18px; background: #fff; border: 1px solid #dce6f4; box-shadow: 0 14px 30px #12305b14; color: #12223f; }
+.home-try-mail header { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #e6edf7; }
+.home-try-mail header small { display: block; color: #5b6b86; font-size: 12px; }
+.home-try-mail time { color: #5b6b86; font-size: 12px; }
+.home-try-avatar { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #e5efff; color: #1b4fc4; font-weight: 800; }
+.home-try-mail h3 { margin: 10px 0 4px; font-size: 16px; }
+.home-try-mail p { margin: 0; font-size: 14px; line-height: 1.55; color: #33415c; }
+.home-try-btn { display: flex; justify-content: center; align-items: center; gap: .4em; margin-top: 12px; padding: 12px 18px; border-radius: 999px; border: 2px solid #0057d8; color: #0057d8; background: #fff; font-weight: 700; text-decoration: none; }
+.home-try-btn:hover, .home-try-btn:focus-visible { background: #0057d8; color: #fff; }
+.home-try-note { display: block; margin-top: 6px; text-align: center; color: #5b6b86; font-size: 12px; }
+html[data-theme="dark"] .home-try-mail, html[data-theme="dark"] .home-try-btn { background: #16213a; border-color: #2f4778; color: #dbe6f7; }
+html[data-theme="dark"] .home-try-mail p, html[data-theme="dark"] .home-try-mail small, html[data-theme="dark"] .home-try-mail time, html[data-theme="dark"] .home-try-note { color: #a9b8d0; }
+html[data-theme="dark"] .home-try-eyebrow { color: #8fb3ec; }
+.home-try-mail header strong { display: block; font-size: 15px; line-height: 1.3; font-weight: 700; }
+.home-try-mail header > div { min-width: 0; }

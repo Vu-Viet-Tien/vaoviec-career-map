@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><script>try{var t=localStorage.getItem("vaoviec-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Minh chứng thực hành · VAOVIEC.</title>
+<meta name="description" content="Bài làm mô phỏng công việc trên VAOVIEC.: đề bài, bài nộp và kết quả đánh giá theo tiêu chí.">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/vaoviec-logo.css">
+<link rel="stylesheet" href="/site-header.css">
+<script src="/ui.js" defer></script><script src="/site-header.js" defer></script><script src="/ux.js" defer></script><script src="/qr.js" defer></script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/hub.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css">
+<style>
+  .mc-page { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; color: var(--vv-ink); }
+  .mc-card { background: var(--vv-surface); border: 1px solid var(--vv-line); border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px #12305b0d; }
+  .mc-eyebrow { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--vv-muted); }
+  .mc-head { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: start; }
+  .mc-head h1 { margin: 4px 0 2px; font-size: clamp(22px, 3vw, 30px); }
+  .mc-head .sub { margin: 0; color: var(--vv-muted); }
+  .mc-score { text-align: center; padding: 12px 16px; border-radius: 16px; background: #e2f6ee; color: #0b6b47; min-width: 110px; }
+  .mc-score b { display: block; font-size: 30px; line-height: 1.1; }
+  .mc-score span { font-size: 12.5px; font-weight: 600; }
+  .mc-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .mc-facts li { padding: 5px 12px; border-radius: 999px; background: var(--vv-bg, #f3f7fe); border: 1px solid var(--vv-line); font-size: 13px; font-weight: 600; }
+  .mc-note { margin: 16px 0 0; padding: 10px 14px; border-radius: 12px; background: #fff7e6; color: #7a4a00; font-size: 13.5px; }
+  .mc-sec { margin-top: 22px; }
+  .mc-sec h2 { margin: 0 0 8px; font-size: 17px; }
+  .mc-brief p { margin: 4px 0; }
+  .mc-crit { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .mc-crit li { display: grid; grid-template-columns: 26px 1fr; gap: 4px 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--vv-line); }
+  .mc-crit li > i { grid-row: span 2; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 13px; }
+  .mc-crit li.ok > i { background: #e2f6ee; color: #0b6b47; }
+  .mc-crit li.no > i { background: #fff3dc; color: #8a4b00; }
+  .mc-crit small { color: var(--vv-muted); }
+  .mc-sub { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--vv-line); background: var(--vv-bg, #fafcff); margin-bottom: 10px; }
+  .mc-sub h3 { margin: 0 0 6px; font-size: 14.5px; }
+  .mc-sub p { margin: 0; white-space: pre-wrap; line-height: 1.6; }
+  .mc-foot { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--vv-line); }
+  .mc-foot .qr { padding: 6px; background: #fff; border-radius: 10px; border: 1px solid var(--vv-line); line-height: 0; }
+  .mc-foot p { margin: 0 0 6px; color: var(--vv-muted); font-size: 13.5px; }
+  .mc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mc-skel { display: grid; gap: 12px; }
+  .mc-skel .vv-skel:first-child { height: 140px; }
+  @media (max-width: 600px) { .mc-head, .mc-foot { grid-template-columns: 1fr; } .mc-score { justify-self: start; } }
+  @media print { .site-header, .mc-actions, .nova-root { display: none !important; } .mc-card { box-shadow: none; border: 0; padding: 0; } }
+  html[data-theme="dark"] .mc-score { background: #123a2c; color: #8fe0bd; }
+  html[data-theme="dark"] .mc-note { background: #3a2c12; color: #f1cf8e; }
+</style>
+</head>
+<body>
+<header class="site-header"></header>
+<main class="mc-page" id="mc">
+  <div class="mc-skel" aria-busy="true" aria-label="Đang tải minh chứng"><i class="vv-skel"></i><i class="vv-skel"></i><i class="vv-skel"></i></div>
+</main>
+<script>
+  // Link minh chứng: chỉ đọc ảnh chụp MỘT bài làm mà người học chủ động tạo (không có email, CV).
+  addEventListener("DOMContentLoaded", async () => {
+    renderSiteHeader({ active: null, exploreUrl: "/#/career-map" });
+    const el = document.querySelector("#mc");
+    const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const fail = (title, msg) => { el.innerHTML = `<div class="vv-empty" style="margin-top:40px"><strong>${title}</strong><span>${msg}</span><a class="hub-btn" href="/">Về trang chủ VAOVIEC.</a></div>`; };
+    const id = new URLSearchParams(location.search).get("id") || "";
+    if (!id) return fail("Thiếu link minh chứng.", "Hãy mở đúng đường dẫn mà người gửi đưa cho bạn.");
+    try {
+      const res = await fetch("/api/auth?action=proof&id=" + encodeURIComponent(id), { cache: "no-store" });
+      const p = await res.json().catch(() => ({}));
+      if (!res.ok) return fail(res.status === 404 ? "Link minh chứng không tồn tại hoặc đã bị tắt." : "Không tải được minh chứng.", p.error || "Thử tải lại trang sau ít phút.");
+      document.title = `${p.name ? p.name + " · " : ""}${p.title} · Minh chứng VAOVIEC.`;
+      const mode = { self: "Thử sức (không xem phương án mẫu)", guided: "Làm quen (có gợi ý trong lúc làm)" }[p.mode];
+      const date = p.at ? new Date(p.at).toLocaleDateString("vi-VN") : "";
+      let qr = ""; try { qr = window.vvQR ? vvQR.svg(location.href, { size: 112, label: "Mã QR của trang này" }) : ""; } catch { qr = ""; }
+      el.innerHTML = `<article class="mc-card">
+        <div class="mc-head"><div>
+          <p class="mc-eyebrow">Minh chứng thực hành · VAOVIEC.</p>
+          <h1>${esc(p.title)}</h1>
+          <p class="sub">${p.name ? `<strong>${esc(p.name)}</strong> · ` : ""}${esc(p.caseName)} · ${esc(p.company)}</p>
+        </div>
+        <div class="mc-score"><b>${p.pass}/${p.total}</b><span>tiêu chí Đạt</span></div></div>
+        <ul class="mc-facts">
+          ${date ? `<li>Nộp ngày ${esc(date)}</li>` : ""}
+          ${p.minutes ? `<li>Thời gian làm ~${p.minutes} phút</li>` : ""}
+          ${mode ? `<li>Chế độ: ${esc(mode)}</li>` : ""}
+          <li>Bản nộp số ${p.version}${p.revised ? " (đã sửa theo nhận xét)" : ""}</li>
+          ${p.effort ? `<li>Mức độ đầu tư: ${esc(p.effort)}</li>` : ""}
+        </ul>
+        <p class="mc-note">Đây là bài <strong>mô phỏng công việc</strong> với doanh nghiệp và số liệu giả lập, không phải kinh nghiệm làm việc thật. Bài làm và kết quả được giữ nguyên như lúc chấm. Nhận xét do AI của VAOVIEC. đánh giá theo 4 tiêu chí của nhiệm vụ.</p>
+        <section class="mc-sec mc-brief"><h2>Đề bài</h2><p>${esc(p.brief)}</p>${p.deliverable ? `<p><strong>Sản phẩm phải nộp:</strong> ${esc(p.deliverable)}</p>` : ""}</section>
+        ${p.criteria?.length ? `<section class="mc-sec"><h2>Kết quả theo tiêu chí</h2><ul class="mc-crit">${p.criteria.map(c => `<li class="${c.ok ? "ok" : "no"}"><i aria-hidden="true">${c.ok ? "✓" : "!"}</i><strong>${esc(c.title)} <span class="sr-only">${c.ok ? "Đạt" : "Cần bổ sung"}</span><small>· ${c.ok ? "Đạt" : "Cần bổ sung"}</small></strong>${c.comment ? `<small>${esc(c.comment)}</small>` : ""}</li>`).join("")}</ul>
+          ${p.summary ? `<p style="margin-top:10px">${esc(p.summary)}</p>` : ""}</section>` : ""}
+        ${p.sections?.length ? `<section class="mc-sec"><h2>Bài đã nộp</h2>${p.sections.map(([n, t]) => `<div class="mc-sub"><h3>${esc(n)}</h3><p>${esc(t)}</p></div>`).join("")}</section>` : ""}
+        <footer class="mc-foot">${qr ? `<div class="qr">${qr}</div>` : ""}<div>
+          <p>Cập nhật ${esc(new Date(p.updatedAt).toLocaleDateString("vi-VN"))}. Muốn biết nhiệm vụ này khó cỡ nào? Bạn có thể tự làm thử cùng đề.</p>
+          <div class="mc-actions"><button type="button" class="vv-btn vv-btn-ghost" onclick="print()">In / Lưu PDF</button><a class="vv-btn vv-btn-primary" href="/">Thử VAOVIEC. →</a></div>
+        </div></footer>
+      </article>`;
+    } catch { fail("Không kết nối được máy chủ.", "Kiểm tra mạng rồi tải lại trang."); }
+  });
+</script>
+</body>
+</html>
