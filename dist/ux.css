@@ -310,7 +310,9 @@ html[data-theme="dark"] :is(.sr-skeleton i, .vv-skel) { background-image: linear
 [data-tip]:not(:hover):not(:focus-visible)::after { display: none; }
 .hub-star[data-tip]::after, .sr-pin[data-tip]::after, .nt-acts [data-tip]::after, .hdr-tool[data-tip]::after { left: auto; right: 0; translate: 0 0 !important; }
 /* Màn hình vừa (máy tính bảng): nút CTA trùng với mục Khám phá trên menu nên ẩn để header không tràn. */
-@media (max-width: 1000px) { .site-header .site-header-cta { display: none; } }
+@media (max-width: 1180px) { .site-header .site-header-cta { display: none; } }
+/* Điện thoại không đủ chỗ cho 4 mục: Ứng tuyển chuyển vào menu tài khoản và nút trong Workspace, Hồ sơ. */
+@media (max-width: 680px) { .site-header-nav a[href="/#/ung-tuyen"]:not([aria-current]), .site-header-nav:has([href="/#/ung-tuyen"][aria-current]) a[href="/#/workspace"] { display: none; } }
 html[data-theme="dark"] :is(.pp-cover, .vv-editor-cover):not([style*="url"]) { background-image: linear-gradient(120deg, #142a52, #101c33 55%, #0f2a22); }
 html[data-theme="dark"] .vv-editor-cover.has { background-image: none; }
 
@@ -322,3 +324,5 @@ html[data-theme="dark"] .vv-editor-cover.has { background-image: none; }
 .pp-detail-btn { margin-top: 10px; }
 .pf-eye { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 @media print { .pp-detail-btn { display: none; } }
+/* Điện thoại, chưa đăng nhập: chữ "Đăng nhập" xuống 2 dòng để header không tràn ngang (07/12). */
+@media (max-width: 480px) { .site-header .account-login { width: min-content; white-space: normal; font-size: 10.5px; line-height: 1.15; text-align: center; } }

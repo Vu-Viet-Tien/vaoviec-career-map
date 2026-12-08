@@ -1,0 +1,60 @@
+/* case-extras.js: tiêu chí xem trước, Career Fit Reflection, nhịp Thử sức, bảng số liệu. */
+.cx-crit, .cx-fit, .cx-pace, .cx-table { --cx-bg: #fbfdff; --cx-in: #fff; --cx-line: #dce6f4; --cx-ink: #12223f; --cx-mut: #5b6b86; --cx-blue: #1b4fc4; --cx-ok: #136c3f; --cx-err: #a11d1d; }
+/* Workspace Talent Acquisition dùng bộ lọc đảo màu nên chỉ đổi màu ở các trang .eb-page. */
+html[data-theme="dark"] .eb-page :is(.cx-crit, .cx-fit, .cx-pace, .cx-table) { --cx-bg: #16213a; --cx-in: #121b2e; --cx-line: #33466b; --cx-ink: #e6edf8; --cx-mut: #9fb0cb; --cx-blue: #3d6fe0; --cx-ok: #6ee7a8; --cx-err: #fca5a5; }
+.cx-crit, .cx-fit, .cx-pace { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--cx-line); border-radius: 14px; background: var(--cx-bg); color: var(--cx-ink); text-align: left; }
+.cx-crit summary { cursor: pointer; font-weight: 700; }
+.cx-crit ol { margin: 12px 0; padding-left: 22px; display: grid; gap: 8px; }
+.cx-crit li span { display: block; color: var(--cx-mut); font-size: 13.5px; }
+.cx-crit p { margin: 0; color: var(--cx-mut); font-size: 13px; }
+.cx-fit h3, .cx-pace h3 { margin: 0 0 8px; font-size: 15.5px; }
+:is(.cx-fit h3, .cx-pace h3) small { display: block; margin-top: 2px; color: var(--cx-mut); font-weight: 500; font-size: 12.5px; }
+.cx-q { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 14px; }
+.cx-q small { color: var(--cx-mut); font-weight: 500; }
+.cx-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-fit .cx-opts button { min-height: 32px; padding: 5px 12px; border: 1px solid var(--cx-line); border-radius: 999px; background: var(--cx-in); color: var(--cx-ink); font-weight: 600; font-size: 13px; cursor: pointer; }
+.cx-fit .cx-opts button[aria-pressed="true"] { border-color: var(--cx-blue); background: var(--cx-blue); color: #fff; }
+.cx-fit .cx-tasks { list-style: none; margin: 0; padding: 0; }
+.cx-tasks li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 8px 0; border-top: 1px solid var(--cx-line); font-size: 14px; }
+.cx-fit textarea { box-sizing: border-box; width: 100%; padding: 9px 12px; border: 1px solid var(--cx-line); border-radius: 10px; background: var(--cx-in); color: var(--cx-ink); font: inherit; }
+.cx-ok { margin: 8px 0 0; color: var(--cx-ok); font-size: 13px; font-weight: 600; }
+.cx-ok a { color: inherit; }
+.cx-pace p { margin: 0; }
+.cx-pace .ok, .cx-pace .m1 strong { color: var(--cx-ok); }
+.cx-pace .late, .cx-pace .m-1 strong { color: var(--cx-err); }
+.cx-pace ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.cx-pace li { font-size: 13.5px; }
+.cx-pace li span { display: block; }
+.cx-pace li span:last-child { color: var(--cx-mut); }
+
+.cx-clock { padding: 3px 10px; border-radius: 999px; background: #fff; color: #12223f; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cx-clock.soon { background: #fff3dc; color: #8a4b00; }
+.cx-clock.late { background: #fdecec; color: #a11d1d; }
+html[data-theme="dark"] .eb-page .cx-clock:not(.soon, .late) { background: #16213a; color: #e6edf8; }
+
+/* Tin nhắn chen ngang: góc phải trên, không chặn ô đang gõ. */
+.cx-msg { position: fixed; top: 92px; right: 20px; z-index: 55; box-sizing: border-box; width: min(340px, calc(100vw - 24px)); padding: 14px 16px; border: 1px solid var(--vv-line); border-radius: 14px; background: var(--vv-surface); color: var(--vv-ink); box-shadow: var(--vv-shadow-lg); font: 14px/1.5 var(--vv-font); animation: vv-toast-in .28s var(--vv-ease); }
+/* Trang Workspace có style chung cho thẻ header: đặt lại ở đây. */
+.cx-msg header { display: flex; align-items: center; justify-content: space-between; height: auto; min-height: 0; margin: 0 0 6px; padding: 0; border: 0; background: none; color: var(--vv-warn); font-weight: 700; font-size: 13px; }
+.cx-msg header button { width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--vv-muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.cx-msg p { margin: 4px 0 10px; }
+.cx-msg > div { display: grid; gap: 6px; }
+.cx-msg > div button { padding: 8px 12px; border: 1px solid var(--vv-line-strong); border-radius: 10px; background: var(--vv-bg); color: var(--vv-ink); font: 600 13px/1.4 var(--vv-font); text-align: left; cursor: pointer; }
+.cx-msg > div button:hover { border-color: var(--vv-blue); }
+@media (max-width: 600px) { .cx-msg { top: auto; bottom: 64px; right: 12px; } }
+@media (prefers-reduced-motion: reduce) { .cx-msg { animation: none; } }
+
+/* Soạn thảo */
+.cx-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.cx-tools button, .cx-tadd, .cx-table button { padding: 5px 11px; font-size: 13px; }
+.cx-tadd { justify-self: start; margin: 6px 0; }
+.cx-table { margin: 8px 0; padding: 12px; border: 1px solid var(--cx-line); border-radius: 12px; background: var(--cx-bg); min-width: 0; }
+.cx-tscroll { overflow-x: auto; margin: 8px 0; }
+.cx-table table { border-collapse: collapse; width: 100%; }
+.cx-table td { padding: 0; border: 1px solid var(--cx-line); }
+.eb-form .cx-table input { box-sizing: border-box; width: 100%; min-width: 84px; margin: 0; padding: 7px 9px; border: 0; border-radius: 0; background: var(--cx-in); color: var(--cx-ink); font-size: 13.5px; }
+.eb-form .cx-table input.h { font-weight: 700; background: transparent; }
+.cx-table > div:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cx-table small { color: var(--cx-mut); }
+.cx-tprev { overflow-x: auto; margin: 10px 0; }
+.cx-total td { font-weight: 800; }

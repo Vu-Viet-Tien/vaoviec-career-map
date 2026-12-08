@@ -5,7 +5,7 @@ const UI = CASE.ui;
 const KEY = UI.storageKey;
 const MODES = {
   guided: { label: 'Làm quen', summary: `Phù hợp khi bạn mới tìm hiểu ${UI.topic}.`, points: ['Giải thích thuật ngữ và cách làm từng bước', 'Có thể xem phương án mẫu khi hỏi trợ lý', 'Phù hợp để hình dung công việc hằng ngày'] },
-  self: { label: 'Thử sức', summary: 'Phù hợp khi bạn muốn tự xử lý như một nhân viên thật.', points: ['Trợ lý chỉ đưa câu hỏi định hướng', 'Bạn tự chọn thông điệp và giải thích', 'Không xem phương án mẫu trong lúc làm'] }
+  self: { label: 'Thử sức', summary: 'Phù hợp khi bạn muốn tự xử lý như một nhân viên thật.', points: [`Có hạn chót ${CASE.minutes ?? 25} phút, đếm khi trang đang mở`, 'Tin nhắn chen ngang và đồng nghiệp trái ý như ở chỗ làm thật', 'Trợ lý chỉ đưa câu hỏi định hướng, không có phương án mẫu'] }
 };
 const TABS = ['brief', 'data', 'evp', 'post', 'plan', 'handoff'].map(id => [id, UI.tabs[id]]);
 const MIN_EVIDENCE = 20, MIN_POST = UI.write.min ?? 150, MIN_REC = 40;
@@ -142,7 +142,6 @@ function sidebar() {
       ${id === 'data' ? `<small>${readCount()}/${CASE.sources.length}</small>` : id === 'evp' ? `<small>${chosen().length}/${PICK}</small>` : ''}
     </button>`).join('')}
     <div class="eb-deadline"><span>Hạn gửi</span><strong>${esc(CASE.deadline)}</strong></div>
-    ${s.mode === 'self' && !s.submission ? '<div class="ct-timer" data-ct-timer></div>' : ''}
   </nav>`;
 }
 // Thanh "Việc tiếp theo": bám theo bước đang mở. Bước này chưa xong → nói đang làm gì và việc sau đó;
@@ -172,7 +171,7 @@ function briefView() {
     <header><span class="eb-avatar">${esc(b.from.trim().split(/\s+/).pop()[0])}</span><div><strong>${esc(b.from)}</strong><small>${esc(CASE.manager)}</small></div><time>08:45</time></header>
     <h2>${esc(b.subject)}</h2>${b.body.map(p => `<p>${esc(p)}</p>`).join('')}
     <div class="eb-actions"><button class="primary" data-do="tab" data-id="data">Mở ${esc(UI.tabs.data)} →</button></div>
-  </article>`;
+  </article>${caseX.criteria(CASE.id)}`;
 }
 function bars(rows, total) {
   return `<ul class="eb-bars">${rows.map(([label, n]) => `<li><span>${esc(label)}</span><b>${n}/${total}</b><i style="--w:${Math.round(n / total * 100)}%"></i></li>`).join('')}</ul>`;
@@ -212,7 +211,51 @@ function evpView() {
     <div class="eb-actions"><button class="primary" data-do="next" data-id="post">Sang ${esc(UI.tabs.post)} →</button></div>`;
 }
 function previewBody(text) {
-  return esc(text).replace(/\n/g, '<br>');
+  return esc(text).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+}
+// ---------- Soạn thảo trên web (góp ý của Nhi): chữ đậm, gạch đầu dòng, đánh số, bảng số liệu ----------
+function formatBody(kind) {
+  const el = app.querySelector('[data-bind="post-body"]');
+  if (!el) return;
+  const { value: v, selectionStart: a, selectionEnd: b } = el;
+  let from = a, to = b, text;
+  if (kind === 'bold') text = `**${v.slice(a, b) || 'chữ đậm'}**`;
+  else {
+    from = a ? v.lastIndexOf('\n', a - 1) + 1 : 0;
+    const end = v.indexOf('\n', b);
+    to = end < 0 ? v.length : end;
+    text = v.slice(from, to).split('\n').map((l, i) => (kind === 'ul' ? '- ' : `${i + 1}. `) + l.replace(/^(- |\d+\. )/, '')).join('\n');
+  }
+  const next = v.slice(0, from) + text + v.slice(to);
+  if (next.length > 2000) return;
+  s.post.body = next; save(); render();
+  const again = app.querySelector('[data-bind="post-body"]');
+  again.focus(); again.setSelectionRange(from + text.length, from + text.length);
+}
+// Tổng từng cột: chỉ hiện khi cột có từ 2 số trở lên và mọi ô đã điền đều là số. Nhận kiểu viết Việt Nam (1.290.000 · 4,5).
+function cellNum(raw) {
+  let v = String(raw).trim().replace(/−/g, '-').replace(/[\sđ]/g, '');
+  if (!/^[+-]?\d[\d.,]*$/.test(v)) return NaN;
+  v = /^[+-]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(v) ? v.replace(/\./g, '').replace(',', '.') : v.replace(',', '.');
+  return Number(v);
+}
+function tableTotals(cells) {
+  return cells[0].map((_, c) => {
+    const nums = cells.slice(1).map(r => r[c]).filter(x => x.trim()).map(cellNum);
+    return c > 0 && nums.length > 1 && nums.every(Number.isFinite) ? nums.reduce((x, y) => x + y, 0).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) : '';
+  });
+}
+function tablePreview() {
+  const cells = s.post.table?.cells;
+  if (!cells) return '';
+  const rows = cells.slice(1).filter(r => r.some(x => x.trim())), totals = tableTotals(cells);
+  return `<div class="cx-tprev"><table class="eb-table"><thead><tr>${cells[0].map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}${totals.some(Boolean) ? `<tr class="cx-total">${totals.map((x, i) => `<td>${i ? x : 'Tổng'}</td>`).join('')}</tr>` : ''}</tbody></table></div>`;
+}
+function tableEditor() {
+  const cells = s.post.table?.cells;
+  if (!cells) return '<button type="button" class="cx-tadd" data-do="table-add">+ Thêm bảng số liệu</button>';
+  return `<div class="cx-table"><strong>Bảng số liệu kèm theo</strong><div class="cx-tscroll"><table>${cells.map((r, i) => `<tr>${r.map((x, c) => `<td><input data-bind="post-cell" data-id="${i}-${c}" maxlength="60" value="${esc(x)}" aria-label="${i ? `Dòng ${i}` : 'Tiêu đề'}, cột ${c + 1}"${i ? '' : ' class="h"'}></td>`).join('')}</tr>`).join('')}</table></div>
+    <div><button type="button" data-do="table-row" ${cells.length >= 9 ? 'disabled' : ''}>+ Dòng</button><button type="button" data-do="table-col" ${cells[0].length >= 5 ? 'disabled' : ''}>+ Cột</button><button type="button" data-do="table-del">Xoá bảng</button><small>Cột toàn số được cộng tổng ở phần xem trước.</small></div></div>`;
 }
 function postView() {
   const p = s.post, W = UI.write;
@@ -222,14 +265,14 @@ function postView() {
   const preview = W.preview === 'email'
     ? `<div class="eb-social eb-email">
         <dl><dt>Từ</dt><dd>${esc(W.sender)}</dd><dt>Đến</dt><dd>${ch ? esc(ch[1]) : '<span class="ph">Chọn người nhận</span>'}</dd><dt>Tiêu đề</dt><dd><strong>${p.title ? esc(p.title) : '<span class="ph">Tiêu đề email</span>'}</strong></dd></dl>
-        <p>${p.body ? previewBody(p.body) : '<span class="ph">Nội dung email sẽ hiện ở đây…</span>'}</p>
+        <p>${p.body ? previewBody(p.body) : '<span class="ph">Nội dung email sẽ hiện ở đây…</span>'}</p><div class="cx-tslot">${tablePreview()}</div>
         ${quote ? `<div class="eb-attach">📎 ${esc(quote.name)}<small>${esc(quote.role)}</small></div>` : ''}
         <footer><span>↩ Trả lời</span><span>↪ Chuyển tiếp</span></footer>
       </div>`
     : `<div class="eb-social">
         <header><span class="eb-avatar n">N</span><div><strong>${esc(W.sender)}</strong><small>${ch ? esc(ch[1]) : 'Chọn kênh'} · Vừa xong</small></div></header>
         <h3>${p.title ? esc(p.title) : '<span class="ph">Tiêu đề bài đăng</span>'}</h3>
-        <p>${p.body ? previewBody(p.body) : '<span class="ph">Nội dung sẽ hiện ở đây…</span>'}</p>
+        <p>${p.body ? previewBody(p.body) : '<span class="ph">Nội dung sẽ hiện ở đây…</span>'}</p><div class="cx-tslot">${tablePreview()}</div>
         ${quote ? `<blockquote>“${esc(quote.text)}”<cite>— ${esc(quote.name)}, ${esc(quote.role)}</cite></blockquote>` : ''}
         <footer><span>👍 Thích</span><span>💬 Bình luận</span><span>↗ Chia sẻ</span></footer>
       </div>`;
@@ -239,8 +282,10 @@ function postView() {
       <div class="eb-card eb-form">
         <fieldset><legend>${esc(W.channelLegend)}</legend>${CASE.postChannels.map(([id, label]) => `<label class="eb-radio"><input type="radio" name="post-channel" data-bind="post-channel" value="${id}" ${p.channel === id ? 'checked' : ''}><span>${esc(label)}</span></label>`).join('')}</fieldset>
         <label>${esc(W.titleLabel)}<input data-bind="post-title" maxlength="120" value="${esc(p.title)}" placeholder="${esc(W.titlePlaceholder)}"></label>
+        <div class="cx-tools" role="toolbar" aria-label="Định dạng"><button type="button" data-do="fmt" data-id="bold"><b>Đậm</b></button><button type="button" data-do="fmt" data-id="ul">• Gạch đầu dòng</button><button type="button" data-do="fmt" data-id="ol">1. Đánh số</button></div>
         <label>${esc(W.bodyLabel)}<textarea data-bind="post-body" rows="9" maxlength="2000" placeholder="${esc(W.bodyPlaceholder)}">${esc(p.body)}</textarea></label>
         <small class="eb-count ${p.body.trim().length >= MIN_POST ? 'ok' : ''}">${p.body.trim().length} ký tự · tối thiểu ${MIN_POST}</small>
+        ${tableEditor()}
         <label>${esc(W.quoteLabel)}<select data-bind="post-quote"><option value="">Không dùng</option>${quotes.map(q => `<option value="${q.id}" ${p.quote === q.id ? 'selected' : ''}>${esc(q.name)} — ${esc(q.role)}</option>`).join('')}</select></label>
       </div>
       <div class="eb-preview" aria-label="Xem trước">${preview}</div>
@@ -379,31 +424,9 @@ function reviewHtml(sub) {
     ${r.strengths?.length ? `<h4>Điểm làm tốt</h4><ul>${r.strengths.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     <div class="eb-callout"><strong>Ưu tiên sửa:</strong> ${esc(r.priority_action)}</div>`;
 }
-// ---------- Thẻ "Hợp nghề" (đề xuất 2): hứng thú × làm tốt ----------
-// Lưu chung khoá {storageKey}-interest với nút hứng thú ở Hồ sơ (hub.js) để hai nơi luôn khớp và được đồng bộ tài khoản.
-const FIT_KEY = KEY + '-interest';
-const INTEREST_LEVELS = ['Rất hứng thú', 'Khá hứng thú', 'Muốn tìm hiểu thêm', 'Chưa phù hợp với mình'];
-// Loại việc chung cho mọi nghề (khớp các bước của nhiệm vụ) để Hồ sơ gợi ý nghề có loại việc tương tự.
-const WORK_TYPES = [['data', 'Đọc & phân tích dữ liệu'], ['pick', 'Chọn ưu tiên có căn cứ'], ['write', 'Viết nội dung, email, báo cáo'], ['plan', 'Lên kế hoạch & chọn chỉ số'], ['advise', 'Đưa khuyến nghị, thuyết phục quản lý']];
-const fit = () => read(FIT_KEY, {}) ?? {};
-function fitHtml() {
-  const f = fit(), liked = f.liked ?? [];
-  return `<section class="eb-fit" aria-labelledby="eb-fit-h">
-    <h3 id="eb-fit-h">Bạn thấy công việc này thế nào? <small>10 giây · giúp Hồ sơ gợi ý nghề hợp với bạn</small></h3>
-    <p class="eb-fit-q">Nếu đây là công việc hằng ngày của bạn, bạn thấy:</p>
-    <div class="eb-fit-opts" role="radiogroup" aria-label="Mức độ hứng thú">${INTEREST_LEVELS.map(l => `<button type="button" role="radio" aria-checked="${f.level === l}" data-do="fit-level" data-id="${esc(l)}">${esc(l)}</button>`).join('')}</div>
-    <p class="eb-fit-q">Phần nào bạn thích nhất? <small>(chọn 1–2)</small></p>
-    <div class="eb-fit-opts">${WORK_TYPES.map(([id, l]) => `<button type="button" aria-pressed="${liked.includes(id)}" data-do="fit-like" data-id="${id}">${esc(l)}</button>`).join('')}</div>
-    ${f.level ? `<p class="eb-fit-ok">✓ Đã lưu vào Hồ sơ. <a href="/#/ho-so">Xem thẻ Hợp nghề →</a></p>` : ''}
-  </section>`;
-}
-function setFit(patch) {
-  const next = { ...fit(), ...patch, updatedAt: Date.now() };
-  if (!next.level) delete next.level;
-  write(FIT_KEY, next);
-  if (patch.level) track('fit_rated');
-  renderModal();
-}
+// ---------- Thẻ "Hợp nghề" (đề xuất 2) + Career Fit Reflection theo từng việc (case-extras.js) ----------
+// Loại việc chung cho mọi nghề (hub.js tổng hợp theo loại) kèm tên việc cụ thể của case này.
+const FIT_TASKS = [['data', `Đọc & phân tích: ${UI.tabs.data}`], ['pick', `Chọn có căn cứ: ${UI.tabs.evp}`], ['write', `Viết: ${UI.tabs.post}`], ['plan', `Lên kế hoạch: ${UI.tabs.plan}`], ['advise', `Đưa khuyến nghị cho ${CASE.managerShort}`]];
 
 // ---------- "Sếp hỏi lại" (đề xuất 1): 3 câu hỏi về chính bài vừa nộp ----------
 // s.interview = { subId, status: 'loading'|'asking'|'grading'|'done'|'error', questions, answers, result, error, fallback }
@@ -504,7 +527,7 @@ function feedbackView() {
   const gate = cvGate(sub);
   return `<p class="eyebrow">Phiên bản ${sub.version} · gửi lúc ${new Date(sub.at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</p>
     ${reviewHtml(sub)}
-    ${sub.ai?.status === 'done' && sub.id === s.submission?.id ? fitHtml() + interviewCta() : ''}
+    ${sub.ai?.status === 'done' && sub.id === s.submission?.id ? caseX.pace.html(sub.pace) + caseX.reflect(KEY, FIT_TASKS) + interviewCta() : ''}
     <div class="eb-cvline">${gate.open ? `<strong>Gợi ý ghi vào CV</strong><p>${esc(CASE.cvLine)}</p>` : `<strong>🔒 Gợi ý ghi vào CV</strong><p>${esc(gate.why)}</p>`}</div>
     ${sub.ai?.status === 'done' && typeof readAccount === 'function' && !readAccount()?.id ? `<div class="eb-login-invite"><span><strong>Lưu bài này vào tài khoản?</strong> Hiện bài và nhận xét chỉ nằm trên trình duyệt này. Đăng nhập để giữ khi đổi máy, tạo link minh chứng gửi nhà tuyển dụng.</span><button type="button" data-do="close" data-account="login">Đăng nhập</button></div>` : ''}
     ${subs.length > 1 ? `<p class="eb-versions">Các phiên bản: ${subs.map(x => `<button class="link ${x.id === sub.id ? 'on' : ''}" data-do="version" data-id="${x.id}">Bản ${x.version}${passCount(x) != null ? ` (${passCount(x)}/4)` : ''}</button>`).join(' · ')}</p>` : ''}
@@ -521,8 +544,8 @@ function introView() {
   const body = [
     () => `<h3>Bạn sẽ vào vai</h3><h2 class="intro-title">${esc(CASE.role)}</h2><p class="eyebrow">${esc(CASE.roleVi)} · ${esc(CASE.company)} · ${esc(CASE.duration)}</p>${CASE.roleIntro.map(p => `<p>${esc(p)}</p>`).join('')}`,
     () => `<h3>Về ${esc(CASE.company)}</h3>${CASE.companyIntro.map(p => `<p>${esc(p)}</p>`).join('')}`,
-    () => `<h3>Bạn muốn trải nghiệm theo cách nào?</h3><p>Hai chế độ dùng chung nhiệm vụ và tiêu chí đánh giá, chỉ khác mức hỗ trợ trong lúc làm.</p>
-      <div class="mode-options" role="radiogroup" aria-label="Chế độ trải nghiệm">${Object.entries(MODES).map(([id, m]) => `<button class="mode-option" role="radio" aria-checked="${s.mode === id}" data-do="mode" data-id="${id}"><strong>${m.label}</strong><span>${m.summary}</span><ul>${m.points.map(x => `<li>${x}</li>`).join('')}</ul></button>`).join('')}</div>`
+    () => `<h3>Bạn muốn trải nghiệm theo cách nào?</h3><p>Hai chế độ dùng chung nhiệm vụ và tiêu chí đánh giá, khác nhau ở mức hỗ trợ và áp lực trong lúc làm.</p>
+      <div class="mode-options" role="radiogroup" aria-label="Chế độ trải nghiệm">${Object.entries(MODES).map(([id, m]) => `<button class="mode-option" role="radio" aria-checked="${s.mode === id}" data-do="mode" data-id="${id}"><strong>${m.label}</strong><span>${m.summary}</span><ul>${m.points.map(x => `<li>${x}</li>`).join('')}</ul></button>`).join('')}</div>${caseX.criteria(CASE.id)}`
   ][step]();
   const next = [['Về công ty', 'intro-company'], ['Chọn chế độ', 'intro-mode'], ['Bắt đầu nhiệm vụ', 'intro-enter']][step];
   return `${body}<div class="actions">${step === 2 && !s.mode ? '<span class="eb-note">Chọn một chế độ để bắt đầu.</span>' : ''}<button class="primary" data-do="${next[1]}" ${step === 2 && !s.mode ? 'disabled' : ''}>${next[0]} →</button></div>`;
@@ -568,7 +591,7 @@ function renderModal() {
 function open(o) { overlay = o; renderModal(); }
 
 // ---------- Sự kiện ----------
-function goTab(id) { s.tab = id; if (id === 'brief') s.read.brief = true; errors = {}; marks = {}; overlay = ''; renderModal(); save(); render(); scrollTo({ top: 0, behavior: 'smooth' }); if (id === 'handoff') { maybeEvent(); if (s.event?.shownAt) render(); } }
+function goTab(id) { s.tab = id; if (id === 'brief') s.read.brief = true; errors = {}; marks = {}; overlay = ''; renderModal(); save(); render(); scrollTo({ top: 0, behavior: 'smooth' }); caseX.pace.step(PACE_STEP[id] ?? 0); if (id === 'handoff') { maybeEvent(); if (s.event?.shownAt) render(); } }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-do]');
   if (!el) return;
@@ -594,8 +617,11 @@ document.addEventListener('click', e => {
     case 'workspace': case 'close': overlay = ''; renderModal(); return;
     case 'version': viewVersion = id; open('feedback'); return;
     case 'retry': if (s.submission) aiReview(s.submission); renderModal(); return;
-    case 'fit-level': setFit({ level: fit().level === id ? '' : id }); return;
-    case 'fit-like': { const l = fit().liked ?? []; setFit({ liked: l.includes(id) ? l.filter(x => x !== id) : [...l, id].slice(-2) }); return; }
+    case 'fmt': formatBody(id); return;
+    case 'table-add': s.post.table = { cells: [['Hạng mục', 'Giá trị'], ['', ''], ['', '']] }; save(); render(); app.querySelector('[data-id="1-0"]')?.focus(); return;
+    case 'table-row': if (s.post.table.cells.length < 9) s.post.table.cells.push(s.post.table.cells[0].map(() => '')); save(); render(); return;
+    case 'table-col': if (s.post.table.cells[0].length < 5) s.post.table.cells.forEach(r => r.push('')); save(); render(); return;
+    case 'table-del': delete s.post.table; save(); render(); return;
     case 'interview': if (s.submission) startInterview(); return;
     case 'interview-send': gradeInterview(); return;
     case 'interview-redo': { const cur = iv(); if (cur) { cur.status = 'asking'; cur.result = null; save(); renderModal(); } return; }
@@ -629,6 +655,7 @@ document.addEventListener('input', e => {
   if (b === 'post-title') s.post.title = el.value;
   if (b === 'post-body') s.post.body = el.value;
   if (b === 'post-quote') s.post.quote = el.value;
+  if (b === 'post-cell') { const [i, c] = el.dataset.id.split('-'); s.post.table.cells[i][c] = el.value; app.querySelector('.cx-tslot').innerHTML = tablePreview(); }
   if (b === 'plan-channel' || b === 'plan-kpi') { const list = b === 'plan-channel' ? s.plan.channels : s.plan.kpis; const i = list.indexOf(el.value); if (el.checked && i < 0) list.push(el.value); if (!el.checked && i >= 0) list.splice(i, 1); }
   if (b === 'plan-target') s.plan.target = el.value;
   if (b === 'recommendation') { s.recommendation = el.value; delete errors.handoff; }
@@ -657,9 +684,10 @@ document.addEventListener('submit', e => {
     return;
   }
   if (!s.attemptId) s.attemptId = window.vvNewId?.() ?? String(Date.now());
+  const pace = caseX.pace.snapshot();
   const inAttempt = allSubs().filter(x => x.attemptId === s.attemptId).length;
   if (s.submission) (s.history ??= []).push(s.submission);
-  const sub = { id: 'v' + Date.now(), version: (s.history?.length ?? 0) + 1, at: Date.now(), attemptId: s.attemptId, payload: structuredClone(payload()) };
+  const sub = { id: 'v' + Date.now(), version: (s.history?.length ?? 0) + 1, at: Date.now(), attemptId: s.attemptId, payload: structuredClone(payload()), ...(pace ? { pace } : {}) };
   s.submission = sub; save(); render();
   track(inAttempt ? 'mission_resubmitted' : 'mission_submitted', { version: sub.version, attempt_version: inAttempt + 1 });
   viewVersion = null; open('feedback');
@@ -692,6 +720,10 @@ if (location.hash === '#restart') {
 // Mở lại một lượt đang làm (kể cả lượt kéo về từ tài khoản): báo mission_started nếu lượt đó chưa từng báo.
 // analytics.js chỉ gửi một lần cho mỗi attempt_id nên mở lại nhiều lần không bị đếm trùng.
 if (s.introSeen && s.attemptId) track('mission_started');
+// Chế độ Thử sức: đồng hồ hạn chót + tin nhắn chen ngang (case-extras.js). Dừng khi đã nộp.
+const PACE_STEP = { evp: 1, post: 2, plan: 3 };
+caseX.pace.init({ id: CASE.id, manager: CASE.managerShort, minutes: CASE.minutes ?? 25, attempt: () => s.attemptId, active: () => s.mode === 'self' && !!s.introSeen && !s.submission });
+caseX.pace.step(PACE_STEP[s.tab] ?? 0);
 render();
 if (location.hash.startsWith('#result=') && s.introSeen) {
   viewVersion = decodeURIComponent(location.hash.slice(8));
@@ -701,6 +733,8 @@ else if (!s.introSeen) open('intro-role');
 else if (!s.mode) open('intro-mode');
 else if (location.hash === '#profile') open('portfolio');
 else if (location.hash === '#result' && s.submission) open('feedback');
+// Từ trang Ứng tuyển (vòng phỏng vấn): mở thẳng buổi trao đổi nếu bài đã có kết quả AI.
+else if (location.hash === '#interview' && s.submission) { if (s.submission.ai?.status === 'done') startInterview(); else open('feedback'); }
 else if (s.tab === 'handoff' && !s.submission && EV && !s.event?.shownAt) { maybeEvent(); render(); }
 // Bài đã nộp nhưng tải lại trang khi đang chấm: chấm lại.
 if (s.submission && (!s.submission.ai || s.submission.ai.status === 'pending')) aiReview(s.submission);

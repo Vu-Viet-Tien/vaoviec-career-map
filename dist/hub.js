@@ -194,7 +194,7 @@ function renderHub() {
     <div class="hub-hero">
       <p class="hub-eyebrow">Workspace</p>
       <h1>Bàn làm việc của bạn</h1>
-      <p class="hub-lead">Tiếp tục các mô phỏng đang làm dở, xem lại kết quả hoặc thử sức với một nghề mới.</p>
+      <p class="hub-lead">Tiếp tục các mô phỏng đang làm dở, xem lại kết quả hoặc thử sức với một nghề mới. <a class="hub-link" href="#/ung-tuyen">Chuẩn bị ứng tuyển</a></p>
       <ul class="hub-stats" aria-label="Tổng quan">
         <li><b>${counts.progress}</b><span>đang làm</span></li>
         <li><b>${counts.submitted}</b><span>đã nộp</span></li>
@@ -433,8 +433,10 @@ function renderProfile() {
       <li><b>${versions}</b><span>phiên bản đã nộp</span></li>
       <li><b>${fields.size}<small>/${Object.keys(INDUSTRY_TONES).length}</small></b><span>lĩnh vực đã thử</span></li>
     </ul>
+    ${everSubmitted.length ? '<p class="pf-noprint"><a class="hub-link" href="#/ung-tuyen">Dùng bài đã làm để chuẩn bị ứng tuyển</a></p>' : ""}
     ${shownSkillsHtml(everSubmitted)}
     ${fitHtml(tried)}
+    ${workPreferenceHtml(tried)}
     ${tried.length ? "" : `<div class="vv-empty hub-empty"><strong>Portfolio của bạn đang trống.</strong><span>Hoàn thành một mô phỏng, kết quả và nhận xét sẽ tự xuất hiện ở đây.</span><a class="hub-btn" href="#/workspace">Chọn mô phỏng đầu tiên</a></div>`}
     ${featuredItems.length ? `<section class="hub-section pf-featured" aria-labelledby="pf-feat"><h2 id="pf-feat">Dự án nổi bật <span class="hub-count">${featuredItems.length}</span><span class="hub-meta pf-noprint">Dùng ↑ ↓ để sắp xếp thứ tự hiển thị khi chia sẻ.</span></h2><div class="pf-list">${featuredItems.map((x, i) => card(x, true, i, featuredItems.length)).join("")}</div></section>` : ""}
     ${tried.length > featuredItems.length ? `<section class="hub-section" aria-labelledby="pf-all"><h2 id="pf-all">${featuredItems.length ? "Bài làm khác" : "Bài làm gần đây"} <span class="hub-count">${rest.length}</span></h2>
@@ -513,6 +515,46 @@ function fitHtml(items) {
         ${Object.keys(liked).length ? `<p class="hub-meta">Bạn thích nhất: ${Object.entries(liked).sort((a, b) => b[1] - a[1]).map(([t]) => escape(WORK_TYPE_LABELS[t] ?? t)).join(", ")}.</p>` : ""}
       </div>
     </div></section>`;
+}
+
+// ---------- Nhóm việc bạn hợp (Work Preference Profile, đề xuất của Hà Anh 07/12) ----------
+// Thích: trung bình lựa chọn Thích / Bình thường / Không thích theo từng việc. Làm tốt: tỷ lệ tiêu chí tương ứng "Đạt" ở bản tốt nhất.
+const WORK_TYPE_CRITERIA = { data: "C1", pick: "C1", write: "C2", plan: "C3", advise: "C4" };
+const TA_CRITERIA = { write: "C1", pick: "C2", data: "C3", advise: "C4" };
+// Nhóm kỹ năng (skill-groups.js) gần với từng loại việc, để gợi ý thêm nghề chưa có mô phỏng.
+const WORK_TYPE_SKILLS = { data: ["data"], pick: ["research"], write: ["writing"], plan: ["process"], advise: ["comms"] };
+function workPreferenceHtml(items) {
+  const rows = Object.keys(WORK_TYPE_LABELS).map(id => {
+    const likes = [], passes = [];
+    for (const x of items) {
+      const f = readJSON(x.mission.storageKey + "-interest") ?? {}, v = (f.tasks ?? Object.fromEntries((f.liked ?? []).map(t => [t, 1])))[id];
+      if (v == null) continue;
+      likes.push(v);
+      const best = [...x.info.past, ...x.info.versions].filter(b => b.score).sort((a, b) => b.score.pass - a.score.pass || b.at - a.at)[0];
+      const i = Number((x.id === "MISSION_001" ? TA_CRITERIA : WORK_TYPE_CRITERIA)[id]?.slice(1)) - 1;
+      if (best?.score.criteria[i]) passes.push(best.score.criteria[i].ok ? 1 : 0);
+    }
+    const avg = l => l.reduce((a, b) => a + b, 0) / l.length;
+    return { id, n: likes.length, like: likes.length ? (avg(likes) + 1) / 2 : null, good: passes.length ? avg(passes) : null };
+  }).filter(r => r.n);
+  if (!rows.length) return "";
+  rows.sort((a, b) => b.like - a.like || (b.good ?? 0) - (a.good ?? 0));
+  const names = list => list.map(r => `<strong>${escape(WORK_TYPE_LABELS[r.id])}</strong>`).join(", ");
+  const both = rows.filter(r => r.like > .5 && r.good >= .5), train = rows.filter(r => r.like > .5 && r.good != null && r.good < .5), able = rows.filter(r => r.like < .5 && r.good >= .5);
+  const insights = [both.length && `Bạn vừa thích vừa làm tốt: ${names(both)}.`, train.length && `Bạn thích nhưng cần luyện thêm: ${names(train)}.`, able.length && `Bạn làm được nhưng không hứng thú: ${names(able)}.`].filter(Boolean);
+  const keys = new Set(rows.filter(r => r.like > .5).slice(0, 2).flatMap(r => WORK_TYPE_SKILLS[r.id]));
+  const avoid = new Set(rows.filter(r => r.like < .5).flatMap(r => WORK_TYPE_SKILLS[r.id]).filter(k => !keys.has(k)));
+  const wordsOf = set => SKILL_GROUPS.filter(g => set.has(g[0])).flatMap(g => g[2]);
+  const words = wordsOf(keys), bad = wordsOf(avoid);
+  const share = (r, list) => r.required_skills.filter(k => list.some(w => normalize(k).includes(w))).length / (r.required_skills.length || 1);
+  const triedIds = new Set(items.map(x => x.role.role_id)), fields = new Set(items.map(x => x.role.industry_id));
+  const ideas = words.length ? roles.filter(r => !triedIds.has(r.role_id)).map(r => ({ r, n: share(r, words) - share(r, bad) + (fields.has(r.industry_id) ? .1 : 0) })).filter(o => o.n >= .4).sort((a, b) => b.n - a.n).slice(0, 4) : [];
+  const total = Math.max(...rows.map(r => r.n));
+  return `<section class="hub-section" aria-labelledby="pf-wp"><h2 id="pf-wp">Nhóm việc bạn hợp</h2>
+    <p class="hub-meta">Tổng hợp cảm nhận của bạn về từng phần việc và kết quả chấm, từ ${total} mô phỏng.${total < 3 ? " Thử thêm vài nghề khác nhau để thấy xu hướng rõ hơn." : ""} Chỉ là gợi ý khám phá, không phải kết luận về năng lực.</p>
+    ${insights.map(t => `<p class="pf-fit-verdict">${t}</p>`).join("")}
+    <ul class="wp-list">${rows.map(r => { const label = WORK_TYPE_LABELS[r.id]; return `<li><strong>${escape(label[0].toUpperCase() + label.slice(1))}</strong><div>Thích ${Math.round(r.like * 100)}%<span class="wp-bar like"><i style="width:${r.like * 100}%"></i></span></div><div>${r.good == null ? "Chưa có kết quả chấm" : `Tiêu chí Đạt ${Math.round(r.good * 100)}%<span class="wp-bar"><i style="width:${r.good * 100}%"></i></span>`}</div></li>`; }).join("")}</ul>
+    ${ideas.length ? `<h3>Nghề có nhiều phần việc bạn thích</h3><p class="wp-roles">${ideas.map(({ r }) => `<a class="cm-role" href="#/roles/${escape(r.role_slug)}">${escape(r.role_name)}${r.simulation_status === "available" ? " <small>Có mô phỏng</small>" : ""}</a>`).join("")}</p>` : ""}</section>`;
 }
 
 function shownSkillsHtml(items) {

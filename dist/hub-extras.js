@@ -28,7 +28,9 @@ const hubX = (() => {
   function sections(sub) {
     const p = sub?.payload ?? {}, out = [];
     if (Array.isArray(p.pillars) && p.pillars.length) out.push(["Lựa chọn và căn cứ", p.pillars.map(x => `${x.label ?? x.id}: ${x.evidence ?? ""}`).join("\n")]);
-    if (p.post && (p.post.title || p.post.body)) out.push([`Bài viết${p.post.channelLabel ? ` · gửi ${p.post.channelLabel}` : ""}`, [p.post.title, p.post.body].filter(Boolean).join("\n\n")]);
+    if (p.post && (p.post.title || p.post.body)) out.push([`Bài viết${p.post.channelLabel ? ` · gửi ${p.post.channelLabel}` : ""}`, [p.post.title, p.post.body].filter(Boolean).join("\n\n").replace(/\*\*([^*\n]+)\*\*/g, "$1")]);
+    const rows = (p.post?.table?.cells ?? []).filter(r => r.some(x => x.trim()));
+    if (rows.length > 1) out.push(["Bảng số liệu kèm theo", rows.map(r => r.join(" | ")).join("\n")]);
     if (Array.isArray(p.posts) && p.posts.length) out.push(["Tin đăng tuyển", p.posts.map(x => [x.channel ?? x.id, x.title, x.body ?? x.text ?? x.content].filter(Boolean).join(" · ")).join("\n")]);
     if (p.decisions && typeof p.decisions === "object") {
       const rows = Object.entries(p.decisions).map(([who, d]) => `${who}: ${[d?.decision ?? d?.status ?? "", d?.reason ?? ""].filter(Boolean).join(" — ")}`).filter(r => !/:\s*$/.test(r));

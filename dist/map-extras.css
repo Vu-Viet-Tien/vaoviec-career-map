@@ -5,6 +5,7 @@
 .mx-head h1 { margin-right: auto; }
 .mx-compass-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid #c3d3ea; border-radius: 999px; background: #fff; color: var(--vv-blue, #1b4fc4); font: 650 13.5px/1.2 var(--vv-font, system-ui); cursor: pointer; }
 .mx-compass-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+a.mx-compass-btn { text-decoration: none; }
 .mx-compass-btn:hover { background: var(--vv-blue-soft, #e8f0fe); border-color: var(--vv-blue, #1b4fc4); }
 .mx-compass-btn:focus-visible, .mx-vote-btn:focus-visible, .mx-opt:focus-visible, .mx-major:focus-visible { outline: none; box-shadow: var(--vv-focus, 0 0 0 3px #fff, 0 0 0 5px #2f6fe0); }
 

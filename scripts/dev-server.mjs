@@ -14,7 +14,9 @@ const api = {
   '/api/track': (await import('../api/track.js')).default,
   '/api/stats': (await import('../api/stats.js')).default,
   '/api/auth': (await import('../api/auth.js')).default,
-  '/api/vote': (await import('../api/vote.js')).default
+  '/api/vote': (await import('../api/vote.js')).default,
+  '/api/comments': (await import('../api/comments.js')).default,
+  '/api/career': (await import('../api/career.js')).default
 };
 
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.pdf': 'application/pdf', '.svg': 'image/svg+xml', '.json': 'application/json' };

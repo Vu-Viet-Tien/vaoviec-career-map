@@ -81,6 +81,7 @@ tfoot td{font-weight:700;border-bottom:0}
     <div class="card"><h2>Lượt chơi theo ngày</h2><div class="days" id="days"></div></div>
     <div class="card"><h2>Hoạt động gần nhất</h2><div class="tw"><table class="recent" id="recent"></table></div></div>
     <div class="card"><h2>Nghề được đề xuất làm mô phỏng</h2><div class="tw"><table class="recent" id="votes"></table></div></div>
+    <div class="card"><h2>Góc chia sẻ</h2><p class="sub">Bình luận bị 3 người báo cáo sẽ tự ẩn và nằm ở đầu bảng.</p><div class="tw"><table class="recent" id="comments"></table></div></div>
     <p class="defs">Người dùng duy nhất = số anon_id khác nhau (mỗi trình duyệt một mã, xoá dữ liệu trình duyệt sẽ thành mã mới). Lượt chơi = số attempt_id khác nhau có ít nhất một sự kiện (lượt làm tiếp từ trước hoặc kéo về từ tài khoản vẫn được tính). Nộp bài / Có kết quả = số lượt chơi có ít nhất một lần nộp / nhận kết quả AI. Nộp lại = số sự kiện mission_resubmitted. Thời gian tính theo giờ Việt Nam.</p>
   </section>
 </main>
@@ -107,6 +108,7 @@ tfoot td{font-weight:700;border-bottom:0}
     $("#login").hidden = true; $("#dash").hidden = false;
     draw();
     loadVotes();
+    loadComments();
   }
 
   // Nghề được người dùng đề xuất làm mô phỏng (nút trên Career Map, /api/vote). Không lọc theo ngày.
@@ -124,6 +126,28 @@ tfoot td{font-weight:700;border-bottom:0}
         : '<tbody><tr><td class="empty">Chưa có lượt đề xuất nào.</td></tr></tbody>';
     } catch { box.innerHTML = '<tbody><tr><td class="empty">Chưa đọc được lượt đề xuất.</td></tr></tbody>'; }
   }
+
+  // Góc chia sẻ (/api/comments): xem tất cả, gỡ hoặc khôi phục bình luận bị báo cáo.
+  async function loadComments() {
+    const box = $("#comments");
+    try {
+      const res = await fetch("/api/comments?all=1", { headers: { "x-stats-password": pw }, cache: "no-store" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      const rows = [...data.hidden.map(c => ({ ...c, hidden: true })), ...data.items].slice(0, 100);
+      box.innerHTML = rows.length
+        ? "<thead><tr><th>Nhiệm vụ</th><th>Người viết</th><th>Nội dung</th><th></th></tr></thead><tbody>" + rows.map(c => `<tr><td>${esc(label(c.thread))}<br><small style="color:var(--mute)">${new Date(c.at).toLocaleDateString("vi-VN")}</small></td><td>${esc(c.name || "Ẩn danh")}</td><td style="white-space:pre-wrap;min-width:260px">${c.hidden ? "<strong>Đang ẩn do báo cáo.</strong> " : ""}${esc(c.text)}</td><td>${c.hidden ? `<button type="button" data-cm="restore" data-id="${esc(c.id)}" data-thread="${esc(c.thread)}">Hiện lại</button> ` : ""}<button type="button" data-cm="remove" data-id="${esc(c.id)}" data-thread="${esc(c.thread)}">Gỡ</button></td></tr>`).join("") + "</tbody>"
+        : '<tbody><tr><td class="empty">Chưa có chia sẻ nào.</td></tr></tbody>';
+    } catch { box.innerHTML = '<tbody><tr><td class="empty">Chưa đọc được góc chia sẻ.</td></tr></tbody>'; }
+  }
+  $("#comments").addEventListener("click", async e => {
+    const b = e.target.closest("[data-cm]");
+    if (!b || (b.dataset.cm === "remove" && !confirm("Gỡ hẳn bình luận này?"))) return;
+    b.disabled = true;
+    const res = await fetch("/api/comments", { method: "POST", headers: { "x-vaoviec": "1", "x-stats-password": pw }, body: JSON.stringify({ action: b.dataset.cm, id: b.dataset.id, thread: b.dataset.thread }) }).catch(() => null);
+    if (!res?.ok) alert("Chưa thực hiện được. Thử lại sau.");
+    loadComments();
+  });
 
   function filtered() {
     const since = days ? Date.now() - (days === 1 ? (Date.now() + 7 * 36e5) % 864e5 : days * 864e5) : 0;

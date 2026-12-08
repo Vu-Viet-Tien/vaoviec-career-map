@@ -1,0 +1,103 @@
+/* Trang Ứng tuyển (apply.js), Bên trong doanh nghiệp (company-map.js), Nhóm việc bạn hợp (hub.js). Token của ds.css. */
+.hub-page .ap-tabs { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; margin: 0 auto 22px; }
+#company .ap-tabs { margin-left: 0; }
+.ap-body { max-width: 800px; margin: 0 auto; }
+.ap-form, .ap-result { padding: clamp(16px, 3vw, 26px); border: 1px solid var(--vv-line); border-radius: var(--vv-r-lg); background: var(--vv-surface); }
+.ap-result { margin-top: 18px; }
+:is(.ap-form, .ap-result) h2 { margin: 0 0 6px; font-size: 22px; }
+.ap-result h2:not(:first-child) { margin-top: 26px; }
+:is(.ap-form, .ap-result) h3 { margin: 20px 0 6px; font-size: 16px; }
+:is(.ap-form, .ap-result) p { margin: 4px 0 10px; line-height: 1.6; }
+.ap-form label, .ap-field > label { display: grid; gap: 5px; margin: 12px 0 5px; font-weight: 650; font-size: 14px; }
+.ap-field label small { color: var(--vv-muted); font-weight: 500; }
+.ap-form :is(textarea, input:not([type=checkbox], [type=radio], [type=file]), select), .ap-bullets textarea { box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid var(--vv-line-strong); border-radius: var(--vv-r-sm); background: var(--vv-surface); color: var(--vv-ink); font: 14.5px/1.5 var(--vv-font); }
+.ap-form .ap-file { font-weight: 500; color: var(--vv-muted); }
+.ap-form .ap-check { display: flex; align-items: flex-start; gap: 9px; margin: 8px 0; font-weight: 500; line-height: 1.5; cursor: pointer; }
+.ap-check input { flex: none; width: 17px; height: 17px; margin: 3px 0 0; }
+.ap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 14px; }
+.hub-page .ap-hint { font-size: 13px; }
+.hub-page .ap-error { padding: 10px 14px; border-radius: var(--vv-r-sm); background: var(--vv-err-bg); color: var(--vv-err); font-weight: 600; }
+.hub-page .ap-note { padding: 10px 14px; border-radius: var(--vv-r-sm); background: var(--vv-warn-bg); color: var(--vv-warn); }
+.ap-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.ap-actions .vv-btn, .ap-round .vv-btn { background: var(--vv-surface); color: var(--vv-ink); text-decoration: none; }
+.ap-form .hub-btn { cursor: pointer; }
+.ap-tag { display: inline-block; flex: none; padding: 3px 10px; border-radius: 999px; background: var(--vv-bg); color: var(--vv-muted); font-size: 12.5px; font-weight: 700; }
+.ap-tag.ok { background: var(--vv-ok-bg); color: var(--vv-ok); }
+.ap-tag.warn { background: var(--vv-warn-bg); color: var(--vv-warn); }
+.ap-tag.err { background: var(--vv-err-bg); color: var(--vv-err); }
+.hub-page .ap-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-req li { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--vv-line); }
+.ap-req small { color: var(--vv-muted); }
+.ap-missions li, .ap-bullets li, .ap-apps > li { padding: 14px 0; border-top: 1px solid var(--vv-line); }
+.ap-missions a { color: var(--vv-blue); }
+.ap-bullets label { display: block; margin-bottom: 5px; font-weight: 700; }
+.ap-bullets li > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.ap-advice { padding-left: 20px; }
+.ap-advice li { margin: 12px 0; }
+.ap-testbar, .ap-app-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.ap-testbar [data-ap-left] { position: sticky; top: 80px; padding: 5px 12px; border-radius: 999px; background: var(--vv-blue-soft); color: var(--vv-blue); font-variant-numeric: tabular-nums; }
+.ap-testbar:has([data-ap-left]) { position: sticky; top: 64px; z-index: 5; padding: 8px 0; background: var(--vv-surface); }
+.ap-form fieldset { margin: 18px 0 0; padding: 16px 0 0; border: 0; border-top: 1px solid var(--vv-line); }
+.ap-form legend { float: left; width: 100%; margin-bottom: 4px; padding: 0; font-weight: 700; line-height: 1.5; }
+.ap-form legend small { display: block; color: var(--vv-muted); font-weight: 600; }
+.ap-form legend + * { clear: both; }
+.hub-page .ap-rounds { list-style: none; margin: 16px 0; padding: 0; }
+.ap-round { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(150px, auto); align-items: center; gap: 14px; padding: 16px 0; border-top: 1px solid var(--vv-line); }
+.ap-round h3 { margin: 0; }
+.ap-round p { margin: 2px 0 0; }
+.ap-round > :last-child { text-align: center; justify-content: center; }
+.ap-review { margin: 10px 0; padding-top: 14px; border-top: 1px solid var(--vv-line); }
+.ap-review summary { cursor: pointer; font-weight: 700; }
+.ap-review ol { padding-left: 20px; }
+.ap-review li { margin: 14px 0; }
+.hub-page .ap-right { color: var(--vv-ok); }
+.hub-page .ap-wrong { color: var(--vv-err); }
+.ap-app-head > div { flex: 1 1 220px; }
+.ap-app-head :is(h3, p) { margin: 0; }
+.ap-form .ap-app-head select { width: auto; }
+.ap-cv { padding: 18px; border: 1px solid var(--vv-line-strong); border-radius: var(--vv-r-sm); line-height: 1.55; }
+.ap-cv h1 { margin: 0; font-size: 24px; }
+.ap-cv h2 { margin: 16px 0 4px; font-size: 16px; }
+.ap-cv p { margin: 4px 0; }
+@media (max-width: 640px) { .ap-round { grid-template-columns: 1fr; justify-items: start; gap: 8px; } .ap-req li { flex-direction: column; gap: 6px; } }
+
+/* Bên trong doanh nghiệp */
+.hub-page .cm-flow { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px 18px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.cm-flow li { counter-increment: step; padding-top: 12px; border-top: 3px solid var(--tone); }
+.cm-flow li > small { display: block; color: var(--vv-muted); font-size: 12.5px; }
+.cm-flow li > small::before { content: counter(step) ". "; font-weight: 800; }
+.cm-flow li > a:not(.hub-link) { color: var(--vv-ink); font-weight: 700; }
+.cm-flow p { margin: 4px 0; font-size: 14px; line-height: 1.5; }
+.hub-page .cm-out { color: var(--vv-ink); font-weight: 600; }
+.cm-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: start; }
+.cm-depts { display: grid; gap: 4px; }
+.cm-depts button { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 14px; border: 1px solid transparent; border-radius: var(--vv-r-sm); background: none; color: var(--vv-ink); font: 14.5px/1.4 var(--vv-font); text-align: left; cursor: pointer; }
+.cm-depts button:hover { background: var(--vv-surface); }
+.cm-depts button[aria-pressed="true"] { border-color: var(--vv-blue); background: var(--vv-blue-soft); color: var(--vv-blue); }
+.cm-depts small { flex: none; color: var(--vv-muted); }
+.cm-detail { padding: 20px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-lg); background: var(--vv-surface); }
+.cm-detail h3 { margin: 0 0 4px; font-size: 20px; }
+.cm-detail h4 { margin: 16px 0 6px; }
+.cm-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 20px; }
+.cm-links li { padding: 4px 0; line-height: 1.5; }
+.cm-role { padding: 6px 12px; border: 1px solid var(--vv-line-strong); border-radius: 999px; font-size: 13.5px; text-decoration: none; }
+.cm-role:hover { border-color: var(--vv-blue); }
+.cm-role small { color: var(--vv-ok); font-weight: 700; }
+@media (max-width: 720px) { .cm-layout { grid-template-columns: 1fr; } .cm-depts { grid-template-columns: 1fr 1fr; } }
+
+/* Nhóm việc bạn hợp (Hồ sơ) */
+.wp-list li { display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 1fr; align-items: center; gap: 6px 18px; padding: 10px 0; border-top: 1px solid var(--vv-line); }
+.wp-list li > div { font-size: 13px; color: var(--vv-muted); }
+.wp-bar { display: block; height: 7px; margin-top: 4px; border-radius: 99px; background: var(--vv-line); overflow: hidden; }
+.wp-bar i { display: block; height: 100%; border-radius: inherit; background: var(--vv-blue); }
+.wp-bar.like i { background: #d4467e; }
+.wp-roles { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 560px) { .wp-list li { grid-template-columns: 1fr 1fr; } .wp-list li > strong { grid-column: 1 / -1; } }
+
+#detail .dc-box { font-size: 14px; }
+@media print { .ap-form, .ap-result { border: 0; } }
+
+/* .hub-link và .hub-btn vốn cho thẻ a; ở các trang này dùng cả cho nút bấm. */
+:is(#apply, #company) button.hub-link { padding: 2px 0; border: 0; background: none; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+:is(#apply, #company) button.hub-link { margin-right: 14px; }
+#apply button.hub-btn { border: 0; font-family: inherit; }

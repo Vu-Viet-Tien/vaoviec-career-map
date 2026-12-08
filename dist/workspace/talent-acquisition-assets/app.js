@@ -240,6 +240,7 @@ function render(){
     s.officeMailShownAt=Date.now();
     playMailSound();
   }
+  caseX.pace.step(desk?0:s.tab==='ATS mini'?2:s.tab==='Inbox'&&s.posts.length?1:0);
   save();
   renderCaseMode();
   renderCaseStages();
@@ -828,6 +829,7 @@ function aiReview(review,previous){
   ${review.strengths.length?`<h3>Điểm làm tốt</h3><ul>${review.strengths.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
   <div class="callout"><strong>Ưu tiên sửa:</strong> ${esc(review.priority_action)}</div>`;
 }
+const FIT_TASKS=[['write','Viết và đăng tin tuyển dụng'],['data','Đọc CV, đối chiếu với JD'],['pick','Quyết định ai đi tiếp, ai dừng'],['advise','Đề xuất ứng viên cho chị Mai']];
 function feedback(){
   const list=allSubmissions();if(!list.length)return '';
   const index=viewVersion==null?list.length-1:Math.min(viewVersion,list.length-1);
@@ -840,7 +842,7 @@ function feedback(){
     :ai?.status==='done'?aiReview(ai.review,previous)
     :`${ai?.status==='error'?`<div class="warning" role="status">${esc(ai.message)} Dưới đây là nhận xét nhanh theo thao tác bạn đã làm. ${latest?btn('Thử chấm lại','retry-review'):''}</div>`:''}${ruleBased}`;
   const versions=list.length>1?`<nav class="version-tabs" aria-label="Các phiên bản đã nộp">${list.map((item,i)=>btn(`Phiên bản ${versionOf(item,i)}`,'view-version',i,i===index?'selected':'')).join('')}</nav>`:'';
-  return `${versions}<span class="eyebrow">PHIÊN BẢN ${versionOf(sub,index)}${sub.submittedAt?` · NỘP ${esc(timeLabel(sub.submittedAt))}`:''} · ${sub.ids.length} ĐỀ XUẤT</span>${latest?'':'<p class="muted">Bạn đang xem một phiên bản cũ.</p>'}${body}
+  return `${versions}<span class="eyebrow">PHIÊN BẢN ${versionOf(sub,index)}${sub.submittedAt?` · NỘP ${esc(timeLabel(sub.submittedAt))}`:''} · ${sub.ids.length} ĐỀ XUẤT</span>${latest?'':'<p class="muted">Bạn đang xem một phiên bản cũ.</p>'}${body}${ai?.status==='done'&&latest?caseX.pace.html(sub.pace)+caseX.reflect(key,FIT_TASKS):''}
     <div class="actions">${primary('Sửa bài','revise')}${btn('Hồ sơ trải nghiệm','archive')}${btn('Xem cơ hội nghề nghiệp','opportunities')}${btn('Chơi lại case','replay')}</div>`;
 }
 // ---- Career Profile (màn 07) ----
@@ -962,13 +964,13 @@ const introStep=action=>Math.max(0,INTRO_STEPS.findIndex(([id])=>id===action));
 // Hai chế độ dùng chung nhiệm vụ, dữ kiện và tiêu chí đánh giá; chỉ khác mức hỗ trợ.
 const MODES={
   guided:{label:'Làm quen',summary:'Phù hợp khi bạn mới tìm hiểu nghề tuyển dụng.',points:['Giải thích thuật ngữ và hướng dẫn từng bước','Có thể xem phương án mẫu khi bạn hỏi','Phù hợp để hình dung công việc hằng ngày']},
-  self:{label:'Thử sức',summary:'Phù hợp khi bạn muốn tự xử lý như một thực tập sinh thật.',points:['Chỉ gợi ý tiêu chí và câu hỏi định hướng','Bạn tự chọn và giải thích phương án','Không xem phương án mẫu trong lúc làm']}
+  self:{label:'Thử sức',summary:'Phù hợp khi bạn muốn tự xử lý như một thực tập sinh thật.',points:['Có hạn chót 25 phút, đếm khi trang đang mở','Tin nhắn chen ngang và đồng nghiệp trái ý như ở chỗ làm thật','Chỉ có câu hỏi định hướng, không có phương án mẫu']}
 };
 function modeView(){
   return `<h2 id="intro-heading" tabindex="-1">Bạn muốn trải nghiệm theo cách nào?</h2>
-    <p>Hai chế độ dùng chung nhiệm vụ, dữ kiện và tiêu chí đánh giá. Chỉ khác mức hỗ trợ trong lúc làm. Phần chấm bài không cộng hay trừ điểm theo chế độ.</p>
+    <p>Hai chế độ dùng chung nhiệm vụ, dữ kiện và tiêu chí đánh giá. Khác nhau ở mức hỗ trợ và áp lực trong lúc làm. Phần chấm bài không cộng hay trừ điểm theo chế độ.</p>
     <div class="mode-options" role="radiogroup" aria-label="Chế độ trải nghiệm">${Object.entries(MODES).map(([id,m])=>`<button class="mode-option" role="radio" aria-checked="${s.mode===id}" data-do="choose-mode" data-id="${id}">
-      <strong>${m.label}</strong><small>${m.summary}</small><ul>${m.points.map(p=>`<li>${p}</li>`).join('')}</ul></button>`).join('')}</div>`;
+      <strong>${m.label}</strong><small>${m.summary}</small><ul>${m.points.map(p=>`<li>${p}</li>`).join('')}</ul></button>`).join('')}</div>${caseX.criteria('MISSION_001')}`;
 }
 // Ba chặng chung của Workspace (05.1 → 05.3 trong PRD), suy ra từ tiến độ đã lưu.
 const STAGES=['Nhận nhiệm vụ','Đăng tin tuyển dụng','Sàng lọc & đề xuất'];
@@ -1128,7 +1130,7 @@ document.addEventListener('click',async ev=>{
     case 'view-feedback':viewVersion=Number(id);overlay='feedback';break;
     case 'interest':
       if(!INTEREST_LEVELS.includes(id))return;
-      write(key+'-interest',{level:id,updatedAt:Date.now()});toast('Đã ghi nhận mức độ hứng thú.');break;
+      write(key+'-interest',{...read(key+'-interest',{}),level:id,updatedAt:Date.now()});toast('Đã ghi nhận mức độ hứng thú.');break;
     case 'copy-cv':{
       const text=modal.querySelector('.cv-line');
       try{await navigator.clipboard.writeText(text.value);toast('Đã sao chép gợi ý vào bộ nhớ tạm.');}
@@ -1216,9 +1218,10 @@ document.addEventListener('submit',ev=>{
     // Nộp lại không ghi đè: bản trước chuyển vào lịch sử để người học đối chiếu.
     if(!s.attemptId)s.attemptId=window.vvNewId?.()??String(Date.now());
     const resubmit=allSubmissions().length>0;
+    const pace=caseX.pace.snapshot();
     if(s.submission)(s.history??=[]).push(s.submission);
     const version=(s.history?.length??0)+1;
-    s.submission={id:Date.now(),version,submittedAt:Date.now(),attemptId:s.attemptId,ids:proposals(),posts:structuredClone(s.posts),decisions:structuredClone(s.ats),recommendation:s.recommendation,feedback:report(),payload:reviewPayload()};
+    s.submission={id:Date.now(),version,submittedAt:Date.now(),attemptId:s.attemptId,ids:proposals(),posts:structuredClone(s.posts),decisions:structuredClone(s.ats),recommendation:s.recommendation,feedback:report(),payload:reviewPayload(),...(pace?{pace}:{})};
     track(resubmit?'mission_resubmitted':'mission_submitted',{version,attempt_version:version});
     viewVersion=null;
     overlay='feedback';
@@ -1246,6 +1249,8 @@ if(location.hash==='#restart'){
 }
 // Mở lại lượt đang làm (kể cả lượt kéo về từ tài khoản): báo mission_started nếu lượt này chưa từng báo (analytics.js bỏ trùng).
 if(s.introSeen&&s.attemptId)track('mission_started');
+// Chế độ Thử sức: đồng hồ hạn chót + tin nhắn chen ngang (case-extras.js).
+caseX.pace.init({id:'MISSION_001',manager:'chị Mai',attempt:()=>s.attemptId,active:()=>s.mode==='self'&&!!s.introSeen&&!s.submission});
 render();
 setInterval(refreshDeliveryUI,250);
 // Bấm "Hồ sơ thực hành" trong menu tài khoản khi đang ở Workspace: chỉ đổi hash, nên mở Hồ sơ trải nghiệm tại chỗ.

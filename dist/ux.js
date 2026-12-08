@@ -93,6 +93,8 @@
     { type: "page", id: "career-map", title: "Bản đồ nghề nghiệp", sub: "82 nghề, 6 lĩnh vực", url: "/#/career-map", ic: "compass" },
     { type: "page", id: "playable", title: "Nghề có thể trải nghiệm", sub: "Lọc nghề đã có mô phỏng", url: "/#/career-map?playable", ic: "play" },
     { type: "page", id: "workspace", title: "Workspace", sub: "Mô phỏng đang làm và đã nộp", url: "/#/workspace", ic: "laptop" },
+    { type: "page", id: "ung-tuyen", title: "Ứng tuyển", sub: "Đối chiếu JD, CV, luyện tuyển dụng, theo dõi đơn", url: "/#/ung-tuyen", ic: "file" },
+    { type: "page", id: "doanh-nghiep", title: "Bên trong doanh nghiệp", sub: "Các bộ phận phối hợp với nhau ra sao", url: "/#/doanh-nghiep", ic: "compass" },
     { type: "page", id: "ho-so", title: "Hồ sơ trải nghiệm", sub: "Hồ sơ cá nhân và portfolio", url: "/#/ho-so", ic: "user" },
     { type: "page", id: "thong-bao", title: "Thông báo", sub: "Kết quả và cập nhật mới", url: "/#/thong-bao", ic: "bell" }
   ];

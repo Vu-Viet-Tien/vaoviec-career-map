@@ -1,0 +1,190 @@
+// Bổ sung cho cả 12 bài mô phỏng (góp ý của Nhi và Hà Anh trong sheet nghiên cứu đối thủ, 07/12). Nạp TRƯỚC mission-engine.js / app.js.
+// 1) caseX.criteria(id)   Tiêu chí chấm xem được trước khi làm. Chỉ nói "cần thể hiện gì", không lộ đáp án (rubric đầy đủ vẫn ở server).
+// 2) caseX.reflect        Career Fit Reflection: cảm nhận theo TỪNG VIỆC trong nhiệm vụ, không chỉ thích / không thích cả nghề.
+// 3) caseX.pace           Chế độ Thử sức: đồng hồ hạn chót, tin nhắn chen ngang, hai đồng nghiệp trái ý. Không khoá bài, không tính vào điểm AI.
+const caseX = (() => {
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* trình duyệt chặn lưu */ } };
+
+  // ---------- 1. Tiêu chí chấm ----------
+  // Tên tiêu chí khớp rubric ở lib/review-simple.js và lib/review-core.js. Sửa cả hai nơi khi đổi rubric.
+  const PICK = 'Mỗi lựa chọn cần dẫn được số liệu hoặc dữ kiện trong tài liệu.';
+  const WRITE = 'Đúng người đọc, đúng sự thật, và cẩn thận với thông tin không nên gửi đi.';
+  const PLAN = 'Việc làm nhắm đúng vấn đề chính; chỉ số đo kết quả thật, không chỉ đo hoạt động.';
+  const ADVISE = 'Trả lời thẳng câu hỏi, chọn một hướng, nêu căn cứ và cách theo dõi.';
+  const CRITERIA = {
+    MISSION_001: [['Tin tuyển dụng bám JD', 'Ứng viên đọc tin phải hiểu đúng công việc và yêu cầu trong JD.'], ['Quyết định sàng lọc khớp CV và JD', 'Đối chiếu từng hồ sơ với yêu cầu bắt buộc, không chọn theo cảm tính.'], ['Lý do có căn cứ cụ thể', 'Mỗi quyết định dẫn được chi tiết trong CV hoặc JD.'], ['Khuyến nghị cho chị Mai', ADVISE]],
+    MISSION_002: [['EVP có căn cứ và trung thực', PICK], ['Bài đăng cụ thể, trung thực, đúng lo ngại ứng viên', WRITE], ['Kênh và chỉ số đo hợp mục tiêu tuyển CSKH', PLAN], ['Khuyến nghị cho anh Quân', ADVISE]],
+    MISSION_003: [['Chọn lead có căn cứ', PICK], ['Email cá nhân hoá, đúng chính sách, có bước tiếp theo', WRITE], ['Kế hoạch theo dõi và chỉ số hợp lý', PLAN], ['Khuyến nghị cho chị Lan', ADVISE]],
+    MISSION_004: [['Chủ đề có căn cứ và dẫn tới bán hàng', PICK], ['Bài đăng hấp dẫn, đúng sự thật, hợp kênh', WRITE], ['Kênh và chỉ số hợp mục tiêu bán hàng', PLAN], ['Khuyến nghị cho chị Hằng', ADVISE]],
+    MISSION_005: [['Phát hiện đúng và có số liệu chứng minh', PICK], ['Email báo cáo rõ ràng, trung thực, an toàn dữ liệu', WRITE], ['Bước tiếp theo và chỉ số đúng nguyên nhân', PLAN], ['Khuyến nghị cho anh Hùng', ADVISE]],
+    MISSION_006: [['Chọn đúng khoản trọng yếu, giải thích đúng nguyên nhân', PICK], ['Bản ghi nhớ rõ ràng, có số, bảo mật', WRITE], ['Hành động và chỉ số nhắm vào khoản lặp lại', PLAN], ['Khuyến nghị cho chị Vân', ADVISE]],
+    MISSION_007: [['Luận điểm đúng bản chất, có số liệu', PICK], ['Bản tin rõ ràng, trung thực, đúng quy trình', WRITE], ['Cơ sở định giá và chỉ số theo dõi hợp lý', PLAN], ['Khuyến nghị cho chị Thu', ADVISE]],
+    MISSION_008: [['Căn cứ đúng và có số liệu', PICK], ['Email đề xuất rõ ràng, giữ bảo mật nhà cung cấp', WRITE], ['Việc cần làm và chỉ số đúng rủi ro', PLAN], ['Khuyến nghị cho chị Hằng', ADVISE]],
+    MISSION_009: [['Nhận định đúng và có số liệu', PICK], ['Email đề xuất rõ ràng, trung thực, an toàn dữ liệu', WRITE], ['Điều chỉnh và chỉ số đúng hiệu quả thật', PLAN], ['Khuyến nghị cho anh Khoa', ADVISE]],
+    MISSION_010: [['Phát hiện đúng lỗi nghiêm trọng, có số liệu', PICK], ['Tin nhắn báo cáo rõ ràng, an toàn dữ liệu', WRITE], ['Việc sửa và chỉ số đúng rủi ro', PLAN], ['Khuyến nghị cho chị Ngọc', ADVISE]],
+    MISSION_011: [['Điểm rủi ro đúng và có số liệu', PICK], ['Tờ trình rõ ràng, độc lập, bảo mật', WRITE], ['Điều kiện và chỉ số giám sát đúng rủi ro', PLAN], ['Ý kiến cho anh Tuấn', ADVISE]],
+    MISSION_012: [['Yêu cầu cốt lõi đúng và có căn cứ', PICK], ['User story và tiêu chí nghiệm thu kiểm thử được', 'Người khác đọc là kiểm thử được, gồm cả trường hợp bị từ chối.'], ['Phạm vi bản đầu và chỉ số đúng vấn đề', PLAN], ['Đề xuất cho chị Phương', ADVISE]]
+  };
+  function criteria(id) {
+    const list = CRITERIA[id];
+    return list ? `<details class="cx-crit"><summary>Bài được chấm theo 4 tiêu chí nào?</summary>
+      <ol>${list.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join('')}</ol>
+      <p>Bốn tiêu chí có trọng số bằng nhau (25% mỗi tiêu chí), mỗi tiêu chí là “Đạt” hoặc “Cần bổ sung”. Bạn sửa và nộp lại bao nhiêu lần cũng được.</p></details>` : '';
+  }
+
+  // ---------- 2. Career Fit Reflection ----------
+  // Lưu ở {storageKey}-interest: level (mức hứng thú), tasks { loại việc: 1 | 0 | -1 }, liked / disliked (suy ra từ tasks, hub.js dùng), note.
+  const LEVELS = ['Rất hứng thú', 'Khá hứng thú', 'Muốn tìm hiểu thêm', 'Chưa phù hợp với mình'];
+  const RATE = [[1, 'Thích'], [0, 'Bình thường'], [-1, 'Không thích']];
+  const fitOf = key => read(key + '-interest', {}) ?? {};
+  // Bản cũ chỉ có "liked": coi như đã chọn Thích cho các việc đó.
+  const tasksOf = f => f.tasks ?? Object.fromEntries((f.liked ?? []).map(x => [x, 1]));
+  // tasks: [[loại việc, nhãn việc cụ thể trong case]]
+  function reflectHtml(key, tasks) {
+    const f = fitOf(key), t = tasksOf(f);
+    return `<section class="cx-fit" data-cx-fit="${esc(key)}" data-cx-tasks="${esc(JSON.stringify(tasks))}">
+      <h3>Nhìn lại: bạn hợp với phần việc nào? <small>30 giây · bạn có thể không thích cả nghề nhưng rất thích một phần của nó</small></h3>
+      <p class="cx-q">Bạn có muốn làm công việc tương tự thường xuyên không?</p>
+      <div class="cx-opts" role="group" aria-label="Mức độ hứng thú">${LEVELS.map(l => `<button type="button" aria-pressed="${f.level === l}" data-cx="level" data-v="${esc(l)}">${esc(l)}</button>`).join('')}</div>
+      <p class="cx-q">Từng phần việc bạn vừa làm:</p>
+      <ul class="cx-tasks">${tasks.map(([id, label]) => `<li><span>${esc(label)}</span><span class="cx-opts" role="group" aria-label="${esc(label)}">${RATE.map(([v, l]) => `<button type="button" aria-pressed="${t[id] === v}" data-cx="task" data-id="${esc(id)}" data-v="${v}">${l}</button>`).join('')}</span></li>`).join('')}</ul>
+      <label class="cx-q" for="cx-note">Điều gì khiến bạn thấy như vậy? <small>(không bắt buộc, chỉ mình bạn xem)</small></label>
+      <textarea id="cx-note" rows="2" maxlength="400" data-cx-note placeholder="Ví dụ: thích lần ra nguyên nhân từ số liệu, ngại phần viết email…">${esc(f.note ?? '')}</textarea>
+      ${f.level || Object.keys(t).length ? '<p class="cx-ok">✓ Đã lưu. <a href="/#/ho-so">Xem nhóm việc bạn hợp trong Hồ sơ →</a></p>' : ''}
+    </section>`;
+  }
+  function saveFit(key, patch) {
+    const next = { ...fitOf(key), ...patch, updatedAt: Date.now() };
+    if (next.tasks) {
+      next.liked = Object.keys(next.tasks).filter(k => next.tasks[k] === 1);
+      next.disliked = Object.keys(next.tasks).filter(k => next.tasks[k] === -1);
+    }
+    if (!next.level) delete next.level;
+    write(key + '-interest', next);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-cx]'), box = b?.closest('[data-cx-fit]');
+    if (!box) return;
+    const key = box.dataset.cxFit, f = fitOf(key), { cx, v, id } = b.dataset;
+    if (cx === 'level') {
+      saveFit(key, { level: f.level === v ? '' : v });
+      window.vvTrack?.('fit_rated', { mission_id: 'MISSION_' + key.match(/mission-(\d{3})/)?.[1] });
+    } else {
+      const tasks = { ...tasksOf(f) };
+      if (tasks[id] === +v) delete tasks[id]; else tasks[id] = +v;
+      saveFit(key, { tasks });
+    }
+    const holder = document.createElement('div');
+    holder.innerHTML = reflectHtml(key, JSON.parse(box.dataset.cxTasks));
+    const fresh = holder.firstElementChild;
+    box.replaceWith(fresh);
+    [...fresh.querySelectorAll('[data-cx]')].find(x => x.dataset.cx === cx && x.dataset.v === v && x.dataset.id === id)?.focus({ preventScroll: true });
+  });
+  document.addEventListener('input', e => {
+    if (e.target.matches?.('[data-cx-note]')) saveFit(e.target.closest('[data-cx-fit]').dataset.cxFit, { note: e.target.value });
+  });
+
+  // ---------- 3. Nhịp làm việc của chế độ Thử sức ----------
+  // Tình huống dùng chung mọi nghề; case nào cần riêng thì khai báo CASE.interrupts cùng cấu trúc.
+  // step: hiện khi người học tới chặng đó (1 chọn, 2 viết, 3 lập kế hoạch). Phương án: [nhãn, mức 1|0|-1, nhận xét].
+  const interrupts = manager => [
+    { id: 'file', step: 1, from: 'Minh · phòng bên cạnh', tag: 'Tin nhắn chen ngang', text: 'Bạn ơi, gửi mình toàn bộ file số liệu bạn đang xem với, 5 phút nữa mình họp rồi!', options: [
+      ['Gửi luôn cả thư mục cho nhanh', -1, 'Nhanh nhưng rủi ro: bạn chưa biết Minh cần gì và file có phần nào không được chia sẻ.'],
+      [`Hỏi Minh cần đúng số nào, báo sẽ hỏi ${manager} rồi gửi phần được phép`, 1, 'Vừa giúp được đồng nghiệp, vừa giữ dữ liệu và không rời việc chính quá lâu.'],
+      ['Để đó, không trả lời', 0, 'Bạn giữ được tập trung, nhưng Minh không biết có nên chờ hay không. Một câu hẹn giờ là đủ.']] },
+    { id: 'status', step: 2, from: manager[0].toUpperCase() + manager.slice(1), tag: 'Quản lý hỏi tiến độ', text: 'Bài tới đâu rồi em? Có kịp hạn không?', options: [
+      ['“Dạ sắp xong rồi ạ.”', 0, 'Lịch sự nhưng quản lý vẫn chưa biết còn gì và khi nào có.'],
+      ['Báo rõ phần đã xong, phần còn lại, và hẹn báo ngay nếu vướng', 1, 'Rõ việc đã xong, việc còn lại và cam kết báo sớm: đúng thứ quản lý cần.'],
+      ['Chưa trả lời, làm xong hẳn rồi báo một thể', -1, 'Im lặng khi được hỏi tiến độ khiến quản lý phải tự đoán rủi ro trễ hạn.']] },
+    { id: 'conflict', step: 3, from: 'Nhóm chat dự án', tag: 'Hai đồng nghiệp trái ý', text: 'Phong: “Bỏ hết căn cứ đi, sếp chỉ đọc 3 dòng thôi.” Thảo: “Không được, thiếu căn cứ là bị trả về đấy!” Cả hai chờ bạn quyết.', options: [
+      ['Theo Phong, cắt hết căn cứ', -1, 'Ngắn gọn nhưng mất căn cứ, quản lý sẽ phải hỏi lại.'],
+      ['Theo Thảo, đưa tất cả vào', 0, 'Đủ căn cứ nhưng người đọc khó thấy kết luận ngay.'],
+      ['Mở đầu bằng kết luận 3 dòng, căn cứ chính để ngay dưới, rồi báo lại cả hai', 1, 'Giải quyết được lo ngại của cả hai và chốt bằng nhu cầu của người đọc.']] }
+  ];
+  const CLOCK = 'vaoviec-case-clock-';
+  const fmt = ms => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+  let P = null, st = null, card = null, waiting = 0, last = Date.now(), ticks = 0;
+  // Trạng thái theo lượt chơi, chỉ lưu trên máy này: { id, used: ms đã làm (chỉ đếm khi trang đang mở), got: { tình huống: số phương án, -1 = bỏ qua } }
+  function state() {
+    const id = P.attempt();
+    if (!id) return null;
+    if (st?.id !== id) { st = read(CLOCK + P.id, {}); if (st.id !== id) st = { id, used: 0, got: {} }; }
+    return st;
+  }
+  const persist = () => { if (st) write(CLOCK + P.id, st); };
+  const limit = () => P.minutes * 60000;
+  const list = () => (typeof CASE !== 'undefined' && CASE.interrupts) || interrupts(P.manager);
+  function chip() {
+    let el = document.querySelector('.cx-clock');
+    const s = P.active() && state();
+    if (!s) { el?.remove(); return; }
+    if (!el) {
+      el = document.createElement('span');
+      el.className = 'cx-clock';
+      el.title = 'Chỉ đếm khi trang đang mở. Hết giờ vẫn làm tiếp và nộp được.';
+      document.querySelector('.case-context-labels')?.append(el);
+    }
+    const left = limit() - s.used;
+    el.textContent = left >= 0 ? `Còn ${fmt(left)}` : `Trễ hạn ${fmt(-left)}`;
+    el.classList.toggle('soon', left >= 0 && left < 300000);
+    el.classList.toggle('late', left < 0);
+  }
+  function hide() { clearTimeout(waiting); waiting = 0; card?.remove(); card = null; }
+  function showCard(it) {
+    card = document.createElement('section');
+    card.className = 'cx-msg';
+    card.setAttribute('role', 'status');
+    card.innerHTML = `<header><span>${esc(it.tag)}</span><button type="button" data-cxm="-1" aria-label="Bỏ qua tin nhắn">×</button></header><strong>${esc(it.from)}</strong><p>${esc(it.text)}</p><div>${it.options.map((o, i) => `<button type="button" data-cxm="${i}">${esc(o[0])}</button>`).join('')}</div>`;
+    card.addEventListener('click', e => {
+      const b = e.target.closest('[data-cxm]');
+      if (!b) return;
+      state().got[it.id] = +b.dataset.cxm;
+      persist(); hide();
+      if (+b.dataset.cxm >= 0) window.vvToast?.('Đã trả lời. Nhận xét về cách xử lý có trong phần kết quả.', 'info', 2600);
+    });
+    document.body.append(card);
+  }
+  // Gọi khi người học sang chặng n. Tin nhắn tới sau vài giây, khi họ đang tập trung; mỗi chặng tối đa một tin.
+  function step(n) {
+    if (!P?.active() || card || waiting) return;
+    const s = state(), it = s && list().find(x => x.step <= n && s.got[x.id] === undefined);
+    if (it) waiting = setTimeout(() => { waiting = 0; if (P.active() && !card) showCard(it); }, 12000);
+  }
+  function tick() {
+    const now = Date.now(), dt = Math.min(now - last, 2000);
+    last = now;
+    if (!P.active()) hide();
+    const s = P.active() && state();
+    if (s && !document.hidden) {
+      const before = limit() - s.used, left = before - dt;
+      s.used += dt;
+      if (before >= 300000 && left < 300000) window.vvToast?.('Còn 5 phút tới hạn gửi.', 'info', 4000);
+      if (before >= 0 && left < 0) window.vvToast?.('Đã quá hạn. Bạn vẫn làm tiếp và nộp được, bài sẽ ghi là trễ hạn.', 'error', 5000);
+      if (++ticks % 5 === 0) persist();
+    }
+    chip();
+  }
+  // Ảnh chụp khi nộp bài, lưu kèm bài nộp. Gọi TRƯỚC khi gán submission.
+  function snapshot() {
+    const s = P?.active() && state();
+    if (!s) return null;
+    persist();
+    return { used: s.used, limit: limit(), items: list().filter(x => s.got[x.id] !== undefined).map(x => {
+      const o = x.options[s.got[x.id]];
+      return { tag: x.tag, choice: o?.[0] ?? 'Bỏ qua tin nhắn', mark: o?.[1] ?? 0, note: o?.[2] ?? 'Bạn giữ được tập trung, nhưng người gửi không biết khi nào có câu trả lời.' };
+    }) };
+  }
+  function paceHtml(p) {
+    if (!p) return '';
+    const late = p.used > p.limit;
+    return `<section class="cx-pace"><h3>Nhịp làm việc <small>Chế độ Thử sức · không tính vào 4 tiêu chí</small></h3>
+      <p><strong class="${late ? 'late' : 'ok'}">${late ? `Trễ hạn ${fmt(p.used - p.limit)}` : 'Đúng hạn'}</strong> · làm trong ${fmt(p.used)} / ${fmt(p.limit)}</p>
+      ${p.items.length ? `<ul>${p.items.map(i => `<li class="m${i.mark}"><strong>${esc(i.tag)}</strong><span>Bạn chọn: ${esc(i.choice)}</span><span>${esc(i.note)}</span></li>`).join('')}</ul>` : ''}</section>`;
+  }
+  function init(opts) { P = { minutes: 25, ...opts }; last = Date.now(); chip(); setInterval(tick, 1000); addEventListener('pagehide', persist); }
+
+  return { criteria, reflect: reflectHtml, pace: { init, step, snapshot, html: paceHtml } };
+})();
+window.caseX = caseX;

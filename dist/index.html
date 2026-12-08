@@ -19,10 +19,11 @@
 <script src="./map-extras.js" defer></script>
 <script src="./hub-extras.js" defer></script>
 <script src="./qr.js" defer></script><script src="./hub.js" defer></script>
+<script src="./recruit-test.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="/discuss.js" defer></script>
 <script src="./app.js" defer></script>
 <link rel="stylesheet" href="/nova/nova.css">
 <script type="module" src="/nova/nova-assistant.js"></script>
-<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
 <body>
 <header class="site-header"></header>
 <main id="home">
@@ -322,7 +323,7 @@
   </div>
 </section>
 <main id="explore" hidden>
-<div class="mx-head"><h1>Bản đồ nghề nghiệp</h1><button type="button" id="compass-open" class="mx-compass-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Gợi ý nghề phù hợp trong 2 phút</button></div>
+<div class="mx-head"><h1>Bản đồ nghề nghiệp</h1><button type="button" id="compass-open" class="mx-compass-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Gợi ý nghề phù hợp trong 2 phút</button><a class="mx-compass-btn" href="#/doanh-nghiep">Bên trong doanh nghiệp</a></div>
 <nav id="tabs" aria-label="Lĩnh vực"></nav>
 <div id="map-recent" class="map-recent" hidden></div>
 <div class="layout">
@@ -337,6 +338,8 @@
 <main id="hub" class="hub-page" hidden></main>
 <main id="profile" class="hub-page" hidden></main>
 <main id="notifs" class="hub-page" hidden></main>
+<main id="apply" class="hub-page" hidden></main>
+<main id="company" class="hub-page" hidden></main>
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div class="site-footer-brand">

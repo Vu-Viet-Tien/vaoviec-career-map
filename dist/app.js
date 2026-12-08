@@ -430,6 +430,7 @@ function renderDetail() {
     ${titles.length || role.experience_note ? `<h3>Chức danh &amp; kinh nghiệm tham khảo</h3>
       ${titles.length ? `<div class="chips ref-titles">${titles.map(t => `<span>${escape(t)}</span>`).join("")}</div>` : ""}
       ${role.experience_note ? `<p class="ref-note">${escape(role.experience_note)}</p>` : ""}` : ""}
+    ${companyMap.roleHtml(role)}
     ${window.mapX?.marketHtml(role) ?? ""}
     ${related.length ? `<h3>Vị trí liên quan</h3><div class="related">${related.map(item =>
       `<a class="text-link" href="${escape(rolePath(item))}" data-role="${escape(item.role_id)}">${escape(item.role_name)}</a>`).join("")}</div>` : ""}
@@ -438,7 +439,9 @@ function renderDetail() {
       <ul>${sources.map(s => `<li><a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.org || host(s.url))}</a>${s.title ? ` · ${escape(s.title)}` : ""}${s.type ? ` <small>(${escape(s.type)})</small>` : ""}</li>`).join("")}</ul>
       <p class="ref-note">Mỗi tin tuyển có yêu cầu riêng; nội dung trên là tổng hợp, không phải điều kiện của mọi doanh nghiệp.</p>
     </details>` : ""}
+    ${mission ? '<section class="dc-box" id="role-discuss"></section>' : ""}
   `;
+  if (mission) window.vvDiscuss?.mount(detail.querySelector("#role-discuss"), role.mission_id, 3);
   if (!mission) window.mapX?.loadCount(role.role_slug);
 }
 
@@ -446,6 +449,9 @@ function renderDetail() {
 const pages = {
   "#/workspace": { key: "workspace", el: "#hub", title: "Workspace", draw: () => renderHub() },
   "#/ho-so": { key: "profile", el: "#profile", title: "Hồ sơ trải nghiệm", draw: () => renderProfile() },
+  // Đề xuất của Nhi và Hà Anh (07/12): apply.js, company-map.js.
+  "#/ung-tuyen": { key: "apply", el: "#apply", title: "Ứng tuyển", draw: () => applyPage.render() },
+  "#/doanh-nghiep": { key: "explore", el: "#company", title: "Bên trong doanh nghiệp", draw: () => companyMap.render() },
   // Trung tâm thông báo (19/11), vẽ bởi ux.js.
   "#/thong-bao": { key: null, el: "#notifs", title: "Thông báo", draw: () => window.vv?.renderNotifPage() }
 };

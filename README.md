@@ -138,3 +138,13 @@ Dữ liệu người dùng lưu ở localStorage `vaoviec-user-*` (object có `u
 | Workspace | `hub-extras.js`, `hub.js` | Gợi ý "Nên sửa trước" trên thẻ ≤ nửa tiêu chí Đạt, so sánh phiên bản, Ẩn / Lưu trữ thẻ đang làm (`vaoviec-user-hub`), lọc theo chế độ |
 | Hồ sơ | `hub-extras.js`, `hub.js`, `ux.js`, `lib/accounts.js` | Ẩn từng bài khỏi hồ sơ công khai; bài 0 tiêu chí Đạt không hiện công khai; bài nổi bật xem được nội dung bài nộp + nhận xét AI (cả `/ho-so-cong-khai`); "Kỹ năng đã thể hiện qua mô phỏng" từ `skill-map.js` (không phải chứng chỉ) |
 | Career Map | `map-extras.js/.css`, `market-data.js`, `skill-groups.js`, `api/vote.js` | Khối lương & thị trường (**nhóm điền số liệu có nguồn vào `market-data.js`**, chưa có thì ghi Đang cập nhật), ngành học gợi ý theo lĩnh vực, "Phù hợp X% kỹ năng lõi" theo nhóm kỹ năng, đề xuất làm mô phỏng (Redis `vv:votes:<slug>`, bảng trên `/thong-ke`), lọc công cụ / ngành học, trắc nghiệm 4 câu gợi ý 3 nghề |
+
+## Đề xuất của Nhi, Hà Anh, Hà Uyên (07/12)
+
+| Phần | File | Ghi chú |
+|---|---|---|
+| Tiêu chí, áp lực ở Thử sức, phản tư | `dist/workspace/case-extras.js/.css` | Dùng chung cho 12 nhiệm vụ. Hạn 25 phút không khoá bài; tin chen ngang không tính vào điểm |
+| Ứng tuyển `/#/ung-tuyen` | `dist/apply.js/.css`, `dist/recruit-test.js`, `api/career.js`, `lib/career-core.js` | Đối chiếu JD, CV, luyện 3 vòng, theo dõi đơn. Thêm case mới thì thêm dòng vào `MISSIONS` trong `career-core.js` |
+| Bên trong doanh nghiệp `/#/doanh-nghiep` | `dist/company-map.js` | Nối 82 nghề có sẵn theo `function_id`. Thêm nhóm nghề mới thì thêm vào `fns` |
+| Nhóm việc bạn hợp (Hồ sơ) | `workPreferenceHtml` trong `dist/hub.js` | Lấy từ phần phản tư cuối bài và kết quả chấm |
+| Góc chia sẻ | `dist/discuss.js/.css`, `api/comments.js` | Redis `vv:cm:<nhiệm vụ>`; 3 báo cáo thì tự ẩn; gỡ hoặc hiện lại ở `/thong-ke`. Thêm case thứ 13 trở đi thì sửa `THREADS` |
