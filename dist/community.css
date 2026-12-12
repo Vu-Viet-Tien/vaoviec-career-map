@@ -110,3 +110,7 @@ html[data-theme="dark"] .hub-page .cd-card .cd-title a, html[data-theme="dark"] 
   .cd-card { padding: 14px; }
   .cd-actions .vv-btn { flex: 1 1 auto; }
 }
+/* Phase 2: tài nguyên (link) */
+.cd-url { margin: 4px 0; font-size: 14px; }
+.cd-url a { font-weight: 600; word-break: break-all; }
+.cd-kind.k-tai-nguyen { background: var(--vv-info-bg, #e8f0fe); color: var(--vv-info, #1a56db); }

@@ -240,8 +240,24 @@ const caseX = (() => {
   // Phase 1 (12/12/2026): mời chia sẻ cách làm lên Cộng đồng. Trang soạn bài tự đọc điểm 4 tiêu chí của bản mới nhất; không gửi nội dung bài nộp.
   function communityHtml(id) {
     if (!/^MISSION_\d{3}$/.test(id ?? '')) return '';
-    return `<div class="cx-community"><div><strong>Chia sẻ cách bạn làm lên Cộng đồng</strong><p>Kể hướng tiếp cận và điểm 4 tiêu chí để người khác học hỏi. Đừng dán nguyên bài nộp, để không lộ đáp án.</p></div><a class="cx-community-btn" href="/#/cong-dong/viet?m=${id}">Chia sẻ lên cộng đồng</a></div>`;
+    return `<div class="cx-community"><div><strong>Chia sẻ cách bạn làm lên Cộng đồng</strong><p>Kể hướng tiếp cận và điểm 4 tiêu chí để người khác học hỏi. Đừng dán nguyên bài nộp, để không lộ đáp án.</p></div><a class="cx-community-btn" href="/#/cong-dong/viet?m=${id}">Chia sẻ lên cộng đồng</a></div>
+      <details class="cx-refs" data-cx-refs="${id}"><summary>Xem bài tham khảo của bạn khác (đạt từ 3/4 tiêu chí)</summary><div class="cx-refs-body" aria-live="polite"><p>Mở sau khi bạn đã nộp bài. Tên người viết luôn được ẩn.</p></div></details>`;
   }
+  // Phase 2 (12/12/2026): bài tham khảo ẩn danh. Server chỉ trả bài khi tài khoản đã nộp nhiệm vụ này.
+  document.addEventListener('click', async e => {
+    const sum = e.target.closest('.cx-refs > summary'), box = sum?.parentElement;
+    if (!box || box.open || box.dataset.loaded) return;
+    const body = box.querySelector('.cx-refs-body');
+    body.innerHTML = '<p>Đang tải…</p>';
+    try {
+      const r = await fetch('/api/community?refs=' + encodeURIComponent(box.dataset.cxRefs), { credentials: 'same-origin' });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok) { body.innerHTML = `<p>${esc(out.error || 'Chưa tải được bài tham khảo.')}</p>${r.status === 401 ? '<p><a href="/#/ho-so">Đăng nhập</a> để đồng bộ bài nộp và mở bài tham khảo.</p>' : ''}`; return; }
+      box.dataset.loaded = '1';
+      body.innerHTML = out.items?.length ? `<ol class="cx-refs-list">${out.items.map(p => `<li><p class="cx-refs-meta"><strong>${p.score?.pass ?? '?'}/4 tiêu chí Đạt</strong>${(p.score?.criteria ?? []).map(c => `<span class="${c.ok ? 'ok' : ''}">${c.ok ? '✓' : '○'} ${esc(c.title)}</span>`).join('')}</p><h4>${esc(p.title)}</h4><p class="cx-refs-text">${esc(p.body).replace(/\n/g, '<br>')}</p><a href="/#/cong-dong/bai/${encodeURIComponent(p.id)}">Xem và bình luận trên Cộng đồng →</a></li>`).join('')}</ol><p class="cx-refs-note">Đây là cách người khác tiếp cận, không phải đáp án duy nhất. Dùng để so sánh rồi tự sửa bài theo cách của bạn.</p>`
+        : '<p>Chưa có bài tham khảo cho nhiệm vụ này. Khi đạt từ 3/4 tiêu chí, bạn có thể chia sẻ và cho phép dùng làm bài tham khảo.</p>';
+    } catch { body.innerHTML = '<p>Không kết nối được. Thử lại sau.</p>'; }
+  });
   return { community: communityHtml, minutes: minutesHtml, handoff: handoffHtml, criteria, reflect: reflectHtml, pace: { init, step, snapshot, html: paceHtml }, confirmSubmit, share: shareHtml };
 })();
 window.caseX = caseX;

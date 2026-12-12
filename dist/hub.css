@@ -623,3 +623,21 @@ html[data-theme="dark"] .hub-vbadge { color: #9cc2ff; }
 .pf-star { margin-top: 14px; padding: 10px 14px; border-radius: var(--vv-r-md); background: color-mix(in srgb, #0f9a6a 8%, var(--vv-surface)); border: 1px solid var(--vv-line); }
 .pf-star summary { cursor: pointer; font-weight: 650; font-size: 14px; }
 .pf-star p { margin: 8px 0; white-space: pre-wrap; font-size: 14px; }
+
+/* Thư viện bài làm (#/workspace?tab=thu-vien, library.js) */
+.lib-filters { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 4px 0 8px; }
+.lib-filters label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--vv-muted); }
+.lib-filters input, .lib-filters select { min-width: 180px; padding: 8px 10px; border: 1px solid var(--vv-line); border-radius: 10px; background: var(--vv-surface, #fff); color: inherit; font: inherit; }
+.lib-count { margin: 0 0 8px; color: var(--vv-muted); font-size: 14px; }
+.lib-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.lib-item { padding: 14px 16px; border: 1px solid var(--vv-line); border-radius: 14px; background: var(--vv-surface, #fff); }
+.lib-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; align-items: flex-start; }
+.lib-head h2 { margin: 0; font-size: 17px; }
+.lib-head p { margin: 2px 0 0; color: var(--vv-muted); font-size: 14px; }
+.lib-crit { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0; padding: 0; list-style: none; font-size: 13px; color: var(--vv-muted); }
+.lib-crit li.ok { color: var(--vv-ok, #137a3a); }
+.lib-item summary { cursor: pointer; font-weight: 600; }
+.lib-body h4 { margin: 10px 0 2px; font-size: 14px; }
+.lib-body p { margin: 0; font-size: 14px; }
+.lib-acts { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 0; }
+@media (max-width: 560px) { .lib-filters label, .lib-filters input, .lib-filters select { width: 100%; min-width: 0; } }

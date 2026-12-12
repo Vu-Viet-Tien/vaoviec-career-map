@@ -128,6 +128,7 @@ function coachLine(info) {
   return tip ? `<p class="hub-coach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span><strong>Nên sửa trước:</strong> ${escape(tip.length > 170 ? tip.slice(0, 167).trimEnd() + "…" : tip)}</span></p>` : "";
 }
 function renderHub() {
+  if (window.vvLibrary?.render()) return;
   const hub = document.querySelector("#hub");
   const all = playableMissions();
   const s = hubState;
@@ -196,7 +197,7 @@ function renderHub() {
       <h1>Bàn làm việc của bạn</h1>
       <p class="hub-lead">Tiếp tục các mô phỏng đang làm dở, xem lại kết quả hoặc thử sức với một nghề mới. <a class="hub-link" href="#/ung-tuyen">Chuẩn bị ứng tuyển</a></p>
       ${(a => a ? `<a class="hub-today" href="${escape(a.url)}"><small>Nên làm tiếp</small><strong>${escape(a.title)}</strong><span>${escape(a.why)}</span></a>` : "")(practice.actions()[0])}
-      <p><a class="hub-link" href="#/luyen-tap">Xem việc nên làm hôm nay và kế hoạch tuần</a></p>
+      <p><a class="hub-link" href="#/luyen-tap">Xem việc nên làm hôm nay và kế hoạch tuần</a> · <a class="hub-link" href="#/workspace?tab=thu-vien">Thư viện bài làm của tôi</a></p>
       <ul class="hub-stats" aria-label="Tổng quan">
         <li><b>${counts.progress}</b><span>đang làm</span></li>
         <li><b>${counts.submitted}</b><span>đã nộp</span></li>

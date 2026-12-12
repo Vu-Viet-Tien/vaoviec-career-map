@@ -6,12 +6,13 @@ import { AuthError, sessionUserId, loadUser, loadData, rateLimit } from '../lib/
 // GET  ?feed=1&kind=&tag=&mission=&page=0   feed công khai (bài "live")
 // GET  ?id=<post>                            một bài + bình luận
 // GET  ?mine=1 | ?saved=1                    cần đăng nhập
+// GET  ?refs=<MISSION_xxx>                   bài tham khảo ẩn danh (≥3/4 tiêu chí), chỉ cho người đã nộp nhiệm vụ đó (Phase 2)
 // GET  ?queue=1                              admin: bài chờ duyệt và bài bị ẩn
 // POST { action, ... }                       post | comment | like | save | report | delete | uncomment | feature
 //                                            admin: pin | approve | reject
 // Admin xác định ở server bằng ADMIN_EMAILS (email phân tách bởi dấu phẩy), không tin dữ liệu phía trình duyệt.
 // Không trả uid ra ngoài; client chỉ nhận cờ "mine".
-const KINDS = ['bai-lam', 'hoi-dap', 'ung-tuyen', 'hanh-trinh'];
+const KINDS = ['bai-lam', 'hoi-dap', 'ung-tuyen', 'hanh-trinh', 'tai-nguyen'];
 const INDUSTRIES = ['HR', 'MKT', 'FIN', 'OPS', 'SC', 'DATA'];
 const MISSIONS = Array.from({ length: 12 }, (_, i) => `MISSION_${String(i + 1).padStart(3, '0')}`);
 const LIVE = 'vv:posts', QUEUE = 'vv:posts:queue', MAX = 500, PAGE = 20, REPORTS = 3;
@@ -34,7 +35,7 @@ const save = p => redis([['SET', pkey(p.id), JSON.stringify(p)]]);
 const view = (p, uid, extra = {}) => ({
   id: p.id, kind: p.kind, title: p.title, body: p.body, tags: p.tags, role: p.role ?? '', mission: p.mission ?? '', score: p.score ?? null, verified: !!p.verified,
   name: p.anonymous ? '' : p.name, anonymous: !!p.anonymous, status: p.status, pinned: !!p.pinned, likes: p.likes ?? 0, comments: p.comments ?? 0,
-  at: p.at, mine: !!uid && p.uid === uid, featured: !!p.featured, ...extra
+  at: p.at, mine: !!uid && p.uid === uid, featured: !!p.featured, reference: !!p.reference, url: p.url ?? '', ...extra
 });
 
 // Đã nộp bài nhiệm vụ này chưa: đọc tiến độ đã đồng bộ của tài khoản (giống api/comments.js).
@@ -64,6 +65,17 @@ export default async function handler(req, res) {
         if (!admin) throw new AuthError(403, 'Chỉ quản trị viên xem được hàng chờ.');
         const [ids] = await redis([['LRANGE', QUEUE, '0', '199']]);
         return res.status(200).json({ items: (await getMany(ids ?? [])).filter(Boolean).map(p => view(p, uid)) });
+      }
+      if (q.get('refs')) {
+        const m = q.get('refs');
+        if (!MISSIONS.includes(m)) throw new AuthError(400, 'Nhiệm vụ không hợp lệ.');
+        if (!uid) throw new AuthError(401, 'Đăng nhập để xem bài tham khảo.');
+        if (!(await hasSubmitted(uid, m))) throw new AuthError(403, 'Nộp bài nhiệm vụ này (và đồng bộ tài khoản) để mở bài tham khảo.');
+        const [ids] = await redis([['LRANGE', LIVE, '0', String(MAX - 1)]]);
+        const refs = (await getMany(ids ?? [])).filter(p => p && p.status === 'live' && p.reference && p.mission === m && p.verified && (p.score?.pass ?? 0) >= 3 && p.uid !== uid)
+          .sort((a, b) => (b.score.pass - a.score.pass) || (b.likes ?? 0) - (a.likes ?? 0) || b.at - a.at).slice(0, 10);
+        // Bài tham khảo luôn ẩn tên người viết.
+        return res.status(200).json({ items: refs.map(p => ({ ...view(p, uid), name: '', anonymous: true })) });
       }
       if (q.get('saved') || q.get('mine')) {
         if (!uid) throw new AuthError(401, 'Đăng nhập để xem mục này.');
@@ -99,11 +111,18 @@ export default async function handler(req, res) {
       const verified = mission ? await hasSubmitted(uid, mission) : false;
       if (kind === 'bai-lam' && mission && !verified) throw new AuthError(400, 'Bạn cần nộp bài mô phỏng này (và đã đồng bộ với tài khoản) trước khi chia sẻ.');
       const sc = body.score && verified ? { pass: Math.max(0, Math.min(4, Number(body.score.pass) || 0)), total: 4, criteria: (Array.isArray(body.score.criteria) ? body.score.criteria : []).slice(0, 4).map(c => ({ title: String(c?.title ?? '').slice(0, 80), ok: !!c?.ok })) } : null;
-      // Bài ẩn danh qua hàng chờ duyệt để tránh lạm dụng.
-      const anonymous = !!body.anonymous, status = anonymous ? 'pending' : 'live';
-      const p = { id: randomBytes(8).toString('hex'), uid, name, anonymous, kind, title, body: text, tags, role, mission, verified, score: sc, reference: !!body.reference, status, pinned: false, likes: 0, comments: 0, at: Date.now() };
-      await redis([['SET', pkey(p.id), JSON.stringify(p)], ['LPUSH', anonymous ? QUEUE : LIVE, p.id], ['LTRIM', LIVE, '0', String(MAX - 1)], ['LPUSH', `vv:user:${uid}:posts`, p.id], ['LTRIM', `vv:user:${uid}:posts`, '0', '199']]);
-      return res.status(200).json({ item: view(p, uid), pending: anonymous });
+      // Tài nguyên (link) cần https và luôn qua hàng chờ duyệt; bài ẩn danh cũng qua hàng chờ để tránh lạm dụng.
+      let url = '';
+      if (kind === 'tai-nguyen') {
+        try { const u = new URL(String(body.url ?? '').trim()); if (u.protocol !== 'https:' || u.username || u.password) throw 0; url = u.href.slice(0, 500); }
+        catch { throw new AuthError(400, 'Link tài nguyên cần bắt đầu bằng https://'); }
+      }
+      // Cho phép dùng làm bài tham khảo: chỉ bài làm đã nộp và đạt từ 3/4 tiêu chí.
+      const reference = !!body.reference && kind === 'bai-lam' && verified && (sc?.pass ?? 0) >= 3;
+      const anonymous = !!body.anonymous, status = anonymous || kind === 'tai-nguyen' ? 'pending' : 'live';
+      const p = { id: randomBytes(8).toString('hex'), uid, name, anonymous, kind, title, body: text, tags, role, mission, verified, score: sc, reference, url, status, pinned: false, likes: 0, comments: 0, at: Date.now() };
+      await redis([['SET', pkey(p.id), JSON.stringify(p)], ['LPUSH', status === 'pending' ? QUEUE : LIVE, p.id], ['LTRIM', LIVE, '0', String(MAX - 1)], ['LPUSH', `vv:user:${uid}:posts`, p.id], ['LTRIM', `vv:user:${uid}:posts`, '0', '199']]);
+      return res.status(200).json({ item: view(p, uid), pending: status === 'pending' });
     }
 
     const [p] = await getMany([String(body.id ?? '')]);

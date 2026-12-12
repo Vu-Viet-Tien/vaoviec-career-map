@@ -38,3 +38,9 @@ Dữ liệu cá nhân trên trình duyệt đi qua lớp `dist/store.js` (`vvSto
 
 ### Luyện tập: case và thảo luận nhóm (Phase 4)
 `vaoviec-user-practice.chats[]` nhận thêm `kind: "case" | "group"`, `ref` là id case trong `PRACTICE.cases` (`dist/practice-data.js`). Máy chủ không lưu nội dung trao đổi.
+
+### Cộng đồng (Phase 2)
+- Bài (`vv:post:<id>`) thêm `reference` (boolean, chỉ đúng khi `kind = bai-lam`, đã nộp nhiệm vụ và `score.pass ≥ 3`) và `url` (chỉ với `kind = tai-nguyen`, bắt buộc https).
+- `kind` nhận thêm `tai-nguyen`; bài loại này luôn vào hàng chờ `vv:posts:queue`.
+- `GET /api/community?refs=MISSION_xxx`: tối đa 10 bài tham khảo, luôn ẩn tên, không trả bài của chính người xem; cần đăng nhập và đã nộp nhiệm vụ.
+- Thư viện bài làm `#/workspace?tab=thu-vien` chỉ đọc dữ liệu mô phỏng có sẵn, không thêm khoá mới.

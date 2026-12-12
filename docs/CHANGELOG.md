@@ -53,3 +53,12 @@
 - Kiểm thử local (360px, sáng/tối): làm bộ num-1 và chấm đúng 6/10, lưu lịch sử; hướng dẫn, ngân hàng câu hỏi theo nghề; case 1-1 với AI thật 3 lượt + nhận xét; thảo luận nhóm lượt mở đầu.
 - Hoãn: ghép đôi luyện 1-1 (`FEATURE_PEER_MATCH`) cần nhắn tin giữa người dùng và quy tắc an toàn trước.
 - TODO chủ dự án: nhờ người có chuyên môn duyệt đáp án 120 câu test và 4 hướng giải mẫu.
+
+### Phase 2: Bài tham khảo và thư viện
+- Soạn bài Cộng đồng: với loại Bài làm gắn mô phỏng đạt từ 3/4 tiêu chí, có ô "Cho phép dùng làm bài tham khảo ẩn danh". Server chỉ nhận cờ khi tài khoản đã nộp nhiệm vụ đó và điểm ≥ 3/4.
+- Dưới kết quả chấm của 12 mô phỏng: khối "Xem bài tham khảo của bạn khác". Server (`GET /api/community?refs=`) chỉ trả bài khi người xem đã nộp nhiệm vụ, luôn ẩn tên, không gồm bài của chính mình.
+- Thư viện bài làm `#/workspace?tab=thu-vien` (`dist/library.js`): mọi phiên bản đã chấm, lọc theo lĩnh vực, mức đạt và từ khoá, xem lại nội dung từng bản, link sửa và chia sẻ.
+- Loại bài "Tài nguyên" ở Cộng đồng: link https kèm ghi chú, luôn qua hàng chờ duyệt; link mở tab mới với `rel="noopener nofollow ugc"`.
+- Trang Điều khoản: thêm mục "Cộng đồng, bài tham khảo và tài nguyên".
+- Kiểm thử: chạy handler bằng Node với Redis bộ nhớ tạm (cờ tham khảo theo điểm, quyền xem 401/403, ẩn tên, link `javascript:` bị từ chối, tài nguyên vào hàng chờ và hiện sau khi duyệt); trình duyệt 360px: thư viện, bộ lọc, khối bài tham khảo, không lỗi console.
+- Hạn chế: điểm 4 tiêu chí do trình duyệt gửi lên (server chỉ kiểm đã nộp bài). Muốn chặt hơn cần lưu điểm chấm ở server.

@@ -24,10 +24,10 @@ Mỗi phase làm xong sẽ được đánh dấu [x] và ghi vào `docs/CHANGELO
 - [x] `dist/store.js`: lớp trừu tượng cho localStorage.
 
 ## Phase 2: Thư viện bài tham khảo
-- [ ] Lựa chọn "Cho phép dùng làm bài tham khảo ẩn danh" khi nộp.
-- [ ] Tab "Bài tham khảo" trong mô phỏng, chỉ mở sau khi đã nộp ít nhất 1 bản, chỉ hiện bài đạt ≥ 3/4.
-- [ ] `#/workspace?tab=thu-vien`: thư viện bài đã chấm của chính mình, lọc theo nghề, số tiêu chí đạt và phiên bản.
-- [ ] Gửi tài liệu (link, ghi chú) theo nghề, qua duyệt.
+- [x] Lựa chọn "Cho phép dùng làm bài tham khảo ẩn danh" (đặt ở bước chia sẻ lên Cộng đồng, ngay sau khi nộp).
+- [x] Khối "Bài tham khảo" trong mô phỏng, chỉ mở sau khi đã nộp ít nhất 1 bản, chỉ hiện bài đạt ≥ 3/4.
+- [x] `#/workspace?tab=thu-vien`: thư viện bài đã chấm của chính mình, lọc theo nghề, số tiêu chí đạt và phiên bản.
+- [x] Gửi tài liệu (link, ghi chú) theo nghề, qua duyệt: loại bài "Tài nguyên" ở Cộng đồng.
 
 ## Phase 3: Lộ trình và động lực
 - [x] Lộ trình theo nghề mục tiêu và tháng nộp đơn (15 tháng tới), gồm 4 chặng có chỉ tiêu. Gắn vào tab "Hôm nay" của `#/luyen-tap`.

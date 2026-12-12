@@ -2,8 +2,8 @@
 // Route: #/cong-dong (bảng tin, ?tab=luu|cua-toi&kind=&tag=&m=) · #/cong-dong/bai/<id> · #/cong-dong/viet?m=MISSION_00X · #/admin/kiem-duyet
 // Admin do server quyết định (ADMIN_EMAILS); client chỉ hiện nút khi API trả admin: true.
 const community = (() => {
-  const KINDS = { "bai-lam": "Bài làm", "hoi-dap": "Hỏi đáp", "ung-tuyen": "Ứng tuyển", "hanh-trinh": "Hành trình" };
-  const KIND_HINT = { "bai-lam": "Chia sẻ cách bạn làm một mô phỏng, kèm điểm 4 tiêu chí.", "hoi-dap": "Hỏi điều bạn đang vướng về nghề, case hay kỹ năng.", "ung-tuyen": "CV, phỏng vấn, quy trình tuyển: kinh nghiệm của bạn.", "hanh-trinh": "Câu chuyện thử nghề và chọn hướng đi của bạn." };
+  const KINDS = { "bai-lam": "Bài làm", "hoi-dap": "Hỏi đáp", "ung-tuyen": "Ứng tuyển", "hanh-trinh": "Hành trình", "tai-nguyen": "Tài nguyên" };
+  const KIND_HINT = { "tai-nguyen": "Gợi ý một link hữu ích (bài viết, khoá học miễn phí, công cụ). Mọi tài nguyên được duyệt trước khi hiện.", "bai-lam": "Chia sẻ cách bạn làm một mô phỏng, kèm điểm 4 tiêu chí.", "hoi-dap": "Hỏi điều bạn đang vướng về nghề, case hay kỹ năng.", "ung-tuyen": "CV, phỏng vấn, quy trình tuyển: kinh nghiệm của bạn.", "hanh-trinh": "Câu chuyện thử nghề và chọn hướng đi của bạn." };
   const IND = { HR: "Nhân sự", MKT: "Marketing", FIN: "Tài chính", OPS: "Kinh doanh & Vận hành", SC: "Chuỗi cung ứng", DATA: "Dữ liệu" };
   const DRAFT = "vaoviec-cd-draft";
   const root = () => document.querySelector("#community");
@@ -119,12 +119,14 @@ const community = (() => {
     </div>
     <div class="cd-feed" aria-live="polite"></div>`;
 
+  // Link tài nguyên: chỉ https, mở tab mới, không truyền uy tín SEO.
+  const urlHtml = p => { let u; try { u = new URL(p.url); } catch { return ""; } return u.protocol === "https:" ? `<p class="cd-url"><a href="${esc(u.href)}" target="_blank" rel="noopener nofollow ugc">${esc(u.hostname.replace(/^www\./, ""))} ↗</a></p>` : ""; };
   function card(p) {
     const role = p.mission ? roleOf(p.mission) : null;
     return `<article class="cd-card${p.pinned ? " pinned" : ""}">
       <p class="cd-meta">${p.pinned ? '<span class="hub-pill cd-pin">Đã ghim</span>' : ""}<span class="hub-pill cd-kind k-${esc(p.kind)}">${KINDS[p.kind] ?? ""}</span>${p.status && p.status !== "live" ? `<span class="hub-pill warn">${p.status === "pending" ? "Chờ duyệt" : p.status === "hidden" ? "Tạm ẩn" : "Không duyệt"}</span>` : ""}${p.featured ? '<span class="hub-pill ok">Nổi bật trên hồ sơ</span>' : ""}</p>
       <h2 class="cd-title"><a href="#/cong-dong/bai/${encodeURIComponent(p.id)}">${esc(p.title)}</a></h2>
-      <p class="cd-excerpt">${esc(plain(p.body).slice(0, 190))}${plain(p.body).length > 190 ? "…" : ""}</p>
+      ${p.url ? urlHtml(p) : ""}<p class="cd-excerpt">${esc(plain(p.body).slice(0, 190))}${plain(p.body).length > 190 ? "…" : ""}</p>
       <p class="cd-foot"><span class="cd-author">${esc(p.anonymous ? "Một bạn ẩn danh" : p.name || "Thành viên")}${p.seed ? " · bài mẫu" : ""}</span><time datetime="${new Date(p.at).toISOString()}">${ago(p.at)}</time>
         ${(p.tags ?? []).map(t => `<span class="cd-tag">${esc(IND[t] ?? t)}</span>`).join("")}${role ? `<span class="cd-tag">${esc(role.role_name)}</span>` : ""}
         ${p.score ? `<span class="hub-pill ${p.score.pass >= 3 ? "ok" : "warn"}">${p.score.pass}/4 tiêu chí</span>` : ""}${p.verified ? '<span class="cd-tag cd-ver">Đã nộp mô phỏng</span>' : ""}
@@ -184,7 +186,7 @@ const community = (() => {
       <h1>${esc(p.title)}</h1>
       <p class="cd-foot"><span class="cd-author">${esc(p.anonymous ? "Một bạn ẩn danh" : p.name || "Thành viên")}</span><time datetime="${new Date(p.at).toISOString()}">${ago(p.at)}</time>${(p.tags ?? []).map(t => `<a class="cd-tag" href="#/cong-dong?tag=${t}">${esc(IND[t] ?? t)}</a>`).join("")}${role ? `<a class="cd-tag" href="#/cong-dong?m=${esc(p.mission)}">${esc(role.role_name)}</a>` : ""}${p.verified ? '<span class="cd-tag cd-ver">Đã nộp mô phỏng</span>' : ""}</p>
       ${p.score ? `<section class="cd-score" aria-label="Điểm 4 tiêu chí"><strong>${p.score.pass}/4 tiêu chí Đạt</strong>${p.score.criteria?.length ? `<ul>${p.score.criteria.map(c => `<li class="${c.ok ? "ok" : "no"}"><span aria-hidden="true">${c.ok ? "✓" : "○"}</span>${esc(c.title)}<span class="sr-only">${c.ok ? ": Đạt" : ": Chưa đạt"}</span></li>`).join("")}</ul>` : ""}</section>` : ""}
-      <div class="cd-body">${md(p.body)}</div>
+      ${p.url ? urlHtml(p) : ""}${p.reference ? '<p class="cd-hint">Tác giả cho phép dùng bài này làm bài tham khảo ẩn danh.</p>' : ""}<div class="cd-body">${md(p.body)}</div>
       ${m ? `<p class="cd-try"><a class="vv-btn" href="${esc(m.url)}">Thử mô phỏng ${esc(m.caseName)} →</a></p>` : ""}
       <div class="cd-actions">${live ? `<button type="button" class="vv-btn cd-like" data-cd="like" data-id="${esc(p.id)}" aria-pressed="${!!p.liked}">♥ ${p.liked ? "Đã thích" : "Thích"} · ${p.likes}</button>
         <button type="button" class="vv-btn" data-cd="save" data-id="${esc(p.id)}" aria-pressed="${!!p.saved}">${p.saved ? "Đã lưu" : "Lưu"}</button>` : ""}
@@ -215,7 +217,7 @@ const community = (() => {
     const criteria = r.criteria.slice(0, 4).map(c => ({ title: r.criteria_titles?.[c.id] ?? c.id, ok: c.status === "Đạt" }));
     return { pass: criteria.filter(c => c.ok).length, total: 4, criteria, version: last.version ?? subs.length };
   }
-  const blankDraft = () => ({ kind: "hoi-dap", title: "", body: "", tags: [], mission: "", anonymous: false, attach: true });
+  const blankDraft = () => ({ kind: "hoi-dap", title: "", body: "", tags: [], mission: "", anonymous: false, attach: true, reference: false, url: "" });
   let draft = null, composeMsg = "", composeBusy = false, preview = false;
   function drawCompose(el, q) {
     draft = draft ?? { ...blankDraft(), ...(store.get(DRAFT) ?? {}) };
@@ -237,6 +239,7 @@ const community = (() => {
     <form class="cd-compose" novalidate><h1>Viết bài</h1>
       <fieldset class="cd-field"><legend>Loại bài</legend><div class="vv-seg" role="radiogroup" aria-label="Loại bài">${Object.entries(KINDS).map(([v, l]) => `<button type="button" role="radio" aria-checked="${draft.kind === v}" data-cd="dkind" data-v="${v}">${l}</button>`).join("")}</div><p class="cd-hint">${KIND_HINT[draft.kind]}</p></fieldset>
       <label class="cd-field"><span>Tiêu đề</span><input name="title" maxlength="120" required value="${esc(draft.title)}" placeholder="Ví dụ: Mình lên 4/4 tiêu chí ở case FP&A nhờ đổi thứ tự trình bày"><small>${draft.title.trim().length}/120 · ít nhất 6 ký tự</small></label>
+      ${draft.kind === "tai-nguyen" ? `<label class="cd-field"><span>Link tài nguyên</span><input name="url" type="url" inputmode="url" maxlength="500" required value="${esc(draft.url ?? "")}" placeholder="https://"><small>Chỉ nhận link https. Không gửi link cần đăng nhập, link tải file lạ hoặc nội dung vi phạm bản quyền.</small></label>` : ""}
       <div class="cd-field"><div class="cd-edhead"><label for="cd-body">Nội dung</label><div class="vv-seg"><button type="button" data-cd="pv" data-v="0" aria-pressed="${!preview}">Soạn</button><button type="button" data-cd="pv" data-v="1" aria-pressed="${preview}">Xem trước</button></div></div>
         ${preview ? `<div class="cd-body cd-preview" tabindex="0" aria-label="Xem trước nội dung">${draft.body.trim() ? md(draft.body) : '<p class="cd-note">Chưa có nội dung.</p>'}</div>` : `<textarea id="cd-body" name="body" rows="10" maxlength="4000" required placeholder="Viết **đậm**, *nghiêng*, mỗi dòng bắt đầu bằng - là một gạch đầu dòng.">${esc(draft.body)}</textarea>`}
         <small>${draft.body.trim().length}/4000 · ít nhất 20 ký tự · hỗ trợ **đậm**, *nghiêng*, gạch đầu dòng "- "</small></div>
@@ -245,6 +248,7 @@ const community = (() => {
       <label class="cd-field"><span>Gắn mô phỏng (không bắt buộc)</span><select name="mission"><option value="">Không gắn</option>${missionList().map(([id, m]) => `<option value="${id}"${draft.mission === id ? " selected" : ""}>${esc(roleOf(id)?.role_name ?? "")} · ${esc(m.caseName)}</option>`).join("")}</select></label>
       ${draft.mission ? sc ? `<label class="cd-check cd-attach"><input type="checkbox" name="attach"${draft.attach ? " checked" : ""}><span>Đính kèm điểm 4 tiêu chí của bản ${sc.version}: <strong>${sc.pass}/4 Đạt</strong>${sc.criteria.map(c => `<em class="${c.ok ? "ok" : ""}">${c.ok ? "✓" : "○"} ${esc(c.title)}</em>`).join("")}</span></label><p class="cd-hint">Chỉ gửi điểm và tên tiêu chí, không gửi nội dung bài nộp. Cần đăng nhập để tiến độ đã đồng bộ lên tài khoản.</p>`
         : `<p class="cd-hint">Bạn chưa có bản chấm AI cho mô phỏng này trên trình duyệt này${draft.kind === "bai-lam" ? ". Với loại Bài làm, hãy nộp bài trước khi chia sẻ" : ""}. <a href="${esc(missions[draft.mission]?.url ?? "#")}">Làm mô phỏng</a></p>` : ""}
+      ${draft.kind === "bai-lam" && draft.mission && sc && sc.pass >= 3 ? `<label class="cd-check"><input type="checkbox" name="reference"${draft.reference ? " checked" : ""}>Cho phép dùng làm bài tham khảo ẩn danh <small>(chỉ hiện cho bạn đã nộp mô phỏng này, không kèm tên bạn)</small></label>` : ""}
       <label class="cd-check"><input type="checkbox" name="anonymous"${draft.anonymous ? " checked" : ""}>Đăng ẩn danh <small>(bài ẩn danh qua hàng chờ duyệt trước khi hiện)</small></label>
       ${composeMsg ? `<p class="cd-error" role="alert">${esc(composeMsg)}</p>` : ""}
       <p class="cd-submit"><button class="hub-btn" ${composeBusy ? "disabled" : ""}>${composeBusy ? "Đang đăng…" : "Đăng bài"}</button><button type="button" class="vv-btn" data-cd="clear">Xoá nháp</button><small>Bài hiện công khai. Đọc <a href="#/cong-dong/bai/seed-quy-tac">quy tắc cộng đồng</a>.</small></p>
@@ -254,15 +258,16 @@ const community = (() => {
 
   async function submitPost(el) {
     const t = draft.title.trim(), b = draft.body.trim();
-    composeMsg = t.length < 6 ? "Tiêu đề cần ít nhất 6 ký tự." : b.length < 20 ? "Nội dung cần ít nhất 20 ký tự." : "";
+    composeMsg = t.length < 6 ? "Tiêu đề cần ít nhất 6 ký tự." : b.length < 20 ? "Nội dung cần ít nhất 20 ký tự." : draft.kind === "tai-nguyen" && !/^https:\/\/\S+\.\S+/.test((draft.url ?? "").trim()) ? "Link tài nguyên cần bắt đầu bằng https://" : "";
     if (composeMsg) { paintCompose(el); el.querySelector(t.length < 6 ? "[name=title]" : "[name=body]")?.focus(); return; }
     const sc = draft.mission && draft.attach ? localScore(draft.mission) : null;
     composeBusy = true; paintCompose(el);
     try {
       const role = draft.mission ? roleOf(draft.mission) : null;
-      const r = await api("", { action: "post", kind: draft.kind, title: t, body: b, tags: draft.tags, mission: draft.mission, role: role?.role_slug ?? "", anonymous: draft.anonymous, score: sc ? { pass: sc.pass, criteria: sc.criteria } : null });
+      const r = await api("", { action: "post", kind: draft.kind, title: t, body: b, tags: draft.tags, mission: draft.mission, role: role?.role_slug ?? "", anonymous: draft.anonymous, reference: !!draft.reference && draft.kind === "bai-lam", url: draft.kind === "tai-nguyen" ? (draft.url ?? "").trim() : "", score: sc ? { pass: sc.pass, criteria: sc.criteria } : null });
+      const sentKind = draft.kind;
       store.remove(DRAFT); draft = null; composeMsg = ""; feed.key = "";
-      window.vvToast?.(r.pending ? "Đã gửi. Bài ẩn danh sẽ hiện sau khi được duyệt." : "Đã đăng bài.", "success", 4200);
+      window.vvToast?.(r.pending ? (sentKind === "tai-nguyen" ? "Đã gửi. Tài nguyên sẽ hiện sau khi được duyệt." : "Đã gửi. Bài ẩn danh sẽ hiện sau khi được duyệt.") : "Đã đăng bài.", "success", 4200);
       location.hash = r.pending ? "#/cong-dong?tab=cua-toi" : "#/cong-dong/bai/" + encodeURIComponent(r.item.id);
     } catch (e) { composeMsg = e.status === 401 ? "Phiên đăng nhập đã hết. Đăng nhập lại để đăng bài." : e.message; }
     composeBusy = false;
@@ -283,8 +288,8 @@ const community = (() => {
     if (queue.status === 403) { box.innerHTML = '<div class="vv-empty"><strong>Trang này chỉ dành cho quản trị viên.</strong><p>Quyền quản trị được cấp ở máy chủ, theo danh sách email ADMIN_EMAILS.</p><a class="vv-btn" href="#/cong-dong">Về Cộng đồng</a></div>'; return; }
     if (queue.error) { box.innerHTML = `<p class="cd-error" role="alert">${esc(queue.error)} <button type="button" class="dc-link" data-cd="requeue">Tải lại</button></p>`; return; }
     if (!queue.items.length) { box.innerHTML = '<div class="vv-empty"><strong>Hàng chờ trống.</strong><p>Không có bài nào cần duyệt.</p></div>'; return; }
-    box.innerHTML = `<ul class="cd-qlist">${queue.items.map(p => `<li class="cd-card"><p class="cd-meta"><span class="hub-pill warn">${p.status === "pending" ? "Ẩn danh chờ duyệt" : "Bị báo cáo"}</span><span class="hub-pill cd-kind">${KINDS[p.kind] ?? ""}</span><time>${ago(p.at)}</time></p>
-      <h2 class="cd-title">${esc(p.title)}</h2><div class="cd-body">${md(p.body)}</div>
+    box.innerHTML = `<ul class="cd-qlist">${queue.items.map(p => `<li class="cd-card"><p class="cd-meta"><span class="hub-pill warn">${p.status === "pending" ? (p.kind === "tai-nguyen" ? "Tài nguyên chờ duyệt" : "Ẩn danh chờ duyệt") : "Bị báo cáo"}</span><span class="hub-pill cd-kind">${KINDS[p.kind] ?? ""}</span><time>${ago(p.at)}</time></p>
+      <h2 class="cd-title">${esc(p.title)}</h2>${p.url ? urlHtml(p) : ""}<div class="cd-body">${md(p.body)}</div>
       <p class="cd-actions"><button type="button" class="vv-btn vv-btn-primary" data-cd="approve" data-id="${esc(p.id)}">Duyệt, cho hiện</button><button type="button" class="vv-btn" data-cd="reject" data-id="${esc(p.id)}">Không duyệt</button><button type="button" class="vv-btn vv-btn-danger" data-cd="delete" data-id="${esc(p.id)}">Xoá hẳn</button></p></li>`).join("")}</ul>`;
   }
 
@@ -299,13 +304,14 @@ const community = (() => {
       if (r.view === "compose" && draft) {
         if (t.name === "tags") { draft.tags = [...el.querySelectorAll("[name=tags]:checked")].map(x => x.value).slice(0, 2); saveDraft(); paintCompose(el); }
         else if (t.name === "mission") { draft.mission = t.value; if (t.value) draft.attach = true; saveDraft(); paintCompose(el); }
-        else if (t.name === "anonymous" || t.name === "attach") { draft[t.name] = t.checked; saveDraft(); }
+        else if (t.name === "anonymous" || t.name === "attach" || t.name === "reference") { draft[t.name] = t.checked; saveDraft(); }
       }
     });
     el.addEventListener("input", e => {
       const t = e.target;
-      if (parseRoute().view !== "compose" || !draft || !["title", "body"].includes(t.name)) return;
+      if (parseRoute().view !== "compose" || !draft || !["title", "body", "url"].includes(t.name)) return;
       draft[t.name] = t.value; saveDraft();
+      if (t.name === "url") return;
       const small = t.closest(".cd-field")?.querySelector("small");
       if (small) small.textContent = t.name === "title" ? `${t.value.trim().length}/120 · ít nhất 6 ký tự` : `${t.value.trim().length}/4000 · ít nhất 20 ký tự · hỗ trợ **đậm**, *nghiêng*, gạch đầu dòng "- "`;
     });
