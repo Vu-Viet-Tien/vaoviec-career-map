@@ -37,12 +37,12 @@ Mỗi phase làm xong sẽ được đánh dấu [x] và ghi vào `docs/CHANGELO
 - [x] Lịch sử hoạt động hợp nhất, có bộ lọc.
 
 ## Phase 4: Bộ luyện vòng tuyển dụng
-- [ ] `aptitude-data.js`: 4 dạng (Numerical, Verbal T/F/CS, Logical, SJT), mỗi dạng 3 bộ × 10 câu, bối cảnh NOVA Commerce. Trang `#/luyen-tap/aptitude` có giờ, lời giải, lịch sử và so sánh với lần trước.
-- [ ] Bài hướng dẫn ngắn cho từng dạng.
-- [ ] Group case với 2–3 nhân vật AI và assessor chấm theo hành vi (mở rộng `interview-core`).
-- [ ] Case interview 1-1 (profitability, market sizing, pricing, market entry), quay ngẫu nhiên, lời giải mẫu.
-- [ ] Ngân hàng câu hỏi phỏng vấn theo nghề, liên kết với "Câu chuyện".
-- [ ] (cờ `FEATURE_PEER_MATCH`) Ghép đôi luyện 1-1.
+- [x] `aptitude-data.js`: 4 dạng (Numerical, Verbal T/F/CS, Logical, SJT), mỗi dạng 3 bộ × 10 câu, bối cảnh NOVA Commerce. Trang `#/luyen-tap/aptitude` có giờ, lời giải, lịch sử và so sánh với lần trước.
+- [x] Bài hướng dẫn ngắn cho từng dạng.
+- [x] Group case với 2–3 nhân vật AI và assessor chấm theo hành vi (mở rộng `interview-core`).
+- [x] Case interview 1-1 (profitability, market sizing, pricing, market entry), quay ngẫu nhiên, lời giải mẫu.
+- [x] Ngân hàng câu hỏi phỏng vấn theo nghề, liên kết với "Câu chuyện".
+- [ ] (cờ `FEATURE_PEER_MATCH`) Ghép đôi luyện 1-1. Hoãn: cần nhắn tin giữa người dùng (Phase 7, `FEATURE_DM`) và quy tắc an toàn trước.
 
 ## Phase 5: CV và hướng dẫn
 - [ ] Chấm CV theo vai trò (lấy từ `career-data.js`) và số tháng kinh nghiệm.

@@ -8,7 +8,8 @@
 // Nạp SAU practice-data.js, TRƯỚC app.js. Dữ liệu ở "vaoviec-user-practice" (đồng bộ theo tài khoản). Link mở thẳng: #/luyen-tap?tab=ngan&bai=kpi
 const practice = (() => {
   const KEY = "vaoviec-user-practice";
-  const TABS = [["homnay", "Hôm nay"], ["ngan", "Bài ngắn"], ["giaotiep", "Giao tiếp"], ["phongvan", "Phỏng vấn"], ["chuyen", "Câu chuyện"], ["nhatky", "Nhật ký nghề"]];
+  const TABS = [["homnay", "Hôm nay"], ["ngan", "Bài ngắn"], ["giaotiep", "Giao tiếp"], ["phongvan", "Phỏng vấn"], ["case", "Case & nhóm"], ["chuyen", "Câu chuyện"], ["nhatky", "Nhật ký nghề"]];
+  const MAXT = { scene: 6, interview: 6, case: 8, group: 8 };
   const EMPTY = { tab: "homnay", goal: "", hours: 3, plan: null, drills: [], chats: [], live: null, stories: [], journal: [], handoff: {}, notesDone: [] };
   const data = () => ({ ...EMPTY, ...(readJSON(KEY) ?? {}) });
   const put = patch => { try { localStorage.setItem(KEY, JSON.stringify({ ...data(), ...patch, updatedAt: Date.now() })); } catch { window.vvToast?.("Trình duyệt không cho lưu thêm dữ liệu.", "error"); } };
@@ -151,16 +152,16 @@ const practice = (() => {
   const chatBody = c => ({ kind: c.kind, id: c.ref, jd: c.jd ?? "", evidence: c.mission ? evidenceFor(c.mission) : [], turns: c.turns });
   const bubbles = turns => turns.map(t => `<li class="${t.me ? "me" : ""}"><small>${t.me ? "Bạn" : escape(t.name)}</small><p>${escape(t.text)}</p></li>`).join("");
   function liveView(c) {
-    const s = c.kind === "scene" && PRACTICE.scenes.find(x => x.id === c.ref), mine = c.turns.filter(t => t.me).length;
+    const s = c.kind === "scene" && PRACTICE.scenes.find(x => x.id === c.ref), k = (c.kind === "case" || c.kind === "group") && PRACTICE.cases.find(x => x.id === c.ref), mine = c.turns.filter(t => t.me).length;
     return `<section class="ap-form pr-chat"><div class="ap-testbar"><h2>${escape(c.title)}</h2><button type="button" class="hub-link" data-pr="chat-quit">Bỏ buổi này</button></div>
-      ${s ? `<p>${escape(s.brief)}</p><p><strong>Mục tiêu:</strong> ${escape(s.goal)}.</p>` : `<p>Trả lời như đang ngồi trước người phỏng vấn. Tối đa 6 câu hỏi, câu sau dựa trên câu bạn vừa trả lời.</p>`}
+      ${s ? `<p>${escape(s.brief)}</p><p><strong>Mục tiêu:</strong> ${escape(s.goal)}.</p>` : k ? `<p>${escape(k.brief)}</p><p class="ap-hint">${c.kind === "group" ? "Bạn thảo luận cùng Khoa và Ngân (AI). Nhóm cần thống nhất một đề xuất. Sau buổi, người đánh giá nhận xét phần của bạn." : "Hỏi để làm rõ đề và lấy số liệu, trình bày cách chia vấn đề, tính toán rồi đưa đề xuất."} Tối đa ${MAXT[c.kind]} lượt.</p>` : `<p>Trả lời như đang ngồi trước người phỏng vấn. Tối đa 6 câu hỏi, câu sau dựa trên câu bạn vừa trả lời.</p>`}
       <ol class="pr-log" aria-live="polite">${bubbles(c.turns)}${ui.busy === "chat" ? '<li><small>Đang trả lời…</small><p class="vv-skeleton"><i></i></p></li>' : ""}</ol>${errorBox()}
-      ${c.done ? `<p class="ap-note">Cuộc trao đổi đã kết thúc.</p>` : c.turns.length ? `<form data-pr-form="chat"><label for="pr-say">Câu trả lời của bạn <small>(lượt ${mine + 1}/6)</small></label><textarea id="pr-say" rows="3" maxlength="1500" data-pr-say ${ui.busy ? "disabled" : ""}>${escape(ui.draft)}</textarea><div class="ap-actions"><button class="hub-btn" ${ui.busy ? "disabled" : ""}>Gửi</button></div></form>` : ui.busy ? "" : '<button type="button" class="hub-btn" data-pr="chat-retry">Thử lại</button>'}
+      ${c.done ? `<p class="ap-note">Cuộc trao đổi đã kết thúc.</p>` : c.turns.length ? `<form data-pr-form="chat"><label for="pr-say">Câu trả lời của bạn <small>(lượt ${mine + 1}/${MAXT[c.kind] ?? 6})</small></label><textarea id="pr-say" rows="3" maxlength="1500" data-pr-say ${ui.busy ? "disabled" : ""}>${escape(ui.draft)}</textarea><div class="ap-actions"><button class="hub-btn" ${ui.busy ? "disabled" : ""}>Gửi</button></div></form>` : ui.busy ? "" : '<button type="button" class="hub-btn" data-pr="chat-retry">Thử lại</button>'}
       ${mine >= 2 ? `<div class="ap-actions"><button type="button" class="${c.done ? "hub-btn" : "vv-btn vv-btn-ghost"}" data-pr="chat-end" ${ui.busy ? "disabled" : ""}>${ui.busy === "review" ? "Đang nhận xét…" : "Kết thúc và xem nhận xét"}</button></div>` : ""}${AI_NOTE}</section>`;
   }
   const chatResult = c => `<section class="ap-form"><button type="button" class="hub-link" data-pr="chat-close">Quay lại</button><h2>${escape(c.title)}</h2><p class="ap-hint">${escape(fullDate(c.at))}</p><p>${escape(c.review.summary)}</p>
       <ul class="ap-req">${c.review.items.map(i => `<li><div><strong>${escape(i.title)}</strong>${i.quote ? `<blockquote class="pr-quote">${escape(i.quote)}</blockquote>` : ""}<p>${escape(i.comment)}</p>${i.better ? `<p><strong>Có thể nói:</strong> ${escape(i.better)}</p>` : ""}</div><span class="ap-tag ${tone[i.level]}">${escape(i.level)}</span></li>`).join("")}</ul>
-      <h3>Lần sau nên tập</h3><p>${escape(c.review.next)}</p>
+      <h3>Lần sau nên tập</h3><p>${escape(c.review.next)}</p>${(c.kind === "case" || c.kind === "group") && PRACTICE.cases.find(x => x.id === c.ref) ? `<details class="pr-guide"><summary>Xem hướng giải mẫu</summary><p>${escape(PRACTICE.cases.find(x => x.id === c.ref).sample)}</p></details>` : ""}
       <details class="pr-guide"><summary>Xem lại toàn bộ trao đổi</summary><ol class="pr-log">${bubbles(c.turns)}</ol></details>
       <div class="ap-actions"><button type="button" class="hub-btn" data-pr="chat-again" data-id="${c.id}">Trả lời lại từ đầu</button><button type="button" class="vv-btn vv-btn-ghost" data-pr="chat-copy" data-id="${c.id}">Sao chép bản ghi</button><button type="button" class="hub-link" data-pr="chat-del" data-id="${c.id}">Xoá buổi này</button></div></section>`;
   function history(d, kind) {
@@ -179,6 +180,22 @@ const practice = (() => {
       <label>Vị trí hoặc JD<textarea name="jd" rows="5" required minlength="3" maxlength="6000" placeholder="Ví dụ: Thực tập sinh Phân tích dữ liệu, hoặc dán cả JD">${escape(ui.jd ?? (draft.jd || draft.target || goalRole(d)?.role_name || ""))}</textarea></label>
       <label>Dự án muốn trình bày<select name="mission"><option value="">Không dùng dự án</option>${done.map((x, i) => `<option value="${x.id}"${i ? "" : " selected"}>${escape(x.role.role_name)} · ${best(x).score.pass}/${best(x).score.total} tiêu chí Đạt</option>`).join("")}</select></label>
       ${done.length ? "" : '<p class="ap-hint">Bạn chưa có bài nào được chấm. Vẫn phỏng vấn được theo JD.</p>'}${errorBox()}<div class="ap-actions"><button class="hub-btn">Bắt đầu phỏng vấn</button></div></form>${history(d, kind)}`;
+  }
+  function caseTab(d) {
+    const past = d.chats.find(c => c.id === ui.open && (c.kind === "case" || c.kind === "group"));
+    if (past) return chatResult(past);
+    if (d.live?.kind === "case" || d.live?.kind === "group") return liveView(d.live);
+    return `<section class="pr-block"><h2>Case phỏng vấn và thảo luận nhóm</h2><p>Hai vòng hay gặp khi tuyển Management Trainee và vị trí phân tích. <strong>Case 1-1</strong>: AI là người phỏng vấn, chỉ đưa số liệu khi bạn hỏi đúng. <strong>Thảo luận nhóm</strong>: AI đóng hai ứng viên khác, sau đó người đánh giá nhận xét cách bạn đóng góp và dẫn dắt.</p>
+      <div class="ap-actions"><button type="button" class="hub-btn" data-pr="case-random">Bốc ngẫu nhiên một case</button><a class="vv-btn vv-btn-ghost" href="#/luyen-tap/aptitude">Test năng lực</a><a class="vv-btn vv-btn-ghost" href="#/luyen-tap/cau-hoi">Câu hỏi phỏng vấn</a></div>
+      <ul class="pr-rows">${PRACTICE.cases.map(k => `<li><div><h3>${escape(k.name)}</h3><p><span class="hub-pill">${escape(k.type)}</span> ${escape(k.brief)}</p></div><div class="pr-case-acts"><button type="button" class="hub-btn" data-pr="case" data-id="${k.id}">Case 1-1</button><button type="button" class="vv-btn vv-btn-ghost" data-pr="group" data-id="${k.id}">Thảo luận nhóm</button></div></li>`).join("")}</ul></section>
+      ${history(d, "case")}${history(d, "group").replace("Các buổi đã luyện", "Các buổi thảo luận nhóm")}`;
+  }
+  function startCase(k, kind) {
+    const c = PRACTICE.cases.find(x => x.id === k);
+    if (!c) return;
+    ui.open = null; ui.draft = ""; ui.error = "";
+    put({ live: { id: id(), kind, ref: k, title: `${kind === "group" ? "Thảo luận nhóm" : "Case 1-1"}: ${c.name}`, turns: [], done: false } });
+    scrollTo({ top: 0 }); aiTurn();
   }
   const opener = s => s.open.split("||").map(t => { const m = t.trim().match(/^([^:]{2,12}): (.+)$/s); return m && s.id === "nhom" ? { name: m[1], text: m[2] } : { name: s.who.split(" · ")[0], text: t.trim() }; });
   function startScene(k) {
@@ -279,7 +296,7 @@ const practice = (() => {
     const d = data();
     el().innerHTML = `<div class="hub-hero"><h1>Luyện tập</h1><p class="hub-lead">Biết hôm nay nên làm gì, rồi luyện đúng phần còn yếu trong vài phút.</p></div>
       <div class="vv-seg ap-tabs" role="group" aria-label="Phần luyện tập">${TABS.map(([k, l]) => `<button type="button" data-pr-tab="${k}" aria-pressed="${d.tab === k}">${l}</button>`).join("")}</div>
-      <div class="ap-body">${({ homnay: todayView, ngan: drillView, giaotiep: x => chatTab(x, "scene"), phongvan: x => chatTab(x, "interview"), chuyen: storyView, nhatky: journalView }[d.tab] ?? todayView)(d)}</div>`;
+      <div class="ap-body">${({ homnay: todayView, ngan: drillView, giaotiep: x => chatTab(x, "scene"), phongvan: x => chatTab(x, "interview"), case: caseTab, chuyen: storyView, nhatky: journalView }[d.tab] ?? todayView)(d)}</div>`;
   }
   function redraw(sel) { if (!location.hash.startsWith("#/luyen-tap")) return; render(); el().querySelector(sel)?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
   const copy = (t, m) => navigator.clipboard?.writeText(t).then(() => window.vvToast?.(m, "success"), () => window.vvToast?.("Trình duyệt chặn sao chép.", "error"));
@@ -321,12 +338,14 @@ const practice = (() => {
       if (pr === "drill-back") { ui.drill = null; render(); }
       if (pr === "drill-swap") { openDrill(ui.drill, ui.variant ? 0 : 1); render(); scrollTo({ top: 0 }); }
       if (pr === "scene") startScene(k);
+      if (pr === "case" || pr === "group") startCase(k, pr);
+      if (pr === "case-random") startCase(PRACTICE.cases[Math.floor(Math.random() * PRACTICE.cases.length)].id, "case");
       if (pr === "chat-retry") aiTurn();
       if (pr === "chat-end") endChat();
       if (pr === "chat-quit" && await sure("Bỏ buổi này?", "Nội dung đang trao đổi sẽ bị xoá.")) { put({ live: null }); ui.error = ""; render(); }
       if (pr === "chat-open") { ui.open = k; render(); scrollTo({ top: 0 }); }
       if (pr === "chat-close") { ui.open = null; render(); }
-      if (pr === "chat-again") { if (chat.kind === "scene") startScene(chat.ref); else { ui.open = null; ui.draft = ""; put({ live: { id: id(), kind: "interview", ref: "jd", title: chat.title, jd: chat.jd, mission: chat.mission, turns: [], done: false } }); aiTurn(); } }
+      if (pr === "chat-again") { if (chat.kind === "scene") startScene(chat.ref); else if (chat.kind === "case" || chat.kind === "group") startCase(chat.ref, chat.kind); else { ui.open = null; ui.draft = ""; put({ live: { id: id(), kind: "interview", ref: "jd", title: chat.title, jd: chat.jd, mission: chat.mission, turns: [], done: false } }); aiTurn(); } }
       if (pr === "chat-copy") copy(chat.turns.map(t => `${t.me ? "Tôi" : t.name}: ${t.text}`).join("\n\n"), "Đã sao chép bản ghi.");
       if (pr === "chat-del" && await sure("Xoá buổi này?", chat.title)) { put({ chats: data().chats.filter(c => c.id !== k) }); ui.open = null; render(); }
       if (pr === "story-new") { ui.story = k ? { type: k } : {}; render(); }
@@ -339,5 +358,5 @@ const practice = (() => {
     });
   }
   let bound = false;
-  return { render: () => { if (!bound) { bound = true; bind(el()); } readRoute(); render(); }, actions, roleNote, data, put };
+  return { render: () => { if (typeof recruitPrep !== "undefined" && recruitPrep.render()) return; if (!bound) { bound = true; bind(el()); } readRoute(); render(); }, actions, roleNote, data, put };
 })();

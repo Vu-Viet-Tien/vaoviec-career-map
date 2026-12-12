@@ -40,3 +40,16 @@
 - Lộ trình trong tab "Hôm nay" của `#/luyen-tap`: chọn nghề mục tiêu và tháng nộp đơn (15 tháng tới). Thời gian được chia 20/40/20/20% thành Khám phá → Thực hành → Hoàn thiện hồ sơ → Luyện vòng tuyển dụng; mỗi chặng có chỉ tiêu đếm được, tự cập nhật theo dữ liệu.
 - Khoá mới (đồng bộ theo tài khoản): `vaoviec-user-goals`, `vaoviec-user-roadmap`, `vaoviec-user-activity`.
 - TODO: thời gian luyện của bài ngắn, hội thoại và câu chuyện là ước tính; chỉ mô phỏng được đo thật.
+
+### Phase 4: Luyện vòng tuyển dụng
+- Test năng lực `#/luyen-tap/aptitude` (`dist/aptitude-data.js`, `dist/recruit-prep.js`): 4 dạng (Numerical, Verbal Đúng/Sai/Không thể kết luận, Logical, Tình huống), mỗi dạng 3 bộ × 10 câu, bối cảnh NOVA Commerce, nội dung tự soạn.
+  - Làm bài có đồng hồ (hết giờ tự nộp), trộn phương án, chấm, lời giải từng câu, so với lần trước và trung bình của dạng. Lịch sử lưu ở `vaoviec-user-aptitude` và được Thống kê / Lộ trình đếm.
+- Hướng dẫn từng dạng `#/luyen-tap/huong-dan/<dạng>`: mục lục, ví dụ, bẫy thường gặp, link làm bộ đề.
+- Ngân hàng câu hỏi phỏng vấn `#/luyen-tap/cau-hoi`: 13 câu theo vòng (HR, hành vi, tình huống) + câu theo nghề sinh từ `career-data.js`; câu hành vi gợi ý câu chuyện STAR đã viết hoặc link viết mới.
+- Tab "Case & nhóm" trong Luyện tập: 4 case (lợi nhuận, ước lượng thị trường, định giá, gia nhập thị trường), bốc ngẫu nhiên.
+  - Case 1-1: AI là người phỏng vấn, chỉ đưa số liệu khi được hỏi; nhận xét 4 tiêu chí và hướng giải mẫu.
+  - Thảo luận nhóm: AI đóng 2 ứng viên (Khoa, Ngân) và điều phối; người đánh giá nhận xét theo hành vi (đóng góp, lắng nghe, dẫn dắt, đưa nhóm tới kết luận).
+  - Máy chủ: `lib/practice-core.js` thêm `kind: case | group` (8 lượt), dùng chung hạn mức `practice`.
+- Kiểm thử local (360px, sáng/tối): làm bộ num-1 và chấm đúng 6/10, lưu lịch sử; hướng dẫn, ngân hàng câu hỏi theo nghề; case 1-1 với AI thật 3 lượt + nhận xét; thảo luận nhóm lượt mở đầu.
+- Hoãn: ghép đôi luyện 1-1 (`FEATURE_PEER_MATCH`) cần nhắn tin giữa người dùng và quy tắc an toàn trước.
+- TODO chủ dự án: nhờ người có chuyên môn duyệt đáp án 120 câu test và 4 hướng giải mẫu.

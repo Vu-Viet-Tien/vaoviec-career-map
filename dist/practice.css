@@ -113,3 +113,44 @@
 
 /* Hồ sơ: mở đúng bản bài làm đã thể hiện kỹ năng */
 .pf-skills li button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ---------- Luyện vòng tuyển dụng: test năng lực, hướng dẫn, ngân hàng câu hỏi (recruit-prep.js) ---------- */
+.rp-page { display: grid; gap: 18px; }
+.rp-page .vp-back { justify-self: start; font-weight: 600; }
+.rp-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.rp-type h2 small { color: var(--vv-muted); font-weight: 600; font-size: .7em; margin-left: 6px; }
+.rp-sets { list-style: none; margin: 0; padding: 0; }
+.rp-sets li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--vv-line); }
+.rp-sets li > div { flex: 1 1 240px; }
+.rp-sets h3 { margin: 0 0 2px; font-size: 16px; }
+.rp-sets p { margin: 0; color: var(--vv-muted); font-size: 14px; }
+.rp-h1 { font-size: clamp(22px, 4vw, 30px); margin: 4px 0 10px; }
+.rp-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.rp-facts li { padding: 6px 12px; border: 1px solid var(--vv-line); border-radius: 999px; font-size: 14px; }
+.rp-bar { position: sticky; top: 64px; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding: 10px 14px; margin: -4px 0 10px; border: 1px solid var(--vv-line); border-radius: 12px; background: var(--vv-surface, #fff); }
+.rp-clock { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 18px; }
+.rp-clock.warn { color: var(--vv-danger, #c0392b); }
+.rp-qs { margin: 0; padding-left: 22px; display: grid; gap: 18px; }
+.rp-qs fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rp-qs legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.rp-opt { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border: 1px solid var(--vv-line); border-radius: 10px; cursor: pointer; }
+.rp-opt:has(input:checked) { border-color: var(--vv-brand, #e8590c); background: color-mix(in srgb, var(--vv-brand, #e8590c) 8%, transparent); }
+.rp-opt input { margin-top: 3px; accent-color: var(--vv-brand, #e8590c); }
+.rp-review { margin: 0; padding-left: 22px; display: grid; gap: 14px; }
+.rp-review li { padding-left: 4px; }
+.rp-review p { margin: 0 0 4px; }
+.rp-review .rp-exp { color: var(--vv-muted); }
+.rp-guide h2 { margin-top: 22px; font-size: 19px; }
+.rp-guide ul:not(.rp-sets) { padding-left: 20px; display: grid; gap: 4px; }
+.rp-toc { border-left: 3px solid var(--vv-line); padding: 4px 0 4px 14px; margin: 10px 0; }
+.rp-toc ol { margin: 0; padding-left: 18px; }
+.rp-rolepick { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.rp-rolepick select { min-width: min(100%, 280px); }
+.rp-bank { list-style: none; margin: 0; padding: 0; }
+.rp-bank li { border-top: 1px solid var(--vv-line); padding: 10px 0; }
+.rp-bank summary { cursor: pointer; font-weight: 600; }
+.rp-bank details p { margin: 8px 0; }
+.pr-case-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-theme="dark"] .rp-bar { background: var(--vv-surface, #1b1d22); }
+@media (max-width: 960px) { .rp-bar { top: 8px; } }
+@media (max-width: 560px) { .rp-qs, .rp-review { padding-left: 18px; } .ap-tabs { overflow-x: auto; flex-wrap: nowrap; } .ap-tabs button { flex: 0 0 auto; } }

@@ -26,7 +26,7 @@ Dữ liệu cá nhân trên trình duyệt đi qua lớp `dist/store.js` (`vvSto
 | goals | `vaoviec-user-goals` | `{items:[{id, text, cat:'mo-phong'|'cv'|'phong-van'|'doc'|'khac', due, done, at}]}` |
 | activity_log | `vaoviec-user-activity` | `{days:{'2026-12-12': n}, items:[{type, label, href, at}]}` |
 | roadmap | `vaoviec-user-roadmap` | `{role, month:'2027-06', at}` |
-| aptitude_attempts | `vaoviec-user-aptitude` | `{attempts:[{set, type, score, total, secs, answers[], at}]}` |
+| aptitude_attempts | `vaoviec-user-aptitude` | `{attempts:[{set, type, title, score, total, secs, answers[], at}], updatedAt}` (tối đa 100 lần, đồng bộ theo tài khoản) |
 | notifications | `vaoviec-user-notifs` (đã có, `ux.js`) | thêm loại `community`, `goal`, `streak` |
 
 ## Trình duyệt (chỉ máy này, không đồng bộ)
@@ -34,3 +34,7 @@ Dữ liệu cá nhân trên trình duyệt đi qua lớp `dist/store.js` (`vvSto
 |---|---|---|
 | nháp bài cộng đồng | `vaoviec-cd-draft` | `{kind, title, body, tags[], mission, anonymous, attach}` |
 | bật thử cờ tính năng | `vaoviec-flags` | `{FEATURE_DM?: true, ...}` ghi đè mặc định trong `dist/flags.js` |
+
+
+### Luyện tập: case và thảo luận nhóm (Phase 4)
+`vaoviec-user-practice.chats[]` nhận thêm `kind: "case" | "group"`, `ref` là id case trong `PRACTICE.cases` (`dist/practice-data.js`). Máy chủ không lưu nội dung trao đổi.
