@@ -146,6 +146,7 @@ const mapX = (() => {
   const label = () => [state.mine ? "trong Career Map của bạn" : "", state.compass ? "gợi ý cho bạn" : "", state.tool ? `dùng ${state.tool}` : "", state.major ? `gợi ý cho ngành ${state.major}` : ""].filter(Boolean).join(", ");
   function reset() { state.tool = ""; state.major = ""; state.compass = null; state.mine = false; fillFilters(); }
   const mine = () => state.mine;
+  const setMine = v => { state.mine = !!v; };
   const isPick = role => !!state.compass?.includes(role.role_id);
 
   // ---------- Gợi ý nghề phù hợp trong 2 phút ----------
@@ -244,6 +245,6 @@ const mapX = (() => {
     if (e.target.id === "major-filter") { state.major = e.target.value; if (typeof renderTree === "function") renderTree(); }
   });
 
-  return { marketHtml, matchBadge, matchHint, skillMatched, voteHtml, loadCount, pass, active, label, reset, isPick, mine, fillFilters, groupsOf, groupName, scoreRoles };
+  return { marketHtml, matchBadge, matchHint, skillMatched, voteHtml, loadCount, pass, active, label, reset, isPick, mine, setMine, fillFilters, groupsOf, groupName, scoreRoles };
 })();
 window.mapX = mapX;

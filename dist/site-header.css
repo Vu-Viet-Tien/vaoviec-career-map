@@ -186,6 +186,11 @@ dialog.account-dialog::backdrop { background: #0b1d3d73; backdrop-filter: blur(3
 .account-foot { margin: 0; text-align: center; color: #4a5d77; font-size: 14px; }
 .text-switch { border: 0; background: none; padding: 0; color: #1b4fc4; font: inherit; font-weight: 700; cursor: pointer; }
 .text-switch:hover { text-decoration: underline; }
+.account-form .account-terms { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; color: #33445e; cursor: pointer; }
+.account-form .account-terms input { padding: 0; width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--brand, #2563eb); }
+.account-form .account-terms span { color: inherit; font-weight: 500; }
+.account-form .account-terms a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+html[data-theme="dark"] .account-form .account-terms { color: #d3ddee; }
 .account-fine { margin: -4px 0 0; text-align: center; color: #7a889f; font-size: 12px; line-height: 1.5; }
 .account-sync { font-size: 12px !important; color: #17634a !important; font-weight: 600; border-bottom: 1px solid #e6edf7; margin-top: -4px !important; }
 .account-avatar.has-photo { overflow: hidden; background: #e8f0fe; }
@@ -203,3 +208,22 @@ html[data-theme="dark"] .account-sync { color: #6ee7a8 !important; border-color:
 .account-form .lbl { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; color: inherit; }
 .account-form .lbl i { font-style: normal; color: #d33; }
 .account-form .lbl small { font-size: 12.5px; }
+/* S14: thanh điều hướng dưới màn hình cho điện thoại (≤ 768px) */
+.vv-bottomnav { display: none; }
+@media (max-width: 768px) {
+  .vv-bottomnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid #dce6f4; background: #fffffff5; backdrop-filter: blur(8px); box-shadow: 0 -4px 16px #0b1f4d12; }
+  .vv-bottomnav a { display: grid; justify-items: center; gap: 2px; padding: 5px 0 3px; border-radius: 10px; color: #4a5d77; font-size: 11.5px; font-weight: 650; line-height: 1.2; text-decoration: none; }
+  .vv-bottomnav svg { width: 22px; height: 22px; }
+  .vv-bottomnav a[aria-current] { color: #1b4fc4; }
+  .vv-bottomnav a[aria-current] svg { fill: #1b4fc41f; }
+  .vv-bottomnav a:focus-visible { outline: 2px solid #2f6fe0; outline-offset: -2px; }
+  body.has-bottomnav { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  body.has-bottomnav .site-header-nav { display: none; }
+  body.has-bottomnav .nova-root { --nova-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body.has-bottomnav .vv-top { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body.has-bottomnav .vv-toasts { bottom: calc(82px + env(safe-area-inset-bottom)); }
+  body.has-bottomnav .compare-tray { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  html[data-theme="dark"] .vv-bottomnav { background: #0f1729f5; border-top-color: #24324f; }
+  html[data-theme="dark"] .vv-bottomnav a { color: #9fb0cb; }
+  html[data-theme="dark"] .vv-bottomnav a[aria-current] { color: #8fb4ff; }
+}

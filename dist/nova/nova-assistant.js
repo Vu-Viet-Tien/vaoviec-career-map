@@ -181,6 +181,13 @@ class NovaAssistant {
     if (this.pending) return;
     this.touch();
     const history = this.history.slice(-8);
+    // Thông báo trước lần gửi đầu tiên (tab "chỗ tick đồng ý" 12/12): ai xử lý, gửi gì, tránh gửi gì.
+    try {
+      if (!localStorage.getItem('vaoviec-ai-notice')) {
+        this.chat.add('note', 'VaVi dùng Gemini của Google để trả lời. Câu hỏi của bạn và tên trang, nhiệm vụ đang mở được gửi kèm. Đừng nhập số điện thoại, mật khẩu hay thông tin riêng của người khác. Chi tiết: mục Dữ liệu và AI trong Điều khoản.');
+        localStorage.setItem('vaoviec-ai-notice', String(Date.now()));
+      }
+    } catch { /* trình duyệt chặn lưu */ }
     this.chat.add('user', text);
     this.pending = true;
     this.chat.setBusy(true);

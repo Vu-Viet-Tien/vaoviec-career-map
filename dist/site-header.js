@@ -29,7 +29,29 @@ function renderSiteHeader({ active, exploreUrl }) {
     <span class="site-header-tools"></span>
     ${themeButton()}
     <span class="site-header-account">${accountMarkup()}</span>`;
+  renderBottomNav(active);
   window.vv?.headerTools();
+}
+// S14 (bản thiết kế 12/12): dưới 768px menu chính chuyển thành thanh điều hướng dưới màn hình.
+// Không hiện trong trang nhiệm vụ /workspace/... để không che ô nhập và nút nộp.
+const BOTTOM_ITEMS = [
+  ["home", "Trang chủ", "/", '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>'],
+  ["match", "Hợp nghề", "/#/career-matching", headerItems[0][2]],
+  ["explore", "Khám phá", "/#/career-map", headerItems[1][2]],
+  ["workspace", "Thực hành", "/#/workspace", headerItems[2][2]],
+  ["profile", "Hồ sơ", "/#/ho-so", headerItems[4][2]]
+];
+function renderBottomNav(active) {
+  if (location.pathname.startsWith("/workspace/")) return;
+  let nav = document.querySelector(".vv-bottomnav");
+  if (!nav) {
+    nav = document.body.appendChild(document.createElement("nav"));
+    nav.className = "vv-bottomnav";
+    nav.setAttribute("aria-label", "Điều hướng nhanh");
+    document.body.classList.add("has-bottomnav");
+  }
+  const home = !active && location.pathname === "/" && (!location.hash || location.hash === "#/" || !location.hash.startsWith("#/"));
+  nav.innerHTML = BOTTOM_ITEMS.map(([key, label, url, icon]) => `<a href="${url}"${(key === "home" ? home : active === key) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><span>${label}</span></a>`).join("");
 }
 
 // Tài khoản (feedback 19/11): đăng nhập bằng Google hoặc email + mật khẩu; máy chủ giữ phiên (cookie HttpOnly).
@@ -88,7 +110,7 @@ async function authApi(action, body) {
     ? { credentials: "same-origin", cache: "no-store" }
     : { method: "POST", credentials: "same-origin", headers: { "x-vaoviec": "1", "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(body), keepalive: action === "data" });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(data.error || "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại."), { status: res.status });
+  if (!res.ok) throw Object.assign(new Error(data.error || "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại."), { status: res.status, code: data.code });
   return data;
 }
 const remember = user => writeAccount({ id: user.id, name: user.name, email: user.email, school: user.school, picture: user.picture, providers: user.providers, shareId: user.shareId || undefined, proofs: user.proofs && Object.keys(user.proofs).length ? user.proofs : undefined });
@@ -230,6 +252,30 @@ async function loadGoogle() {
   }
   return window.google?.accounts?.id ? googleClientId : null;
 }
+// Ô đồng ý điều khoản (tab "chỗ tick đồng ý" 12/12): chưa tích sẵn, bắt buộc khi tạo tài khoản, kể cả Google lần đầu.
+const termsBox = () => `<label class="account-terms"><input type="checkbox" name="terms"><span>Tôi đồng ý với <a href="/#/dieu-khoan" target="_blank" rel="noopener">Điều khoản sử dụng</a> của VAOVIEC. và đã đọc <a href="/#/dieu-khoan?muc=du-lieu" target="_blank" rel="noopener">Chính sách bảo mật</a>.</span></label>`;
+// Google lần đầu tạo tài khoản mới: hỏi đồng ý điều khoản rồi gửi lại cùng credential.
+function googleTermsStep(credential) {
+  accountDialog.innerHTML = `<form class="account-form" novalidate>
+      <button type="button" class="account-close" data-account="cancel" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h2>Tạo tài khoản bằng Google</h2>
+      <p class="account-lead">Email Google này chưa có tài khoản VAOVIEC. Tạo tài khoản không cho phép doanh nghiệp xem hồ sơ của bạn.</p>
+      ${termsBox()}
+      <p class="account-error" role="alert" hidden></p>
+      <button type="submit" class="account-save">Tạo tài khoản</button>
+      <p class="account-foot"><button type="button" class="text-switch" data-account="login">Quay lại</button></p>
+    </form>`;
+  const form = accountDialog.querySelector("form"), error = form.querySelector(".account-error"), submit = form.querySelector(".account-save");
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!form.elements.terms.checked) { error.hidden = false; error.textContent = "Tích ô đồng ý với Điều khoản sử dụng để tạo tài khoản."; return form.elements.terms.focus(); }
+    submit.disabled = true; submit.classList.add("is-busy");
+    try { const { user } = await authApi("google", { credential, terms: true }); await afterSignIn(user, true); }
+    catch (err) { error.hidden = false; error.textContent = err.status === 401 ? "Phiên Google đã hết hạn. Bấm Quay lại và đăng nhập Google lần nữa." : err.message; }
+    finally { submit.disabled = false; submit.classList.remove("is-busy"); }
+  });
+  form.elements.terms.focus();
+}
 const eyeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 
 function openAccountDialog(mode = "login") {
@@ -258,6 +304,7 @@ function openAccountDialog(mode = "login") {
       ${edit || reg ? nameField : ""}
       ${edit ? "" : credFields}
       ${edit || reg ? schoolField : ""}
+      ${reg ? termsBox() : ""}
       <p class="account-error" role="alert" hidden></p>
       <button type="submit" class="account-save">${edit ? "Lưu thay đổi" : reg ? "Tạo tài khoản" : "Đăng nhập"}</button>
       ${foot}
@@ -277,6 +324,7 @@ function openAccountDialog(mode = "login") {
       if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) return fail("Nhập email đúng định dạng, ví dụ ban@gmail.com.");
       if (!f.password.value) return fail("Nhập mật khẩu.");
       if (reg && f.password.value.length < 8) return fail("Mật khẩu cần ít nhất 8 ký tự.");
+      if (reg && !f.terms.checked) { f.terms.focus(); return fail("Tích ô đồng ý với Điều khoản sử dụng để tạo tài khoản."); }
     }
     busy(true);
     try {
@@ -285,7 +333,7 @@ function openAccountDialog(mode = "login") {
         remember(user); refreshAccount(); accountDialog.close();
         window.vvToast?.("Đã lưu thông tin hồ sơ.", "success");
       } else {
-        const { user } = await authApi(reg ? "register" : "login", { email: f.email.value.trim(), password: f.password.value, name, school: f.school?.value.trim() });
+        const { user } = await authApi(reg ? "register" : "login", { email: f.email.value.trim(), password: f.password.value, name, school: f.school?.value.trim(), terms: reg ? f.terms.checked : undefined });
         await afterSignIn(user, reg);
       }
     } catch (err) { fail(err.message); }
@@ -363,8 +411,9 @@ async function setupGoogle(form, fail) {
     client_id: clientId,
     ux_mode: "popup",
     callback: async ({ credential }) => {
-      try { const { user } = await authApi("google", { credential }); await afterSignIn(user, false); }
-      catch (err) { fail(err.message); }
+      const terms = !!form.elements.terms?.checked;
+      try { const { user } = await authApi("google", { credential, terms }); await afterSignIn(user, terms && Date.now() - (user.createdAt ?? 0) < 60000); }
+      catch (err) { if (err.code === "terms") googleTermsStep(credential); else fail(err.message); }
     }
   });
   // Nút Google chính thức (theo quy định thương hiệu của Google), chủ đề theo giao diện sáng/tối.

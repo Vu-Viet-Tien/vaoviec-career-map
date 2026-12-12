@@ -11,7 +11,7 @@ const applyPage = (() => {
   const STATUS = ["Quan tâm", "Đang chuẩn bị", "Đã nộp", "Bài test / case", "Phỏng vấn", "Nhận offer", "Không đạt"];
   const data = () => ({ tab: "jd", apps: [], bullets: [], cvs: [], match: null, cv: null, track: { mission: "", tests: [], cur: null }, ...(readJSON(KEY) ?? {}) });
   const put = patch => { try { localStorage.setItem(KEY, JSON.stringify({ ...data(), ...patch, updatedAt: Date.now() })); } catch { /* trình duyệt chặn lưu */ } };
-  const draft = (() => { try { return { jd: "", cv: "", target: "", consent: false, ...(JSON.parse(sessionStorage.getItem(DRAFT)) ?? {}) }; } catch { return { jd: "", cv: "", target: "", consent: false }; } })();
+  const draft = (() => { try { return { jd: "", cv: "", target: "", ...(JSON.parse(sessionStorage.getItem(DRAFT)) ?? {}) }; } catch { return { jd: "", cv: "", target: "" }; } })();
   const saveDraft = () => { try { sessionStorage.setItem(DRAFT, JSON.stringify(draft)); } catch { /* bỏ qua */ } };
   const ui = { busy: "", error: "", edit: null, lastTest: null, reqs: null };
   const el = () => document.querySelector("#apply");
@@ -39,7 +39,8 @@ const applyPage = (() => {
       const res = await fetch("/api/career", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ step, evidence: evidence(), ...body }) });
       const out = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(out.error || "Không kết nối được. Thử lại sau ít phút.");
-      put(step === "match" ? { match: { ...out, at: Date.now() } } : { cv: { ...out, at: Date.now() } });
+      put(step === "match" ? { match: { ...out, at: Date.now(), confirmed: !!body.requirements } } : { cv: { ...out, at: Date.now() } });
+      if (step === "match") { ui.reqs = null; ui.role = null; ui.dirty = false; ui.reqEdit = null; ui.roleEdit = false; }
     } catch (e) { ui.error = e instanceof TypeError ? "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại." : e.message; }
     ui.busy = "";
     if (location.hash.startsWith("#/ung-tuyen")) { render(); el().querySelector(ui.error ? ".ap-error" : ".ap-result")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
@@ -68,7 +69,7 @@ const applyPage = (() => {
   const cvField = note => `<div class="ap-field"><label for="ap-cv">Nội dung CV <small>${note}</small></label>
       <textarea id="ap-cv" data-ap-draft="cv" rows="6" maxlength="10000" placeholder="Dán nội dung CV vào đây">${escape(draft.cv)}</textarea>
       <label class="ap-file">Hoặc chọn file PDF / TXT <input type="file" accept=".pdf,.txt" data-ap-file="cv"></label></div>
-    <label class="ap-check"><input type="checkbox" data-ap-draft="consent"${draft.consent ? " checked" : ""}><span>Tôi đồng ý gửi nội dung trên và trích đoạn bài mô phỏng tới dịch vụ AI (Google Gemini) để phân tích. Email và số điện thoại được che trước khi gửi. Máy chủ VAOVIEC. không lưu CV và JD gốc; kết quả phân tích được lưu cùng hồ sơ của bạn.</span></label>`;
+    <p class="ap-hint">Trước khi gửi, bạn sẽ xem lại dữ liệu và xác nhận. Email và số điện thoại được che; máy chủ VAOVIEC. không lưu CV và JD gốc.</p>`;
   const skeleton = text => `<div role="status"><p class="vv-skeleton-label">${text}</p><div class="vv-skeleton" aria-hidden="true"><i></i><i></i><i class="card"></i></div></div>`;
   function missionLinks(list) {
     return list.map(m => ({ m, x: missionBy(m.id) })).filter(r => r.x).map(({ m, x }) => {
@@ -77,33 +78,85 @@ const applyPage = (() => {
     }).join("");
   }
 
-  // ---------- Đối chiếu JD ----------
+  // ---------- Đối chiếu JD (S11 → S11b → S12, tab "nháp UI UX" 12/12) ----------
   // Chưa có JD thật: dựng yêu cầu chung của nghề từ Career Map, người dùng sửa được trước khi gửi.
   const jdOf = x => `${x.role_name} (${x.role_name_vi})\n${x.role_description}\n\nCông việc:\n${x.daily_tasks.map(t => "- " + t).join("\n")}\n\nYêu cầu:\n${x.required_skills.map(t => "- " + t).join("\n")}\n\nCông cụ thường dùng: ${x.common_tools.join(", ")}`;
-  const reqEditor = () => `<form class="ap-form ap-reqedit" data-ap-form="reqs"><h3>Sửa yêu cầu AI đọc sai</h3>
-      ${ui.reqs.map((q, i) => `<div class="ap-reqrow"><input data-ap-req="${i}" maxlength="240" value="${escape(q.text)}" aria-label="Yêu cầu ${i + 1}"><select data-ap-reqtype="${i}" aria-label="Mức của yêu cầu ${i + 1}">${["Bắt buộc", "Ưu tiên"].map(t => `<option${t === q.type ? " selected" : ""}>${t}</option>`).join("")}</select><button type="button" class="hub-link" data-ap="req-del" data-id="${i}">Bỏ</button></div>`).join("")}
-      <div class="ap-actions"><button class="hub-btn" ${ui.busy ? "disabled" : ""}>Đối chiếu lại</button>${ui.reqs.length < 10 ? '<button type="button" class="vv-btn vv-btn-ghost" data-ap="req-add">Thêm yêu cầu</button>' : ""}<button type="button" class="hub-link" data-ap="req-cancel">Huỷ</button></div></form>`;
+  const labelOf = q => q.kind === "Nhiệm vụ" ? "Nhiệm vụ" : q.type === "Ưu tiên" ? "Ưu tiên" : "Yêu cầu";
+  const cleanReq = ({ text, type, kind, quote }) => ({ text, type: type ?? "Bắt buộc", kind: kind ?? "Yêu cầu", quote: quote ?? "" });
+  // S11b: mỗi dòng có đoạn nguồn, nhãn nhiệm vụ/yêu cầu/ưu tiên, Sửa/Xoá. Xác nhận xong mới đối chiếu.
+  function checkHtml(m) {
+    ui.reqs ??= m.requirements.map(cleanReq);
+    ui.role ??= m.role ?? "";
+    const row = (q, i) => ui.reqEdit === i
+      ? `<li class="ap-chk editing"><form data-ap-form="req" data-i="${i}" class="ap-reqrow2">
+          <label>Nội dung<input name="text" maxlength="240" value="${escape(q.text)}" required></label>
+          <label>Loại<select name="kind">${["Nhiệm vụ", "Yêu cầu"].map(t => `<option${t === q.kind ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+          <label>Mức<select name="type">${["Bắt buộc", "Ưu tiên"].map(t => `<option${t === q.type ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+          <span class="ap-actions"><button type="button" class="hub-link" data-ap="req-cancel">Huỷ</button><button class="hub-btn">Lưu</button></span></form></li>`
+      : `<li class="ap-chk"><div><strong>${escape(q.text)}</strong>${!q.quote ? '<small>Bạn thêm, không có đoạn nguồn trong JD</small>' : q.quote.toLowerCase().replace(/[.\s]+$/, "") === q.text.toLowerCase().replace(/[.\s]+$/, "") ? '<small>JD ghi đúng như trên</small>' : `<q>${escape(q.quote)}</q>`}</div>
+          <span class="ap-tag ${q.kind === "Nhiệm vụ" ? "task" : q.type === "Ưu tiên" ? "pref" : ""}">${labelOf(q)}</span>
+          <span class="ap-chk-act"><button type="button" class="hub-link" data-ap="req-open" data-id="${i}">Sửa</button> / <button type="button" class="hub-link" data-ap="req-del" data-id="${i}" aria-label="Xoá ${escape(q.text)}">Xoá</button></span></li>`;
+    return `<section class="ap-result ap-jdcheck" aria-labelledby="ap-chk-h"><p class="cm-eyebrow">JD · XÁC NHẬN TRƯỚC KHI ĐỐI CHIẾU VỚI HỒ SƠ</p>
+      <div class="ap-jdhead">${ui.roleEdit ? `<form data-ap-form="role" class="ap-roleform"><label class="sr-only" for="ap-role">Tên vị trí</label><input id="ap-role" name="role" maxlength="120" value="${escape(ui.role)}"><button class="hub-btn">Lưu</button></form>` : `<h2 id="ap-chk-h">${escape(ui.role || "Vị trí trong JD")}</h2><button type="button" class="vv-btn vv-btn-ghost" data-ap="role-edit">Sửa vị trí</button>`}</div>
+      <p>Kiểm tra những gì AI trích từ JD. Chỉ giữ điều JD thực sự ghi; sửa nhãn hoặc xoá mục đọc sai trước khi ghép nhiệm vụ luyện tập.</p>
+      <ul class="ap-chks">${ui.reqs.map(row).join("")}</ul>
+      ${ui.reqs.length < 10 && ui.reqEdit == null ? '<button type="button" class="vv-btn vv-btn-ghost" data-ap="req-add">+ Thêm yêu cầu</button>' : ""}
+      ${errorBox()}
+      <div class="ap-actions ap-split"><button type="button" class="vv-btn vv-btn-ghost" data-ap="back-jd">Quay lại sửa JD</button><button type="button" class="hub-btn" data-ap="req-confirm" ${ui.busy || ui.reqEdit != null || !ui.reqs.length ? "disabled" : ""}>${ui.dirty ? "Xác nhận và đối chiếu lại" : "Xác nhận yêu cầu"}</button></div></section>`;
+  }
+  // S12: Yêu cầu JD → minh chứng hiện tại → hành động. Chỉ ghép nhiệm vụ có sẵn; chưa có task là trạng thái vô hiệu hoá.
+  function actionOf(r) {
+    const x = r.mission && missionBy(r.mission);
+    if (!x) return `<span class="vv-btn ap-off" aria-disabled="true">Chưa có task</span>`;
+    const v = bestOf(x), url = workspacePath(x.mission, x.role);
+    if (!v) return `<a class="hub-btn" href="${escape(url)}">Thử nhiệm vụ</a>`;
+    return r.status === "Có minh chứng" ? `<a class="vv-btn vv-btn-ghost" href="${escape(url)}#result">Xem bài</a>` : `<a class="hub-btn" href="${escape(url)}#result">Sửa bài</a>`;
+  }
+  function resultHtml(d, m) {
+    const tone = { "Có minh chứng": "ok", "Cần luyện thêm": "warn", "Cần bổ sung minh chứng": "warn", "Chưa có minh chứng": "err" };
+    const newer = playableMissions().some(x => x.info.lastSubmittedAt > m.at);
+    const purpose = d.jdPurpose === "learn" ? "learn" : "apply";
+    const rank = r => purpose === "learn" ? (r.kind === "Nhiệm vụ" ? 0 : 1) : (r.type === "Bắt buộc" ? 0 : 2) + (r.status === "Có minh chứng" ? 1 : 0);
+    const reqs = m.requirements.map((r, i) => ({ ...r, i })).sort((a, b) => rank(a) - rank(b) || a.i - b.i);
+    const withTask = m.requirements.filter(r => r.mission && missionBy(r.mission)).length;
+    const saved = d.goal?.role && d.goal.role === m.role && d.goal.at >= m.at;
+    return `<section class="ap-result" aria-labelledby="ap-res-h">
+      <h2 id="ap-res-h">Từ yêu cầu JD đến nhiệm vụ</h2><p class="ap-hint">${escape(m.role || "Vị trí trong JD")} / Yêu cầu đã được bạn xác nhận · ${escape(fullDate(m.at))}</p>
+      <div class="vv-seg ap-purpose" role="group" aria-label="Mục đích"><button type="button" data-ap="purpose" data-id="learn" aria-pressed="${purpose === "learn"}">Tôi muốn hiểu công việc</button><button type="button" data-ap="purpose" data-id="apply" aria-pressed="${purpose === "apply"}">Tôi muốn chuẩn bị ứng tuyển</button></div>
+      ${newer ? '<p class="ap-note">Bạn đã nộp thêm bài sau lần đối chiếu này. Bấm Đối chiếu lần nữa để cập nhật minh chứng.</p>' : ""}
+      <p>${escape(m.summary)}</p>
+      <div class="cm-scroll"><table class="cm-table ap-jdtable"><thead><tr><th>Yêu cầu JD</th><th>Minh chứng hiện tại</th><th>Hành động</th></tr></thead><tbody>
+        ${reqs.map(r => `<tr><th scope="row">${escape(r.text)}<small>${labelOf(r)}${r.kind === "Nhiệm vụ" && r.type === "Ưu tiên" ? " · Ưu tiên" : ""}</small></th><td><span class="ap-tag ${tone[r.status] ?? ""}">${escape(r.status)}</span>${r.why ? `<small>${escape(r.why)}</small>` : ""}</td><td>${actionOf(r)}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="ap-hint">“Chưa đánh giá được” nghĩa là thiếu dữ liệu để kết luận, không có nghĩa bạn thiếu kỹ năng.</p>
+      ${purpose === "apply" && m.missions.length ? `<h3>Nên luyện trước khi nộp</h3><ul class="ap-missions">${missionLinks(m.missions)}</ul>` : ""}
+      ${m.no_mission_note ? `<h3>VAOVIEC. chưa có mô phỏng cho phần này</h3><p>${escape(m.no_mission_note)}</p>` : ""}
+      <div class="ap-band"><p>Thư viện hiện hỗ trợ ${withTask}/${m.requirements.length} yêu cầu của JD này. Các nhiệm vụ giúp bạn thực hành; kết quả không phải xác nhận đủ điều kiện tuyển dụng.</p>
+        <button type="button" class="hub-btn" data-ap="goal-save" ${saved ? "disabled" : ""}>${saved ? "Đã lưu JD mục tiêu" : "Lưu JD mục tiêu"}</button></div>
+      <div class="ap-actions"><button type="button" class="hub-link" data-ap="req-reopen">Sửa yêu cầu đã xác nhận</button><button type="button" class="vv-btn vv-btn-ghost" data-ap="track-jd">Lưu vào Theo dõi đơn</button><button type="button" class="vv-btn vv-btn-ghost" data-ap="to-cv">Chuẩn bị CV cho vị trí này</button><a class="vv-btn vv-btn-ghost" href="#/luyen-tap?tab=phongvan">Luyện phỏng vấn theo JD này</a></div>
+      <p class="ap-hint">Kết quả do AI tổng hợp, chỉ để chuẩn bị, không dự đoán bạn có được nhận hay không.</p></section>`;
+  }
+  // S11 cột phải: JD mục tiêu đã lưu.
+  function goalHtml(d) {
+    const g = d.goal;
+    if (!g?.role) return "";
+    const done = g.reqs.filter(r => r.mission && missionBy(r.mission) && bestOf(missionBy(r.mission)));
+    const next = g.reqs.find(r => r.mission && missionBy(r.mission) && !bestOf(missionBy(r.mission))) ?? g.reqs.find(r => !r.mission);
+    return `<aside class="ap-goal" aria-label="JD đã lưu"><span class="ap-tag task">MỤC TIÊU HIỆN TẠI</span><h3>${escape(g.role)}</h3>
+      <p>${done.length ? `Đã luyện: ${escape(done.map(r => r.text).slice(0, 2).join(", "))}` : "Chưa luyện yêu cầu nào."}${next ? `<br>Tiếp theo: ${escape(next.text)}` : ""}</p>
+      <div class="ap-actions">${d.match?.role === g.role ? '<button type="button" class="hub-btn" data-ap="goal-open">Tiếp tục chuẩn bị</button>' : ""}<button type="button" class="hub-link" data-ap="goal-del">Bỏ mục tiêu</button></div></aside>`;
+  }
   function jdView(d) {
-    const m = d.match, tone = { "Có minh chứng": "ok", "Cần luyện thêm": "warn", "Cần bổ sung minh chứng": "warn", "Chưa có minh chứng": "err" };
-    const newer = m && playableMissions().some(x => x.info.lastSubmittedAt > m.at);
-    return `<form class="ap-form" data-ap-form="match">
-      <h2>Bạn đã có minh chứng cho yêu cầu nào?</h2>
-      <p>Dán một tin tuyển dụng thật, tải file JD, hoặc chọn nghề để dùng yêu cầu chung. Từng yêu cầu được đối chiếu với CV và bài mô phỏng của bạn, rồi gợi ý bài nên luyện.</p>
+    const m = d.match;
+    return `${goalHtml(d)}<form class="ap-form" data-ap-form="match">
+      <h2>Chuẩn bị theo JD của bạn</h2>
+      <p>Dán một tin tuyển dụng thật, tải file JD, hoặc chọn nghề để dùng yêu cầu chung. Bạn sẽ kiểm tra và sửa yêu cầu AI trích xuất, rồi xem mình đã có minh chứng cho yêu cầu nào và nên luyện nhiệm vụ gì.</p>
+      <div class="ap-field"><label for="ap-jd">Dán nội dung mô tả công việc</label><textarea id="ap-jd" data-ap-draft="jd" rows="8" maxlength="8000" placeholder="Ví dụ: Business Analyst Intern. Nhiệm vụ: làm rõ yêu cầu, mô tả quy trình, viết user story. Yêu cầu: tư duy phân tích, giao tiếp, biết SQL là lợi thế.">${escape(draft.jd)}</textarea><label class="ap-file">Hoặc tải file PDF / TXT <input type="file" accept=".pdf,.txt" data-ap-file="jd"></label></div>
       <div class="ap-field"><label for="ap-trole">Chưa có JD? Chọn nghề</label><select id="ap-trole" data-ap-target-role><option value="">Chọn một nghề</option>${[...roles].sort((a, b) => a.role_name.localeCompare(b.role_name)).map(x => `<option value="${escape(x.role_slug)}">${escape(x.role_name)}</option>`).join("")}</select></div>
-      <div class="ap-field"><label for="ap-jd">Mô tả công việc (JD)</label><textarea id="ap-jd" data-ap-draft="jd" rows="8" maxlength="8000" placeholder="Dán phần mô tả và yêu cầu trong tin tuyển dụng">${escape(draft.jd)}</textarea><label class="ap-file">Hoặc chọn file PDF / TXT <input type="file" accept=".pdf,.txt" data-ap-file="jd"></label></div>
       ${cvField("(không bắt buộc)")}
-      <p class="ap-hint">${evidenceLine()}</p>${errorBox()}
-      <button class="hub-btn" ${ui.busy ? "disabled" : ""}>${ui.busy ? "Đang đối chiếu…" : "Đối chiếu"}</button></form>
-      ${ui.busy === "match" ? skeleton("Đang đọc JD và tìm minh chứng… thường mất 5–20 giây.") : m ? `<section class="ap-result" aria-label="Kết quả đối chiếu">
-        <h2>${escape(m.role || "Kết quả đối chiếu")}</h2><p class="ap-hint">Đối chiếu lúc ${escape(fullDate(m.at))}</p>
-        ${newer ? '<p class="ap-note">Bạn đã nộp thêm bài sau lần đối chiếu này. Dán lại JD và bấm Đối chiếu để cập nhật.</p>' : ""}
-        <p>${escape(m.summary)}</p>
-        ${ui.reqs ? reqEditor() : ""}<ul class="ap-req"${ui.reqs ? " hidden" : ""}>${m.requirements.map(r => `<li><div><strong>${escape(r.text)}</strong> <small>${escape(r.type)}</small><p>${escape(r.why)}</p></div><span class="ap-tag ${tone[r.status] ?? ""}">${escape(r.status)}</span></li>`).join("")}</ul>
-        ${ui.reqs ? "" : '<button type="button" class="hub-link" data-ap="req-edit">AI đọc sai yêu cầu? Sửa lại</button>'}
-        ${m.missions.length ? `<h3>Nên luyện trước khi nộp</h3><ul class="ap-missions">${missionLinks(m.missions)}</ul>` : ""}
-        ${m.no_mission_note ? `<h3>VAOVIEC. chưa có mô phỏng cho phần này</h3><p>${escape(m.no_mission_note)}</p>` : ""}
-        <div class="ap-actions"><button type="button" class="vv-btn vv-btn-ghost" data-ap="track-jd">Lưu vào Theo dõi đơn</button><button type="button" class="vv-btn vv-btn-ghost" data-ap="to-cv">Chuẩn bị CV cho vị trí này</button><a class="vv-btn vv-btn-ghost" href="#/luyen-tap?tab=phongvan">Luyện phỏng vấn theo JD này</a></div>
-        <p class="ap-hint">Kết quả do AI tổng hợp, chỉ để chuẩn bị, không dự đoán bạn có được nhận hay không.</p></section>` : ""}`;
+      <p class="ap-hint">${evidenceLine()}</p>${m?.confirmed === false ? "" : errorBox()}
+      <button class="hub-btn" ${ui.busy ? "disabled" : ""}>${ui.busy ? "Đang phân tích…" : "Phân tích JD"}</button></form>
+      ${ui.busy === "match" ? skeleton("Đang đọc JD và tìm minh chứng… thường mất 5–20 giây.") : m ? (m.confirmed === false ? checkHtml(m) : resultHtml(d, m)) : ""}`;
   }
 
   // ---------- CV từ bài làm ----------
@@ -292,21 +345,27 @@ const applyPage = (() => {
       if (t.dataset.apQ) { d.track.cur.answers[t.dataset.apQ] = +t.value; put({ track: d.track }); }
       if (t.dataset.apStatus) { put({ apps: d.apps.map(a => a.id === t.dataset.apStatus ? { ...a, status: t.value } : a) }); render(); root.querySelector(`[data-ap-status="${t.dataset.apStatus}"]`)?.focus(); }
     });
-    root.addEventListener("submit", e => {
+    root.addEventListener("submit", async e => {
       e.preventDefault();
       const kind = e.target.dataset.apForm;
       if (kind === "match" || kind === "cv") {
         if (ui.busy) return;
-        if (!draft.consent) { ui.error = "Tích ô đồng ý gửi nội dung cho AI trước khi tiếp tục."; return render(); }
+        // Màn xác nhận dữ liệu gửi AI (tab "chỗ tick đồng ý" mục 2): Quay lại sửa / Đồng ý và phân tích.
+        const n = t => t ? `${t.length.toLocaleString("vi-VN")} ký tự` : "";
+        const ev = evidence().length;
+        const parts = kind === "match" ? [draft.jd && `JD (${n(draft.jd)})`, draft.cv && `CV (${n(draft.cv)})`] : [draft.target && `vị trí mục tiêu (${n(draft.target)})`, draft.cv && `CV (${n(draft.cv)})`];
+        parts.push(ev && `trích đoạn ${ev} bài mô phỏng`);
+        const ok = await (window.vvConfirm?.({ title: "Gửi cho AI phân tích?", message: `Sẽ gửi ${parts.filter(Boolean).join(", ") || "nội dung bạn nhập"} tới Gemini của Google. Email và số điện thoại đã được che. Máy chủ VAOVIEC. không lưu CV và JD gốc; kết quả phân tích được lưu cùng hồ sơ của bạn.`, confirmLabel: "Đồng ý và phân tích", cancelLabel: "Quay lại sửa" }) ?? true);
+        if (!ok) return;
         return ask(kind, kind === "match" ? { jd: redact(draft.jd), cv: redact(draft.cv) } : { target: redact(draft.target), cv: redact(draft.cv) });
       }
-      if (kind === "reqs") {
-        const list = ui.reqs.filter(q => q.text.trim().length > 3), m = data().match;
-        if (ui.busy || !list.length) return;
-        if (!draft.consent) { ui.error = "Tích ô đồng ý gửi nội dung cho AI trước khi tiếp tục."; return render(); }
-        ui.reqs = null;
-        return ask("match", { jd: redact(draft.jd), role: m.role, cv: redact(draft.cv), requirements: list });
+      if (kind === "req") {
+        const f = new FormData(e.target), i = +e.target.dataset.i, text = String(f.get("text")).trim();
+        if (text.length < 4) return e.target.elements.text.focus();
+        ui.reqs[i] = { ...ui.reqs[i], text, kind: f.get("kind"), type: f.get("type") };
+        ui.reqEdit = null; ui.dirty = true; return render();
       }
+      if (kind === "role") { const v = String(new FormData(e.target).get("role")).trim(); if (v) { ui.dirty ||= v !== data().match.role; ui.role = v; } ui.roleEdit = false; return render(); }
       if (kind === "test") return finishTest(false);
       if (kind === "app") {
         const f = Object.fromEntries(new FormData(e.target)), d = data(), id = ui.edit.id ?? "a" + Date.now();
@@ -327,10 +386,23 @@ const applyPage = (() => {
       if (ap === "mail") copy(FOLLOW[app.status](app), "Đã sao chép email. Điền phần trong ngoặc vuông trước khi gửi.");
       if (ap === "bullet-on") { const text = root.querySelector(`[data-ap-bullet="${id}"]`).value.trim(); if (text) { put({ bullets: [...d.bullets, { from: `${d.cv.at}-${id}`, mission: d.cv.bullets[id].mission, text }].slice(-20) }); render(); } }
       if (ap === "bullet-off") { put({ bullets: d.bullets.filter(x => x.from !== `${d.cv.at}-${id}`) }); render(); }
-      if (ap === "req-edit") { ui.reqs = d.match.requirements.map(({ text, type }) => ({ text, type })); render(); root.querySelector("[data-ap-req]")?.focus(); }
-      if (ap === "req-cancel") { ui.reqs = null; render(); }
-      if (ap === "req-del") { ui.reqs.splice(+id, 1); render(); }
-      if (ap === "req-add") { ui.reqs.push({ text: "", type: "Bắt buộc" }); render(); [...root.querySelectorAll("[data-ap-req]")].at(-1).focus(); }
+      if (ap === "req-open") { ui.reqEdit = +id; render(); root.querySelector('[data-ap-form="req"] input')?.focus(); }
+      if (ap === "req-cancel") { if (ui.reqs[ui.reqEdit] && !ui.reqs[ui.reqEdit].text) ui.reqs.splice(ui.reqEdit, 1); ui.reqEdit = null; render(); }
+      if (ap === "req-del") { ui.reqs.splice(+id, 1); ui.dirty = true; ui.reqEdit = null; render(); }
+      if (ap === "req-add") { ui.reqs.push({ text: "", type: "Bắt buộc", kind: "Yêu cầu", quote: "" }); ui.reqEdit = ui.reqs.length - 1; render(); root.querySelector('[data-ap-form="req"] input')?.focus(); }
+      if (ap === "role-edit") { ui.roleEdit = true; render(); root.querySelector("#ap-role")?.focus(); }
+      if (ap === "back-jd") { const t = root.querySelector("#ap-jd"); t?.scrollIntoView({ block: "center", behavior: "smooth" }); t?.focus({ preventScroll: true }); }
+      if (ap === "req-confirm") {
+        if (ui.busy || !ui.reqs?.length) return;
+        if (!ui.dirty) { put({ match: { ...d.match, confirmed: true } }); ui.reqs = null; ui.role = null; render(); root.querySelector(".ap-result")?.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+        const list = ui.reqs.filter(q => q.text.trim().length > 3);
+        return ask("match", { jd: redact(draft.jd), role: ui.role, cv: redact(draft.cv), requirements: list });
+      }
+      if (ap === "req-reopen") { put({ match: { ...d.match, confirmed: false } }); ui.reqs = null; ui.role = null; ui.dirty = false; render(); root.querySelector(".ap-jdcheck")?.scrollIntoView({ block: "start", behavior: "smooth" }); }
+      if (ap === "purpose") { put({ jdPurpose: id }); render(); root.querySelector(`[data-ap="purpose"][data-id="${id}"]`)?.focus(); }
+      if (ap === "goal-save") { put({ goal: { role: d.match.role, at: Date.now(), reqs: d.match.requirements.map(r => ({ text: r.text, mission: r.mission ?? "" })) } }); render(); window.vvToast?.("Đã lưu JD mục tiêu. Bạn sẽ thấy nó ở đầu tab Đối chiếu JD.", "success"); }
+      if (ap === "goal-del") { put({ goal: null }); render(); }
+      if (ap === "goal-open") root.querySelector(".ap-result")?.scrollIntoView({ block: "start", behavior: "smooth" });
       if (ap === "cv-open") openDraft(d.cvs.find(c => c.id === id));
       if (ap === "cv-del" && await window.vvConfirm({ title: "Xoá bản CV này?", message: d.cvs.find(c => c.id === id).name, confirmLabel: "Xoá", tone: "danger" })) { put({ cvs: data().cvs.filter(c => c.id !== id) }); render(); }
       if (ap === "draft") openDraft();

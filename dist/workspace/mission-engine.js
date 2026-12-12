@@ -737,7 +737,8 @@ document.addEventListener('input', e => {
   save();
   if (rerender || b === 'evidence' || b === 'post-title' || b === 'post-body') render(); else stagesBar();
 });
-document.addEventListener('submit', e => {
+let submitting = false;
+document.addEventListener('submit', async e => {
   if (e.target.dataset.form !== 'handoff') return;
   e.preventDefault();
   errors = {};
@@ -753,6 +754,11 @@ document.addEventListener('submit', e => {
     (app.querySelector('.is-invalid') ?? (errors.event ? app.querySelector('#eb-ev') : null))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
+  if (submitting) return;
+  submitting = true;
+  const ok = await (caseX.confirmSubmit?.((s.history?.length ?? 0) + (s.submission ? 2 : 1)) ?? true);
+  submitting = false;
+  if (!ok) return;
   if (!s.attemptId) s.attemptId = window.vvNewId?.() ?? String(Date.now());
   const pace = caseX.pace.snapshot();
   const inAttempt = allSubs().filter(x => x.attemptId === s.attemptId).length;

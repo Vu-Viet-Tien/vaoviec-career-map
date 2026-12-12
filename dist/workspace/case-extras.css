@@ -83,3 +83,14 @@ html[data-theme="dark"] .eb-page :is(.cx-diff, .cx-ref) { border-color: #33466b;
 /* Flow 2 (12/12): lối sang trang Hành trình sau phần phản tư */
 .cx-flow2 { margin: 12px 0 0; }
 .cx-flow2 a { color: var(--vv-blue, #1b4fc4); font-weight: 700; }
+/* Công tắc chia sẻ hồ sơ với nhà tuyển dụng dưới phản hồi bài (12/12), dùng chung trạng thái với Career Map. */
+.cx-share { display: flex; gap: 14px; align-items: flex-start; margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--vv-line, #dce6f4); border-radius: 14px; background: var(--vv-surface, #fff); }
+.cx-share strong { color: var(--vv-navy, #0b1f4d); }
+.cx-share p { margin: 2px 0 4px; color: var(--vv-ink, #12223f); line-height: 1.5; font-size: 14px; }
+.cx-share small { display: block; color: var(--vv-muted, #5b6b86); font-size: 13px; line-height: 1.5; }
+.cx-share small a { color: var(--vv-blue, #1b4fc4); font-weight: 650; }
+.cx-switch { position: relative; flex: none; width: 46px; height: 26px; margin-top: 2px; padding: 0; border: 0; border-radius: 999px; background: var(--vv-line-strong, #c3d3ea); cursor: pointer; transition: background .16s; }
+.cx-switch i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0003; transition: transform .16s; }
+.cx-switch[aria-checked="true"] { background: var(--vv-blue, #1b4fc4); }
+.cx-switch[aria-checked="true"] i { transform: translateX(20px); }
+html[data-theme="dark"] .cx-share strong { color: #e6edf8; }

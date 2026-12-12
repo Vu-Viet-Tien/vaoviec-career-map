@@ -459,6 +459,8 @@ const pages = {
   "#/career-matching": { key: "match", el: "#matching", title: "Nghề hợp với bạn", draw: () => flows.render() },
   "#/trai-nghiem": { key: "match", el: "#journey", title: "Trải nghiệm công việc", draw: () => flows.render() },
   "#/hanh-trinh": { key: "profile", el: "#journey", title: "Hành trình nghề nghiệp", draw: () => flows.render() },
+  // Điều khoản và Chính sách bảo mật (12/12): legal.js. #/dieu-khoan?muc=<mục> cuộn tới mục.
+  "#/dieu-khoan": { key: null, el: "#legal", title: "Điều khoản và Chính sách bảo mật", draw: () => legalPage.render() },
   // Trung tâm thông báo (19/11), vẽ bởi ux.js.
   "#/thong-bao": { key: null, el: "#notifs", title: "Thông báo", draw: () => window.vv?.renderNotifPage() }
 };

@@ -110,3 +110,41 @@
 .ap-cvmeta label { display: grid; gap: 4px; font-weight: 650; font-size: 14px; }
 .ap-cvmeta :is(input, select) { box-sizing: border-box; width: 100%; padding: 9px 12px; border: 1px solid var(--vv-line-strong); border-radius: var(--vv-r-sm); background: var(--vv-surface); color: var(--vv-ink); font: 14.5px/1.4 var(--vv-font); }
 @media (max-width: 560px) { .ap-reqrow { grid-template-columns: minmax(0, 1fr) auto; } .ap-reqrow input { grid-column: 1 / -1; } }
+/* Đối chiếu JD theo bản thiết kế 12/12: S11 (JD mục tiêu), S11b (kiểm tra yêu cầu), S12 (yêu cầu → nhiệm vụ). */
+.ap-goal { display: grid; gap: 4px; justify-items: start; margin: 0 0 16px; padding: 16px 20px; border: 1px solid var(--vv-blue); border-radius: var(--vv-r-lg); background: var(--vv-blue-soft); }
+.ap-goal h3 { margin: 4px 0 0; font-size: 19px; }
+.ap-goal p { margin: 0; line-height: 1.6; color: var(--vv-ink) !important; }
+.ap-goal .ap-actions { margin-top: 8px; }
+.ap-tag.task { background: var(--vv-blue-soft); color: var(--vv-blue); }
+.ap-tag.pref { background: var(--vv-warn-bg); color: var(--vv-warn); }
+.ap-jdhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.ap-jdhead h2 { margin: 0 !important; }
+.ap-roleform { display: flex; gap: 8px; flex: 1; }
+.ap-roleform input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--vv-line-strong); border-radius: var(--vv-r-sm); font: 600 16px/1.4 var(--vv-font); color: var(--vv-ink); background: var(--vv-surface); }
+.hub-page .ap-chks { display: grid; gap: 10px; margin: 12px 0; }
+.ap-chk { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 16px; padding: 14px 18px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-md); background: var(--vv-bg); }
+.ap-chk strong { display: block; color: var(--vv-navy); font-size: 16px; }
+.ap-chk q, .ap-chk small { display: block; margin-top: 3px; color: var(--vv-muted); font-size: 14px; line-height: 1.5; }
+.ap-chk q::before { content: "“"; } .ap-chk q::after { content: "”"; }
+.ap-chk-act { color: var(--vv-blue); font-size: 14px; white-space: nowrap; }
+.ap-chk.editing { display: block; }
+.ap-reqrow2 { display: grid; grid-template-columns: minmax(0, 1fr) 140px 130px; align-items: end; gap: 10px; }
+.ap-reqrow2 label { display: grid; gap: 4px; margin: 0; font-weight: 650; font-size: 13px; color: var(--vv-muted); }
+.ap-reqrow2 :is(input, select) { box-sizing: border-box; width: 100%; padding: 9px 11px; border: 1px solid var(--vv-line-strong); border-radius: var(--vv-r-sm); font: 14.5px/1.4 var(--vv-font); color: var(--vv-ink); background: var(--vv-surface); }
+.ap-reqrow2 .ap-actions { grid-column: 1 / -1; justify-content: flex-end; margin-top: 2px; }
+.ap-split { justify-content: space-between; }
+.ap-purpose { margin: 10px 0 6px; }
+.ap-jdtable tbody th small, .ap-jdtable td small { display: block; margin-top: 4px; color: var(--vv-muted); font-size: 12.5px; font-weight: 500; line-height: 1.45; }
+.ap-jdtable td:last-child { width: 1%; white-space: nowrap; }
+.ap-jdtable .hub-btn, .ap-jdtable .vv-btn { padding: 8px 14px; font-size: 13.5px; box-shadow: none; }
+.ap-off { opacity: .6; cursor: not-allowed; border: 1px dashed var(--vv-line-strong); background: transparent; color: var(--vv-muted); padding: 8px 14px; font-size: 13.5px; }
+.ap-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 16px 0 4px; padding: 14px 18px; border-radius: var(--vv-r-md); background: var(--vv-blue-soft); }
+.ap-band p { flex: 1 1 320px; margin: 0 !important; color: var(--vv-ink) !important; }
+.ap-band .hub-btn[disabled] { opacity: .7; cursor: default; }
+@media (max-width: 640px) {
+  .ap-chk { grid-template-columns: minmax(0, 1fr) auto; }
+  .ap-chk-act { grid-column: 1 / -1; }
+  .ap-reqrow2 { grid-template-columns: 1fr 1fr; }
+  .ap-reqrow2 label:first-child { grid-column: 1 / -1; }
+}
+.ap-chk-act { display: flex; align-items: center; gap: 6px; } .ap-chk-act .hub-link { padding: 0; min-height: 0; }

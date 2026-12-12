@@ -43,7 +43,7 @@ export default async function handler(req, res) {
 
     if (action === 'register' || action === 'login' || action === 'google') {
       await rateLimit(req, action, action === 'register' ? 10 : 20, 600);
-      const user = action === 'register' ? await register(body) : action === 'login' ? await login(body) : await googleLogin(body.credential);
+      const user = action === 'register' ? await register(body) : action === 'login' ? await login(body) : await googleLogin(body.credential, body.terms === true);
       await createSession(res, user.id);
       return res.status(200).json({ user: publicUser(user) });
     }
@@ -75,7 +75,7 @@ export default async function handler(req, res) {
     if (action === 'proof-off') { await stopProof(uid, body.key); return res.status(200).json({ ok: true }); }
     throw new AuthError(404, 'Không có thao tác này.');
   } catch (error) {
-    if (error instanceof AuthError) return res.status(error.status).json({ error: error.message });
+    if (error instanceof AuthError) return res.status(error.status).json({ error: error.message, ...(error.code ? { code: error.code } : {}) });
     if (error instanceof SyntaxError) return res.status(400).json({ error: 'Dữ liệu không hợp lệ.' });
     console.error('auth', action, error.message);
     return res.status(500).json({ error: 'Máy chủ tài khoản đang lỗi. Thử lại sau ít phút.' });

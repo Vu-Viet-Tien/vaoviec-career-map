@@ -1215,6 +1215,12 @@ document.addEventListener('submit',ev=>{
     if(!proposals().length)return fail('Chọn ít nhất một ứng viên Đề xuất phỏng vấn trong ATS.');
     if(!s.recommendation.trim()){recError.hidden=false;ev.target.querySelector('#recommendation').focus();return;}
     if(s.submission?.ai?.status==='pending')return;
+    // Màn xem lại trước khi nộp: Sửa bài / Nộp bài để AI chấm (tab "chỗ tick đồng ý" 12/12).
+    if(!ev.submitter?.dataset.confirmed&&window.caseX?.confirmSubmit){
+      const btn=ev.submitter??ev.target.querySelector('[type=submit]');
+      caseX.confirmSubmit((s.history?.length??0)+(s.submission?2:1)).then(ok=>{if(!ok)return;btn.dataset.confirmed='1';ev.target.requestSubmit(btn);delete btn.dataset.confirmed;});
+      return;
+    }
     // Nộp lại không ghi đè: bản trước chuyển vào lịch sử để người học đối chiếu.
     if(!s.attemptId)s.attemptId=window.vvNewId?.()??String(Date.now());
     const resubmit=allSubmissions().length>0;

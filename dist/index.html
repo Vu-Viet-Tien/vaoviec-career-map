@@ -19,11 +19,11 @@
 <script src="./map-extras.js" defer></script>
 <script src="./hub-extras.js" defer></script>
 <script src="./qr.js" defer></script><script src="./hub.js" defer></script>
-<script src="./recruit-test.js" defer></script><script src="./practice-data.js" defer></script><script src="./practice.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="./matching.js" defer></script><script src="/discuss.js" defer></script>
+<script src="./recruit-test.js" defer></script><script src="./practice-data.js" defer></script><script src="./practice.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="./matching.js" defer></script><script src="./legal.js" defer></script><script src="/discuss.js" defer></script>
 <script src="./app.js" defer></script>
 <link rel="stylesheet" href="/nova/nova.css">
 <script type="module" src="/nova/nova-assistant.js"></script>
-<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
 <body>
 <header class="site-header"></header>
 <main id="home">
@@ -69,6 +69,8 @@
       <small class="home-try-note">Doanh nghiệp giả lập · nhận nhận xét theo 4 tiêu chí ngay sau khi gửi</small>
     </aside>
   </section>
+  <!-- S01 (bản thiết kế 12/12): ba điểm bắt đầu, cùng một hồ sơ phát triển. -->
+  <h2 class="home-starts-title">Hôm nay bạn muốn bắt đầu từ đâu?</h2>
   <ul class="home-features">
     <li>
       <svg viewBox="0 0 88 80" aria-hidden="true" focusable="false">
@@ -76,24 +78,24 @@
         <path class="home-icon-accent" d="M68 21c0 9-13 24-13 24S42 30 42 21a13 13 0 1 1 26 0Z" fill="#0975f3" stroke="white"/>
         <circle cx="55" cy="21" r="5" fill="white" stroke="none"/>
       </svg>
-      <span>Bản đồ nghề nghiệp</span>
-      <a class="home-feature-link" href="#/career-map" aria-label="Bản đồ nghề nghiệp"></a>
+      <span class="home-start"><b>Khám phá nghề</b><small>Chưa biết chọn nghề nào? Bắt đầu từ nền tảng của bạn.</small></span>
+      <a class="home-feature-link" href="#/career-matching" aria-label="Khám phá nghề: tìm nghề cho tôi"></a>
     </li>
     <li>
       <svg viewBox="0 0 88 80" aria-hidden="true" focusable="false">
         <path d="M12 59V21a7 7 0 0 1 7-7h50a7 7 0 0 1 7 7v38M5 59h78v4a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7z"/>
         <path class="home-icon-accent" d="m39 27 16 11-16 11z" fill="#0975f3" stroke="none"/>
       </svg>
-      <span>Mô phỏng công việc</span>
-      <a class="home-feature-link" href="#/workspace" aria-label="Mô phỏng công việc"></a>
+      <span class="home-start"><b>Thử công việc</b><small>Đã có nghề quan tâm? Chọn một nhiệm vụ để trải nghiệm.</small></span>
+      <a class="home-feature-link" href="#/trai-nghiem" aria-label="Thử công việc: chọn nghề để thử"></a>
     </li>
     <li>
       <svg viewBox="0 0 88 80" aria-hidden="true" focusable="false">
         <path d="M30 16H17a6 6 0 0 0-6 6v49a6 6 0 0 0 6 6h54a6 6 0 0 0 6-6V22a6 6 0 0 0-6-6H58M30 20v-7h9a5 5 0 1 1 10 0h9v7ZM44 40h19M44 58h19"/>
         <path class="home-icon-accent" d="m23 40 4 4 8-9m-12 23 4 4 8-9" stroke="#0975f3"/>
       </svg>
-      <span>Hồ sơ thực hành</span>
-      <a class="home-feature-link" href="#/ho-so" aria-label="Hồ sơ trải nghiệm"></a>
+      <span class="home-start"><b>Chuẩn bị theo JD</b><small>Có vị trí muốn ứng tuyển? Xem nên thử và luyện điều gì.</small></span>
+      <a class="home-feature-link" href="#/ung-tuyen?tab=jd" aria-label="Chuẩn bị theo JD: phân tích JD"></a>
     </li>
   </ul>
 </main>
@@ -361,6 +363,7 @@
 <main id="practice" class="hub-page" hidden></main>
 <main id="matching" class="hub-page" hidden></main>
 <main id="journey" class="hub-page" hidden></main>
+<main id="legal" class="hub-page" hidden></main>
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div class="site-footer-brand">
@@ -370,6 +373,7 @@
     </div>
     <nav aria-label="Sản phẩm"><h3>Sản phẩm</h3><a href="#/career-map">Bản đồ nghề nghiệp</a><a href="#/workspace">Mô phỏng công việc</a><a href="#/ho-so">Hồ sơ trải nghiệm</a></nav>
     <nav aria-label="Tìm hiểu"><h3>Tìm hiểu</h3><a href="#how">Cách VAOVIEC hoạt động</a><a href="/#tour" data-vv="tour">Hướng dẫn sử dụng</a><a href="#" data-vv="shortcuts">Phím tắt</a><a href="https://www.facebook.com/profile.php?id=61596428676304&amp;sk=about" target="_blank" rel="noopener">Liên hệ qua Facebook</a></nav>
+    <nav aria-label="Pháp lý"><h3>Pháp lý</h3><a href="#/dieu-khoan">Điều khoản sử dụng</a><a href="#/dieu-khoan?muc=du-lieu">Chính sách bảo mật</a><a href="#/dieu-khoan?muc=chia-se">Chia sẻ với doanh nghiệp</a><a href="#/dieu-khoan?muc=lien-he">Trợ giúp và liên hệ</a></nav>
   </div>
   <p class="site-footer-note">© 2026 VAOVIEC. Dự án mô phỏng nghề nghiệp dành cho sinh viên. Các công ty và hồ sơ trong nhiệm vụ đều là giả lập; VAOVIEC. không cam kết thực tập hay việc làm.</p>
 </footer>

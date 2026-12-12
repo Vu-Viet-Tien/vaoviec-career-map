@@ -178,3 +178,22 @@ Theo tài liệu VAOVIEC_Flow_1_2. Mã ở `dist/matching.js`, `dist/matching.cs
   - Trắc nghiệm nhanh 2 phút gộp vào Flow 1: nút "Phân tích đầy đủ" điền sẵn sở thích (câu 1, 2, 4) vào form Flow 1.
   - Career Map: dải mời / tóm tắt Career Map riêng, chip lọc "Nghề của bạn", viền màu theo nhánh (xanh lá Best-fit, xanh dương Adjacent, cam Stretch).
   - Hồ sơ: thẻ "Hành trình nghề nghiệp"; Workspace: nút "Năng lực được cập nhật" trên thẻ bài đã chấm. Hướng dẫn người mới thêm bước giới thiệu Nghề hợp với bạn.
+
+## Điều khoản, đồng ý dữ liệu và bản thiết kế UI/UX (12/12, đợt 2)
+
+Theo các tab "chính sách & điều khoản", "chỗ tick đồng ý" và "nháp UI UX" trong tài liệu Flow 1+2:
+
+- **Điều khoản và Chính sách bảo mật** (`#/dieu-khoan`, `dist/legal.js`): toàn văn bản 1.1, có mục lục; `?muc=chia-se` nhảy thẳng tới một mục. Footer có cột "Pháp lý".
+- **Đăng ký**: ô "Tôi đồng ý với Điều khoản sử dụng…" mặc định chưa tích và bắt buộc. Máy chủ (`lib/accounts.js`) từ chối nếu thiếu, lưu `termsVersion` và `termsAt`. Lần đầu đăng nhập Google mà chưa đồng ý: API trả `428` với `code: "terms"`, giao diện hỏi đồng ý rồi gửi lại.
+- **Xác nhận trước khi gửi AI**, không thêm checkbox: Flow 1 có bước "Xem lại dữ liệu" ("Quay lại sửa" / "Đồng ý và phân tích"); nhiệm vụ hỏi "Sửa bài" / "Nộp bài để AI chấm"; Đối chiếu JD và CV hỏi trước khi gửi; trợ lý VaVi báo một lần trước câu hỏi đầu tiên.
+- **Chia sẻ hồ sơ với nhà tuyển dụng**: công tắc mặc định tắt. Nằm dưới Career Map và dưới phần nhận xét của nhiệm vụ, hai nơi dùng chung khoá `vaoviec-user-share`. Hiện mới lưu lựa chọn, vì Cohort Access là tính năng dự kiến.
+- **Flow 1 dạng các bước** (S02–S04): Thông tin (CV hoặc tự nhập, có "Bỏ qua, thử nghề trước") → Xem lại dữ liệu → Xác nhận kinh nghiệm và năng lực ("Chưa kiểm chứng", Sửa / Xoá / Thêm) → Sở thích → danh sách nghề "Dành cho bạn / Tất cả nghề / Xem bản đồ", có lọc lĩnh vực, "Có mô phỏng" và tìm kiếm. Bảng quy tắc phân nhóm Best-fit / Adjacent / Stretch có điều kiện không chồng lấn (theo comment của Nhi).
+- **Flow 2** (S06–S07): `#/trai-nghiem` có trang chọn nghề; mỗi nghề có thẻ nhiệm vụ (kỹ năng, thời lượng, loại bài, lý do gợi ý, trạng thái), hai tab "Được gợi ý / Tất cả nhiệm vụ" và nút "Đổi mục đích".
+- **Đối chiếu JD** (S11–S12):
+  - AI trích từng mục kèm đoạn nguyên văn trong JD, nhãn Nhiệm vụ / Yêu cầu / Ưu tiên, và mô phỏng phù hợp (`lib/career-core.js`, trường `kind`, `quote`, `mission`).
+  - Người dùng sửa, xoá hoặc thêm mục rồi mới xác nhận.
+  - Bảng kết quả có ba cột "Yêu cầu JD / Minh chứng hiện tại / Hành động"; mục chưa có mô phỏng hiện nút mờ "Chưa có task".
+  - Có hai mục đích (hiểu công việc / chuẩn bị ứng tuyển) và nút "Lưu JD mục tiêu".
+- **Trang chủ** (S01): ba điểm bắt đầu: Khám phá nghề, Thử công việc, Chuẩn bị theo JD.
+- **Hồ sơ** (S13): ba cột tách nguồn: Bạn tự khai / AI suy luận (chưa kiểm chứng) / Minh chứng thực hành.
+- **Điện thoại** (S14): dưới 768px có thanh điều hướng dưới màn hình (Trang chủ, Hợp nghề, Khám phá, Thực hành, Hồ sơ). Thanh này ẩn trong trang nhiệm vụ để không che ô nhập.

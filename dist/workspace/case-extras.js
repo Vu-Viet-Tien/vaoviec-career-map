@@ -62,7 +62,7 @@ const caseX = (() => {
       <textarea id="cx-note" rows="2" maxlength="400" data-cx-note placeholder="Ví dụ: thích lần ra nguyên nhân từ số liệu, ngại phần viết email…">${esc(f.note ?? '')}</textarea>
       ${f.level || Object.keys(t).length ? '<p class="cx-ok">✓ Đã lưu. <a href="/#/ho-so">Xem nhóm việc bạn hợp trong Hồ sơ →</a></p>' : ''}
       ${flow2Link(key)}
-    </section>`;
+    </section>${shareHtml()}`;
   }
   function saveFit(key, patch) {
     const next = { ...fitOf(key), ...patch, updatedAt: Date.now() };
@@ -212,6 +212,31 @@ const caseX = (() => {
   }
   function init(opts) { P = { minutes: 25, ...opts }; last = Date.now(); chip(); setInterval(tick, 1000); addEventListener('pagehide', persist); }
 
-  return { minutes: minutesHtml, handoff: handoffHtml, criteria, reflect: reflectHtml, pace: { init, step, snapshot, html: paceHtml } };
+  // Màn xem lại trước khi nộp (tab "chỗ tick đồng ý" mục 2): Sửa bài / Nộp bài để AI chấm.
+  function confirmSubmit(version) {
+    if (!window.vvConfirm) return Promise.resolve(true);
+    return window.vvConfirm({
+      title: version > 1 ? `Nộp phiên bản ${version} để AI chấm?` : 'Nộp bài để AI chấm?',
+      message: 'Nội dung bài làm được gửi tới Gemini của Google để chấm theo tiêu chí của nhiệm vụ và lưu thành một phiên bản. Bài nộp không tự công khai; bạn vẫn sửa và nộp lại được.',
+      confirmLabel: 'Nộp bài để AI chấm', cancelLabel: 'Sửa bài'
+    });
+  }
+  // Công tắc "Chia sẻ hồ sơ với nhà tuyển dụng" dưới phản hồi bài mô phỏng, dùng chung trạng thái với Career Map (vaoviec-user-share).
+  const SHARE_KEY = 'vaoviec-user-share';
+  function shareHtml() {
+    const on = !!read(SHARE_KEY)?.on;
+    return `<div class="cx-share"><button type="button" role="switch" aria-checked="${on}" class="cx-switch" data-cx-share aria-labelledby="cx-share-l" aria-describedby="cx-share-d"><i aria-hidden="true"></i></button>
+      <div><strong id="cx-share-l">Chia sẻ hồ sơ với nhà tuyển dụng</strong><p id="cx-share-d">Cho phép nhà tuyển dụng đối tác xem hồ sơ tuyển dụng của bạn để liên hệ về cơ hội phù hợp.</p>
+      <small>Chỉ chia sẻ hồ sơ tuyển dụng đã lập; bài vừa làm và điểm AI không tự được gửi. <a href="/#/dieu-khoan?muc=chia-se">Họ thấy những gì?</a></small></div></div>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-cx-share]');
+    if (!b) return;
+    const on = b.getAttribute('aria-checked') !== 'true';
+    write(SHARE_KEY, { on, at: Date.now() });
+    document.querySelectorAll('[data-cx-share]').forEach(x => x.setAttribute('aria-checked', String(on)));
+    window.vvToast?.(on ? 'Đã bật chia sẻ hồ sơ tuyển dụng với nhóm nhà tuyển dụng đối tác.' : 'Đã tắt chia sẻ. Đối tác không còn xem được hồ sơ của bạn trên VAOVIEC.', 'success', 4200);
+  });
+  return { minutes: minutesHtml, handoff: handoffHtml, criteria, reflect: reflectHtml, pace: { init, step, snapshot, html: paceHtml }, confirmSubmit, share: shareHtml };
 })();
 window.caseX = caseX;
