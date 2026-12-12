@@ -15,13 +15,13 @@ Mỗi phase làm xong sẽ được đánh dấu [x] và ghi vào `docs/CHANGELO
 - **Rủi ro:** OG theo route không có tác dụng với bot vì SPA dùng hash. Chỉ trang chủ và hồ sơ công khai (HTML riêng) có OG thật.
 
 ## Phase 1: Cộng đồng `#/cong-dong`
-- [x] Viết `api/community.js` (Redis), đã đăng ký trong `scripts/dev-server.mjs`. Còn lại: giao diện `dist/community.js` + `community.css` + `community-data.js` (seed), route `#/cong-dong` và `#/admin/kiem-duyet` trong `app.js`, thêm `<main id="community" class="hub-page" hidden>` vào `index.html`. Header đã có mục Cộng đồng trỏ tới `#/cong-dong`. Feed có 4 loại bài, phân trang, lọc theo loại, lĩnh vực và nghề.
-- [ ] Đăng bài: tiêu đề, nội dung markdown cơ bản (render an toàn: escape trước rồi mới áp in đậm, nghiêng, gạch đầu dòng, xuống dòng), tag, gắn mô phỏng kèm điểm 4 tiêu chí, ẩn danh.
-- [ ] Thích, bình luận lồng 1 cấp, lưu, ghim (admin), báo cáo.
-- [ ] Kiểm duyệt: bài ẩn danh vào hàng chờ duyệt. Trang `#/admin/kiem-duyet` chỉ admin dùng được (server kiểm `ADMIN_EMAILS`). Tự chặn email và số điện thoại trong nội dung.
-- [ ] Tích hợp: nút "Chia sẻ lên cộng đồng" ở kết quả mô phỏng; Góc chia sẻ hiện bài cộng đồng cùng nghề; "Bài nổi bật" trên Hồ sơ.
-- [ ] Seed: 1 bài ghim về quy tắc cộng đồng và 6 bài mẫu "Đội VAOVIEC." (nằm tĩnh trong `community-data.js`, không cần ghi Redis).
-- [ ] `dist/store.js`: lớp trừu tượng cho localStorage.
+- [x] `api/community.js` (Redis, đăng ký trong `scripts/dev-server.mjs`). Giao diện `dist/community.js` + `community.css` + `community-data.js`, route `#/cong-dong`, `#/cong-dong/bai/<id>`, `#/cong-dong/viet`, `#/admin/kiem-duyet`. Feed có 4 loại bài, phân trang, lọc theo loại, lĩnh vực và nghề.
+- [x] Đăng bài: tiêu đề, nội dung markdown cơ bản (render an toàn: escape trước rồi mới áp in đậm, nghiêng, gạch đầu dòng, xuống dòng), tag, gắn mô phỏng kèm điểm 4 tiêu chí, ẩn danh.
+- [x] Thích, bình luận lồng 1 cấp, lưu, ghim (admin), báo cáo.
+- [x] Kiểm duyệt: bài ẩn danh vào hàng chờ duyệt. Trang `#/admin/kiem-duyet` chỉ admin dùng được (server kiểm `ADMIN_EMAILS`). Tự chặn email và số điện thoại trong nội dung.
+- [x] Tích hợp: nút "Chia sẻ lên cộng đồng" ở kết quả mô phỏng; Góc chia sẻ hiện bài cộng đồng cùng nghề; "Bài nổi bật" trên Hồ sơ.
+- [x] Seed: 1 bài ghim về quy tắc cộng đồng và 6 bài mẫu "Đội VAOVIEC." (nằm tĩnh trong `community-data.js`, không cần ghi Redis).
+- [x] `dist/store.js`: lớp trừu tượng cho localStorage.
 
 ## Phase 2: Thư viện bài tham khảo
 - [ ] Lựa chọn "Cho phép dùng làm bài tham khảo ẩn danh" khi nộp.

@@ -842,7 +842,7 @@ function feedback(){
     :ai?.status==='done'?aiReview(ai.review,previous)
     :`${ai?.status==='error'?`<div class="warning" role="status">${esc(ai.message)} Dưới đây là nhận xét nhanh theo thao tác bạn đã làm. ${latest?btn('Thử chấm lại','retry-review'):''}</div>`:''}${ruleBased}`;
   const versions=list.length>1?`<nav class="version-tabs" aria-label="Các phiên bản đã nộp">${list.map((item,i)=>btn(`Phiên bản ${versionOf(item,i)}`,'view-version',i,i===index?'selected':'')).join('')}</nav>`:'';
-  return `${versions}<span class="eyebrow">PHIÊN BẢN ${versionOf(sub,index)}${sub.submittedAt?` · NỘP ${esc(timeLabel(sub.submittedAt))}`:''} · ${sub.ids.length} ĐỀ XUẤT</span>${latest?'':'<p class="muted">Bạn đang xem một phiên bản cũ.</p>'}${body}${ai?.status==='done'&&latest?caseX.pace.html(sub.pace)+caseX.reflect(key,FIT_TASKS):''}
+  return `${versions}<span class="eyebrow">PHIÊN BẢN ${versionOf(sub,index)}${sub.submittedAt?` · NỘP ${esc(timeLabel(sub.submittedAt))}`:''} · ${sub.ids.length} ĐỀ XUẤT</span>${latest?'':'<p class="muted">Bạn đang xem một phiên bản cũ.</p>'}${body}${ai?.status==='done'&&latest?caseX.pace.html(sub.pace)+caseX.reflect(key,FIT_TASKS)+(caseX.community?.('MISSION_001')??''):''}
     <div class="actions">${primary('Sửa bài','revise')}${btn('Hồ sơ trải nghiệm','archive')}${btn('Xem cơ hội nghề nghiệp','opportunities')}${btn('Chơi lại case','replay')}</div>`;
 }
 // ---- Career Profile (màn 07) ----

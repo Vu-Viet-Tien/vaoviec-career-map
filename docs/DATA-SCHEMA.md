@@ -5,16 +5,16 @@ Backend là Upstash Redis (key–value và list), không phải Firebase hay Sup
 - Admin được xác định ở server bằng `ADMIN_EMAILS` (biến môi trường, email phân tách bởi dấu phẩy), không bằng biến phía client.
 - `uid` không bao giờ trả ra client; client chỉ nhận cờ `mine`.
 
-Dữ liệu cá nhân trên trình duyệt đi qua lớp `dist/store.js` (`vvStore.get/set/update/list`), để sau đổi backend không phải sửa UI.
+Dữ liệu cá nhân trên trình duyệt đi qua lớp `dist/store.js` (`vvStore.get/set/update/remove/keys`), để sau đổi backend không phải sửa UI.
 
 ## Server (Redis)
 | Collection | Key | Bản ghi |
 |---|---|---|
-| posts | `vv:post:<id>` (JSON), `vv:posts` (list id mới nhất), `vv:posts:queue` (chờ duyệt) | `{id, uid, name, anonymous, kind: 'bai-lam'|'hoi-dap'|'ung-tuyen'|'hanh-trinh', title, body, tags:[industry/roleSlug], mission?, score?{pass,total,criteria[]}, status:'live'|'pending'|'hidden', pinned, likes, comments, at}` |
-| comments | `vv:post:<id>:c` (list JSON) | `{id, uid, name, parent?, text, at}`; chỉ lồng 1 cấp |
-| likes | `vv:post:<id>:l:<uid>` (SET NX) + đếm trong post | |
-| saves | `vv:user:<uid>:saved` (list id) | |
-| reports | `vv:post:<id>:r:<uid>` (SET NX), `vv:post:<id>:rn` (INCR) | Đủ 3 báo cáo thì chuyển `hidden` và vào hàng chờ |
+| posts | `vv:post:<id>` (JSON), `vv:posts` (list id mới nhất), `vv:posts:queue` (chờ duyệt), `vv:user:<uid>:posts` (bài của tôi) | `{id, uid, name, anonymous, kind: 'bai-lam'|'hoi-dap'|'ung-tuyen'|'hanh-trinh', title, body, tags:[industry], role?, mission?, verified, score?{pass,total,criteria[{title,ok}]}, reference, status:'live'|'pending'|'hidden'|'rejected', pinned, featured, likes, comments, at}` |
+| comments | `vv:pc:<id>` (list JSON) | `{id, uid, name, parent?, text, at}`; chỉ lồng 1 cấp |
+| likes | `vv:pl:<id>:<uid>` (SET NX) + đếm trong post | |
+| saves | `vv:saved:<uid>` (list id) | |
+| reports | `vv:pr:<id>:<uid>` (SET NX), `vv:prn:<id>` (INCR) | Đủ 3 báo cáo thì chuyển `hidden` và vào hàng chờ |
 | submissions_shared | post `kind:'bai-lam'` có `reference:true` | Bài tham khảo ẩn danh, chỉ hiện khi pass ≥ 3/4 |
 | resources | `vv:res:<id>`, `vv:res` / `vv:res:queue` | `{id, uid, anonymous, role, title, url, note, status, at}` |
 | mentor_requests | `vv:mentor` (list JSON) | `{id, uid?, field, need, goal, slots, contact?, at, status}` |
@@ -28,3 +28,9 @@ Dữ liệu cá nhân trên trình duyệt đi qua lớp `dist/store.js` (`vvSto
 | roadmap | `vaoviec-user-roadmap` | `{role, month:'2027-06', at}` |
 | aptitude_attempts | `vaoviec-user-aptitude` | `{attempts:[{set, type, score, total, secs, answers[], at}]}` |
 | notifications | `vaoviec-user-notifs` (đã có, `ux.js`) | thêm loại `community`, `goal`, `streak` |
+
+## Trình duyệt (chỉ máy này, không đồng bộ)
+| Mục | Key | Bản ghi |
+|---|---|---|
+| nháp bài cộng đồng | `vaoviec-cd-draft` | `{kind, title, body, tags[], mission, anonymous, attach}` |
+| bật thử cờ tính năng | `vaoviec-flags` | `{FEATURE_DM?: true, ...}` ghi đè mặc định trong `dist/flags.js` |

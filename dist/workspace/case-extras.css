@@ -94,3 +94,13 @@ html[data-theme="dark"] .eb-page :is(.cx-diff, .cx-ref) { border-color: #33466b;
 .cx-switch[aria-checked="true"] { background: var(--vv-blue, #1b4fc4); }
 .cx-switch[aria-checked="true"] i { transform: translateX(20px); }
 html[data-theme="dark"] .cx-share strong { color: #e6edf8; }
+/* Mời chia sẻ lên Cộng đồng (Phase 1, 12/12/2026) */
+.cx-community { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 18px 0; padding: 14px 16px; border: 1px solid #c3d3ea; border-radius: 14px; background: #f4f8ff; }
+.cx-community strong { color: #0b1f4d; }
+.cx-community p { margin: 4px 0 0; font-size: 14px; color: #5b6b86; }
+.cx-community-btn { display: inline-block; padding: 9px 16px; border-radius: 10px; background: #1b4fc4; color: #fff !important; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.cx-community-btn:hover { background: #163f9e; }
+html[data-theme="dark"] .cx-community { background: #121b2e; border-color: #33466b; }
+html[data-theme="dark"] .cx-community strong { color: #e6edf8; }
+html[data-theme="dark"] .cx-community p { color: #9fb0cb; }
+html[data-theme="dark"] .cx-community-btn { background: #3f6fe0; }

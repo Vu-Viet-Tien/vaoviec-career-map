@@ -588,7 +588,7 @@ function feedbackView() {
   const gate = cvGate(sub);
   return `<p class="eyebrow">Phiên bản ${sub.version} · gửi lúc ${new Date(sub.at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</p>
     ${changesHtml(sub)}${reviewHtml(sub)}
-    ${sub.ai?.status === 'done' && sub.id === s.submission?.id ? referenceHtml(sub) + caseX.pace.html(sub.pace) + caseX.reflect(KEY, FIT_TASKS) + interviewCta() : ''}
+    ${sub.ai?.status === 'done' && sub.id === s.submission?.id ? referenceHtml(sub) + caseX.pace.html(sub.pace) + caseX.reflect(KEY, FIT_TASKS) + interviewCta() + (caseX.community?.(CASE.id) ?? '') : ''}
     <div class="eb-cvline">${gate.open ? `<strong>Gợi ý ghi vào CV</strong><p>${esc(CASE.cvLine)}</p>` : `<strong>🔒 Gợi ý ghi vào CV</strong><p>${esc(gate.why)}</p>`}</div>
     ${sub.ai?.status === 'done' && typeof readAccount === 'function' && !readAccount()?.id ? `<div class="eb-login-invite"><span><strong>Lưu bài này vào tài khoản?</strong> Hiện bài và nhận xét chỉ nằm trên trình duyệt này. Đăng nhập để giữ khi đổi máy, tạo link minh chứng gửi nhà tuyển dụng.</span><button type="button" data-do="close" data-account="login">Đăng nhập</button></div>` : ''}
     ${subs.length > 1 ? `<p class="eb-versions">Các phiên bản: ${subs.map(x => `<button class="link ${x.id === sub.id ? 'on' : ''}" data-do="version" data-id="${x.id}">Bản ${x.version}${passCount(x) != null ? ` (${passCount(x)}/4)` : ''}</button>`).join(' · ')}</p>` : ''}

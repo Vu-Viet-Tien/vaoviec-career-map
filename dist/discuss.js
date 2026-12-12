@@ -15,7 +15,7 @@
   }
 
   function mount(el, thread, limit = 5) {
-    const st = { items: null, error: "", msg: "", busy: false, all: false, draft: { kind: "nghe", text: "", anonymous: false } };
+    const st = { items: null, posts: [], error: "", msg: "", busy: false, all: false, draft: { kind: "nghe", text: "", anonymous: false } };
     const spoilerOk = submitted(thread);
     const paint = () => {
       const visible = (st.items ?? []).filter(c => c.kind !== "case" || spoilerOk || c.mine);
@@ -27,6 +27,7 @@
           : !st.items ? '<p class="dc-lead">Đang tải…</p>'
           : list.length ? `<ul class="dc-list">${list.map(c => `<li><p class="dc-meta"><strong>${esc(c.name || "Một bạn ẩn danh")}</strong>${c.done ? '<span class="dc-tag ok">Đã làm mô phỏng</span>' : ""}<span class="dc-tag">${KINDS[c.kind] ?? ""}</span><time>${new Date(c.at).toLocaleDateString("vi-VN")}</time></p><p class="dc-text">${esc(c.text)}</p>${c.mine ? `<button type="button" class="dc-link" data-dc="delete" data-id="${esc(c.id)}">Xoá</button>` : signedIn() ? `<button type="button" class="dc-link" data-dc="report" data-id="${esc(c.id)}">Báo cáo</button>` : ""}</li>`).join("")}</ul>${visible.length > list.length ? `<button type="button" class="dc-link" data-dc="all">Xem cả ${visible.length} chia sẻ</button>` : ""}`
           : '<p class="dc-lead">Chưa có chia sẻ nào. Bạn có thể là người đầu tiên.</p>'}
+        ${st.posts.length ? `<div class="dc-cd"><h4 class="dc-cd-title">Bài cộng đồng về nghề này</h4><ul>${st.posts.slice(0, 3).map(p => `<li><a href="/#/cong-dong/bai/${encodeURIComponent(p.id)}">${esc(p.title)}</a><small>${p.score ? `${Number(p.score.pass) || 0}/4 tiêu chí · ` : ""}♥ ${Number(p.likes) || 0} · 💬 ${Number(p.comments) || 0}</small></li>`).join("")}</ul><a class="dc-link" href="/#/cong-dong?m=${esc(thread)}">Xem tất cả ở Cộng đồng</a></div>` : ""}
         ${hiddenCase ? `<p class="dc-lead">${hiddenCase} góp ý về case sẽ hiện sau khi bạn nộp bài, để không lộ đáp án.</p>` : ""}
         ${signedIn() ? `<form class="dc-form">
           <label>Bạn muốn chia sẻ<select name="kind">${Object.entries(KINDS).map(([k, l]) => `<option value="${k}"${st.draft.kind === k ? " selected" : ""}>${l}</option>`).join("")}</select></label>
@@ -36,7 +37,14 @@
           <p class="dc-foot"><button class="dc-send" ${st.busy ? "disabled" : ""}>${st.busy ? "Đang gửi…" : "Đăng chia sẻ"}</button><small>Hiện công khai. Đừng để lộ đáp án hoặc thông tin nội bộ công ty.</small></p>
         </form>` : '<p class="dc-foot"><button type="button" class="dc-send" data-account="login">Đăng nhập để chia sẻ</button></p>'}`;
     };
-    const load = async () => { st.error = ""; try { st.items = (await call(null, thread)).items; } catch (e) { st.error = e.message; } if (el.isConnected) paint(); };
+    const load = async () => {
+      st.error = "";
+      // Phase 1: kèm bài Cộng đồng cùng nhiệm vụ (lỗi ở đây không chặn Góc chia sẻ).
+      const posts = fetch("/api/community?feed=1&mission=" + encodeURIComponent(thread), { credentials: "same-origin", cache: "no-store" }).then(r => r.ok ? r.json() : { items: [] }).then(d => d.items ?? []).catch(() => []);
+      try { st.items = (await call(null, thread)).items; } catch (e) { st.error = e.message; }
+      st.posts = await posts;
+      if (el.isConnected) paint();
+    };
     el.addEventListener("input", e => { const f = e.target; if (f.name in st.draft) st.draft[f.name] = f.type === "checkbox" ? f.checked : f.value; });
     el.addEventListener("submit", async e => {
       e.preventDefault(); e.stopPropagation();

@@ -237,6 +237,11 @@ const caseX = (() => {
     document.querySelectorAll('[data-cx-share]').forEach(x => x.setAttribute('aria-checked', String(on)));
     window.vvToast?.(on ? 'Đã bật chia sẻ hồ sơ tuyển dụng với nhóm nhà tuyển dụng đối tác.' : 'Đã tắt chia sẻ. Đối tác không còn xem được hồ sơ của bạn trên VAOVIEC.', 'success', 4200);
   });
-  return { minutes: minutesHtml, handoff: handoffHtml, criteria, reflect: reflectHtml, pace: { init, step, snapshot, html: paceHtml }, confirmSubmit, share: shareHtml };
+  // Phase 1 (12/12/2026): mời chia sẻ cách làm lên Cộng đồng. Trang soạn bài tự đọc điểm 4 tiêu chí của bản mới nhất; không gửi nội dung bài nộp.
+  function communityHtml(id) {
+    if (!/^MISSION_\d{3}$/.test(id ?? '')) return '';
+    return `<div class="cx-community"><div><strong>Chia sẻ cách bạn làm lên Cộng đồng</strong><p>Kể hướng tiếp cận và điểm 4 tiêu chí để người khác học hỏi. Đừng dán nguyên bài nộp, để không lộ đáp án.</p></div><a class="cx-community-btn" href="/#/cong-dong/viet?m=${id}">Chia sẻ lên cộng đồng</a></div>`;
+  }
+  return { community: communityHtml, minutes: minutesHtml, handoff: handoffHtml, criteria, reflect: reflectHtml, pace: { init, step, snapshot, html: paceHtml }, confirmSubmit, share: shareHtml };
 })();
 window.caseX = caseX;

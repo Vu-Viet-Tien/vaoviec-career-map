@@ -12,3 +12,18 @@
 - `meta description` theo từng route; Career Map và từng nghề có title riêng. Thêm Open Graph cho trang chủ.
   - TODO: SPA dùng hash nên bot mạng xã hội chỉ đọc được OG của trang chủ. OG cho từng nghề cần trang HTML tĩnh riêng.
 - Career Matching: khi cả ba nhánh đều trống, hiện "Nghề nên thử tiếp" theo lĩnh vực đã thử, kèm % khớp và kỹ năng còn thiếu.
+
+### Phase 1: Cộng đồng `#/cong-dong`
+- Trang Cộng đồng (`dist/community.js`, `community.css`): bảng tin 4 loại bài (Bài làm, Hỏi đáp, Ứng tuyển, Hành trình), lọc theo loại, lĩnh vực và nghề, nút "Xem thêm" phân trang, tab Đã lưu và Bài của tôi.
+- Chi tiết bài `#/cong-dong/bai/<id>`: thích, lưu, báo cáo, sao chép link, bình luận lồng 1 cấp (trả lời, xoá), "Ghim lên hồ sơ" cho bài của mình, ghim và xoá cho admin.
+- Soạn bài `#/cong-dong/viet`: markdown cơ bản (escape trước rồi mới áp **đậm**, *nghiêng*, gạch đầu dòng), xem trước, tối đa 2 lĩnh vực, gắn mô phỏng kèm điểm 4 tiêu chí đọc từ bản chấm gần nhất (chỉ gửi điểm và tên tiêu chí, không gửi bài nộp), đăng ẩn danh, nháp tự lưu ở `vaoviec-cd-draft`. Cảnh báo khi nội dung có email hoặc số điện thoại; server tự che.
+- Kiểm duyệt `#/admin/kiem-duyet`: bài ẩn danh và bài bị 3 báo cáo vào hàng chờ; Duyệt, Không duyệt, Xoá hẳn. Quyền admin do server kiểm theo `ADMIN_EMAILS`.
+- Tích hợp: nút "Chia sẻ lên cộng đồng" dưới kết quả chấm của cả 12 mô phỏng (`caseX.community`); Góc chia sẻ hiện tối đa 3 bài cộng đồng cùng nhiệm vụ; mục "Bài nổi bật" trên Hồ sơ.
+- Bài mẫu tĩnh (`community-data.js`): 1 bài quy tắc cộng đồng được ghim và 6 bài của "Đội VAOVIEC.", không mở bình luận.
+- `dist/store.js` (`vvStore`): lớp bọc localStorage, không ném lỗi khi bộ nhớ bị chặn hoặc đầy.
+- `dist/flags.js`: `FEATURE_PRICING`, `FEATURE_DM`, `FEATURE_PEER_MATCH` mặc định tắt. Bật cho mọi người: đổi giá trị mặc định trong file rồi deploy. Bật thử trên một máy: đặt localStorage `vaoviec-flags` = `{"FEATURE_DM":true}`.
+- Kiểm thử: chạy handler API bằng Node với Redis bộ nhớ tạm (đăng bài, che email/SĐT, ẩn danh vào hàng chờ, admin duyệt, thích, bình luận lồng, lưu, ghim, xoá) và render mọi route bằng DOM giả (escape HTML đúng). Lần chạy tự động này không khởi động được server local nên chưa thử bằng trình duyệt trước deploy; đã mở thử trên web thật sau deploy.
+- TODO chủ dự án:
+  - Đặt `ADMIN_EMAILS` trên Vercel (Settings → Environment Variables) rồi deploy lại, nếu chưa có thì không ai vào được trang kiểm duyệt.
+  - Duyệt lại nội dung 7 bài mẫu trong `dist/community-data.js`.
+  - Cân nhắc thông báo khi có bình luận mới (chưa làm, dự kiến Phase 7).
