@@ -15,7 +15,7 @@ Mỗi phase làm xong sẽ được đánh dấu [x] và ghi vào `docs/CHANGELO
 - **Rủi ro:** OG theo route không có tác dụng với bot vì SPA dùng hash. Chỉ trang chủ và hồ sơ công khai (HTML riêng) có OG thật.
 
 ## Phase 1: Cộng đồng `#/cong-dong`
-- [ ] Viết `api/community.js` (Redis). Feed có 4 loại bài, phân trang, lọc theo loại, lĩnh vực và nghề.
+- [x] Viết `api/community.js` (Redis), đã đăng ký trong `scripts/dev-server.mjs`. Còn lại: giao diện `dist/community.js` + `community.css` + `community-data.js` (seed), route `#/cong-dong` và `#/admin/kiem-duyet` trong `app.js`, thêm `<main id="community" class="hub-page" hidden>` vào `index.html`. Header đã có mục Cộng đồng trỏ tới `#/cong-dong`. Feed có 4 loại bài, phân trang, lọc theo loại, lĩnh vực và nghề.
 - [ ] Đăng bài: tiêu đề, nội dung markdown cơ bản (render an toàn: escape trước rồi mới áp in đậm, nghiêng, gạch đầu dòng, xuống dòng), tag, gắn mô phỏng kèm điểm 4 tiêu chí, ẩn danh.
 - [ ] Thích, bình luận lồng 1 cấp, lưu, ghim (admin), báo cáo.
 - [ ] Kiểm duyệt: bài ẩn danh vào hàng chờ duyệt. Trang `#/admin/kiem-duyet` chỉ admin dùng được (server kiểm `ADMIN_EMAILS`). Tự chặn email và số điện thoại trong nội dung.
