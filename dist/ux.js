@@ -183,7 +183,7 @@
   const duration = attemptId => { const a = S.attempts.get().items[attemptId]; return a?.start && a?.submit && a.submit > a.start ? Math.max(1, Math.round((a.submit - a.start) / 60000)) : 0; };
 
   // ---------- Thông báo ----------
-  const CATS = { result: { label: "Kết quả", ic: "trophy" }, mission: { label: "Nhiệm vụ", ic: "laptop" }, profile: { label: "Hồ sơ", ic: "user" }, system: { label: "Hệ thống", ic: "spark" } };
+  const CATS = { result: { label: "Kết quả", ic: "trophy" }, mission: { label: "Nhiệm vụ", ic: "laptop" }, profile: { label: "Hồ sơ", ic: "user" }, system: { label: "Hệ thống", ic: "spark" }, goal: { label: "Mục tiêu", ic: "check" } };
   // Cập nhật sản phẩm thật (không phải thông báo giả): nhiệm vụ / dữ liệu mới đã lên web.
   const ANNOUNCEMENTS = [
     { id: "ann-missions-008-012", cat: "mission", at: Date.parse("2026-11-20T09:00:00+07:00"), title: "5 nhiệm vụ mới: Mua hàng, Performance Marketing, Vận hành TMĐT, Phân tích tín dụng, Business Analyst", body: "Mỗi lĩnh vực trên Career Map giờ đều có nhiệm vụ để thử. Chọn nghề và bắt đầu trong 15–20 phút.", url: "/#/workspace" },
@@ -875,7 +875,7 @@
   window.vv = {
     esc, norm, icon, I, fav, recent, pins, notifs, share, copy, profile, saveProfile, displayName, avatarSrc, avatarHTML, initialsOf,
     completion, openProfileEditor, cv, openSearch, startTour, renderNotifPage, headerTools, duration, submissionsOf, timeAgo,
-    portfolio: S.portfolio, compareMax: MAX, ensureCareerData, missionMeta, publicCard, cropImage
+    portfolio: S.portfolio, compareMax: MAX, ensureCareerData, missionMeta, publicCard, cropImage, refreshBell
   };
 
   // ---------- Khởi động ----------

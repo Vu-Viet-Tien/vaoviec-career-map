@@ -50,11 +50,13 @@ Mỗi phase làm xong sẽ được đánh dấu [x] và ghi vào `docs/CHANGELO
 - [x] `#/huong-dan`: 4 chuyên mục × 2 bài gốc, có mục lục và thời gian đọc.
 
 ## Phase 6: Bảng giá và quota (cờ `FEATURE_PRICING`, mặc định tắt)
-- [ ] `#/bang-gia` (giá đặt trong `dist/pricing-config.js`), quota AI theo tuần, cách kiếm thêm lượt, `payments` stub.
+- [x] `#/bang-gia` (giá nháp trong `dist/pricing-config.js`), hạn mức AI theo tuần (chỉ hiển thị), cách kiếm thêm lượt, `lib/payments.js` stub.
+- [ ] Áp hạn mức thật ở server và nối cổng thanh toán (chờ chủ dự án chốt giá và nhà cung cấp).
 
 ## Phase 7: Mentor, tin nhắn, thông báo
-- [ ] `#/mentor` (form gửi yêu cầu cho admin), form góp ý sản phẩm, thông báo cho cộng đồng, mục tiêu và chuỗi ngày, màn chào lần đầu của VaVi.
-- [ ] (cờ `FEATURE_DM`) Tin nhắn 1-1.
+- [x] `#/mentor` (form gửi yêu cầu, admin xem ở `#/gop-y/hop-thu`), `#/gop-y` góp ý sản phẩm, thông báo mục tiêu tới hạn / quá hạn và giữ chuỗi ngày, lời chào lần đầu của VaVi (một gợi ý mỗi lần).
+- [ ] Thông báo khi có bình luận mới ở Cộng đồng (cần lưu thông báo ở server theo tài khoản).
+- [ ] (cờ `FEATURE_DM`) Tin nhắn 1-1. Hoãn: cần quy tắc an toàn, chặn/báo cáo và kiểm duyệt trước khi mở cho sinh viên.
 
 ## Việc cần chủ dự án quyết định
 - Giá các gói và số lượt miễn phí mỗi tuần.

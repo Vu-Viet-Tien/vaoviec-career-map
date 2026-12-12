@@ -226,6 +226,22 @@ const vvProgress = (() => {
     repaint();
   });
 
-  return { events, streak, weekHtml, goals, nextGoal, dueIn, roadmapHtml, paintHome, render, log };
+  // Phase 7: thông báo mục tiêu sắp tới hạn / quá hạn và nhắc giữ chuỗi ngày (mỗi loại tối đa một lần mỗi ngày, id cố định nên không lặp).
+  function notifyScan() {
+    const n = window.vv?.notifs;
+    if (!n) return;
+    const today = dayKey(Date.now()), added = [];
+    for (const g of goals().filter(x => !x.done && x.due)) {
+      const d = dueIn(g);
+      if (d === 1 || d === 0) added.push(n.add({ id: `goal-due-${g.id}-${g.due}`, cat: "goal", at: Date.now(), title: d ? "Mục tiêu tới hạn ngày mai" : "Mục tiêu tới hạn hôm nay", body: g.text, url: "/#/thong-ke" }));
+      else if (d < 0 && d >= -3) added.push(n.add({ id: `goal-late-${g.id}-${g.due}`, cat: "goal", at: Date.now(), title: "Mục tiêu đã quá hạn", body: `${g.text}. Dời hạn hoặc đánh dấu xong để danh sách gọn hơn.`, url: "/#/thong-ke" }));
+    }
+    const s = streak();
+    if (s.cur >= 2 && !s.today && new Date().getHours() >= 17) added.push(n.add({ id: `streak-${today}`, cat: "goal", at: Date.now(), title: `Giữ chuỗi ${s.cur} ngày`, body: "Hôm nay bạn chưa luyện. Một bài ngắn 5 phút là đủ để giữ chuỗi.", url: "/#/luyen-tap?tab=ngan" }));
+    if (added.some(Boolean)) window.vv?.refreshBell?.();
+  }
+  setTimeout(() => { try { notifyScan(); } catch { /* không chặn trang */ } }, 1500);
+
+  return { events, streak, weekHtml, goals, nextGoal, dueIn, roadmapHtml, paintHome, render, log, notifyScan };
 })();
 window.vvProgress = vvProgress;

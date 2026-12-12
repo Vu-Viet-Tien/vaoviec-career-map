@@ -48,3 +48,10 @@ Dữ liệu cá nhân trên trình duyệt đi qua lớp `dist/store.js` (`vvSto
 ### Hướng dẫn và chấm CV (Phase 5)
 - `vaoviec-guide-cvrole` (localStorage, qua `vvStore`): nghề chọn gần nhất ở công cụ chấm CV. Nội dung CV chỉ nằm trong bộ nhớ trang, không lưu, không gửi đi.
 - Nội dung bài và CV mẫu: `dist/guide-data.js` (`GUIDE.cats`, `GUIDE.articles`, `GUIDE.cvs`).
+
+### Mentor, góp ý, thông báo (Phase 6–7)
+- Redis `vv:mentor` (LIST, tối đa 500): `{ id, uid, name, email, field, role, format, goal, at, status }`. Email chỉ đọc được qua `GET /api/community?inbox=1` (admin); không trả `uid`.
+- Redis `vv:feedback` (LIST, tối đa 500): `{ id, cat, text, page, signedIn, at }`; nội dung đã che email/SĐT.
+- `vaoviec-user-notifs` nhận thêm `cat: "goal"` với id `goal-due-<goal>-<ngày>`, `goal-late-<goal>-<ngày>`, `streak-<ngày>`.
+- `vaoviec-nova-firstrun` (localStorage): thời điểm đã xem lời chào lần đầu của VaVi.
+- `dist/pricing-config.js` (`PRICING`): gói, giá nháp, lượt AI mỗi tuần, cách kiếm thêm lượt. Chỉ dùng khi `FEATURE_PRICING` bật.

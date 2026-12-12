@@ -469,6 +469,10 @@ const pages = {
   // Cộng đồng (Phase 1, 12/12/2026): community.js. Trang con #/cong-dong/bai/<id>, #/cong-dong/viet; kiểm duyệt #/admin/kiem-duyet (server kiểm ADMIN_EMAILS).
   // Phase 3: thống kê, mục tiêu và lịch sử hoạt động (progress.js).
   "#/thong-ke": { key: "profile", el: "#stats", title: "Thống kê và mục tiêu", desc: "Chuỗi ngày luyện tập, mục tiêu có hạn chót, tỷ lệ tiêu chí đạt theo thời gian và lịch sử hoạt động của bạn.", draw: () => vvProgress.render() },
+  // Phase 6–7: bảng giá (sau cờ FEATURE_PRICING), mentor, góp ý (support.js).
+  "#/bang-gia": { key: null, el: "#support", title: "Bảng giá", desc: "VAOVIEC. đang miễn phí trong giai đoạn thử nghiệm. Bảng giá và hạn mức AI theo tuần.", draw: () => supportPage.render() },
+  "#/mentor": { key: "community", el: "#support", title: "Kết nối mentor", desc: "Gửi câu hỏi cụ thể để được kết nối với người đang làm nghề: trò chuyện 30 phút, góp ý CV hoặc bài mô phỏng.", draw: () => supportPage.render() },
+  "#/gop-y": { key: null, el: "#support", title: "Góp ý", desc: "Báo lỗi, góp ý nội dung hoặc đề xuất tính năng cho VAOVIEC.", draw: () => supportPage.render() },
   // Phase 5: hướng dẫn, chấm CV theo nghề, CV mẫu (guide.js).
   "#/huong-dan": { key: "apply", el: "#guide", title: "Hướng dẫn", desc: "Bài hướng dẫn chọn nghề, viết CV, phỏng vấn và những ngày đầu đi làm; chấm CV theo nghề ngay trên trình duyệt và CV mẫu có chú thích.", draw: () => guidePage.render() },
   "#/cong-dong": { key: "community", el: "#community", title: "Cộng đồng", desc: "Cộng đồng VAOVIEC.: chia sẻ bài làm mô phỏng, hỏi đáp về nghề, kinh nghiệm ứng tuyển và hành trình vào nghề.", draw: () => community.render() },

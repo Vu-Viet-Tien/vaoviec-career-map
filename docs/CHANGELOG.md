@@ -75,3 +75,17 @@
 - Footer: thêm link Bài hướng dẫn, Chấm CV theo nghề, Test năng lực, Cộng đồng.
 - Kiểm thử 360px: danh sách, lọc chuyên mục, bài viết, chấm CV mẫu (CV yếu 25/100, CV Data Analyst 65/100), không tràn ngang.
 - TODO chủ dự án: duyệt nội dung 8 bài và 8 CV mẫu.
+
+### Phase 6: Bảng giá (cờ `FEATURE_PRICING`, mặc định tắt)
+- `#/bang-gia` (`dist/support.js`): cờ tắt thì hiện "VAOVIEC. đang miễn phí" kèm cam kết báo trước 30 ngày; cờ bật thì hiện 3 gói từ `dist/pricing-config.js`, lượt AI đã dùng tuần này (đếm trên trình duyệt), cách kiếm thêm lượt. Nút Nâng cấp chỉ báo "Thanh toán chưa mở".
+- `lib/payments.js`: stub có danh sách việc cần làm (giá lấy ở server, webhook có chữ ký, hạn mức đếm ở server). Không có endpoint nào gọi tới.
+- Trang Điều khoản, mục Phí: thêm câu về giai đoạn miễn phí và báo trước khi có gói trả phí.
+
+### Phase 7: Mentor, góp ý, thông báo, VaVi
+- `#/mentor`: gửi yêu cầu (lĩnh vực, nghề, hình thức, câu hỏi). Cần đăng nhập; server lưu email tài khoản để liên hệ, giới hạn 3 yêu cầu/ngày.
+- `#/gop-y`: góp ý không cần đăng nhập (4 loại, tự điền trang vừa xem), giới hạn 5 lần/giờ; admin xem cả hai ở `#/gop-y/hop-thu`.
+- Thông báo (dùng trung tâm thông báo sẵn có, loại mới "Mục tiêu"): mục tiêu tới hạn hôm nay/ngày mai, quá hạn tới 3 ngày, nhắc giữ chuỗi từ 17h nếu hôm nay chưa luyện.
+- VaVi: lần đầu mở chat hiện lời chào và đúng một gợi ý mỗi lần (Hợp nghề → Mô phỏng → Lộ trình), bấm "Gợi ý khác" để sang bước sau. Bong bóng chào lần đầu cũng đổi lời.
+- Footer: thêm Kết nối mentor, Góp ý sản phẩm. Trang Điều khoản: mục "Mentor và góp ý sản phẩm".
+- Hoãn: tin nhắn 1-1 (`FEATURE_DM`) và thông báo bình luận mới.
+- Kiểm thử: API bằng Node với Redis bộ nhớ tạm (góp ý khách, che SĐT, lọc ký tự trang, mentor cần đăng nhập, hộp thư chỉ admin); trình duyệt 360px: bảng giá khi cờ tắt/bật, mentor khi chưa đăng nhập, góp ý tự điền trang trước, VaVi lời chào từng bước, thông báo mục tiêu tới hạn.

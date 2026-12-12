@@ -1,0 +1,24 @@
+/* Bảng giá, mentor, góp ý (support.js) */
+.sp-page { display: grid; gap: 18px; }
+.sp-plans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.sp-plans > li { display: grid; align-content: start; gap: 8px; padding: 18px; border: 1px solid var(--vv-line); border-radius: 16px; background: var(--vv-surface, #fff); }
+.sp-plans > li.hl { border: 2px solid var(--vv-brand, #e8590c); }
+.sp-plans h2 { margin: 0; font-size: 20px; }
+.sp-price { margin: 0; color: var(--vv-muted); } .sp-price strong { font-size: 28px; color: var(--vv-ink, inherit); }
+.sp-plans ul { margin: 0 0 6px; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.sp-plans .hub-btn, .sp-plans .vv-btn { justify-self: start; }
+.sp-quota { display: grid; gap: 8px; max-width: 480px; }
+.sp-earn { list-style: none; margin: 0; padding: 0; }
+.sp-earn li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--vv-line); }
+.sp-form textarea { min-height: 120px; }
+.sp-formats { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sp-formats legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.sp-seg { position: relative; }
+.sp-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sp-seg span { display: inline-block; padding: 6px 12px; border-radius: 9px; font-weight: 600; font-size: 14px; }
+.sp-seg input:checked + span { background: var(--vv-brand, #e8590c); color: #fff; }
+.sp-seg input:focus-visible + span { outline: 2px solid var(--vv-brand, #e8590c); outline-offset: 2px; }
+.sp-inbox { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sp-inbox li { padding: 12px 14px; border: 1px solid var(--vv-line); border-radius: 12px; }
+.sp-inbox p { margin: 0 0 4px; overflow-wrap: anywhere; }
+html[data-theme="dark"] .sp-plans > li { background: var(--vv-surface, #121b2e); }

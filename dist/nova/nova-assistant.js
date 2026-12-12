@@ -8,6 +8,14 @@ import { NovaChatWindow } from './nova-chat-window.js';
 
 const API = '/api/assistant';
 const HISTORY_KEY = 'vaoviec-nova-chat';
+// Lời chào lần đầu: mỗi lần chỉ một gợi ý (Phase 7).
+const FIRST_KEY = 'vaoviec-nova-firstrun';
+const firstRun = () => { try { return !localStorage.getItem(FIRST_KEY); } catch { return false; } };
+const WELCOME = [
+  { text: 'Bước 1: trả lời vài câu (khoảng 3 phút) để xem những nghề nên thử trước.', cta: 'Tìm nghề hợp với mình', url: '/#/career-matching' },
+  { text: 'Bước 2: thử một mô phỏng công việc khoảng 15 phút, nhận nhận xét theo 4 tiêu chí.', cta: 'Chọn một mô phỏng', url: '/#/workspace' },
+  { text: 'Bước 3: khi đã có nghề nhắm tới, đặt tháng nộp đơn để có lộ trình từng tuần.', cta: 'Đặt lộ trình', url: '/#/luyen-tap' }
+];
 const MAX_HISTORY = 30;
 const QUESTION = '<svg viewBox="0 0 24 32"><path fill="currentColor" d="M12 0C5.6 0 1.5 4 1.5 9.4h6c0-2.6 1.8-4.3 4.4-4.3 2.5 0 4.2 1.5 4.2 3.7 0 1.9-.9 3-3.3 4.5-2.9 1.8-4.2 3.8-4 7.2v1.1h5.8v-.9c0-2 .7-3 3.3-4.6 2.8-1.7 4.6-4 4.6-7.5C22.5 3.7 18.3 0 12 0Zm-.7 25.6a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/></svg>';
 const GEAR = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.7 2l.4 2.6a8 8 0 0 1 2 1.1l2.4-1 1.7 3-2 1.6a8 8 0 0 1 0 2.4l2 1.6-1.7 3-2.4-1a8 8 0 0 1-2 1.1l-.4 2.6h-3.4l-.4-2.6a8 8 0 0 1-2-1.1l-2.4 1-1.7-3 2-1.6a8 8 0 0 1 0-2.4l-2-1.6 1.7-3 2.4 1a8 8 0 0 1 2-1.1L10.3 2zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></svg>';
@@ -106,7 +114,7 @@ class NovaAssistant {
       this.anim.later(() => {
         if (this.open) return;
         this.anim.play('wave');
-        this.bubble.say(typeof window.novaTips === 'function' ? 'Cần gợi ý cho việc đang làm? Bấm vào mình nhé 👋' : 'Xin chào! Mình là VaVi 👋', 5000);
+        this.bubble.say(typeof window.novaTips === 'function' ? 'Cần gợi ý cho việc đang làm? Bấm vào mình nhé 👋' : firstRun() ? 'Lần đầu ghé? Bấm vào mình để biết nên bắt đầu từ đâu 👋' : 'Xin chào! Mình là VaVi 👋', 5000);
         bubbles++;
         try { sessionStorage.setItem(greetedKey, '1'); } catch { /* bỏ qua */ }
       }, 1800);
@@ -141,6 +149,15 @@ class NovaAssistant {
     this.mascot.setAttribute('aria-expanded', 'true');
     this.mascot.setAttribute('aria-label', 'Đóng trợ lý VaVi');
     this.chat.minimize(false);
+    if (!this.chat.log.children.length && firstRun()) {
+      // Lần đầu mở VaVi (Phase 7, 12/12/2026): chào và đưa MỘT gợi ý mỗi lần, bấm "Gợi ý khác" để xem bước tiếp.
+      this.chat.add('nova', 'Chào bạn, mình là VaVi! Lần đầu ghé VAOVIEC.? Mình gợi ý từng bước một nhé.');
+      this.welcomeStep = 0;
+      try { localStorage.setItem(FIRST_KEY, String(Date.now())); } catch { /* bỏ qua */ }
+      this.anim.play('wave');
+      this.chat.focus();
+      return this.welcome();
+    }
     if (!this.chat.log.children.length) {
       this.chat.add('nova', 'Chào bạn! Mình là VaVi, trợ lý của VAOVIEC. Bạn có thể hỏi mình về các nghề trong Career Map hoặc nhiệm vụ mô phỏng đang làm nhé.');
     }
@@ -155,6 +172,17 @@ class NovaAssistant {
     this.mascot.setAttribute('aria-label', 'Mở trợ lý VaVi');
     if (!this.pending) this.anim.setBase('idle');
     if (this.chat.el.contains(document.activeElement)) this.mascot.focus({ preventScroll: true });
+  }
+
+  welcome() {
+    const step = WELCOME[this.welcomeStep];
+    if (!step) { this.chat.add('nova', 'Vậy là đủ để bắt đầu. Khi cần, cứ hỏi mình về nghề hoặc nhiệm vụ đang làm nhé.'); return this.refreshChips(); }
+    this.chat.add('nova', step.text);
+    const last = this.welcomeStep === WELCOME.length - 1;
+    this.chat.setChips([[`go:${step.url}`, step.cta], ['welcome-next', last ? 'Để sau' : 'Gợi ý khác']], id => {
+      if (id === 'welcome-next') { this.welcomeStep++; return this.welcome(); }
+      if (id.startsWith('go:')) { this.welcomeStep = WELCOME.length; this.close(); location.href = id.slice(3); }
+    });
   }
 
   refreshChips() {

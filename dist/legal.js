@@ -30,6 +30,8 @@ const legalPage = (() => {
         <p>Bài viết và bình luận ở <strong>Cộng đồng</strong> hiện công khai. Email và số điện thoại trong nội dung được tự động che. Bài đăng ẩn danh và link tài nguyên được duyệt trước khi hiện; bài bị nhiều người báo cáo sẽ tạm ẩn để kiểm tra. Bạn có thể xoá bài và bình luận của mình bất cứ lúc nào.</p>
         <p>Khi chia sẻ bài làm mô phỏng đạt từ 3/4 tiêu chí, bạn có thể chọn <strong>cho phép dùng làm bài tham khảo ẩn danh</strong>. Khi đó, phần bạn viết trong bài chia sẻ (không phải nguyên bài nộp) được hiện cho người đã nộp cùng nhiệm vụ, không kèm tên bạn. Bỏ chọn bằng cách xoá bài.</p>
         <p>Chỉ chia sẻ nội dung bạn có quyền dùng. Không đăng đáp án sao chép từ nền tảng khác, tài liệu mật, link cần đăng nhập hoặc nội dung vi phạm bản quyền.</p>
+        <h3>Mentor và góp ý sản phẩm</h3>
+        <p>Khi gửi yêu cầu kết nối mentor, nội dung câu hỏi, lĩnh vực, nghề và email tài khoản của bạn được lưu để đội VAOVIEC. tìm người phù hợp và liên hệ. Thông tin này không hiện công khai và chỉ chia sẻ với mentor sau khi bạn đồng ý qua email. Góp ý sản phẩm có thể gửi không cần đăng nhập; email và số điện thoại trong nội dung được tự động che.</p>
       `)}
       ${sec("du-lieu", "2", "Dữ liệu cá nhân và AI", `
         <div class="cm-scroll"><table class="cm-table lg-table"><thead><tr><th>Dữ liệu bạn cung cấp hoặc tạo ra</th><th>Mục đích sử dụng</th></tr></thead><tbody>
@@ -86,6 +88,7 @@ const legalPage = (() => {
           ${def("Xóa khỏi VAOVIEC.", `Nếu muốn xóa cả tệp CV hoặc dữ liệu trích xuất đang lưu trong tài khoản, làm theo mục 3 <a href="#/dieu-khoan?muc=quyen" data-lg="quyen">Xem, sửa, xóa và rút quyền</a>. Bạn có thể xóa riêng tệp hoặc yêu cầu xóa tài khoản.`)}
         </dl>`)}
       ${sec("phi", "5", "Phí, hủy gói và hoàn tiền", `
+        <p>Hiện VAOVIEC. miễn phí trong giai đoạn thử nghiệm. Nếu có gói trả phí hoặc hạn mức lượt dùng AI theo tuần, chúng tôi thông báo trước ít nhất 30 ngày trên trang Bảng giá, kèm giá, quyền lợi, hạn mức và cách huỷ.</p>
         <p>Nếu mua gói cá nhân, trước khi thanh toán bạn được xem tổng giá, quyền lợi, thời hạn truy cập, điều kiện gia hạn, cách hủy và thời hạn hoàn tiền của gói. Bạn có thể sửa lựa chọn trước khi xác nhận. Gói do doanh nghiệp tài trợ phải nêu rõ khoản nào người tham gia phải trả, nếu có.</p>
         <p>Nếu bị trừ tiền hai lần, chưa nhận quyền truy cập hoặc dịch vụ khác mô tả, hãy cung cấp mã đơn và thời điểm thanh toán để chúng tôi kiểm tra. Không cần gửi thông tin tài khoản thanh toán. Chúng tôi kiểm tra giao dịch, thông báo kết quả và áp dụng biện pháp phù hợp như kích hoạt lại, trả lượt hoặc hoàn tiền. Bạn giữ các quyền khiếu nại và yêu cầu bồi thường theo pháp luật.</p>
         <h3>Dữ liệu thanh toán</h3>

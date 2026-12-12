@@ -26,11 +26,11 @@
 <script src="./map-extras.js" defer></script>
 <script src="./hub-extras.js" defer></script>
 <script src="./qr.js" defer></script><script src="./hub.js" defer></script>
-<script src="./recruit-test.js" defer></script><script src="./practice-data.js" defer></script><script src="./aptitude-data.js" defer></script><script src="./recruit-prep.js" defer></script><script src="./practice.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="./matching.js" defer></script><script src="./legal.js" defer></script><script src="/discuss.js" defer></script><script src="./community-data.js" defer></script><script src="./community.js" defer></script><script src="./progress.js" defer></script><script src="./library.js" defer></script><script src="./guide-data.js" defer></script><script src="./guide.js" defer></script>
+<script src="./recruit-test.js" defer></script><script src="./practice-data.js" defer></script><script src="./aptitude-data.js" defer></script><script src="./recruit-prep.js" defer></script><script src="./practice.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="./matching.js" defer></script><script src="./legal.js" defer></script><script src="/discuss.js" defer></script><script src="./community-data.js" defer></script><script src="./community.js" defer></script><script src="./progress.js" defer></script><script src="./library.js" defer></script><script src="./guide-data.js" defer></script><script src="./guide.js" defer></script><script src="./pricing-config.js" defer></script><script src="./support.js" defer></script>
 <script src="./app.js" defer></script>
 <link rel="stylesheet" href="/nova/nova.css">
 <script type="module" src="/nova/nova-assistant.js"></script>
-<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./community.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./guide.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./community.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./guide.css"><link rel="stylesheet" href="./support.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
 <body>
 <header class="site-header"></header>
 <main id="home">
@@ -375,6 +375,7 @@
 <main id="legal" class="hub-page" hidden></main>
 <main id="stats" class="hub-page" hidden></main>
 <main id="guide" class="hub-page" hidden></main>
+<main id="support" class="hub-page" hidden></main>
 <main id="community" class="hub-page" hidden></main>
 <footer class="site-footer">
   <div class="site-footer-inner">
@@ -383,9 +384,9 @@
       <p>Thử việc để hiểu nghề. Thực hành để mở cơ hội.</p>
       <a class="site-footer-social" href="https://www.facebook.com/profile.php?id=61596428676304&amp;sk=about" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 1-1h2.3V2.2L14.2 2C10.9 2 10 4.1 10 6.4v2.1H7.6V12H10v10h4V12h2.9l.4-3.5z"/></svg>Facebook VAOVIEC.</a>
     </div>
-    <nav aria-label="Sản phẩm"><h3>Sản phẩm</h3><a href="#/career-map">Bản đồ nghề nghiệp</a><a href="#/workspace">Mô phỏng công việc</a><a href="#/ho-so">Hồ sơ trải nghiệm</a><a href="#/luyen-tap/aptitude">Test năng lực</a><a href="#/cong-dong">Cộng đồng</a></nav>
+    <nav aria-label="Sản phẩm"><h3>Sản phẩm</h3><a href="#/career-map">Bản đồ nghề nghiệp</a><a href="#/workspace">Mô phỏng công việc</a><a href="#/ho-so">Hồ sơ trải nghiệm</a><a href="#/luyen-tap/aptitude">Test năng lực</a><a href="#/cong-dong">Cộng đồng</a><a href="#/mentor">Kết nối mentor</a></nav>
     <nav aria-label="Tìm hiểu"><h3>Tìm hiểu</h3><a href="#/huong-dan">Bài hướng dẫn</a><a href="#/huong-dan/cham-cv">Chấm CV theo nghề</a><a href="#how">Cách VAOVIEC hoạt động</a><a href="/#tour" data-vv="tour">Hướng dẫn sử dụng</a><a href="#" data-vv="shortcuts">Phím tắt</a><a href="https://www.facebook.com/profile.php?id=61596428676304&amp;sk=about" target="_blank" rel="noopener">Liên hệ qua Facebook</a></nav>
-    <nav aria-label="Pháp lý"><h3>Pháp lý</h3><a href="#/dieu-khoan">Điều khoản sử dụng</a><a href="#/dieu-khoan?muc=du-lieu">Chính sách bảo mật</a><a href="#/dieu-khoan?muc=chia-se">Chia sẻ với doanh nghiệp</a><a href="#/dieu-khoan?muc=lien-he">Trợ giúp và liên hệ</a></nav>
+    <nav aria-label="Pháp lý"><h3>Pháp lý</h3><a href="#/dieu-khoan">Điều khoản sử dụng</a><a href="#/dieu-khoan?muc=du-lieu">Chính sách bảo mật</a><a href="#/dieu-khoan?muc=chia-se">Chia sẻ với doanh nghiệp</a><a href="#/dieu-khoan?muc=lien-he">Trợ giúp và liên hệ</a><a href="#/gop-y">Góp ý sản phẩm</a></nav>
   </div>
   <p class="site-footer-note">© 2026 VAOVIEC. Dự án mô phỏng nghề nghiệp dành cho sinh viên. Các công ty và hồ sơ trong nhiệm vụ đều là giả lập; VAOVIEC. không cam kết thực tập hay việc làm.</p>
 </footer>

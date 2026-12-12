@@ -8,6 +8,8 @@ import { AuthError, sessionUserId, loadUser, loadData, rateLimit } from '../lib/
 // GET  ?mine=1 | ?saved=1                    cần đăng nhập
 // GET  ?refs=<MISSION_xxx>                   bài tham khảo ẩn danh (≥3/4 tiêu chí), chỉ cho người đã nộp nhiệm vụ đó (Phase 2)
 // GET  ?queue=1                              admin: bài chờ duyệt và bài bị ẩn
+// GET  ?inbox=1                              admin: góp ý sản phẩm và yêu cầu mentor (Phase 7)
+// POST { action: 'feedback' | 'mentor', ... } góp ý (không cần đăng nhập) và yêu cầu kết nối mentor (cần đăng nhập)
 // POST { action, ... }                       post | comment | like | save | report | delete | uncomment | feature
 //                                            admin: pin | approve | reject
 // Admin xác định ở server bằng ADMIN_EMAILS (email phân tách bởi dấu phẩy), không tin dữ liệu phía trình duyệt.
@@ -61,6 +63,12 @@ export default async function handler(req, res) {
           .map(c => ({ id: c.id, parent: c.parent ?? '', text: c.text, name: c.anonymous ? '' : c.name, at: c.at, mine: !!uid && c.uid === uid })).reverse();
         return res.status(200).json({ item: view(p, uid, { liked: !!uid && !!liked, saved: !!uid && (saved ?? []).includes(p.id) }), comments, admin, signedIn: !!uid });
       }
+      if (q.get('inbox')) {
+        if (!admin) throw new AuthError(403, 'Chỉ quản trị viên xem được hộp thư.');
+        const [fb, mt] = await redis([['LRANGE', 'vv:feedback', '0', '199'], ['LRANGE', 'vv:mentor', '0', '199']]);
+        const parse = xs => (xs ?? []).map(r => { try { const { uid: _u, ...x } = JSON.parse(r); return x; } catch { return null; } }).filter(Boolean);
+        return res.status(200).json({ feedback: parse(fb), mentor: parse(mt) });
+      }
       if (q.get('queue')) {
         if (!admin) throw new AuthError(403, 'Chỉ quản trị viên xem được hàng chờ.');
         const [ids] = await redis([['LRANGE', QUEUE, '0', '199']]);
@@ -98,7 +106,24 @@ export default async function handler(req, res) {
     const raw = typeof req.body === 'string' ? req.body : JSON.stringify(req.body ?? {});
     if (raw.length > 12000) throw new AuthError(413, 'Nội dung quá dài.');
     const body = JSON.parse(raw || '{}') ?? {};
-    if (!user) throw new AuthError(401, 'Đăng nhập để tham gia cộng đồng.');
+    // Góp ý sản phẩm: không cần đăng nhập, che email/SĐT, giới hạn theo IP.
+    if (body.action === 'feedback') {
+      await rateLimit(req, 'feedback', 5, 3600);
+      const CATS = ['loi', 'de-xuat', 'noi-dung', 'khac'];
+      const item = { id: randomBytes(6).toString('hex'), cat: CATS.includes(body.cat) ? body.cat : 'khac', text: clean(body.text, 10, 1000, 'Góp ý'), page: String(body.page ?? '').replace(/[^\w#/?=&.-]/g, '').slice(0, 120), signedIn: !!user, at: Date.now() };
+      await redis([['LPUSH', 'vv:feedback', JSON.stringify(item)], ['LTRIM', 'vv:feedback', '0', '499']]);
+      return res.status(200).json({ ok: true });
+    }
+    if (!user) throw new AuthError(401, body.action === 'mentor' ? 'Đăng nhập để gửi yêu cầu, mentor sẽ liên hệ qua email tài khoản.' : 'Đăng nhập để tham gia cộng đồng.');
+    // Yêu cầu kết nối mentor: lưu email tài khoản ở server để đội VAOVIEC. liên hệ; không hiện công khai.
+    if (body.action === 'mentor') {
+      await rateLimit(req, 'mentor', 3, 86400);
+      const FORMATS = ['tro-chuyen', 'gop-y-cv', 'gop-y-bai'];
+      const item = { id: randomBytes(6).toString('hex'), uid, name: String(user.name ?? '').slice(0, 60), email: String(user.email ?? '').slice(0, 120), field: INDUSTRIES.includes(body.field) ? body.field : '', role: String(body.role ?? '').replace(/[^a-z0-9-]/g, '').slice(0, 80),
+        format: FORMATS.includes(body.format) ? body.format : 'tro-chuyen', goal: clean(body.goal, 20, 800, 'Điều bạn muốn hỏi'), at: Date.now(), status: 'moi' };
+      await redis([['LPUSH', 'vv:mentor', JSON.stringify(item)], ['LTRIM', 'vv:mentor', '0', '499']]);
+      return res.status(200).json({ ok: true });
+    }
     const name = String(user.name ?? '').slice(0, 60) || 'Thành viên VAOVIEC.';
 
     if (body.action === 'post') {
