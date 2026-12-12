@@ -58,3 +58,24 @@ html[data-theme="dark"] .eb-page .cx-clock:not(.soon, .late) { background: #1621
 .cx-table small { color: var(--cx-mut); }
 .cx-tprev { overflow-x: auto; margin: 10px 0; }
 .cx-total td { font-weight: 800; }
+
+/* Mục 12, 13, 14, 15, 16 trong tab "tính năng" (11/12) */
+.cx-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 14px; }
+.cx-two select, .cx-min select { display: block; box-sizing: border-box; width: 100%; margin-top: 5px; padding: 8px 10px; border: 1px solid var(--cx-line, #dce6f4); border-radius: 10px; background: var(--cx-in, #fff); color: var(--cx-ink, #12223f); font: inherit; font-weight: 500; }
+.cx-min { display: block; max-width: 320px; margin: 14px 0 0; font-weight: 600; font-size: 14px; text-align: left; }
+.cx-crit .cx-hand { margin: 10px 0; color: var(--cx-ink); font-size: 14.5px; line-height: 1.55; white-space: pre-wrap; }
+html[data-theme="dark"] .eb-page .cx-min select { border-color: #33466b; background: #121b2e; color: #e6edf8; }
+.cx-jump { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; font-size: 14px; }
+.cx-jump a { color: #1b4fc4; font-weight: 600; }
+html[data-theme="dark"] .eb-page .cx-jump a { color: #9dbbff; }
+.cx-diff, .cx-ref { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--cx-line, #dce6f4); border-radius: 14px; }
+html[data-theme="dark"] .eb-page :is(.cx-diff, .cx-ref) { border-color: #33466b; }
+.cx-diff h3 { margin: 0 0 6px; font-size: 15.5px; }
+.cx-diff ul { margin: 6px 0; padding-left: 20px; line-height: 1.55; }
+.cx-ref summary { cursor: pointer; font-weight: 700; }
+.cx-ref section { margin-top: 14px; }
+.cx-ref h4 { margin: 0 0 6px; }
+.cx-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.cx-cols > div { font-size: 14px; line-height: 1.55; white-space: pre-wrap; }
+.cx-cols small { display: block; font-weight: 700; opacity: .75; white-space: normal; }
+.cx-ref textarea { box-sizing: border-box; width: 100%; margin-top: 6px; }

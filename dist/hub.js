@@ -195,6 +195,8 @@ function renderHub() {
       <p class="hub-eyebrow">Workspace</p>
       <h1>Bàn làm việc của bạn</h1>
       <p class="hub-lead">Tiếp tục các mô phỏng đang làm dở, xem lại kết quả hoặc thử sức với một nghề mới. <a class="hub-link" href="#/ung-tuyen">Chuẩn bị ứng tuyển</a></p>
+      ${(a => a ? `<a class="hub-today" href="${escape(a.url)}"><small>Nên làm tiếp</small><strong>${escape(a.title)}</strong><span>${escape(a.why)}</span></a>` : "")(practice.actions()[0])}
+      <p><a class="hub-link" href="#/luyen-tap">Xem việc nên làm hôm nay và kế hoạch tuần</a></p>
       <ul class="hub-stats" aria-label="Tổng quan">
         <li><b>${counts.progress}</b><span>đang làm</span></li>
         <li><b>${counts.submitted}</b><span>đã nộp</span></li>
@@ -301,7 +303,7 @@ function profileSnapshot() {
     return { title: x.role.role_name, company: x.mission.company, caseName: x.mission.caseName, field: x.tone.label, pass: v?.score.pass ?? 0, total: v?.score.total ?? 0, summary: v?.score.summary ?? "", versions: x.info.versions.length + x.info.pastVersions, at: x.info.lastSubmittedAt, minutes: minutesOf(x.mission), featured: prefs.featured.includes(x.mission.storageKey),
       ...(prefs.featured.includes(x.mission.storageKey) && v?.sub && window.hubX ? { detail: hubX.detailOf(v.sub) } : {}) };
   });
-  return { name: window.vv ? vv.displayName() : "", avatar: window.vv ? vv.avatarSrc() : "", cover: p.cover ?? "", bio: p.bio ?? "", university: p.university ?? "", major: p.major ?? "", cohort: p.cohort ?? "", skills: p.skills ?? [], links: p.links ?? {}, stats: { submitted: items.length, fields: new Set(items.map(x => x.role.industry_id)).size, versions }, projects, shown: window.hubX ? hubX.shownSkills(items) : [] };
+  return { name: window.vv ? vv.displayName() : "", avatar: window.vv ? vv.avatarSrc() : "", cover: p.cover ?? "", bio: p.bio ?? "", university: p.university ?? "", major: p.major ?? "", cohort: p.cohort ?? "", skills: p.skills ?? [], links: p.links ?? {}, seek: prefs.seek ?? null, days: prefs.shareDays ?? 0, stats: { submitted: items.length, fields: new Set(items.map(x => x.role.industry_id)).size, versions }, projects, shown: window.hubX ? hubX.shownSkills(items).map(({ skill, missions }) => ({ skill, missions })) : [] };
 }
 
 function renderProfile() {
@@ -563,7 +565,7 @@ function shownSkillsHtml(items) {
   const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   return `<section class="hub-section pf-skills" aria-labelledby="pf-shown"><h2 id="pf-shown">Kỹ năng đã thể hiện qua mô phỏng <span class="hub-count">${list.length}</span></h2>
     <p class="hub-meta">Tổng hợp từ các tiêu chí bạn đạt “Đạt” trong bài mô phỏng do AI của VAOVIEC. đánh giá. Đây là kết quả luyện tập, không phải chứng chỉ.</p>
-    <ul>${list.map(s => `<li title="${escape(s.missions.join(", "))}">${tick}${escape(s.skill)}${s.missions.length > 1 ? ` <small>· ${s.missions.length} mô phỏng</small>` : ""}</li>`).join("")}</ul></section>`;
+    <ul>${list.map(s => `<li title="${escape(s.missions.join(", "))}">${tick}${escape(s.skill)}${s.src ? ` <button type="button" data-pf-skill="${escape(s.skill)}" aria-label="Mở bài làm thể hiện ${escape(s.skill)}">${escape(s.src.x.role.role_name)}, bản ${s.src.v.version}</button>` : ""}${s.missions.length > 1 ? ` <small>· ${s.missions.length} mô phỏng</small>` : ""}</li>`).join("")}</ul></section>`;
 }
 
 // Vẽ lại hồ sơ mà không nhảy trang, rồi trả focus về đúng nút vừa bấm.
@@ -585,21 +587,30 @@ function proofCandidate(x) {
   const v = all.sort((a, b) => b.score.pass - a.score.pass || b.at - a.at)[0];
   return v && v.score.pass >= 2 && v.score.effort !== "Làm cho có" ? v : null;
 }
+// Các bản đủ điều kiện tạo link. opts: { version, hide: [tên phần không chia sẻ], feedback, ask, days }, nhớ theo từng bài ở vaoviec-user-portfolio.
+const proofVersions = x => x.info.versions.filter(v => v.score && v.sub && v.score.pass >= 2 && v.score.effort !== "Làm cho có");
+const proofOpts = key => ({ version: "", hide: [], feedback: true, ask: "", days: 0, ...(pfPrefs().proofOpts?.[key] ?? {}) });
 function proofSnapshot(x, v) {
   const d = window.hubX ? hubX.detailOf(v.sub) : { sections: [], criteria: [], summary: "" };
+  const o = proofOpts(x.mission.storageKey);
   const st = readJSON(x.mission.storageKey);
   const mode = st?.mode ?? v.sub?.payload?.mode ?? "";
   return {
     title: x.role.role_name, company: x.mission.company, caseName: x.mission.caseName, field: x.tone.label,
     brief: x.mission.description ?? "", deliverable: x.mission.deliverable ?? "",
     mode, minutes: minutesOf(x.mission), at: v.at, version: v.version, revised: v.version > 1,
-    pass: v.score.pass, total: v.score.total, effort: v.score.effort, summary: v.score.summary,
-    criteria: d.criteria.map(c => ({ title: c.title, ok: c.ok, comment: c.comment })), sections: d.sections
+    pass: v.score.pass, total: v.score.total, effort: v.score.effort, summary: o.feedback ? v.score.summary : "",
+    criteria: d.criteria.map(c => ({ title: c.title, ok: c.ok, comment: o.feedback ? c.comment : "" })), sections: d.sections.filter(([n]) => !o.hide.includes(n)),
+    history: x.info.versions.filter(y => y.score && y.at <= v.at).map(y => ({ version: y.version, pass: y.score.pass, total: y.score.total, at: y.at })),
+    skills: d.criteria.filter(c => c.ok && SKILL_MAP[x.id]?.[c.id]).map(c => [SKILL_MAP[x.id][c.id], c.title]),
+    ask: o.ask, days: o.days
   };
 }
+// Ngày hết hạn của link đang chia sẻ (máy chủ tự xoá khi hết hạn; bấm Cập nhật để mở lại đúng link cũ).
+const expiryHtml = at => at ? `<p class="vv-hint">${at > Date.now() ? `Link hết hạn ngày ${new Date(at).toLocaleDateString("vi-VN")}.` : "<strong>Link đã hết hạn.</strong> Bấm “Cập nhật” để mở lại."}</p>` : "";
 async function pfProof(key) {
   const x = playableMissions().find(y => y.mission.storageKey === key);
-  const v = x && proofCandidate(x);
+  let v = x && (proofVersions(x).find(y => y.id === proofOpts(key).version) ?? proofCandidate(x));
   if (!v) return;
   const account = typeof readAccount === "function" ? readAccount() : null;
   if (!account?.id) {
@@ -610,6 +621,24 @@ async function pfProof(key) {
   const post = (action, body) => fetch("/api/auth?action=" + action, { method: "POST", credentials: "same-origin", headers: { "x-vaoviec": "1", "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(body) }).then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || "Không kết nối được máy chủ."); return d; });
   const dlg = document.createElement("dialog");
   dlg.className = "vv-dialog";
+  const DAYS = [[0, "Không hết hạn"], [7, "7 ngày"], [30, "30 ngày"], [90, "90 ngày"]];
+  const saveOpts = patch => pfSave({ proofOpts: { ...(pfPrefs().proofOpts ?? {}), [key]: { ...proofOpts(key), ...patch } } });
+  const optsHtml = () => {
+    const o = proofOpts(key), names = window.hubX ? hubX.detailOf(v.sub).sections.map(([n]) => n) : [];
+    return `<fieldset class="pf-opts"><legend>Chọn phần chia sẻ</legend>
+      <div class="pf-opts-row"><label>Phiên bản<select data-opt="version">${proofVersions(x).slice().reverse().map(y => `<option value="${escape(y.id)}"${y.id === v.id ? " selected" : ""}>Bản ${y.version} · ${y.score.pass}/${y.score.total} tiêu chí Đạt</option>`).join("")}</select></label>
+      <label>Thời hạn<select data-opt="days">${DAYS.map(([n, l]) => `<option value="${n}"${n === +o.days ? " selected" : ""}>${l}</option>`).join("")}</select></label></div>
+      ${names.map(n => `<label class="pf-opt"><input type="checkbox" data-opt-sec="${escape(n)}"${o.hide.includes(n) ? "" : " checked"}> ${escape(n)}</label>`).join("")}
+      <label class="pf-opt"><input type="checkbox" data-opt="feedback"${o.feedback ? " checked" : ""}> Nhận xét chi tiết của AI</label>
+      <label>Muốn nhờ người xem góp ý điều gì? <small>(để trống thì không nhận góp ý)</small><input data-opt="ask" maxlength="300" value="${escape(o.ask)}" placeholder="Ví dụ: cách em chọn chỉ số đã hợp lý chưa?"></label></fieldset>`;
+  };
+  let notes = null;
+  const notesHtml = () => {
+    if (!notes?.length) return "";
+    const done = practice.data().notesDone;
+    return `<section class="pf-notes"><h3>Góp ý nhận được (${notes.filter(n => !done.includes(n.id)).length} chưa xử lý)</h3><ul>${notes.map(n => `<li class="${done.includes(n.id) ? "done" : ""}"><p><strong>${escape(n.name)}</strong>${n.job ? ` · ${escape(n.job)}` : ""}${n.part ? ` · về “${escape(n.part)}”` : ""}</p><p>${escape(n.text)}</p><label class="pf-opt"><input type="checkbox" data-note="${escape(n.id)}"${done.includes(n.id) ? " checked" : ""}> Đã xử lý</label></li>`).join("")}</ul></section>`;
+  };
+  const loadNotes = id => id && fetch("/api/auth?action=proof-notes&key=" + encodeURIComponent(key), { credentials: "same-origin", cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => { if (d) { notes = d.items; const slot = dlg.querySelector(".pf-notes-slot"); if (slot) slot.innerHTML = notesHtml(); } }).catch(() => {});
   const paint = id => {
     const url = id ? `${location.origin}/minh-chung?id=${id}` : "";
     let qr = "";
@@ -618,13 +647,21 @@ async function pfProof(key) {
       <div class="pf-share-body">${id ? `<div class="pf-proof-row">${qr ? `<div class="pf-proof-qr">${qr}</div>` : ""}<div>
           <p>Gửi link này kèm CV hoặc dán mã QR vào CV. Người xem thấy: tóm tắt đề, <strong>bài bạn đã nộp (bản ${v.version})</strong>, kết quả từng tiêu chí, thời gian làm và chế độ. Không có email, CV hay các bài khác.</p>
           <div class="pf-share-url"><input readonly value="${escape(url)}" aria-label="Link minh chứng"><button type="button" class="vv-btn vv-btn-primary" data-act="copy">${vv.icon(vv.I.link)} Sao chép</button></div>
-          <p class="vv-hint">Nội dung chụp tại lúc bấm. Nộp bản tốt hơn thì bấm “Cập nhật” (link giữ nguyên).</p></div></div>`
-        : `<p>Tạo một trang gọn cho bài <strong>${escape(x.role.role_name)}</strong> (bản ${v.version}, ${v.score.pass}/${v.score.total} tiêu chí Đạt) để nhà tuyển dụng đọc trong 1 phút: đề bài, bài nộp, kết quả theo tiêu chí. Trang ghi rõ đây là <strong>bài mô phỏng</strong>, không phải kinh nghiệm làm việc thật.</p>`}</div>
+          <p class="vv-hint">Nội dung chụp tại lúc bấm. Nộp bản tốt hơn thì bấm “Cập nhật” (link giữ nguyên).</p>${expiryHtml(proofOpts(key).expiresAt)}</div></div>`
+        : `<p>Tạo một trang gọn cho bài <strong>${escape(x.role.role_name)}</strong> (bản ${v.version}, ${v.score.pass}/${v.score.total} tiêu chí Đạt) để nhà tuyển dụng đọc trong 1 phút: đề bài, bài nộp, kết quả theo tiêu chí. Trang ghi rõ đây là <strong>bài mô phỏng</strong>, không phải kinh nghiệm làm việc thật.</p>`}${optsHtml()}${id ? `<p class="vv-hint">Đổi lựa chọn xong, bấm “Cập nhật” để người xem thấy bản mới.</p>` : ""}<div class="pf-notes-slot">${notesHtml()}</div></div>
       <p class="vv-error" role="alert" hidden></p>
       <footer class="vv-dialog-foot">${id ? `<button type="button" class="vv-btn vv-btn-text danger" data-act="off">Tắt link</button><span></span>${qr ? `<button type="button" class="vv-btn vv-btn-ghost" data-act="qr">Tải mã QR</button>` : ""}<a class="vv-btn vv-btn-ghost" href="${escape(url)}" target="_blank" rel="noopener">Mở trang</a><button type="button" class="vv-btn vv-btn-primary" data-act="publish">Cập nhật</button>`
         : `<span></span><button type="button" class="vv-btn vv-btn-ghost" data-x>Để sau</button><button type="button" class="vv-btn vv-btn-primary" data-act="publish">Tạo link minh chứng</button>`}</footer></div>`;
   };
   paint(account.proofs?.[key]);
+  loadNotes(account.proofs?.[key]);
+  dlg.addEventListener("change", e => {
+    const t = e.target, o = proofOpts(key);
+    if (t.dataset.optSec) saveOpts({ hide: t.checked ? o.hide.filter(n => n !== t.dataset.optSec) : [...o.hide, t.dataset.optSec] });
+    if (t.dataset.opt) saveOpts({ [t.dataset.opt]: t.type === "checkbox" ? t.checked : t.dataset.opt === "days" ? +t.value : t.value.trim() });
+    if (t.dataset.opt === "version") { v = proofVersions(x).find(y => y.id === t.value) ?? v; paint(readAccount()?.proofs?.[key]); }
+    if (t.dataset.note) { const list = practice.data().notesDone.filter(n => n !== t.dataset.note); practice.put({ notesDone: t.checked ? [...list, t.dataset.note].slice(-200) : list }); dlg.querySelector(".pf-notes-slot").innerHTML = notesHtml(); }
+  });
   document.body.append(dlg);
   const close = () => { dlg.close(); dlg.remove(); rerenderProfile("body"); };
   const fail = m => { const e = dlg.querySelector(".vv-error"); e.hidden = false; e.textContent = m; };
@@ -646,6 +683,7 @@ async function pfProof(key) {
       if (act === "publish") {
         const d = await post("proof", { key, snapshot: proofSnapshot(x, v) });
         const acc = readAccount(); writeAccount({ ...acc, proofs: { ...(acc.proofs ?? {}), [key]: d.proofId } });
+        saveOpts({ expiresAt: d.expiresAt });
         paint(d.proofId);
         window.vvToast?.("Đã cập nhật link minh chứng.", "success");
       }
@@ -677,13 +715,22 @@ async function pfShare() {
     dlg.innerHTML = `<div class="vv-dialog-body"><header class="vv-dialog-head"><h2>${vv.icon(vv.I.share)} Chia sẻ hồ sơ</h2><button type="button" class="vv-icon-btn" data-x aria-label="Đóng">${vv.icon(vv.I.close)}</button></header>
       <div class="pf-share-body">${shareId ? `<p>Ai có liên kết này đều xem được hồ sơ công khai của bạn: ảnh, giới thiệu, kỹ năng, liên kết và các bài đã nộp kèm kết quả; riêng bài nổi bật hiện cả nội dung bài nộp và nhận xét AI. Bài bạn ẩn hoặc chưa đạt tiêu chí nào không hiện. <strong>Không gồm email và CV.</strong></p>
         <div class="pf-share-url"><input readonly value="${escape(url)}" aria-label="Liên kết công khai"><button type="button" class="vv-btn vv-btn-primary" data-act="copy">${vv.icon(vv.I.link)} Sao chép</button></div>
-        <p class="vv-hint">Liên kết hiển thị hồ sơ tại thời điểm bấm “Cập nhật”. Sửa hồ sơ xong, bấm “Cập nhật nội dung” để người xem thấy bản mới.</p>`
-        : `<p>Tạo một liên kết để gửi hồ sơ thực hành cho nhà tuyển dụng, giảng viên hoặc bạn bè. Liên kết chỉ hiện những gì bạn thấy trong “Xem như người khác” (bài nổi bật hiện cả nội dung bài nộp), <strong>không gồm email và CV</strong>.</p>`}</div>
+        <p class="vv-hint">Liên kết hiển thị hồ sơ tại thời điểm bấm “Cập nhật”. Sửa hồ sơ xong, bấm “Cập nhật nội dung” để người xem thấy bản mới.</p>${expiryHtml(pfPrefs().shareExpires)}`
+        : `<p>Tạo một liên kết để gửi hồ sơ thực hành cho nhà tuyển dụng, giảng viên hoặc bạn bè. Liên kết chỉ hiện những gì bạn thấy trong “Xem như người khác” (bài nổi bật hiện cả nội dung bài nộp), <strong>không gồm email và CV</strong>.</p>`}
+      <fieldset class="pf-opts"><legend>Dành cho nhà tuyển dụng</legend><div class="pf-opts-row"><label>Trạng thái<select data-seek="status"><option value="">Không hiện</option>${["Đang tìm thực tập", "Đang tìm việc", "Sẵn sàng trao đổi", "Hiện không tìm cơ hội"].map(t => `<option${t === pfPrefs().seek?.status ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+      <label>Thời hạn liên kết<select data-seek="days">${[[0, "Không hết hạn"], [7, "7 ngày"], [30, "30 ngày"], [90, "90 ngày"]].map(([n, l]) => `<option value="${n}"${n === +(pfPrefs().shareDays ?? 0) ? " selected" : ""}>${l}</option>`).join("")}</select></label></div>
+      <label>Vị trí quan tâm<input data-seek="roles" maxlength="160" value="${escape(pfPrefs().seek?.roles ?? "")}" placeholder="Ví dụ: Thực tập sinh Phân tích dữ liệu, Hà Nội"></label>
+      <p class="vv-hint">Khi đã có việc, đổi trạng thái hoặc tắt chia sẻ. <button type="button" class="hub-linkbtn" data-act="preview">Xem trước người khác thấy gì</button></p></fieldset></div>
       <p class="vv-error" role="alert" hidden></p>
       <footer class="vv-dialog-foot">${shareId ? `<button type="button" class="vv-btn vv-btn-text danger" data-act="off">Tắt chia sẻ</button><span></span><a class="vv-btn vv-btn-ghost" href="${escape(url)}" target="_blank" rel="noopener">Mở trang công khai</a><button type="button" class="vv-btn vv-btn-primary" data-act="publish">Cập nhật nội dung</button>`
         : `<span></span><button type="button" class="vv-btn vv-btn-ghost" data-x>Để sau</button><button type="button" class="vv-btn vv-btn-primary" data-act="publish">Tạo liên kết công khai</button>`}</footer></div>`;
   };
   paint(account.shareId);
+  dlg.addEventListener("change", e => {
+    const k = e.target.dataset.seek, seek = { status: "", roles: "", ...(pfPrefs().seek ?? {}) };
+    if (k === "days") pfSave({ shareDays: +e.target.value });
+    else if (k) pfSave({ seek: { ...seek, [k]: e.target.value.trim() } });
+  });
   document.body.append(dlg);
   const close = () => { dlg.close(); dlg.remove(); };
   const fail = m => { const e = dlg.querySelector(".vv-error"); e.hidden = false; e.textContent = m; };
@@ -694,11 +741,13 @@ async function pfShare() {
     if (!act) return;
     const btn = e.target.closest("button");
     if (act === "copy") return vv.copy(dlg.querySelector("input").value, "Đã sao chép liên kết hồ sơ.");
+    if (act === "preview") { close(); return pfPreview(); }
     btn.disabled = true; btn.classList.add("is-busy");
     try {
       if (act === "publish") {
         const d = await post("share", { snapshot: profileSnapshot() });
         const acc = readAccount(); writeAccount({ ...acc, shareId: d.shareId }); refreshAccount();
+        pfSave({ shareExpires: d.expiresAt });
         paint(d.shareId);
         window.vvToast?.("Đã cập nhật hồ sơ công khai.", "success");
       }
@@ -794,6 +843,12 @@ document.addEventListener("click", event => {
   }
   const copyBtn = event.target.closest("[data-pf-copy]");
   if (copyBtn) { navigator.clipboard?.writeText(copyBtn.dataset.pfCopy).then(() => window.vvToast?.("Đã sao chép câu trả lời mẫu.", "success")); return; }
+  const skillBtn = event.target.closest("[data-pf-skill]");
+  if (skillBtn && window.hubX) {
+    const src = hubX.shownSkills(playableMissions().filter(x => x.info.everSubmitted)).find(s => s.skill === skillBtn.dataset.pfSkill)?.src;
+    if (src) hubX.openDeliverable({ title: src.x.role.role_name, caseName: `Bản ${src.v.version}`, company: `Đạt tiêu chí “${src.criterion}”`, pass: src.v.score.pass, total: src.v.score.total, detail: hubX.detailOf(src.v.sub) });
+    return;
+  }
   const proofBtn = event.target.closest("[data-pf-proof]");
   if (proofBtn && window.vv) { pfProof(proofBtn.dataset.pfProof); return; }
   const pf = event.target.closest("[data-pf]");

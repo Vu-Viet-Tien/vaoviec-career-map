@@ -1,7 +1,7 @@
 import {
   AuthError, register, login, googleLogin, updateProfile, loadUser, publicUser,
   createSession, endSession, sessionUserId, rateLimit, loadData, saveData,
-  saveCv, loadCv, deleteCv, publishShare, stopShare, loadShare, publishProof, stopProof, loadProof,
+  saveCv, loadCv, deleteCv, publishShare, stopShare, loadShare, publishProof, stopProof, loadProof, addProofNote, proofNotes,
   requestReset, resetPassword
 } from '../lib/accounts.js';
 
@@ -31,6 +31,7 @@ export default async function handler(req, res) {
       if (!user) throw new AuthError(401, 'Bạn chưa đăng nhập.');
       if (action === 'data') return res.status(200).json(await loadData(user.id));
       if (action === 'cv') { const cv = await loadCv(user.id); if (!cv) throw new AuthError(404, 'Chưa có CV trên tài khoản.'); return res.status(200).json(cv); }
+      if (action === 'proof-notes') return res.status(200).json(await proofNotes(user.id, new URL(req.url, 'http://x').searchParams.get('key')));
       throw new AuthError(404, 'Không có thao tác này.');
     }
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); throw new AuthError(405, 'Phương thức không hỗ trợ.'); }
@@ -58,6 +59,8 @@ export default async function handler(req, res) {
       await createSession(res, user.id);
       return res.status(200).json({ user: publicUser(user) });
     }
+    // Góp ý trên link minh chứng: người xem không cần tài khoản.
+    if (action === 'proof-note') { await rateLimit(req, 'proof-note', 6, 900); return res.status(200).json(await addProofNote(body)); }
     if (action === 'logout') { await endSession(req, res); return res.status(200).json({ ok: true }); }
 
     const uid = await sessionUserId(req);

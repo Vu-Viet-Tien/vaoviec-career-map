@@ -44,6 +44,17 @@ const companyMap = (() => {
   const deptOf = role => COMPANY_MAP.depts.find(d => d.fns.includes(role.function_id));
   const byId = id => COMPANY_MAP.depts.find(d => d.id === id);
   const deptBtn = id => `<button type="button" class="hub-link" data-cm-dept="${id}">${escape(byId(id).name)}</button>`;
+  // Chuỗi nhiệm vụ liên phòng ban (sheet "tính năng", mục 14): năm case của NOVA Commerce, kết quả bước trước hiện trong đề bước sau.
+  function chainHtml() {
+    const note = practice.data().handoff, items = playableMissions(), steps = PRACTICE.chain.map(([id, does, out]) => ({ x: items.find(i => i.id === id), id, does, out })).filter(s => s.x);
+    const done = s => s.x.info.status === "submitted", now = steps.findIndex(s => !done(s));
+    return `<section class="hub-section" aria-labelledby="cm-chain"><h2 id="cm-chain">Tự đi hết một chuỗi</h2>
+      <p>Năm vai trò ở NOVA Commerce, từ nhập hàng tới đánh giá kết quả. Khuyến nghị bạn nộp ở bước trước sẽ hiện trong đề của bước sau. Số liệu mỗi case độc lập.</p>
+      <ol class="cm-chain">${steps.map((s, i) => { const sub = done(s) ? readJSON(s.x.mission.storageKey)?.submission : null, sc = s.x.info.latest; return `<li><div class="ap-app-head"><div><h3>${i + 1}. ${escape(s.x.role.role_name)}</h3><p>${escape(s.does)}.</p></div>${done(s) ? `<span class="ap-tag ok">${sc ? `${sc.pass}/${sc.total} tiêu chí Đạt` : "Đã nộp"}</span>` : ""}<a class="${i === now ? "hub-btn" : "hub-link"}" href="${escape(workspacePath(s.x.mission, s.x.role))}${done(s) ? "#result" : ""}">${done(s) ? "Xem bài" : s.x.info.status === "progress" ? "Làm tiếp" : "Làm bước này"}</a></div>
+        <p><strong>Bàn giao:</strong> ${escape(s.out)}.</p>
+        ${sub && i < steps.length - 1 ? `<p class="hub-meta">Khuyến nghị bạn đã gửi: ${escape((sub.payload?.recommendation ?? "").slice(0, 220))}${(sub.payload?.recommendation ?? "").length > 220 ? "…" : ""}</p><label for="cm-n${i}">Ghi chú cho ${escape(steps[i + 1].x.role.role_name)}</label><textarea id="cm-n${i}" rows="2" maxlength="400" data-cm-note="${s.id}" placeholder="Điều bộ phận sau cần biết trước khi làm">${escape(note[s.id] ?? "")}</textarea>` : ""}</li>`; }).join("")}</ol></section>`;
+  }
+  document.addEventListener("input", e => { const k = e.target.dataset?.cmNote; if (k) practice.put({ handoff: { ...practice.data().handoff, [k]: e.target.value } }); });
   function render() {
     const d = byId(st.dept), flow = COMPANY_MAP.flows.find(f => f.id === st.flow);
     const list = roles.filter(r => d.fns.includes(r.function_id));
@@ -53,6 +64,7 @@ const companyMap = (() => {
       <section class="hub-section" aria-labelledby="cm-flow"><h2 id="cm-flow">Theo một việc đi qua các bộ phận</h2>
         <div class="vv-seg ap-tabs" role="group" aria-label="Chọn tình huống">${COMPANY_MAP.flows.map(f => `<button type="button" data-cm-flow="${f.id}" aria-pressed="${f.id === st.flow}">${escape(f.name)}</button>`).join("")}</div>
         <ol class="cm-flow">${flow.steps.map(([id, does, out]) => { const r = rolesById.get(id), t = INDUSTRY_TONES[deptOf(r).tone]; return `<li style="--tone:${t.hue}"><small>${escape(deptOf(r).name)}</small><a href="${escape(rolePath(r))}">${escape(r.role_name)}</a><p>${escape(does)}</p><p class="cm-out">Bàn giao: ${escape(out)}</p>${isPlayable(r) ? `<a class="hub-link" href="${escape(workspacePath(missions[r.mission_id], r))}">Làm thử việc này</a>` : ""}</li>`; }).join("")}</ol></section>
+      ${chainHtml()}
       <section class="hub-section" aria-labelledby="cm-depts"><h2 id="cm-depts">Các bộ phận</h2>
         <div class="cm-layout"><div class="cm-depts" role="group" aria-label="Chọn bộ phận">${COMPANY_MAP.depts.map(x => `<button type="button" data-cm-dept="${x.id}" aria-pressed="${x.id === d.id}"><strong>${escape(x.name)}</strong><small>${roles.filter(r => x.fns.includes(r.function_id)).length} nghề</small></button>`).join("")}</div>
         <div class="cm-detail" aria-live="polite"><h3>${escape(d.name)}</h3><p>${escape(d.does)}</p>

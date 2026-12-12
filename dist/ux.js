@@ -93,6 +93,7 @@
     { type: "page", id: "career-map", title: "Bản đồ nghề nghiệp", sub: "82 nghề, 6 lĩnh vực", url: "/#/career-map", ic: "compass" },
     { type: "page", id: "playable", title: "Nghề có thể trải nghiệm", sub: "Lọc nghề đã có mô phỏng", url: "/#/career-map?playable", ic: "play" },
     { type: "page", id: "workspace", title: "Workspace", sub: "Mô phỏng đang làm và đã nộp", url: "/#/workspace", ic: "laptop" },
+    { type: "page", id: "luyen-tap", title: "Luyện tập", sub: "Hôm nay nên làm gì, bài ngắn, giao tiếp, phỏng vấn", url: "/#/luyen-tap", ic: "play" },
     { type: "page", id: "ung-tuyen", title: "Ứng tuyển", sub: "Đối chiếu JD, CV, luyện tuyển dụng, theo dõi đơn", url: "/#/ung-tuyen", ic: "file" },
     { type: "page", id: "doanh-nghiep", title: "Bên trong doanh nghiệp", sub: "Các bộ phận phối hợp với nhau ra sao", url: "/#/doanh-nghiep", ic: "compass" },
     { type: "page", id: "ho-so", title: "Hồ sơ trải nghiệm", sub: "Hồ sơ cá nhân và portfolio", url: "/#/ho-so", ic: "user" },
@@ -550,6 +551,7 @@
       <div class="pp-cover"${s.cover ? ` style="background-image:url('${esc(s.cover)}')"` : ""}></div>
       <div class="pp-main">
         <div class="pp-who">${av}<div class="pp-id"><${heading}>${esc(s.name || "Người dùng VAOVIEC.")}</${heading}>${headline ? `<p>${esc(headline)}</p>` : ""}</div></div>
+        ${s.seek?.status ? `<p class="pp-seek"><strong>${esc(s.seek.status)}</strong>${s.seek.roles ? ` · ${esc(s.seek.roles)}` : ""}</p>` : ""}
         ${s.bio ? `<p class="pp-bio">${esc(s.bio)}</p>` : ""}
         ${s.skills?.length ? `<div class="pp-skills">${s.skills.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
         ${Object.entries(s.links ?? {}).some(([, v]) => v) ? `<div class="pp-links">${Object.entries(s.links).filter(([, v]) => v).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener noreferrer nofollow">${icon(I.link)}${LINK_LABEL[k] ?? k}</a>`).join("")}</div>` : ""}

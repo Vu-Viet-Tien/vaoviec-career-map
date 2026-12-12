@@ -1,6 +1,8 @@
 // Bổ sung cho cả 12 bài mô phỏng (góp ý của Nhi và Hà Anh trong sheet nghiên cứu đối thủ, 07/12). Nạp TRƯỚC mission-engine.js / app.js.
 // 1) caseX.criteria(id)   Tiêu chí chấm xem được trước khi làm. Chỉ nói "cần thể hiện gì", không lộ đáp án (rubric đầy đủ vẫn ở server).
 // 2) caseX.reflect        Career Fit Reflection: cảm nhận theo TỪNG VIỆC trong nhiệm vụ, không chỉ thích / không thích cả nghề.
+// 4) caseX.minutes        Chọn hạn chót 15 / 25 / 40 phút cho chế độ Thử sức (sheet "tính năng", mục 13).
+// 5) caseX.handoff        Phần bàn giao từ bước trước trong chuỗi nhiệm vụ liên phòng ban (mục 14).
 // 3) caseX.pace           Chế độ Thử sức: đồng hồ hạn chót, tin nhắn chen ngang, hai đồng nghiệp trái ý. Không khoá bài, không tính vào điểm AI.
 const caseX = (() => {
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -50,6 +52,7 @@ const caseX = (() => {
       <div class="cx-opts" role="group" aria-label="Mức độ hứng thú">${LEVELS.map(l => `<button type="button" aria-pressed="${f.level === l}" data-cx="level" data-v="${esc(l)}">${esc(l)}</button>`).join('')}</div>
       <p class="cx-q">Từng phần việc bạn vừa làm:</p>
       <ul class="cx-tasks">${tasks.map(([id, label]) => `<li><span>${esc(label)}</span><span class="cx-opts" role="group" aria-label="${esc(label)}">${RATE.map(([v, l]) => `<button type="button" aria-pressed="${t[id] === v}" data-cx="task" data-id="${esc(id)}" data-v="${v}">${l}</button>`).join('')}</span></li>`).join('')}</ul>
+      <div class="cx-two">${[['hard', 'Phần khó nhất với bạn'], ['next', 'Phần bạn muốn làm tiếp']].map(([k, l]) => `<label class="cx-q">${l}<select data-cx-pick="${k}"><option value="">Chọn một phần</option>${tasks.map(([id, label]) => `<option value="${esc(id)}"${f[k] === id ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select></label>`).join('')}</div>
       <label class="cx-q" for="cx-note">Điều gì khiến bạn thấy như vậy? <small>(không bắt buộc, chỉ mình bạn xem)</small></label>
       <textarea id="cx-note" rows="2" maxlength="400" data-cx-note placeholder="Ví dụ: thích lần ra nguyên nhân từ số liệu, ngại phần viết email…">${esc(f.note ?? '')}</textarea>
       ${f.level || Object.keys(t).length ? '<p class="cx-ok">✓ Đã lưu. <a href="/#/ho-so">Xem nhóm việc bạn hợp trong Hồ sơ →</a></p>' : ''}
@@ -82,6 +85,11 @@ const caseX = (() => {
     box.replaceWith(fresh);
     [...fresh.querySelectorAll('[data-cx]')].find(x => x.dataset.cx === cx && x.dataset.v === v && x.dataset.id === id)?.focus({ preventScroll: true });
   });
+  document.addEventListener('change', e => {
+    const k = e.target.dataset?.cxPick;
+    if (k) saveFit(e.target.closest('[data-cx-fit]').dataset.cxFit, { [k]: e.target.value });
+    if (e.target.matches?.('[data-cx-minutes]')) write(MIN_KEY, +e.target.value);
+  });
   document.addEventListener('input', e => {
     if (e.target.matches?.('[data-cx-note]')) saveFit(e.target.closest('[data-cx-fit]').dataset.cxFit, { note: e.target.value });
   });
@@ -103,7 +111,20 @@ const caseX = (() => {
       ['Theo Thảo, đưa tất cả vào', 0, 'Đủ căn cứ nhưng người đọc khó thấy kết luận ngay.'],
       ['Mở đầu bằng kết luận 3 dòng, căn cứ chính để ngay dưới, rồi báo lại cả hai', 1, 'Giải quyết được lo ngại của cả hai và chốt bằng nhu cầu của người đọc.']] }
   ];
-  const CLOCK = 'vaoviec-case-clock-';
+  const CLOCK = 'vaoviec-case-clock-', MIN_KEY = 'vaoviec-case-minutes';
+  // Hạn chót chốt theo lượt chơi khi bắt đầu; đổi lựa chọn chỉ áp dụng cho lượt sau.
+  const minutesHtml = () => { const m = read(MIN_KEY, 0) || 25; return `<label class="cx-min">Hạn chót cho chế độ Thử sức <select data-cx-minutes>${[[15, '15 phút, áp lực cao'], [25, '25 phút, như đề xuất'], [40, '40 phút, thong thả hơn']].map(([v, l]) => `<option value="${v}"${v === m ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`; };
+
+  // ---------- 5. Nhận bàn giao từ bước trước của chuỗi ----------
+  // Thứ tự khớp PRACTICE.chain trong practice-data.js. Ghi chú bàn giao viết ở trang Bên trong doanh nghiệp.
+  const CHAIN = [['MISSION_008', 'Mua hàng'], ['MISSION_004', 'Nội dung'], ['MISSION_010', 'Vận hành sàn'], ['MISSION_009', 'Quảng cáo'], ['MISSION_006', 'Tài chính']];
+  function handoffHtml(id) {
+    const i = CHAIN.findIndex(c => c[0] === id), prev = CHAIN[i - 1];
+    if (!prev) return '';
+    const sub = read(`vaoviec-workspace-mission-${prev[0].slice(-3)}-v1`, {})?.submission, note = read('vaoviec-user-practice', {})?.handoff?.[prev[0]];
+    const rec = sub?.payload?.recommendation;
+    return rec ? `<details class="cx-crit" open><summary>${esc(prev[1])} bàn giao cho bạn</summary>${note ? `<p class="cx-hand"><strong>Ghi chú bạn viết ở bước trước:</strong> ${esc(note)}</p>` : ''}<p class="cx-hand">${esc(rec.length > 500 ? rec.slice(0, 497) + '…' : rec)}</p><p>Đây là kết quả bạn làm ở bước trước của chuỗi. Số liệu hai case độc lập: dùng để hiểu bối cảnh, không trích vào bài này.</p></details>` : '';
+  }
   const fmt = ms => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
   let P = null, st = null, card = null, waiting = 0, last = Date.now(), ticks = 0;
   // Trạng thái theo lượt chơi, chỉ lưu trên máy này: { id, used: ms đã làm (chỉ đếm khi trang đang mở), got: { tình huống: số phương án, -1 = bỏ qua } }
@@ -114,7 +135,7 @@ const caseX = (() => {
     return st;
   }
   const persist = () => { if (st) write(CLOCK + P.id, st); };
-  const limit = () => P.minutes * 60000;
+  const limit = () => { const s = state(); if (s && !s.min) s.min = read(MIN_KEY, 0) || P.minutes; return (s?.min ?? P.minutes) * 60000; };
   const list = () => (typeof CASE !== 'undefined' && CASE.interrupts) || interrupts(P.manager);
   function chip() {
     let el = document.querySelector('.cx-clock');
@@ -185,6 +206,6 @@ const caseX = (() => {
   }
   function init(opts) { P = { minutes: 25, ...opts }; last = Date.now(); chip(); setInterval(tick, 1000); addEventListener('pagehide', persist); }
 
-  return { criteria, reflect: reflectHtml, pace: { init, step, snapshot, html: paceHtml } };
+  return { minutes: minutesHtml, handoff: handoffHtml, criteria, reflect: reflectHtml, pace: { init, step, snapshot, html: paceHtml } };
 })();
 window.caseX = caseX;

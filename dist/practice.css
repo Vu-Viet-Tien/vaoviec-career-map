@@ -1,0 +1,115 @@
+/* Trang Luyện tập (practice.js) và chuỗi nhiệm vụ (company-map.js). Dùng chung .ap-* của apply.css và token của ds.css. */
+.pr-block { margin: 0 0 30px; }
+.pr-block h2 { margin: 0 0 6px; font-size: 22px; }
+.pr-block > p { margin: 0 0 12px; line-height: 1.6; }
+.ap-form + .pr-block, .ap-result + .pr-block { margin-top: 30px; }
+.pr-goal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 22px; }
+.pr-goal p { margin: 0; }
+#practice .ap-form + .pr-block { margin-top: 28px; }
+
+.hub-page .pr-next, .hub-page .pr-rows, .hub-page .pr-list, .hub-page .pr-log { list-style: none; margin: 0; padding: 0; }
+.pr-next li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--vv-line); }
+.pr-next li:first-child strong { font-size: 19px; }
+.pr-next p { margin: 3px 0 0; color: var(--vv-muted); line-height: 1.5; }
+.pr-next .hub-btn { display: grid; justify-items: center; min-width: 108px; line-height: 1.25; }
+.pr-next .hub-btn small { font-size: 12px; font-weight: 600; }
+.hub-page .pr-next li:not(:first-child) a.hub-btn { box-shadow: none; background: var(--vv-blue-soft); color: var(--vv-blue); }
+.pr-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 30px; margin: 0 0 30px; padding: 18px 0; border-block: 1px solid var(--vv-line); }
+.pr-facts h3 { margin: 0 0 4px; font-size: 15px; }
+.pr-facts p { margin: 0 0 6px; line-height: 1.5; }
+
+.pr-rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 0; border-top: 1px solid var(--vv-line); }
+.pr-rows li > div { flex: 1 1 260px; }
+.pr-rows h3 { margin: 0; font-size: 16px; }
+.pr-rows p { margin: 2px 0 0; color: var(--vv-muted); font-size: 14px; line-height: 1.5; }
+.pr-rows li > span { color: var(--vv-muted); font-size: 13.5px; }
+
+.pr-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--vv-line); }
+.ap-form .pr-list .ap-check { margin: 0; }
+.pr-list small { display: block; color: var(--vv-muted); font-weight: 500; line-height: 1.45; }
+.pr-list .done strong { color: var(--vv-muted); text-decoration: line-through; }
+.pr-mins { white-space: nowrap; color: var(--vv-muted); font-size: 13.5px; }
+.ap-form .pr-mins input { width: 62px; padding: 6px 8px; }
+.pr-add { display: flex; gap: 8px; margin-top: 14px; }
+.pr-add .vv-btn { flex: none; }
+
+.pr-guide { margin: 10px 0 16px; padding: 12px 16px; border-radius: var(--vv-r-sm); background: var(--vv-bg); }
+.pr-guide summary { cursor: pointer; font-weight: 700; }
+.pr-guide ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; }
+.pr-scroll { overflow-x: auto; margin: 8px 0 14px; }
+.pr-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pr-table :is(th, td) { padding: 8px 10px; border-bottom: 1px solid var(--vv-line); text-align: left; vertical-align: top; }
+.pr-table thead th { color: var(--vv-muted); font-weight: 700; }
+.pr-quote { margin: 6px 0; padding: 8px 14px; border-radius: var(--vv-r-sm); background: var(--vv-bg); line-height: 1.55; }
+
+.hub-page .pr-log { display: grid; gap: 12px; margin: 16px 0; }
+.pr-log li { max-width: min(560px, 88%); }
+.pr-log li.me { justify-self: end; }
+.pr-log small { display: block; margin: 0 0 3px 4px; color: var(--vv-muted); font-weight: 600; }
+.pr-log li.me small { margin: 0 4px 3px 0; text-align: right; }
+.ap-form .pr-log p { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--vv-bg); line-height: 1.55; white-space: pre-wrap; }
+.ap-form .pr-log .me p { background: var(--vv-blue-soft); }
+
+.pr-role { padding: 16px 0; border-top: 1px solid var(--vv-line); }
+.pr-role h3 { margin: 0 0 8px; font-size: 17px; }
+.pr-role h3 a { color: var(--vv-ink); }
+.hub-page .pr-role ol { list-style: none; margin: 0; padding: 0; }
+.pr-role li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 8px 0; }
+.pr-role time { color: var(--vv-muted); font-size: 13.5px; }
+.pr-role p { margin: 0 0 3px; line-height: 1.5; }
+
+/* Chuỗi nhiệm vụ liên phòng ban (#/doanh-nghiep) */
+.cm-chain { list-style: none; margin: 0; padding: 0; }
+.hub-page .cm-chain { padding: 0; }
+.cm-chain > li { padding: 16px 0; border-top: 1px solid var(--vv-line); }
+.cm-chain .ap-app-head h3 { font-size: 17px; }
+.cm-chain p { margin: 4px 0; line-height: 1.55; }
+.cm-chain textarea { box-sizing: border-box; width: 100%; padding: 9px 12px; border: 1px solid var(--vv-line-strong); border-radius: var(--vv-r-sm); background: var(--vv-surface); color: var(--vv-ink); font: 14.5px/1.5 var(--vv-font); }
+.cm-chain label { display: block; margin: 8px 0 4px; font-weight: 650; font-size: 14px; }
+
+#practice button.hub-link { padding: 2px 0; border: 0; background: none; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+#practice button.hub-btn { border: 0; font-family: inherit; cursor: pointer; }
+#practice button.hub-btn:disabled { opacity: .6; cursor: default; }
+#practice .vv-btn-ghost { background: var(--vv-surface); color: var(--vv-ink); text-decoration: none; }
+@media (max-width: 600px) {
+  .pr-next li { grid-template-columns: 1fr; justify-items: start; gap: 10px; }
+  .pr-list li { grid-template-columns: auto auto 1fr; }
+  .pr-list li > label { grid-column: 1 / -1; }
+  .pr-role li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* Workspace: việc nên làm tiếp */
+.hub-today { display: grid; gap: 2px; width: fit-content; max-width: 620px; margin: 14px auto 8px; padding: 12px 18px; border: 1px solid var(--vv-line-strong); border-radius: var(--vv-r-md, 14px); background: var(--vv-surface); color: var(--vv-ink); text-align: left; text-decoration: none; }
+.hub-today:hover { border-color: var(--vv-blue); }
+.hub-today :is(small, span) { color: var(--vv-muted); font-size: 13.5px; }
+.hub-today strong { font-size: 16.5px; }
+
+/* Hồ sơ: lựa chọn chia sẻ và góp ý nhận được */
+.pf-opts { margin: 16px 0 0; padding: 14px 0 0; border: 0; border-top: 1px solid var(--vv-line); text-align: left; }
+.pf-opts legend { float: left; width: 100%; margin-bottom: 8px; padding: 0; font-weight: 700; }
+.pf-opts legend + * { clear: both; }
+.pf-opts label { display: grid; gap: 4px; margin: 0 0 10px; font-weight: 650; font-size: 14px; }
+.pf-opts label small { font-weight: 500; color: var(--vv-muted); }
+.pf-opts label.pf-opt, .pf-notes .pf-opt { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-weight: 500; font-size: 14px; cursor: pointer; }
+.pf-opts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 14px; }
+.pf-opts :is(select, input:not([type=checkbox])) { box-sizing: border-box; width: 100%; min-width: 0; padding: 9px 12px; border: 1px solid var(--vv-line-strong); border-radius: var(--vv-r-sm); background: var(--vv-surface); color: var(--vv-ink); font: 14.5px/1.4 var(--vv-font); }
+.hub-linkbtn { padding: 0; border: 0; background: none; color: var(--vv-blue); font: inherit; font-weight: 700; cursor: pointer; }
+.pf-notes h3 { margin: 18px 0 4px; font-size: 16px; }
+.pf-notes ul { list-style: none; margin: 0; padding: 0; }
+.pf-notes li { padding: 10px 0; border-top: 1px solid var(--vv-line); }
+.pf-notes li p { margin: 0 0 4px; line-height: 1.5; white-space: pre-wrap; }
+.pf-notes li.done p { color: var(--vv-muted); }
+
+/* Trang chủ: trích đoạn bài làm */
+.home-sample { max-width: 1120px; margin: 0 auto; padding: 20px 20px 70px; color: var(--vv-ink); }
+.home-sample[hidden] { display: none; }
+.home-sample h2 { margin: 0 0 6px; font-size: clamp(24px, 3vw, 34px); }
+.home-sample > p { margin: 0 0 20px; color: var(--vv-muted); }
+.home-sample ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin: 0 0 18px; padding: 0; list-style: none; }
+.home-sample li { padding-top: 12px; border-top: 3px solid var(--vv-line-strong); }
+.home-sample li:last-child { border-color: var(--vv-blue); }
+.home-sample h3 { margin: 0 0 6px; font-size: 15px; }
+.home-sample li p { margin: 0; color: var(--vv-ink); line-height: 1.6; }
+
+/* Hồ sơ: mở đúng bản bài làm đã thể hiện kỹ năng */
+.pf-skills li button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

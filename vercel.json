@@ -15,7 +15,8 @@
       "includeFiles": "dist/{career-data.js,workspace/*-assets/case.js}"
     },
     "api/career.js": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "dist/practice-data.js"
     },
     "api/interview.js": {
       "maxDuration": 60,

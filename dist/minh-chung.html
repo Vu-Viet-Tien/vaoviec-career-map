@@ -36,6 +36,14 @@
   .mc-sub { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--vv-line); background: var(--vv-bg, #fafcff); margin-bottom: 10px; }
   .mc-sub h3 { margin: 0 0 6px; font-size: 14.5px; }
   .mc-sub p { margin: 0; white-space: pre-wrap; line-height: 1.6; }
+  .mc-plain { margin: 0; padding-left: 20px; line-height: 1.6; }
+  .mc-ask form, .mc-ask label { display: grid; gap: 6px; }
+  .mc-ask form { gap: 12px; justify-items: start; }
+  .mc-ask form > label, .mc-ask form > div { width: 100%; }
+  .mc-ask form > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .mc-ask label { font-weight: 650; font-size: 14px; }
+  .mc-ask :is(input, select, textarea) { box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid var(--vv-line); border-radius: 10px; background: var(--vv-surface); color: var(--vv-ink); font: inherit; font-weight: 400; }
+  .mc-formmsg:empty { display: none; }
   .mc-foot { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--vv-line); }
   .mc-foot .qr { padding: 6px; background: #fff; border-radius: 10px; border: 1px solid var(--vv-line); line-height: 0; }
   .mc-foot p { margin: 0 0 6px; color: var(--vv-muted); font-size: 13.5px; }
@@ -43,7 +51,7 @@
   .mc-skel { display: grid; gap: 12px; }
   .mc-skel .vv-skel:first-child { height: 140px; }
   @media (max-width: 600px) { .mc-head, .mc-foot { grid-template-columns: 1fr; } .mc-score { justify-self: start; } }
-  @media print { .site-header, .mc-actions, .nova-root { display: none !important; } .mc-card { box-shadow: none; border: 0; padding: 0; } }
+  @media print { .site-header, .mc-actions, .mc-ask, .nova-root { display: none !important; } .mc-card { box-shadow: none; border: 0; padding: 0; } }
   html[data-theme="dark"] .mc-score { background: #123a2c; color: #8fe0bd; }
   html[data-theme="dark"] .mc-note { background: #3a2c12; color: #f1cf8e; }
 </style>
@@ -83,17 +91,36 @@
           ${mode ? `<li>Chế độ: ${esc(mode)}</li>` : ""}
           <li>Bản nộp số ${p.version}${p.revised ? " (đã sửa theo nhận xét)" : ""}</li>
           ${p.effort ? `<li>Mức độ đầu tư: ${esc(p.effort)}</li>` : ""}
+          ${p.expiresAt ? `<li>Link có hạn tới ${esc(new Date(p.expiresAt).toLocaleDateString("vi-VN"))}</li>` : ""}
         </ul>
         <p class="mc-note">Đây là bài <strong>mô phỏng công việc</strong> với doanh nghiệp và số liệu giả lập, không phải kinh nghiệm làm việc thật. Bài làm và kết quả được giữ nguyên như lúc chấm. Nhận xét do AI của VAOVIEC. đánh giá theo 4 tiêu chí của nhiệm vụ.</p>
         <section class="mc-sec mc-brief"><h2>Đề bài</h2><p>${esc(p.brief)}</p>${p.deliverable ? `<p><strong>Sản phẩm phải nộp:</strong> ${esc(p.deliverable)}</p>` : ""}</section>
         ${p.criteria?.length ? `<section class="mc-sec"><h2>Kết quả theo tiêu chí</h2><ul class="mc-crit">${p.criteria.map(c => `<li class="${c.ok ? "ok" : "no"}"><i aria-hidden="true">${c.ok ? "✓" : "!"}</i><strong>${esc(c.title)} <span class="sr-only">${c.ok ? "Đạt" : "Cần bổ sung"}</span><small>· ${c.ok ? "Đạt" : "Cần bổ sung"}</small></strong>${c.comment ? `<small>${esc(c.comment)}</small>` : ""}</li>`).join("")}</ul>
           ${p.summary ? `<p style="margin-top:10px">${esc(p.summary)}</p>` : ""}</section>` : ""}
+        ${p.skills?.length ? `<section class="mc-sec"><h2>Kỹ năng thể hiện trong bài</h2><ul class="mc-plain">${p.skills.map(([k, c]) => `<li><strong>${esc(k)}</strong>: đạt tiêu chí “${esc(c)}”</li>`).join("")}</ul></section>` : ""}
+        ${p.history?.length > 1 ? `<section class="mc-sec"><h2>Quá trình cải thiện</h2><ul class="mc-plain">${p.history.map(h => `<li>Bản ${h.version}${h.at ? `, ${esc(new Date(h.at).toLocaleDateString("vi-VN"))}` : ""}: ${h.pass}/${h.total} tiêu chí Đạt</li>`).join("")}</ul></section>` : ""}
         ${p.sections?.length ? `<section class="mc-sec"><h2>Bài đã nộp</h2>${p.sections.map(([n, t]) => `<div class="mc-sub"><h3>${esc(n)}</h3><p>${esc(t)}</p></div>`).join("")}</section>` : ""}
+        ${p.ask ? `<section class="mc-sec mc-ask"><h2>${esc(p.name || "Người làm bài")} muốn nhờ bạn góp ý</h2><p>“${esc(p.ask)}”</p>
+          <form id="mc-note"><div><label>Tên của bạn<input name="name" required maxlength="60"></label><label>Công việc hiện tại<input name="job" maxlength="80" placeholder="Không bắt buộc"></label></div>
+          <label>Góp ý về phần<select name="part"><option value="">Cả bài</option>${[...(p.sections ?? []).map(x => x[0]), ...(p.criteria ?? []).map(c => c.title)].map(n => `<option>${esc(n)}</option>`).join("")}</select></label>
+          <label>Góp ý<textarea name="text" rows="4" required minlength="10" maxlength="1500"></textarea></label>
+          <p class="mc-formmsg" role="status"></p><button class="vv-btn vv-btn-primary">Gửi góp ý</button> <small>Chỉ chủ bài đọc được.</small></form></section>` : ""}
         <footer class="mc-foot">${qr ? `<div class="qr">${qr}</div>` : ""}<div>
           <p>Cập nhật ${esc(new Date(p.updatedAt).toLocaleDateString("vi-VN"))}. Muốn biết nhiệm vụ này khó cỡ nào? Bạn có thể tự làm thử cùng đề.</p>
           <div class="mc-actions"><button type="button" class="vv-btn vv-btn-ghost" onclick="print()">In / Lưu PDF</button><a class="vv-btn vv-btn-primary" href="/">Thử VAOVIEC. →</a></div>
         </div></footer>
       </article>`;
+      document.querySelector("#mc-note")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const f = e.target, btn = f.querySelector("button"), msg = f.querySelector(".mc-formmsg");
+        btn.disabled = true; msg.textContent = "Đang gửi…";
+        try {
+          const r = await fetch("/api/auth?action=proof-note", { method: "POST", headers: { "x-vaoviec": "1", "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ id, ...Object.fromEntries(new FormData(f)) }) });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(d.error || "Chưa gửi được, bạn thử lại nhé.");
+          f.innerHTML = "<p role=\"status\"><strong>Đã gửi góp ý. Cảm ơn bạn.</strong></p>";
+        } catch (ex) { msg.textContent = ex instanceof TypeError ? "Không kết nối được máy chủ." : ex.message; btn.disabled = false; }
+      });
     } catch { fail("Không kết nối được máy chủ.", "Kiểm tra mạng rồi tải lại trang."); }
   });
 </script>

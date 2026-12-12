@@ -101,3 +101,12 @@
 :is(#apply, #company) button.hub-link { padding: 2px 0; border: 0; background: none; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 :is(#apply, #company) button.hub-link { margin-right: 14px; }
 #apply button.hub-btn { border: 0; font-family: inherit; }
+
+/* Sửa yêu cầu, bản CV đã lưu (11/12) */
+.ap-reqedit { margin: 14px 0; background: var(--vv-bg); }
+.ap-reqedit h3 { margin-top: 0; }
+.ap-reqrow { display: grid; grid-template-columns: minmax(0, 1fr) 130px auto; align-items: center; gap: 8px; margin-top: 8px; }
+.ap-cvmeta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; margin: 10px 0 14px; }
+.ap-cvmeta label { display: grid; gap: 4px; font-weight: 650; font-size: 14px; }
+.ap-cvmeta :is(input, select) { box-sizing: border-box; width: 100%; padding: 9px 12px; border: 1px solid var(--vv-line-strong); border-radius: var(--vv-r-sm); background: var(--vv-surface); color: var(--vv-ink); font: 14.5px/1.4 var(--vv-font); }
+@media (max-width: 560px) { .ap-reqrow { grid-template-columns: minmax(0, 1fr) auto; } .ap-reqrow input { grid-column: 1 / -1; } }

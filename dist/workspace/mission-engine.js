@@ -5,7 +5,7 @@ const UI = CASE.ui;
 const KEY = UI.storageKey;
 const MODES = {
   guided: { label: 'Làm quen', summary: `Phù hợp khi bạn mới tìm hiểu ${UI.topic}.`, points: ['Giải thích thuật ngữ và cách làm từng bước', 'Có thể xem phương án mẫu khi hỏi trợ lý', 'Phù hợp để hình dung công việc hằng ngày'] },
-  self: { label: 'Thử sức', summary: 'Phù hợp khi bạn muốn tự xử lý như một nhân viên thật.', points: [`Có hạn chót ${CASE.minutes ?? 25} phút, đếm khi trang đang mở`, 'Tin nhắn chen ngang và đồng nghiệp trái ý như ở chỗ làm thật', 'Trợ lý chỉ đưa câu hỏi định hướng, không có phương án mẫu'] }
+  self: { label: 'Thử sức', summary: 'Phù hợp khi bạn muốn tự xử lý như một nhân viên thật.', points: ['Có hạn chót do bạn chọn, đếm khi trang đang mở', 'Tin nhắn chen ngang và đồng nghiệp trái ý như ở chỗ làm thật', 'Trợ lý chỉ đưa câu hỏi định hướng, không có phương án mẫu'] }
 };
 const TABS = ['brief', 'data', 'evp', 'post', 'plan', 'handoff'].map(id => [id, UI.tabs[id]]);
 const MIN_EVIDENCE = 20, MIN_POST = UI.write.min ?? 150, MIN_REC = 40;
@@ -171,7 +171,7 @@ function briefView() {
     <header><span class="eb-avatar">${esc(b.from.trim().split(/\s+/).pop()[0])}</span><div><strong>${esc(b.from)}</strong><small>${esc(CASE.manager)}</small></div><time>08:45</time></header>
     <h2>${esc(b.subject)}</h2>${b.body.map(p => `<p>${esc(p)}</p>`).join('')}
     <div class="eb-actions"><button class="primary" data-do="tab" data-id="data">Mở ${esc(UI.tabs.data)} →</button></div>
-  </article>${caseX.criteria(CASE.id)}`;
+  </article>${caseX.handoff(CASE.id)}${caseX.criteria(CASE.id)}`;
 }
 function bars(rows, total) {
   return `<ul class="eb-bars">${rows.map(([label, n]) => `<li><span>${esc(label)}</span><b>${n}/${total}</b><i style="--w:${Math.round(n / total * 100)}%"></i></li>`).join('')}</ul>`;
@@ -413,6 +413,67 @@ function cvGate(sub) {
   if (passCount(sub) < 2) return { open: false, why: 'Cần đạt ít nhất 2/4 tiêu chí để mở gợi ý ghi vào CV.' };
   return { open: true };
 }
+// ---------- Từ nhận xét tới chỗ cần sửa (sheet "tính năng", mục 16) ----------
+const CRIT_TAB = { C1: 'evp', C2: 'post', C3: 'plan', C4: 'handoff' };
+const CRIT_FIELD = { evp: '[data-bind="evidence"]', post: '[data-bind="post-body"]', plan: '[data-bind="plan-target"]', handoff: '#eb-rec' };
+function jumpHtml(c, title) {
+  return `<p class="cx-jump"><button type="button" class="link" data-do="jump" data-id="${esc(c.id)}">Đến chỗ cần sửa</button><button type="button" class="link" data-do="explain" data-id="${esc(c.id)}" data-title="${esc(title)}">Nhờ VaVi giải thích</button><a href="/#/luyen-tap?tab=ngan&m=${CASE.id}&c=${esc(c.id)}">Luyện bài ngắn về phần này</a></p>`;
+}
+function jumpTo(id) {
+  const tab = CRIT_TAB[id] ?? 'evp', quote = s.submission?.ai?.review?.criteria.find(c => c.id === id)?.evidence ?? '';
+  overlay = ''; renderModal(); goTab(tab);
+  const fields = [...app.querySelectorAll(tab === 'evp' ? '[data-bind="evidence"]' : tab === 'post' ? '[data-bind="post-body"], [data-bind="post-title"]' : CRIT_FIELD[tab])];
+  // Nhận xét có trích đoạn thì bôi đúng đoạn đó; không thì mở ô đầu tiên của phần.
+  const bits = quote.split(/["“”…]|\.\.\./).map(x => x.trim()).filter(x => x.length >= 8);
+  for (const el of fields) for (const b of bits) {
+    const at = el.value.indexOf(b);
+    if (at >= 0) { el.focus(); el.setSelectionRange(at, at + b.length); el.scrollIntoView({ block: 'center' }); return; }
+  }
+  fields[0]?.focus(); fields[0]?.scrollIntoView({ block: 'center' });
+}
+// Các phần chữ của một bài nộp, để so sánh hai bản và xuất file.
+function parts(p) {
+  const kpi = id => CASE.kpis.find(c => c[0] === id)?.[1] ?? id, ch = id => CASE.planChannels.find(c => c[0] === id)?.[1] ?? id;
+  return [['evp', UI.tabs.evp, p.pillars.map(x => `${x.label}: ${x.evidence}`).join('\n')], ['post', UI.tabs.post, `${p.post.title}\n\n${p.post.body}`],
+    ['plan', UI.tabs.plan, [...p.plan.channels.map(ch), ...p.plan.kpis.map(kpi), p.plan.target].filter(Boolean).join('\n')], ['handoff', `Khuyến nghị cho ${CASE.managerShort}`, [p.recommendation, p.event?.answer].filter(Boolean).join('\n\n')]];
+}
+// So với bản liền trước: tiêu chí nào đổi, phần nào đã sửa, sửa có thêm căn cứ (số liệu mới) hay chỉ đổi cách viết.
+function changesHtml(sub) {
+  const list = allSubs(), prev = list.slice(0, list.findIndex(x => x.id === sub.id)).reverse().find(x => x.ai?.status === 'done');
+  if (!prev || sub.ai?.status !== 'done') return '';
+  const r = sub.ai.review, was = Object.fromEntries(prev.ai.review.criteria.map(c => [c.id, c.status])), title = c => r.criteria_titles?.[c.id] ?? c.id;
+  const up = r.criteria.filter(c => c.status === 'Đạt' && was[c.id] !== 'Đạt'), down = r.criteria.filter(c => c.status !== 'Đạt' && was[c.id] === 'Đạt'), left = r.criteria.filter(c => c.status !== 'Đạt' && was[c.id] !== 'Đạt');
+  const nums = t => new Set(t.match(/\d+(?:[.,]\d+)*/g) ?? []), A = parts(prev.payload), B = parts(sub.payload);
+  const edits = B.map(([id, name, now], i) => {
+    const old = A[i][2];
+    if (now.trim() === old.trim()) return '';
+    const fresh = [...nums(now)].filter(n => !nums(old).has(n));
+    return `<li><strong>${esc(name)}</strong>: ${fresh.length ? `đã sửa, có thêm dữ kiện (${fresh.slice(0, 4).map(esc).join('; ')})` : id === 'plan' ? 'đã đổi lựa chọn hoặc mục tiêu' : 'đã sửa câu chữ, chưa thấy thêm số liệu'}</li>`;
+  }).filter(Boolean);
+  const line = (l, label) => l.length ? `<li>${label}: ${l.map(c => esc(title(c))).join('; ')}</li>` : '';
+  return `<section class="cx-diff"><h3>So với bản ${prev.version}</h3><ul>${line(up, 'Đã cải thiện')}${line(down, 'Kém hơn bản trước')}${line(left, 'Vẫn cần bổ sung')}${!up.length && !down.length && !left.length ? '<li>Tất cả tiêu chí vẫn Đạt.</li>' : ''}</ul>
+    ${edits.length ? `<p>Bạn đã sửa:</p><ul>${edits.join('')}</ul>` : '<p>Nội dung không đổi so với bản trước.</p>'}</section>`;
+}
+// Phương án tham khảo sau khi đã nộp (mục 15). Dùng lại phần mẫu của trợ lý trong case.js.
+function referenceHtml(sub) {
+  const mine = parts(sub.payload).filter(([id]) => CASE.assistant[id]?.sample);
+  if (!mine.length) return '';
+  return `<details class="cx-ref"><summary>So với một phương án tham khảo</summary>
+    <p class="eb-note">Phương án do nhóm VAOVIEC. soạn, đang chờ người làm nghề rà soát. Đây là một cách làm hợp lý, không phải đáp án duy nhất.</p>
+    ${mine.map(([id, name, text]) => `<section><h4>${esc(name)}</h4><div class="cx-cols"><div><small>Bài của bạn</small>${esc(text)}</div><div><small>Tham khảo</small>${esc(CASE.assistant[id].sample)}</div></div></section>`).join('')}
+    <section><h4><label for="cx-defend">Bạn giữ cách làm riêng ở điểm nào, vì sao?</label></h4><textarea id="cx-defend" data-bind="defend" rows="3" maxlength="1000" placeholder="Viết ra giúp bạn trả lời tốt hơn khi bị hỏi lại.">${esc(s.defend ?? '')}</textarea></section></details>`;
+}
+// Xuất sản phẩm (mục 18): Word mở được file .doc dạng HTML; bảng số liệu ra CSV.
+function download(name, type, text) {
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob(['\ufeff' + text], { type })), download: name });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function exportDoc(sub) {
+  const cells = sub.payload.post.table?.cells, para = t => esc(t).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').split(/\n/).map(l => `<p>${l || '&nbsp;'}</p>`).join('');
+  download(`${UI.slug}-ban-${sub.version}.doc`, 'application/msword', `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(UI.caseName)}</title><style>body{font:11pt/1.5 Arial,sans-serif}h1{font-size:18pt}h2{font-size:13pt;margin-top:16pt}p{margin:3pt 0}td,th{border:1px solid #999;padding:4pt 8pt;text-align:left}table{border-collapse:collapse}</style></head><body><h1>${esc(UI.caseName)}</h1><p>${esc(CASE.role)} · ${esc(CASE.company)} (công ty giả lập) · Bản ${sub.version}, ${new Date(sub.at).toLocaleDateString('vi-VN')}</p><p><i>Bài mô phỏng công việc trên VAOVIEC., không phải kinh nghiệm làm việc thật.</i></p>${parts(sub.payload).map(([id, n, t]) => `<h2>${esc(n)}</h2>${para(t)}${id === 'post' && cells ? `<table>${cells.map((row, i) => `<tr>${row.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table>` : ''}`).join('')}</body></html>`);
+}
+// Ô bắt đầu bằng = + - @ có thể bị Excel hiểu là công thức: thêm dấu nháy, trừ khi là số.
+const exportCsv = sub => download(`${UI.slug}-bang-ban-${sub.version}.csv`, 'text/csv', sub.payload.post.table.cells.map(row => row.map(c => `"${(/^[=+\-@]/.test(c) && !/^[+-]?[\d.,\s]+%?$/.test(c) ? "'" : '') + c.replace(/"/g, '""')}"`).join(',')).join('\r\n'));
 function reviewHtml(sub) {
   const ai = sub.ai ?? {};
   if (ai.status === 'pending' || !ai.status) return `<div role="status"><p class="vv-skeleton-label">AI đang đọc bài của bạn theo 4 tiêu chí… thường mất 5–20 giây.</p><div class="vv-skeleton" aria-hidden="true"><i></i><i></i><i></i><i class="card"></i><i class="card"></i></div></div>`;
@@ -420,7 +481,7 @@ function reviewHtml(sub) {
     <h3>Nhận xét nhanh</h3><ul class="eb-quick">${report(sub.payload).map(n => `<li>${esc(n)}</li>`).join('')}</ul>`;
   const r = ai.review;
   const effort = r.effort_level ? `<p class="effort effort-${{ 'Nghiêm túc': 'good', 'Chưa đầy đủ': 'mid' }[r.effort_level] ?? 'low'}"><strong>Mức độ đầu tư: ${esc(r.effort_level)}</strong>${r.effort_note ? ` · ${esc(r.effort_note)}` : ''}</p>` : '';
-  return `${effort}<p>${esc(r.overall_summary)}</p><div class="eb-criteria">${r.criteria.map(c => `<article><h4>${esc(r.criteria_titles?.[c.id] ?? c.id)} <span class="pill ${c.status === 'Đạt' ? '' : 'warn'}">${esc(c.status)}</span></h4>${c.evidence ? `<blockquote>${esc(c.evidence)}</blockquote>` : ''}<p>${esc(c.comment)}</p>${c.status === 'Đạt' ? '' : `<p><strong>Gợi ý:</strong> ${esc(c.improvement)}</p>`}</article>`).join('')}</div>
+  return `${effort}<p>${esc(r.overall_summary)}</p><div class="eb-criteria">${r.criteria.map(c => `<article><h4>${esc(r.criteria_titles?.[c.id] ?? c.id)} <span class="pill ${c.status === 'Đạt' ? '' : 'warn'}">${esc(c.status)}</span></h4>${c.evidence ? `<blockquote>${esc(c.evidence)}</blockquote>` : ''}<p>${esc(c.comment)}</p>${c.status === 'Đạt' ? '' : `<p><strong>Gợi ý:</strong> ${esc(c.improvement)}</p>${sub.id === s.submission?.id ? jumpHtml(c, r.criteria_titles?.[c.id] ?? c.id) : ''}`}</article>`).join('')}</div>
     ${r.strengths?.length ? `<h4>Điểm làm tốt</h4><ul>${r.strengths.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     <div class="eb-callout"><strong>Ưu tiên sửa:</strong> ${esc(r.priority_action)}</div>`;
 }
@@ -526,12 +587,12 @@ function feedbackView() {
   if (!sub) return '<p>Bạn chưa gửi đề xuất.</p>';
   const gate = cvGate(sub);
   return `<p class="eyebrow">Phiên bản ${sub.version} · gửi lúc ${new Date(sub.at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</p>
-    ${reviewHtml(sub)}
-    ${sub.ai?.status === 'done' && sub.id === s.submission?.id ? caseX.pace.html(sub.pace) + caseX.reflect(KEY, FIT_TASKS) + interviewCta() : ''}
+    ${changesHtml(sub)}${reviewHtml(sub)}
+    ${sub.ai?.status === 'done' && sub.id === s.submission?.id ? referenceHtml(sub) + caseX.pace.html(sub.pace) + caseX.reflect(KEY, FIT_TASKS) + interviewCta() : ''}
     <div class="eb-cvline">${gate.open ? `<strong>Gợi ý ghi vào CV</strong><p>${esc(CASE.cvLine)}</p>` : `<strong>🔒 Gợi ý ghi vào CV</strong><p>${esc(gate.why)}</p>`}</div>
     ${sub.ai?.status === 'done' && typeof readAccount === 'function' && !readAccount()?.id ? `<div class="eb-login-invite"><span><strong>Lưu bài này vào tài khoản?</strong> Hiện bài và nhận xét chỉ nằm trên trình duyệt này. Đăng nhập để giữ khi đổi máy, tạo link minh chứng gửi nhà tuyển dụng.</span><button type="button" data-do="close" data-account="login">Đăng nhập</button></div>` : ''}
     ${subs.length > 1 ? `<p class="eb-versions">Các phiên bản: ${subs.map(x => `<button class="link ${x.id === sub.id ? 'on' : ''}" data-do="version" data-id="${x.id}">Bản ${x.version}${passCount(x) != null ? ` (${passCount(x)}/4)` : ''}</button>`).join(' · ')}</p>` : ''}
-    <div class="actions"><button data-do="revise">Sửa bài</button><button class="primary" data-do="close">Đóng</button></div>`;
+    <div class="actions"><button data-do="export" data-id="${sub.id}">Tải bài (Word)</button>${sub.payload.post.table ? `<button data-do="export-csv" data-id="${sub.id}">Tải bảng (CSV)</button>` : ''}<button data-do="revise">Sửa bài</button><button class="primary" data-do="close">Đóng</button></div>`;
 }
 function portfolioView() {
   const subs = allSubs();
@@ -545,7 +606,7 @@ function introView() {
     () => `<h3>Bạn sẽ vào vai</h3><h2 class="intro-title">${esc(CASE.role)}</h2><p class="eyebrow">${esc(CASE.roleVi)} · ${esc(CASE.company)} · ${esc(CASE.duration)}</p>${CASE.roleIntro.map(p => `<p>${esc(p)}</p>`).join('')}`,
     () => `<h3>Về ${esc(CASE.company)}</h3>${CASE.companyIntro.map(p => `<p>${esc(p)}</p>`).join('')}`,
     () => `<h3>Bạn muốn trải nghiệm theo cách nào?</h3><p>Hai chế độ dùng chung nhiệm vụ và tiêu chí đánh giá, khác nhau ở mức hỗ trợ và áp lực trong lúc làm.</p>
-      <div class="mode-options" role="radiogroup" aria-label="Chế độ trải nghiệm">${Object.entries(MODES).map(([id, m]) => `<button class="mode-option" role="radio" aria-checked="${s.mode === id}" data-do="mode" data-id="${id}"><strong>${m.label}</strong><span>${m.summary}</span><ul>${m.points.map(x => `<li>${x}</li>`).join('')}</ul></button>`).join('')}</div>${caseX.criteria(CASE.id)}`
+      <div class="mode-options" role="radiogroup" aria-label="Chế độ trải nghiệm">${Object.entries(MODES).map(([id, m]) => `<button class="mode-option" role="radio" aria-checked="${s.mode === id}" data-do="mode" data-id="${id}"><strong>${m.label}</strong><span>${m.summary}</span><ul>${m.points.map(x => `<li>${x}</li>`).join('')}</ul></button>`).join('')}</div>${s.mode === 'self' ? caseX.minutes() : ''}${caseX.criteria(CASE.id)}`
   ][step]();
   const next = [['Về công ty', 'intro-company'], ['Chọn chế độ', 'intro-mode'], ['Bắt đầu nhiệm vụ', 'intro-enter']][step];
   return `${body}<div class="actions">${step === 2 && !s.mode ? '<span class="eb-note">Chọn một chế độ để bắt đầu.</span>' : ''}<button class="primary" data-do="${next[1]}" ${step === 2 && !s.mode ? 'disabled' : ''}>${next[0]} →</button></div>`;
@@ -626,6 +687,14 @@ document.addEventListener('click', e => {
     case 'interview-send': gradeInterview(); return;
     case 'interview-redo': { const cur = iv(); if (cur) { cur.status = 'asking'; cur.result = null; save(); renderModal(); } return; }
     case 'copy-star': { const t = iv()?.result?.star_answer; if (t) navigator.clipboard?.writeText(t).then(() => window.vvToast?.('Đã sao chép câu trả lời mẫu.', 'success')); return; }
+    case 'jump': jumpTo(id); return;
+    case 'explain': {
+      const c = s.submission?.ai?.review?.criteria.find(x => x.id === id);
+      overlay = ''; renderModal();
+      dispatchEvent(new CustomEvent('nova:ask', { detail: `Giải thích giúp mình tiêu chí “${el.dataset.title}” và nhận xét này: “${(c?.comment ?? '').slice(0, 220)}”. Mình nên xem lại dữ kiện nào?` }));
+      return;
+    }
+    case 'export': case 'export-csv': { const sub = allSubs().find(x => x.id === id); if (sub) (action === 'export' ? exportDoc : exportCsv)(sub); return; }
     case 'revise': overlay = ''; renderModal(); s.tab = 'evp'; save(); render(); return;
     case 'reset': {
       const ask = window.vvConfirm
@@ -647,6 +716,7 @@ document.addEventListener('toggle', e => {
 document.addEventListener('input', e => {
   const el = e.target, b = el.dataset.bind;
   if (!b) return;
+  if (b === 'defend') { s.defend = el.value; save(); return; }
   if (b === 'iv-answer') { const cur = iv(); if (cur) { cur.answers[+el.dataset.id] = el.value; cur.error = ''; save(); } return; }
   const rerender = ['pillar', 'post-channel', 'plan-channel', 'plan-kpi', 'post-quote'].includes(b);
   if (b === 'pillar') { const p = (s.pillars[el.dataset.id] ??= {}); p.on = el.checked; }

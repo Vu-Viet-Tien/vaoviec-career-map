@@ -113,12 +113,14 @@ const hubX = (() => {
         if (!c.ok) continue;
         const skill = map[x.id]?.[c.id];
         if (!skill) continue;
-        const prev = out.get(skill) ?? { skill, missions: new Set() };
+        const prev = out.get(skill) ?? { skill, missions: new Set(), src: null };
         prev.missions.add(x.role.role_name);
+        // Bản nộp gần nhất đạt tiêu chí này, để mở đúng bài làm căn cứ.
+        if (v.sub && (!prev.src || v.at > prev.src.v.at)) prev.src = { x, v, criterion: c.title };
         out.set(skill, prev);
       }
     }
-    return [...out.values()].map(s => ({ skill: s.skill, missions: [...s.missions] })).sort((a, b) => b.missions.length - a.missions.length || a.skill.localeCompare(b.skill, "vi"));
+    return [...out.values()].map(s => ({ skill: s.skill, missions: [...s.missions], src: s.src })).sort((a, b) => b.missions.length - a.missions.length || a.skill.localeCompare(b.skill, "vi"));
   }
 
   return { isArchived, setArchived, isHidden, toggleHidden, coachTip, openDiff, openDeliverable, detailOf, shownSkills, sections };

@@ -451,6 +451,8 @@ const pages = {
   "#/ho-so": { key: "profile", el: "#profile", title: "Hồ sơ trải nghiệm", draw: () => renderProfile() },
   // Đề xuất của Nhi và Hà Anh (07/12): apply.js, company-map.js.
   "#/ung-tuyen": { key: "apply", el: "#apply", title: "Ứng tuyển", draw: () => applyPage.render() },
+  // Tab "tính năng" trong sheet (11/12): practice.js. Các trang này nhận tham số, ví dụ #/luyen-tap?tab=ngan.
+  "#/luyen-tap": { key: "practice", el: "#practice", title: "Luyện tập", draw: () => practice.render() },
   "#/doanh-nghiep": { key: "explore", el: "#company", title: "Bên trong doanh nghiệp", draw: () => companyMap.render() },
   // Trung tâm thông báo (19/11), vẽ bởi ux.js.
   "#/thong-bao": { key: null, el: "#notifs", title: "Thông báo", draw: () => window.vv?.renderNotifPage() }
@@ -465,7 +467,7 @@ function render() {
     history.replaceState(null, "", careerMapPath);
     route = careerMapPath;
   }
-  const page = pages[route];
+  const page = pages[route.split("?")[0]];
   const showMap = !page && (route === careerMapPath || route === "#/explore" || route.startsWith("#/roles/"));
   home.hidden = showMap || !!page;
   document.querySelectorAll(".home-only").forEach(el => { el.hidden = showMap || !!page; });
@@ -584,6 +586,7 @@ function openCompare() {
     ["Kỹ năng cần có", r => r.required_skills.map(s => `<span class="skill-tag static">${escape(s)}</span>`).join(" ")],
     ["Công cụ thường dùng", r => cell(r.common_tools)],
     ["Ví dụ đầu ra", r => cell(r.typical_outputs)],
+    ["Trải nghiệm của bạn", r => practice.roleNote(r)],
     ["Chức danh tham khảo", r => (r.reference_titles ?? []).map(escape).join(", ") || '<span class="ct-none">—</span>']
   ];
   const sets = list.map(r => new Set(r.required_skills.map(normalize)));

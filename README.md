@@ -148,3 +148,14 @@ Dữ liệu người dùng lưu ở localStorage `vaoviec-user-*` (object có `u
 | Bên trong doanh nghiệp `/#/doanh-nghiep` | `dist/company-map.js` | Nối 82 nghề có sẵn theo `function_id`. Thêm nhóm nghề mới thì thêm vào `fns` |
 | Nhóm việc bạn hợp (Hồ sơ) | `workPreferenceHtml` trong `dist/hub.js` | Lấy từ phần phản tư cuối bài và kết quả chấm |
 | Góc chia sẻ | `dist/discuss.js/.css`, `api/comments.js` | Redis `vv:cm:<nhiệm vụ>`; 3 báo cáo thì tự ẩn; gỡ hoặc hiện lại ở `/thong-ke`. Thêm case thứ 13 trở đi thì sửa `THREADS` |
+
+## Tab "tính năng" trong sheet (11/12)
+
+| Phần | File | Ghi chú |
+|---|---|---|
+| Luyện tập `/#/luyen-tap` | `dist/practice.js/.css`, `dist/practice-data.js`, `lib/practice-core.js` | Hôm nay, bài ngắn, giao tiếp, phỏng vấn, câu chuyện STAR, nhật ký nghề. Lưu ở `vaoviec-user-practice`. Link mở thẳng: `?tab=ngan&bai=email`, `?tab=phongvan&don=<id đơn>`. Thêm bài ngắn hoặc tình huống: sửa `practice-data.js`, rồi thêm đáp án tham chiếu hoặc vai ở `practice-core.js` |
+| API luyện tập | `api/career.js` | Thêm bước `drill`, `chat`, `chat_review`; 60 lượt mỗi 10 phút cho mỗi IP. `vercel.json` phải giữ `includeFiles` để hàm đọc được `practice-data.js` |
+| Kết quả bài mô phỏng | `dist/workspace/mission-engine.js`, `case-extras.js` | So với bản trước, tới chỗ cần sửa, phương án tham khảo, xuất Word/CSV, hạn 15/25/40 phút (`vaoviec-case-minutes`) |
+| Chuỗi liên phòng ban | `PRACTICE.chain`, `chainHtml` trong `dist/company-map.js` | Khuyến nghị và ghi chú bước trước hiện trong đề bước sau |
+| Ứng tuyển | `dist/apply.js` | JD từ file hoặc từ nghề, sửa yêu cầu AI đọc sai, tối đa 10 bản CV, lịch phỏng vấn |
+| Link minh chứng, chia sẻ hồ sơ | `dist/hub.js`, `dist/minh-chung.html`, `lib/accounts.js`, `api/auth.js` | Chọn bản, phần, thời hạn (Redis `EX`). Góp ý lưu ở `vv:proofnote:<id>`, tối đa 30, xoá khi chủ bài tắt link |

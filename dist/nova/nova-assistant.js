@@ -89,6 +89,8 @@ class NovaAssistant {
     addEventListener('keydown', e => { if (e.key === 'Escape' && this.open && !this.chat.el.contains(document.activeElement)) this.close(); });
     // Trang khác (vd. Workspace khi có kết quả chấm) có thể nhờ VaVi phản ứng: dispatchEvent(new CustomEvent('nova:react', {detail: 'excited'})).
     addEventListener('nova:react', e => this.anim.play(e.detail));
+    // Trang khác nhờ VaVi trả lời sẵn một câu: dispatchEvent(new CustomEvent('nova:ask', {detail: 'câu hỏi'})).
+    addEventListener('nova:ask', e => { if (typeof e.detail === 'string') { this.show(); this.ask(e.detail.slice(0, 480)); } });
     addEventListener('hashchange', () => { if (this.open) this.refreshChips(); });
   }
 

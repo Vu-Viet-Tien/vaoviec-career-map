@@ -66,6 +66,7 @@ function accountMarkup() {
       <p><strong>${escapeHeader(account.name)}</strong><span>${escapeHeader(account.email)}</span>${account.school ? `<span>${escapeHeader(account.school)}</span>` : ""}</p>
       <p class="account-sync" data-sync-status>${syncLabel()}</p>
       <a role="menuitem" href="/#/ho-so">Hồ sơ trải nghiệm</a>
+      <a role="menuitem" href="/#/luyen-tap">Luyện tập</a>
       <a role="menuitem" href="/#/ung-tuyen">Ứng tuyển</a>
       <button type="button" role="menuitem" data-account="edit">Sửa thông tin</button>
       <button type="button" role="menuitem" data-account="logout">Đăng xuất</button>
