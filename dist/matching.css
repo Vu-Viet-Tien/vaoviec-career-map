@@ -13,7 +13,7 @@ html[data-theme="dark"] .home-hero .home-action-note { color: #9fb0cc !important
 .site-header-nav .nav-short { display: none; }
 @media (max-width: 1280px) { .site-header-nav .nav-long { display: none; } .site-header-nav .nav-short { display: inline; } }
 /* Thêm mục mới nên Ứng tuyển chuyển vào menu tài khoản sớm hơn (trước đây ≤ 680px). */
-@media (max-width: 1280px) { .site-header-nav a[href="/#/ung-tuyen"]:not([aria-current]) { display: none; } }
+/* Phase 0: bỏ quy tắc ẩn mục "Ứng tuyển"; menu thống nhất ở site-header.css. */
 /* Điện thoại chỉ đủ chỗ 3 mục: Hợp nghề · Workspace · Hồ sơ. Khám phá (Career Map) vẫn vào từ nút "Khám phá 82 nghề"
    ở trang chủ và từ trang Nghề hợp với bạn; đang ở Career Map thì mục này hiện thay cho Workspace. */
 @media (max-width: 900px) { .site-header-nav a > svg { display: none; } }
@@ -312,3 +312,4 @@ html[data-theme="dark"] .cm-table thead th { background: #1b2a47; color: #e6edf8
 .cm-dot.ai { background: #d99a1e; } .cm-dot.ok { background: #1f9d63; }
 .cm-unv { padding: 2px 8px; border-radius: 99px; background: var(--vv-warn-bg); color: var(--vv-warn); font-size: 11.5px; font-weight: 650; }
 @media (max-width: 760px) { .cm-sources { grid-template-columns: 1fr; } }
+.cm-fallback { margin: 0 0 16px; padding: 16px 18px; border: 1px dashed var(--vv-blue); border-radius: var(--vv-r-lg); background: var(--vv-blue-soft); } .cm-fallback h3 { margin: 0 0 4px; color: var(--vv-navy); } .cm-fallback > p { margin: 0 0 10px; } .cm-fbcard { display: grid; gap: 4px; } .cm-fbcard small { color: var(--vv-muted); } html[data-theme="dark"] .cm-fallback { background: #15233d; }

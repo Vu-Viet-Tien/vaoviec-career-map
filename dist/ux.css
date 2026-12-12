@@ -312,7 +312,7 @@ html[data-theme="dark"] :is(.sr-skeleton i, .vv-skel) { background-image: linear
 /* Màn hình vừa (máy tính bảng): nút CTA trùng với mục Khám phá trên menu nên ẩn để header không tràn. */
 @media (max-width: 1180px) { .site-header .site-header-cta { display: none; } }
 /* Điện thoại không đủ chỗ cho 4 mục: Ứng tuyển chuyển vào menu tài khoản và nút trong Workspace, Hồ sơ. */
-@media (max-width: 680px) { .site-header-nav a[href="/#/ung-tuyen"]:not([aria-current]), .site-header-nav:has([href="/#/ung-tuyen"][aria-current]) a[href="/#/workspace"] { display: none; } }
+/* Phase 0: bỏ quy tắc ẩn mục "Ứng tuyển"; menu thống nhất ở site-header.css. */
 html[data-theme="dark"] :is(.pp-cover, .vv-editor-cover):not([style*="url"]) { background-image: linear-gradient(120deg, #142a52, #101c33 55%, #0f2a22); }
 html[data-theme="dark"] .vv-editor-cover.has { background-image: none; }
 

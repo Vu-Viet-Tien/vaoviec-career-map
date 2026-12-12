@@ -340,8 +340,21 @@ const flows = (() => {
       <div class="cm-filter"><label class="sr-only" for="cm-q">Tìm nghề</label><input id="cm-q" type="search" placeholder="Tìm nghề…" value="${esc(ui.q)}" data-cm-filter="q">
         <label class="sr-only" for="cm-ind">Lĩnh vực</label><select id="cm-ind" data-cm-filter="ind"><option value="">Mọi lĩnh vực</option>${inds.map(i => `<option value="${esc(i)}"${ui.ind === i ? " selected" : ""}>${esc((typeof industryTabs !== "undefined" && industryTabs[i]) || i)}</option>`).join("")}</select>
         <label class="cm-chip"><input type="checkbox" data-cm-filter="sim"${ui.sim ? " checked" : ""}><span>Có mô phỏng</span></label></div>
-      <div class="cm-tiers">${shown}</div>
+      ${fallbackHtml(r)}<div class="cm-tiers">${shown}</div>
       ${rulesHtml()}</section>`;
+  }
+  // Phase 0: cả ba nhánh đều trống thì không để người dùng đứng yên. Gợi ý nghề nên thử tiếp theo lĩnh vực đã làm
+  // và nói rõ còn thiếu gì để vào nhánh Adjacent (hồ sơ khớp từ 50%) hoặc Best-fit (từ 70% và có minh chứng trực tiếp).
+  function fallbackHtml(r) {
+    if (r.list.some(x => x.tier)) return "";
+    const tried = new Set(r.ev.done.map(x => x.role.industry_id));
+    const pool = r.list.filter(x => !tried.size || tried.has(x.role.industry_id));
+    const picks = [...pool.filter(x => x.role.simulation_status === "available"), ...pool].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4);
+    if (!picks.length) return "";
+    const missing = x => { const gap = x.skills.filter(k => k.status === "gap").slice(0, 2).map(k => k.skill); return `Hồ sơ khớp ${Math.round(x.profile)}%, cần từ 50% để vào Adjacent.${gap.length ? ` Còn thiếu minh chứng: ${gap.map(esc).join(", ")}.` : ""}`; };
+    return `<div class="cm-fallback" role="region" aria-labelledby="cm-fb-h"><h3 id="cm-fb-h">Nghề nên thử tiếp</h3>
+      <p>Chưa nghề nào đủ điều kiện vào ba nhánh bên dưới${tried.size ? ", nên mình gợi ý theo lĩnh vực bạn đã thử" : ""}. Làm thêm một mô phỏng hoặc bổ sung trải nghiệm vào hồ sơ để Career Map chính xác hơn.</p>
+      <ol class="cm-cards">${picks.map(x => `<li><a class="cm-card cm-fbcard" href="#/career-matching/${esc(x.role.role_slug)}"><strong>${esc(x.role.role_name)}</strong><small>${esc(x.role.industry_group)}${x.role.simulation_status === "available" ? " · Có mô phỏng" : ""}</small><span class="cm-reason">${missing(x)}</span></a></li>`).join("")}</ol></div>`;
   }
   function render() {
     const parts = location.hash.split("?")[0].split("/");

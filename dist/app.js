@@ -447,20 +447,25 @@ function renderDetail() {
 }
 
 // Trang Workspace và Hồ sơ trải nghiệm (feedback 16–17/11), dựng bởi hub.js.
+const DEFAULT_DESC = document.querySelector('meta[name="description"]')?.content ?? "";
+function setDescription(text) {
+  const m = document.querySelector('meta[name="description"]');
+  if (m) m.content = text || DEFAULT_DESC;
+}
 const pages = {
-  "#/workspace": { key: "workspace", el: "#hub", title: "Workspace", draw: () => renderHub() },
-  "#/ho-so": { key: "profile", el: "#profile", title: "Hồ sơ trải nghiệm", draw: () => renderProfile() },
+  "#/workspace": { key: "workspace", el: "#hub", title: "Workspace", desc: "12 mô phỏng công việc tại NOVA Commerce, có chế độ Làm quen và Thử sức, chấm AI theo 4 tiêu chí.", draw: () => renderHub() },
+  "#/ho-so": { key: "profile", el: "#profile", title: "Hồ sơ trải nghiệm", desc: "Hồ sơ trải nghiệm: bài làm, kỹ năng đã thể hiện và minh chứng thực hành của bạn.", draw: () => renderProfile() },
   // Đề xuất của Nhi và Hà Anh (07/12): apply.js, company-map.js.
-  "#/ung-tuyen": { key: "apply", el: "#apply", title: "Ứng tuyển", draw: () => applyPage.render() },
+  "#/ung-tuyen": { key: "apply", el: "#apply", title: "Ứng tuyển", desc: "Đối chiếu JD, CV từ bài làm, luyện vòng tuyển dụng và theo dõi đơn ứng tuyển.", draw: () => applyPage.render() },
   // Tab "tính năng" trong sheet (11/12): practice.js. Các trang này nhận tham số, ví dụ #/luyen-tap?tab=ngan.
-  "#/luyen-tap": { key: "practice", el: "#practice", title: "Luyện tập", draw: () => practice.render() },
-  "#/doanh-nghiep": { key: "explore", el: "#company", title: "Bên trong doanh nghiệp", draw: () => companyMap.render() },
+  "#/luyen-tap": { key: "practice", el: "#practice", title: "Luyện tập", desc: "Luyện tập mỗi ngày: bài ngắn, giao tiếp với AI, phỏng vấn theo JD, câu chuyện STAR, nhật ký nghề.", draw: () => practice.render() },
+  "#/doanh-nghiep": { key: "explore", el: "#company", title: "Bên trong doanh nghiệp", desc: "Bên trong doanh nghiệp: theo một việc đi qua các bộ phận của NOVA Commerce.", draw: () => companyMap.render() },
   // Flow 1 · Career Matching và Flow 2 · Career Simulation (12/12): matching.js. Trang con: #/career-matching/<slug>, #/trai-nghiem/<slug>.
-  "#/career-matching": { key: "match", el: "#matching", title: "Nghề hợp với bạn", draw: () => flows.render() },
+  "#/career-matching": { key: "match", el: "#matching", title: "Nghề hợp với bạn", desc: "Tìm nghề hợp với bạn từ CV hoặc vài câu trả lời, chia thành Best-fit, Adjacent và Stretch.", draw: () => flows.render() },
   "#/trai-nghiem": { key: "match", el: "#journey", title: "Trải nghiệm công việc", draw: () => flows.render() },
   "#/hanh-trinh": { key: "profile", el: "#journey", title: "Hành trình nghề nghiệp", draw: () => flows.render() },
   // Điều khoản và Chính sách bảo mật (12/12): legal.js. #/dieu-khoan?muc=<mục> cuộn tới mục.
-  "#/dieu-khoan": { key: null, el: "#legal", title: "Điều khoản và Chính sách bảo mật", draw: () => legalPage.render() },
+  "#/dieu-khoan": { key: null, el: "#legal", title: "Điều khoản và Chính sách bảo mật", desc: "Điều khoản sử dụng và Chính sách bảo mật của VAOVIEC.", draw: () => legalPage.render() },
   // Trung tâm thông báo (19/11), vẽ bởi ux.js.
   "#/thong-bao": { key: null, el: "#notifs", title: "Thông báo", draw: () => window.vv?.renderNotifPage() }
 };
@@ -479,12 +484,15 @@ function render() {
   home.hidden = showMap || !!page;
   document.querySelectorAll(".home-only").forEach(el => { el.hidden = showMap || !!page; });
   explore.hidden = !showMap;
-  for (const p of Object.values(pages)) document.querySelector(p.el).hidden = p.el !== page?.el;
+  // Phase 0: view không active vừa hidden vừa inert, để trình đọc màn hình và công cụ đọc trang không nhặt nhầm.
+  for (const p of Object.values(pages)) { const el = document.querySelector(p.el), off = p.el !== page?.el; el.hidden = off; el.inert = off; }
+  home.inert = home.hidden; explore.inert = explore.hidden;
   queueMicrotask(() => renderCompareTray());
 
   selected = showMap ? roles.find(role => rolePath(role) === route) ?? null : null;
   renderSiteHeader({ active: showMap ? "explore" : page?.key ?? null, exploreUrl: careerMapPath });
-  document.title = page ? `${page.title} · VAOVIEC.` : "VAOVIEC. · Khám phá nghề qua trải nghiệm";
+  document.title = page ? `${page.title} · VAOVIEC.` : selected ? `${selected.role_name} · Career Map · VAOVIEC.` : showMap ? "Career Map 82 nghề · VAOVIEC." : "VAOVIEC. · Khám phá nghề qua trải nghiệm";
+  setDescription(page?.desc ?? (selected ? `${selected.role_name} (${selected.role_name_vi}): công việc hằng ngày, kỹ năng, công cụ và lộ trình. ${selected.role_description ?? ""}`.slice(0, 160) : showMap ? "Bản đồ 82 nghề trong 6 lĩnh vực: Nhân sự, Marketing, Tài chính, Kinh doanh & Vận hành, Chuỗi cung ứng, Dữ liệu." : null));
   const moved = lastRoute !== route;
   lastRoute = route;
   if (page) {
