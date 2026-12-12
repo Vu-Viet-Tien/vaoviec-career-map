@@ -62,3 +62,16 @@
 - Trang Điều khoản: thêm mục "Cộng đồng, bài tham khảo và tài nguyên".
 - Kiểm thử: chạy handler bằng Node với Redis bộ nhớ tạm (cờ tham khảo theo điểm, quyền xem 401/403, ẩn tên, link `javascript:` bị từ chối, tài nguyên vào hàng chờ và hiện sau khi duyệt); trình duyệt 360px: thư viện, bộ lọc, khối bài tham khảo, không lỗi console.
 - Hạn chế: điểm 4 tiêu chí do trình duyệt gửi lên (server chỉ kiểm đã nộp bài). Muốn chặt hơn cần lưu điểm chấm ở server.
+
+### Phase 5: CV và hướng dẫn (`dist/guide.js`, `guide-data.js`, `guide.css`)
+- `#/huong-dan`: 8 bài gốc trong 4 chuyên mục (Chọn nghề, CV và hồ sơ, Phỏng vấn, Những ngày đầu đi làm), lọc `?cm=`, mục lục, thời gian đọc, bài đọc tiếp.
+- `#/huong-dan/cham-cv`: chấm CV theo nghề hoàn toàn trên trình duyệt (không gửi, không lưu CV). Thang 100 điểm:
+  - Đúng nghề 35: kỹ năng bắt buộc, công cụ, việc hằng ngày và đầu ra lấy từ `career-data.js`.
+  - Bằng chứng 30: dòng có số liệu, dòng bắt đầu bằng động từ, có dự án.
+  - Cấu trúc 20: đủ các phần, độ dài khoảng một trang.
+  - Kinh nghiệm 15: số tháng đọc từ các mốc "MM/YYYY – MM/YYYY | nay" (gộp khoảng trùng).
+  - Gợi ý sửa: kỹ năng còn thiếu kèm link mô phỏng đúng nghề, thông tin cá nhân nên bỏ (ngày sinh, giấy tờ, địa chỉ), ghi rõ "Dự án mô phỏng".
+- `#/huong-dan/cv-mau`: 8 CV hư cấu (7 nghề có mô phỏng + 1 CV yếu để đối chiếu), ghi chú "Điểm tốt / Nên sửa", nút "Chấm thử CV này".
+- Footer: thêm link Bài hướng dẫn, Chấm CV theo nghề, Test năng lực, Cộng đồng.
+- Kiểm thử 360px: danh sách, lọc chuyên mục, bài viết, chấm CV mẫu (CV yếu 25/100, CV Data Analyst 65/100), không tràn ngang.
+- TODO chủ dự án: duyệt nội dung 8 bài và 8 CV mẫu.

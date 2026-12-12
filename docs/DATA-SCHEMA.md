@@ -44,3 +44,7 @@ Dữ liệu cá nhân trên trình duyệt đi qua lớp `dist/store.js` (`vvSto
 - `kind` nhận thêm `tai-nguyen`; bài loại này luôn vào hàng chờ `vv:posts:queue`.
 - `GET /api/community?refs=MISSION_xxx`: tối đa 10 bài tham khảo, luôn ẩn tên, không trả bài của chính người xem; cần đăng nhập và đã nộp nhiệm vụ.
 - Thư viện bài làm `#/workspace?tab=thu-vien` chỉ đọc dữ liệu mô phỏng có sẵn, không thêm khoá mới.
+
+### Hướng dẫn và chấm CV (Phase 5)
+- `vaoviec-guide-cvrole` (localStorage, qua `vvStore`): nghề chọn gần nhất ở công cụ chấm CV. Nội dung CV chỉ nằm trong bộ nhớ trang, không lưu, không gửi đi.
+- Nội dung bài và CV mẫu: `dist/guide-data.js` (`GUIDE.cats`, `GUIDE.articles`, `GUIDE.cvs`).

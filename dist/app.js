@@ -469,6 +469,8 @@ const pages = {
   // Cộng đồng (Phase 1, 12/12/2026): community.js. Trang con #/cong-dong/bai/<id>, #/cong-dong/viet; kiểm duyệt #/admin/kiem-duyet (server kiểm ADMIN_EMAILS).
   // Phase 3: thống kê, mục tiêu và lịch sử hoạt động (progress.js).
   "#/thong-ke": { key: "profile", el: "#stats", title: "Thống kê và mục tiêu", desc: "Chuỗi ngày luyện tập, mục tiêu có hạn chót, tỷ lệ tiêu chí đạt theo thời gian và lịch sử hoạt động của bạn.", draw: () => vvProgress.render() },
+  // Phase 5: hướng dẫn, chấm CV theo nghề, CV mẫu (guide.js).
+  "#/huong-dan": { key: "apply", el: "#guide", title: "Hướng dẫn", desc: "Bài hướng dẫn chọn nghề, viết CV, phỏng vấn và những ngày đầu đi làm; chấm CV theo nghề ngay trên trình duyệt và CV mẫu có chú thích.", draw: () => guidePage.render() },
   "#/cong-dong": { key: "community", el: "#community", title: "Cộng đồng", desc: "Cộng đồng VAOVIEC.: chia sẻ bài làm mô phỏng, hỏi đáp về nghề, kinh nghiệm ứng tuyển và hành trình vào nghề.", draw: () => community.render() },
   "#/admin": { key: null, el: "#community", title: "Kiểm duyệt cộng đồng", draw: () => community.render() },
   // Trung tâm thông báo (19/11), vẽ bởi ux.js.

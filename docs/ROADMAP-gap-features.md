@@ -45,9 +45,9 @@ Mỗi phase làm xong sẽ được đánh dấu [x] và ghi vào `docs/CHANGELO
 - [ ] (cờ `FEATURE_PEER_MATCH`) Ghép đôi luyện 1-1. Hoãn: cần nhắn tin giữa người dùng (Phase 7, `FEATURE_DM`) và quy tắc an toàn trước.
 
 ## Phase 5: CV và hướng dẫn
-- [ ] Chấm CV theo vai trò (lấy từ `career-data.js`) và số tháng kinh nghiệm.
-- [ ] 8–10 CV mẫu hư cấu có chú thích.
-- [ ] `#/huong-dan`: 4 chuyên mục × 2 bài gốc, có mục lục và thời gian đọc.
+- [x] Chấm CV theo vai trò (lấy từ `career-data.js`) và số tháng kinh nghiệm.
+- [x] 8–10 CV mẫu hư cấu có chú thích.
+- [x] `#/huong-dan`: 4 chuyên mục × 2 bài gốc, có mục lục và thời gian đọc.
 
 ## Phase 6: Bảng giá và quota (cờ `FEATURE_PRICING`, mặc định tắt)
 - [ ] `#/bang-gia` (giá đặt trong `dist/pricing-config.js`), quota AI theo tuần, cách kiếm thêm lượt, `payments` stub.
