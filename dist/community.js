@@ -102,7 +102,8 @@ const community = (() => {
 
   function drawFeed(el, q) {
     const f = filtersOf(q), key = JSON.stringify(f) + signedIn();
-    if (key !== feed.key) { feed.key = key; el.innerHTML = feedShell(f); loadFeed(f, false); }
+    // Vẽ lại khung khi đổi bộ lọc, đổi tài khoản hoặc khi vừa rời trang con (soạn bài, chi tiết, kiểm duyệt) quay về.
+    if (key !== feed.key || !el.querySelector(".cd-feed")) { feed.key = key; el.innerHTML = feedShell(f); loadFeed(f, false); }
     else paintFeed(f);
   }
   const feedShell = f => `<div class="hub-hero cd-hero"><p class="hub-eyebrow">Cộng đồng</p><h1>Cộng đồng VAOVIEC.</h1>

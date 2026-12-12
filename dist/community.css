@@ -104,7 +104,7 @@ html[data-theme="dark"] .hub-page .cd-card .cd-title a, html[data-theme="dark"] 
 
 @media (max-width: 560px) {
   .cd-filters { display: grid; grid-template-columns: 1fr 1fr; }
-  .cd-kinds { grid-column: 1 / -1; }
+  .cd-filters .cd-kinds { grid-column: 1 / -1; flex-wrap: wrap; overflow: visible; }
   .cd-select select { min-width: 0; }
   .cd-stats { margin-left: 0; width: 100%; }
   .cd-card { padding: 14px; }
