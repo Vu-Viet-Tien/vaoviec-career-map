@@ -30,11 +30,11 @@ Mỗi phase làm xong sẽ được đánh dấu [x] và ghi vào `docs/CHANGELO
 - [ ] Gửi tài liệu (link, ghi chú) theo nghề, qua duyệt.
 
 ## Phase 3: Lộ trình và động lực
-- [ ] Lộ trình theo nghề mục tiêu và tháng nộp đơn (15 tháng tới), gồm 4 chặng có chỉ tiêu. Gắn vào tab "Hôm nay" của `#/luyen-tap`.
-- [ ] Hàng 7 ngày (T2–CN) và chuỗi ngày trên trang chủ: chuỗi hiện tại và kỷ lục.
-- [ ] Mục tiêu có hạn chót, chia theo loại; mục gần hạn nhất hiện ở trang chủ.
-- [ ] `#/thong-ke`: số bài theo lĩnh vực, tỷ lệ tiêu chí đạt theo thời gian, tiêu chí hay trượt, thời gian luyện mỗi tuần.
-- [ ] Lịch sử hoạt động hợp nhất, có bộ lọc.
+- [x] Lộ trình theo nghề mục tiêu và tháng nộp đơn (15 tháng tới), gồm 4 chặng có chỉ tiêu. Gắn vào tab "Hôm nay" của `#/luyen-tap`.
+- [x] Hàng 7 ngày (T2–CN) và chuỗi ngày trên trang chủ: chuỗi hiện tại và kỷ lục.
+- [x] Mục tiêu có hạn chót, chia theo loại; mục gần hạn nhất hiện ở trang chủ.
+- [x] `#/thong-ke`: số bài theo lĩnh vực, tỷ lệ tiêu chí đạt theo thời gian, tiêu chí hay trượt, thời gian luyện mỗi tuần.
+- [x] Lịch sử hoạt động hợp nhất, có bộ lọc.
 
 ## Phase 4: Bộ luyện vòng tuyển dụng
 - [ ] `aptitude-data.js`: 4 dạng (Numerical, Verbal T/F/CS, Logical, SJT), mỗi dạng 3 bộ × 10 câu, bối cảnh NOVA Commerce. Trang `#/luyen-tap/aptitude` có giờ, lời giải, lịch sử và so sánh với lần trước.

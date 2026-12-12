@@ -97,7 +97,7 @@ const practice = (() => {
     const next = (apply.apps ?? []).filter(a => !["Nhận offer", "Không đạt"].includes(a.status)).flatMap(a => [[a.interview, "Phỏng vấn"], [a.deadline, "Hạn"]].filter(([t]) => t && dayLeft(t) >= 0).map(([t, k]) => ({ t, k, a }))).sort((x, y) => x.t.localeCompare(y.t))[0];
     const ready = playableMissions().filter(proofCandidate);
     const done = p?.items.filter(i => i.done).length ?? 0, mins = p?.items.reduce((n, i) => n + i.mins, 0) ?? 0;
-    return `${!goal || ui.open === "goal" ? goalForm(d) : `<div class="pr-goal"><p>Nghề mục tiêu: <a href="${escape(rolePath(goal))}"><strong>${escape(goal.role_name)}</strong></a> · ${d.hours} giờ mỗi tuần</p><button type="button" class="hub-link" data-pr="goal-edit">Đổi</button></div>`}
+    return `${window.vvProgress?.roadmapHtml() ?? ""}${!goal || ui.open === "goal" ? goalForm(d) : `<div class="pr-goal"><p>Nghề mục tiêu: <a href="${escape(rolePath(goal))}"><strong>${escape(goal.role_name)}</strong></a> · ${d.hours} giờ mỗi tuần</p><button type="button" class="hub-link" data-pr="goal-edit">Đổi</button></div>`}
       <section class="pr-block"><h2>Ba việc nên làm tiếp</h2>
         <ol class="pr-next">${list.map(a => `<li><div><strong>${escape(a.title)}</strong><p>${escape(a.why)}</p></div><a class="hub-btn" href="${escape(a.url)}">Làm ngay<small>${a.mins} phút</small></a></li>`).join("")}</ol></section>
       <div class="pr-facts"><div><h3>Mốc gần nhất</h3>${next ? `<p><strong>${next.k} ${escape(next.a.role)}</strong>, ${escape(next.a.company)}: ${soon(dayLeft(next.t))}</p>` : '<p>Chưa có mốc nào. Lưu đơn ứng tuyển để được nhắc.</p>'}<a class="hub-link" href="#/ung-tuyen?tab=don">Theo dõi đơn</a></div>

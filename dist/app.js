@@ -467,6 +467,8 @@ const pages = {
   // Điều khoản và Chính sách bảo mật (12/12): legal.js. #/dieu-khoan?muc=<mục> cuộn tới mục.
   "#/dieu-khoan": { key: null, el: "#legal", title: "Điều khoản và Chính sách bảo mật", desc: "Điều khoản sử dụng và Chính sách bảo mật của VAOVIEC.", draw: () => legalPage.render() },
   // Cộng đồng (Phase 1, 12/12/2026): community.js. Trang con #/cong-dong/bai/<id>, #/cong-dong/viet; kiểm duyệt #/admin/kiem-duyet (server kiểm ADMIN_EMAILS).
+  // Phase 3: thống kê, mục tiêu và lịch sử hoạt động (progress.js).
+  "#/thong-ke": { key: "profile", el: "#stats", title: "Thống kê và mục tiêu", desc: "Chuỗi ngày luyện tập, mục tiêu có hạn chót, tỷ lệ tiêu chí đạt theo thời gian và lịch sử hoạt động của bạn.", draw: () => vvProgress.render() },
   "#/cong-dong": { key: "community", el: "#community", title: "Cộng đồng", desc: "Cộng đồng VAOVIEC.: chia sẻ bài làm mô phỏng, hỏi đáp về nghề, kinh nghiệm ứng tuyển và hành trình vào nghề.", draw: () => community.render() },
   "#/admin": { key: null, el: "#community", title: "Kiểm duyệt cộng đồng", draw: () => community.render() },
   // Trung tâm thông báo (19/11), vẽ bởi ux.js.
@@ -505,6 +507,7 @@ function render() {
   }
   if (!showMap) {
     renderHomeContinue();
+    window.vvProgress?.paintHome();
     return;
   }
   if (selected && selected.industry_id !== industry) {

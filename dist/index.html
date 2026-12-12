@@ -26,11 +26,11 @@
 <script src="./map-extras.js" defer></script>
 <script src="./hub-extras.js" defer></script>
 <script src="./qr.js" defer></script><script src="./hub.js" defer></script>
-<script src="./recruit-test.js" defer></script><script src="./practice-data.js" defer></script><script src="./practice.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="./matching.js" defer></script><script src="./legal.js" defer></script><script src="/discuss.js" defer></script><script src="./community-data.js" defer></script><script src="./community.js" defer></script>
+<script src="./recruit-test.js" defer></script><script src="./practice-data.js" defer></script><script src="./practice.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="./matching.js" defer></script><script src="./legal.js" defer></script><script src="/discuss.js" defer></script><script src="./community-data.js" defer></script><script src="./community.js" defer></script><script src="./progress.js" defer></script>
 <script src="./app.js" defer></script>
 <link rel="stylesheet" href="/nova/nova.css">
 <script type="module" src="/nova/nova-assistant.js"></script>
-<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./community.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./community.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
 <body>
 <header class="site-header"></header>
 <main id="home">
@@ -64,6 +64,8 @@
     </div>
     <p class="home-action-note">Dán CV hoặc trả lời vài câu, khoảng 3 phút. Chưa cần đăng ký.</p>
     <p id="home-continue" class="home-continue" hidden></p>
+    <!-- Phase 3: chuỗi ngày, hàng 7 ngày và mục tiêu gần nhất (progress.js). -->
+    <div id="home-progress" class="home-progress" hidden></div>
     <!-- Đề xuất 4b: khách lần đầu thấy ngay nhiệm vụ trông thế nào và vào thẳng, không cần đăng ký. Ẩn khi đã có lượt làm (app.js). -->
     <aside id="home-try" class="home-try" aria-labelledby="home-try-title">
       <p class="home-try-eyebrow" id="home-try-title">Email đầu ngày của bạn ở vị trí Data Analyst</p>
@@ -371,6 +373,7 @@
 <main id="matching" class="hub-page" hidden></main>
 <main id="journey" class="hub-page" hidden></main>
 <main id="legal" class="hub-page" hidden></main>
+<main id="stats" class="hub-page" hidden></main>
 <main id="community" class="hub-page" hidden></main>
 <footer class="site-footer">
   <div class="site-footer-inner">

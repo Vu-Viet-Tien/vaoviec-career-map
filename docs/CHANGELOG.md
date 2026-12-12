@@ -27,3 +27,16 @@
   - Đặt `ADMIN_EMAILS` trên Vercel (Settings → Environment Variables) rồi deploy lại, nếu chưa có thì không ai vào được trang kiểm duyệt.
   - Duyệt lại nội dung 7 bài mẫu trong `dist/community-data.js`.
   - Cân nhắc thông báo khi có bình luận mới (chưa làm, dự kiến Phase 7).
+
+### Phase 3: Lộ trình và động lực (`dist/progress.js`, `progress.css`)
+- Hoạt động hợp nhất được suy ra từ dữ liệu sẵn có, không cần backend mới:
+  - bài nộp mô phỏng, bài ngắn, hội thoại và phỏng vấn AI, câu chuyện STAR, nhật ký nghề, bài test năng lực;
+  - cộng nhật ký `vaoviec-user-activity` cho việc như tick mục tiêu.
+- Trang chủ: khối chuỗi ngày (hiện tại và kỷ lục), hàng 7 ngày T2–CN tô màu ngày có luyện, mục tiêu gần hạn nhất. Hiện khi đã đăng nhập hoặc đã có hoạt động.
+- `#/thong-ke`:
+  - số bài theo lĩnh vực, thời gian luyện 8 tuần gần nhất, biểu đồ đường tỷ lệ tiêu chí đạt theo thời gian (SVG), tiêu chí hay trượt nhất;
+  - mục tiêu có hạn chót (Mô phỏng / CV / Phỏng vấn / Đọc / Khác, tự tick);
+  - lịch sử hoạt động có bộ lọc.
+- Lộ trình trong tab "Hôm nay" của `#/luyen-tap`: chọn nghề mục tiêu và tháng nộp đơn (15 tháng tới). Thời gian được chia 20/40/20/20% thành Khám phá → Thực hành → Hoàn thiện hồ sơ → Luyện vòng tuyển dụng; mỗi chặng có chỉ tiêu đếm được, tự cập nhật theo dữ liệu.
+- Khoá mới (đồng bộ theo tài khoản): `vaoviec-user-goals`, `vaoviec-user-roadmap`, `vaoviec-user-activity`.
+- TODO: thời gian luyện của bài ngắn, hội thoại và câu chuyện là ước tính; chỉ mô phỏng được đo thật.
