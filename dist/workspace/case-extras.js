@@ -44,6 +44,11 @@ const caseX = (() => {
   // Bản cũ chỉ có "liked": coi như đã chọn Thích cho các việc đó.
   const tasksOf = f => f.tasks ?? Object.fromEntries((f.liked ?? []).map(x => [x, 1]));
   // tasks: [[loại việc, nhãn việc cụ thể trong case]]
+  // Flow 2 (12/12): sau khi có kết quả, mở trang Hành trình để xem Competency Update, Career Reflection / Skill Progress và Next Steps.
+  function flow2Link(key) {
+    const m = /mission-(\d{3})/.exec(key);
+    return m ? `<p class="cx-flow2"><a href="/#/hanh-trinh?m=MISSION_${m[1]}">Xem hồ sơ năng lực được cập nhật và bước tiếp theo →</a></p>` : '';
+  }
   function reflectHtml(key, tasks) {
     const f = fitOf(key), t = tasksOf(f);
     return `<section class="cx-fit" data-cx-fit="${esc(key)}" data-cx-tasks="${esc(JSON.stringify(tasks))}">
@@ -56,6 +61,7 @@ const caseX = (() => {
       <label class="cx-q" for="cx-note">Điều gì khiến bạn thấy như vậy? <small>(không bắt buộc, chỉ mình bạn xem)</small></label>
       <textarea id="cx-note" rows="2" maxlength="400" data-cx-note placeholder="Ví dụ: thích lần ra nguyên nhân từ số liệu, ngại phần viết email…">${esc(f.note ?? '')}</textarea>
       ${f.level || Object.keys(t).length ? '<p class="cx-ok">✓ Đã lưu. <a href="/#/ho-so">Xem nhóm việc bạn hợp trong Hồ sơ →</a></p>' : ''}
+      ${flow2Link(key)}
     </section>`;
   }
   function saveFit(key, patch) {

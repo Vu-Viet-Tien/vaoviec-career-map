@@ -159,3 +159,16 @@ Dữ liệu người dùng lưu ở localStorage `vaoviec-user-*` (object có `u
 | Chuỗi liên phòng ban | `PRACTICE.chain`, `chainHtml` trong `dist/company-map.js` | Khuyến nghị và ghi chú bước trước hiện trong đề bước sau |
 | Ứng tuyển | `dist/apply.js` | JD từ file hoặc từ nghề, sửa yêu cầu AI đọc sai, tối đa 10 bản CV, lịch phỏng vấn |
 | Link minh chứng, chia sẻ hồ sơ | `dist/hub.js`, `dist/minh-chung.html`, `lib/accounts.js`, `api/auth.js` | Chọn bản, phần, thời hạn (Redis `EX`). Góp ý lưu ở `vv:proofnote:<id>`, tối đa 30, xoá khi chủ bài tắt link |
+
+## Flow 1 · Career Matching và Flow 2 · Career Simulation (12/12)
+Theo tài liệu VAOVIEC_Flow_1_2. Mã ở `dist/matching.js`, `dist/matching.css`, bước AI `profile` trong `lib/matching-core.js` (gọi qua `/api/career`).
+- **#/career-matching** (Flow 1): INPUT gồm CV (dán hoặc chọn PDF/TXT, email và số điện thoại được che trước khi gửi) và Personal Background (ngành, năm học, sở thích, thế mạnh, loại việc, môi trường, năng lực muốn phát triển, mục tiêu, trải nghiệm tự kể cho bạn chưa có CV). AI làm Profile Analysis: trải nghiệm → năng lực suy luận ("chưa kiểm chứng"), đối chiếu đúng tên với năng lực cốt lõi của 82 nghề. Không có AI thì phân tích nhanh theo từ khoá.
+- **Personalized Career Map** 3 nhánh, mỗi nghề chỉ thuộc một nhánh (bảng quy tắc hiện ngay trên trang):
+  - Profile Match = 80% mức đáp ứng năng lực cốt lõi (minh chứng = 1, tự nhận = 0,5, nền tảng gần = 0,3) + 20% phù hợp ngành học.
+  - Best-fit: Profile ≥ 70% và có trải nghiệm đúng nghề / ngành đúng nhóm / đã làm tốt mô phỏng của nghề. Adjacent: Profile ≥ 50%. Stretch: 30–49% và Interest ≥ 60% (hoặc nghề cần năng lực muốn phát triển).
+  - Market Outlook chỉ dùng sắp thứ tự trong nhánh, không cộng vào độ phù hợp.
+- **#/career-matching/<slug>** Career Details 5 phần: Why this career, Job Brief, Competency Matching (đã có / cần bổ sung, ưu tiên, nơi luyện), Career Opportunities, Try this career → Flow 2.
+- **#/trai-nghiem/<slug>** (Flow 2): chọn Career Exploration (task đặc trưng + nghề gần để so sánh) hoặc Skill Development (task theo Skill Gaps: mô phỏng + bài ngắn). Có thể vào thẳng, bỏ qua Flow 1. Guided/Independent = Làm quen/Thử sức trong nhiệm vụ.
+- **#/hanh-trinh?m=MISSION_xxx** sau mô phỏng: Performance Evaluation, Competency Update (Flow 1 vs sau Flow 2), Career Reflection (ma trận Performance × Interest) hoặc Skill Progress (ban đầu / hiện tại / tiến bộ, tiến độ lộ trình), Next Steps, Updated Career Profile → Career Map được tính lại bằng minh chứng mô phỏng. Minh chứng cùng nhóm năng lực chỉ tính "đã kiểm chứng" cho chính nghề của mô phỏng; nghề khác chỉ tính "nền tảng gần".
+- Lưu: `vaoviec-user-matching`, `vaoviec-user-flow` (đồng bộ tài khoản); nguyên văn CV chỉ ở `vaoviec-matching-cv` trên máy, server không lưu CV.
+- Lối vào: nút dưới "Khám phá nghề" ở trang chủ, nút trên Career Map, banner trong trang nghề, menu tài khoản, link sau phần phản tư của mỗi nhiệm vụ.

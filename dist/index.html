@@ -19,11 +19,11 @@
 <script src="./map-extras.js" defer></script>
 <script src="./hub-extras.js" defer></script>
 <script src="./qr.js" defer></script><script src="./hub.js" defer></script>
-<script src="./recruit-test.js" defer></script><script src="./practice-data.js" defer></script><script src="./practice.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="/discuss.js" defer></script>
+<script src="./recruit-test.js" defer></script><script src="./practice-data.js" defer></script><script src="./practice.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="./matching.js" defer></script><script src="/discuss.js" defer></script>
 <script src="./app.js" defer></script>
 <link rel="stylesheet" href="/nova/nova.css">
 <script type="module" src="/nova/nova-assistant.js"></script>
-<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
 <body>
 <header class="site-header"></header>
 <main id="home">
@@ -51,6 +51,7 @@
     </h1>
     <p>VAOVIEC. giúp sinh viên thử công việc trước khi ứng tuyển, đồng thời giúp doanh nghiệp kết nối với ứng viên thông qua minh chứng thực hành.</p>
     <a class="home-action" href="#/career-map">Khám phá nghề <span aria-hidden="true">→</span></a>
+    <a class="home-match" href="#/career-matching">Hoặc tìm nghề hợp với ngành học và kinh nghiệm của bạn</a>
     <p id="home-continue" class="home-continue" hidden></p>
     <!-- Đề xuất 4b: khách lần đầu thấy ngay nhiệm vụ trông thế nào và vào thẳng, không cần đăng ký. Ẩn khi đã có lượt làm (app.js). -->
     <aside id="home-try" class="home-try" aria-labelledby="home-try-title">
@@ -335,7 +336,7 @@
   <a class="text-link" href="/workspace/employer-branding">Thử mô phỏng này</a>
 </section>
 <main id="explore" hidden>
-<div class="mx-head"><h1>Bản đồ nghề nghiệp</h1><button type="button" id="compass-open" class="mx-compass-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Gợi ý nghề phù hợp trong 2 phút</button><a class="mx-compass-btn" href="#/doanh-nghiep">Bên trong doanh nghiệp</a></div>
+<div class="mx-head"><h1>Bản đồ nghề nghiệp</h1><button type="button" id="compass-open" class="mx-compass-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Gợi ý nghề phù hợp trong 2 phút</button><a class="mx-compass-btn" href="#/career-matching">Nghề hợp với bạn (từ CV)</a><a class="mx-compass-btn" href="#/doanh-nghiep">Bên trong doanh nghiệp</a></div>
 <nav id="tabs" aria-label="Lĩnh vực"></nav>
 <div id="map-recent" class="map-recent" hidden></div>
 <div class="layout">
@@ -353,6 +354,8 @@
 <main id="apply" class="hub-page" hidden></main>
 <main id="company" class="hub-page" hidden></main>
 <main id="practice" class="hub-page" hidden></main>
+<main id="matching" class="hub-page" hidden></main>
+<main id="journey" class="hub-page" hidden></main>
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div class="site-footer-brand">

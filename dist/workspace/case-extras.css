@@ -79,3 +79,7 @@ html[data-theme="dark"] .eb-page :is(.cx-diff, .cx-ref) { border-color: #33466b;
 .cx-cols > div { font-size: 14px; line-height: 1.55; white-space: pre-wrap; }
 .cx-cols small { display: block; font-weight: 700; opacity: .75; white-space: normal; }
 .cx-ref textarea { box-sizing: border-box; width: 100%; margin-top: 6px; }
+
+/* Flow 2 (12/12): lối sang trang Hành trình sau phần phản tư */
+.cx-flow2 { margin: 12px 0 0; }
+.cx-flow2 a { color: var(--vv-blue, #1b4fc4); font-weight: 700; }

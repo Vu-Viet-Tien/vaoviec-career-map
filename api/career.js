@@ -1,12 +1,14 @@
 import { ApiError } from '@google/genai';
 import { matchJd, adviseCv, CareerError } from '../lib/career-core.js';
 import { reviewDrill, chatTurn, chatReview } from '../lib/practice-core.js';
+import { analyzeProfile } from '../lib/matching-core.js';
 import { AuthError, rateLimit } from '../lib/accounts.js';
 
 // POST { step: 'match', jd, cv?, evidence, requirements? } | { step: 'cv', target, cv?, evidence }            (trang Ứng tuyển)
 //    | { step: 'drill', id, variant, answer } | { step: 'chat' | 'chat_review', kind, id, jd?, evidence?, turns } (trang Luyện tập)
+//    | { step: 'profile', cv?, background }                                                                     (Flow 1 · Career Matching)
 // Không lưu JD, CV hay nội dung trao đổi.
-const STEPS = { match: matchJd, cv: adviseCv, drill: reviewDrill, chat: chatTurn, chat_review: chatReview };
+const STEPS = { match: matchJd, cv: adviseCv, drill: reviewDrill, chat: chatTurn, chat_review: chatReview, profile: analyzeProfile };
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {

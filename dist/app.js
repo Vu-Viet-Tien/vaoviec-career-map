@@ -363,7 +363,7 @@ function missionBlock(mission, role) {
         <dt>Sản phẩm cần nộp</dt><dd>${escape(mission.deliverable)}</dd>
       </dl>
       ${note ? `<p class="mission-status">${note}</p>` : ""}
-      <a class="primary" href="${escape(action.url)}">${action.label}</a>
+      <a class="primary" href="${escape(action.status === "new" ? "#/trai-nghiem/" + role.role_slug : action.url)}">${action.label}</a>
       ${action.status !== "new" ? `<div class="mission-more">
         ${action.secondary ? `<a class="text-link" href="${escape(action.secondary.url)}">${action.secondary.label}</a>` : ""}
         <button type="button" class="restart-link" data-restart="${escape(workspacePath(mission, role))}" data-name="${escape(role.role_name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5"/></svg>Làm lại từ đầu</button>
@@ -418,6 +418,7 @@ function renderDetail() {
     <h2>${escape(role.role_name)}</h2>
     <p class="role-subtitle">${escape(role.role_name_vi)}</p>
     <p>${escape(role.role_description)}</p>
+    ${window.flows?.roleBanner(role) ?? ""}
     <div class="role-actions">
       <button type="button" class="role-act${saved ? " on" : ""}" data-save-role="${escape(role.role_slug)}" aria-pressed="${saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>${saved ? "Đã lưu" : "Lưu nghề"}</button>
       <button type="button" class="role-act${comparing ? " on" : ""}" data-compare-role="${escape(role.role_slug)}" aria-pressed="${comparing}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h4M16 16h4"/></svg>${comparing ? "Đang so sánh" : "So sánh"}</button>
@@ -454,6 +455,10 @@ const pages = {
   // Tab "tính năng" trong sheet (11/12): practice.js. Các trang này nhận tham số, ví dụ #/luyen-tap?tab=ngan.
   "#/luyen-tap": { key: "practice", el: "#practice", title: "Luyện tập", draw: () => practice.render() },
   "#/doanh-nghiep": { key: "explore", el: "#company", title: "Bên trong doanh nghiệp", draw: () => companyMap.render() },
+  // Flow 1 · Career Matching và Flow 2 · Career Simulation (12/12): matching.js. Trang con: #/career-matching/<slug>, #/trai-nghiem/<slug>.
+  "#/career-matching": { key: "explore", el: "#matching", title: "Nghề hợp với bạn", draw: () => flows.render() },
+  "#/trai-nghiem": { key: "explore", el: "#journey", title: "Trải nghiệm công việc", draw: () => flows.render() },
+  "#/hanh-trinh": { key: "profile", el: "#journey", title: "Hành trình nghề nghiệp", draw: () => flows.render() },
   // Trung tâm thông báo (19/11), vẽ bởi ux.js.
   "#/thong-bao": { key: null, el: "#notifs", title: "Thông báo", draw: () => window.vv?.renderNotifPage() }
 };
@@ -467,12 +472,12 @@ function render() {
     history.replaceState(null, "", careerMapPath);
     route = careerMapPath;
   }
-  const page = pages[route.split("?")[0]];
+  const page = pages[route.split("?")[0].split("/").slice(0, 2).join("/")];
   const showMap = !page && (route === careerMapPath || route === "#/explore" || route.startsWith("#/roles/"));
   home.hidden = showMap || !!page;
   document.querySelectorAll(".home-only").forEach(el => { el.hidden = showMap || !!page; });
   explore.hidden = !showMap;
-  for (const p of Object.values(pages)) document.querySelector(p.el).hidden = p !== page;
+  for (const p of Object.values(pages)) document.querySelector(p.el).hidden = p.el !== page?.el;
   queueMicrotask(() => renderCompareTray());
 
   selected = showMap ? roles.find(role => rolePath(role) === route) ?? null : null;
