@@ -174,7 +174,7 @@ function renderHub() {
         <p class="hub-meta">${versionsBadge(id, info)} · nộp lần cuối ${escape(fullDate(info.lastSubmittedAt || info.updatedAt))}</p>
         ${coachLine(info)}
       </div>
-      <div class="hub-actions"><a class="hub-btn" href="${escape(workspacePath(mission, role))}#result">Xem kết quả</a><a class="hub-link" href="${escape(workspacePath(mission, role))}">Sửa & nộp lại</a>${restartButton(mission, role)}</div>
+      <div class="hub-actions"><a class="hub-btn" href="${escape(workspacePath(mission, role))}#result">Xem kết quả</a><a class="hub-link" href="${escape(workspacePath(mission, role))}">Sửa & nộp lại</a>${info.latest ? `<a class="hub-link" href="#/hanh-trinh?m=${escape(role.mission_id)}">Năng lực được cập nhật</a>` : ""}${restartButton(mission, role)}</div>
     </article>`;
   const freshCard = ({ id, mission, role, tone }) => `
     <article class="hub-card hub-fresh" style="--tone:${tone.hue};--tone-soft:${tone.soft}">
@@ -437,6 +437,7 @@ function renderProfile() {
     </ul>
     ${everSubmitted.length ? '<p class="pf-noprint"><a class="hub-link" href="#/ung-tuyen">Dùng bài đã làm để chuẩn bị ứng tuyển</a></p>' : ""}
     ${shownSkillsHtml(everSubmitted)}
+    ${window.flows?.profileCard() ?? ""}
     ${fitHtml(tried)}
     ${workPreferenceHtml(tried)}
     ${tried.length ? "" : `<div class="vv-empty hub-empty"><strong>Portfolio của bạn đang trống.</strong><span>Hoàn thành một mô phỏng, kết quả và nhận xét sẽ tự xuất hiện ở đây.</span><a class="hub-btn" href="#/workspace">Chọn mô phỏng đầu tiên</a></div>`}

@@ -544,6 +544,51 @@ const flows = (() => {
     if (!x) return `<p class="cm-banner">Muốn biết nghề này hợp với bạn tới đâu? <a href="#/career-matching">Làm Career Matching</a></p>`;
     return `<p class="cm-banner">${x.tier ? `Nhánh <strong>${tierName(x.tier)}</strong> trong Career Map của bạn` : "Ngoài danh sách đề xuất của bạn"} · Profile Match ${x.profile}%${x.interest != null ? ` · Interest ${x.interest}%` : ""}. <a href="#/career-matching/${esc(role.role_slug)}">Xem đối chiếu năng lực →</a></p>`;
   }
-  return { render: route, renderTry, renderJourney, roleBanner, compute };
+  // ---------- Career Map tổng thể: nhãn nhánh, bộ lọc "Nghề của bạn", dải mời ----------
+  // compute() đọc localStorage nên lưu tạm kết quả trong lúc vẽ cả cây nghề.
+  let memo = { at: 0, r: null };
+  const cached = () => {
+    if (Date.now() - memo.at > 800) memo = { at: Date.now(), r: data().analysis ? compute() : null };
+    return memo.r;
+  };
+  const tierOf = role => cached()?.list.find(x => x.role === role)?.tier ?? null;
+  const tierClass = role => { const t = tierOf(role); return t ? ` tier-${t}` : ""; };
+  function paintMap() {
+    const r = cached(), band = document.querySelector("#map-match"), chip = document.querySelector("#mine-filter");
+    const n = r ? r.list.filter(x => x.tier).length : 0;
+    if (chip) {
+      chip.hidden = !n;
+      chip.querySelector("b").textContent = n;
+      chip.setAttribute("aria-pressed", String(!!window.mapX?.mine()));
+    }
+    if (!band) return;
+    band.hidden = false;
+    band.innerHTML = r
+      ? `<span>Career Map của bạn có <strong>${n} nghề</strong>: ${TIERS.map(([t, label]) => `<i class="cm-dot tier-${t}" aria-hidden="true"></i>${label} ${r.list.filter(x => x.tier === t).length}`).join(" · ")}. Nghề có viền màu là nghề trong Career Map của bạn.</span><a class="hub-link" href="#/career-matching">Xem chi tiết →</a>`
+      : `<span><strong>Chưa biết bắt đầu từ đâu?</strong> Dán CV hoặc kể vài trải nghiệm để thấy nghề nào hợp với bạn nhất.</span><a class="hub-btn" href="#/career-matching">Tìm nghề hợp với bạn</a>`;
+  }
+  // Trắc nghiệm nhanh 2 phút (map-extras.js) điền sẵn phần sở thích của Flow 1. Câu 1, 2, 4 ↔ LIKES, WORK, ENV.
+  function prefill(answers) {
+    const d = data(), bg = { ...(d.input?.bg ?? {}) };
+    if (LIKES[answers[0]]) bg.likes = [LIKES[answers[0]][0]];
+    if (WORK[answers[1]]) bg.work = [...new Set([...(bg.work ?? []), WORK[answers[1]][0]])];
+    if (ENV[answers[3]]) bg.env = ENV[answers[3]][0];
+    write(KEY, { ...d, input: { ...(d.input ?? {}), bg }, updatedAt: Date.now() });
+    ui.edit = true;
+    window.vvToast?.("Đã điền sẵn sở thích từ trắc nghiệm. Thêm ngành học, trải nghiệm hoặc CV rồi bấm Phân tích.", "success", 4200);
+  }
+  // Thẻ trong trang Hồ sơ (hub.js): lối vào Hành trình nghề nghiệp và Career Map riêng.
+  function profileCard() {
+    const ev = evidence(), r = cached();
+    const n = r ? r.list.filter(x => x.tier).length : 0;
+    const best = r?.list.filter(x => x.tier === "best").slice(0, 2).map(x => x.role.role_name) ?? [];
+    return `<section class="hub-section cm-pcard-profile pf-noprint" aria-labelledby="cm-prof-h">
+      <h2 id="cm-prof-h">Hành trình nghề nghiệp</h2>
+      <ul class="hub-stats"><li><b>${ev.done.length}</b> nhiệm vụ có kết quả</li><li><b>${ev.skills.size}</b> kỹ năng đã thể hiện</li><li><b>${n}</b> nghề trong Career Map của bạn</li></ul>
+      <p>${r ? `${best.length ? `Hợp nhất lúc này: <strong>${best.map(esc).join(", ")}</strong>. ` : ""}Career Map được tính lại sau mỗi nhiệm vụ bạn làm.` : "Bạn chưa có Career Map riêng. Dán CV hoặc kể vài trải nghiệm để biết nghề nào hợp và năng lực nào cần bổ sung."}</p>
+      <div class="hub-actions">${ev.done.length ? '<a class="hub-btn" href="#/hanh-trinh">Xem năng lực được cập nhật</a>' : ""}<a class="${ev.done.length ? "hub-link" : "hub-btn"}" href="#/career-matching">${r ? "Mở Career Map của bạn" : "Tìm nghề hợp với bạn"}</a></div>
+    </section>`;
+  }
+  return { render: route, renderTry, renderJourney, roleBanner, compute, tierOf, tierClass, paintMap, prefill, profileCard };
 })();
 window.flows = flows;

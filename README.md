@@ -172,3 +172,9 @@ Theo tài liệu VAOVIEC_Flow_1_2. Mã ở `dist/matching.js`, `dist/matching.cs
 - **#/hanh-trinh?m=MISSION_xxx** sau mô phỏng: Performance Evaluation, Competency Update (Flow 1 vs sau Flow 2), Career Reflection (ma trận Performance × Interest) hoặc Skill Progress (ban đầu / hiện tại / tiến bộ, tiến độ lộ trình), Next Steps, Updated Career Profile → Career Map được tính lại bằng minh chứng mô phỏng. Minh chứng cùng nhóm năng lực chỉ tính "đã kiểm chứng" cho chính nghề của mô phỏng; nghề khác chỉ tính "nền tảng gần".
 - Lưu: `vaoviec-user-matching`, `vaoviec-user-flow` (đồng bộ tài khoản); nguyên văn CV chỉ ở `vaoviec-matching-cv` trên máy, server không lưu CV.
 - Lối vào: nút dưới "Khám phá nghề" ở trang chủ, nút trên Career Map, banner trong trang nghề, menu tài khoản, link sau phần phản tư của mỗi nhiệm vụ.
+- **Lối vào nổi bật hơn (12/12, sau góp ý "chưa thấy web thay đổi"):**
+  - Trang chủ: nút chính là "Tìm nghề hợp với bạn" (Flow 1), "Khám phá 82 nghề" thành nút phụ.
+  - Menu: thêm mục đầu tiên "Nghề hợp với bạn" (rút gọn "Hợp nghề" khi màn ≤ 1280px). Ở màn ≤ 1280px, Ứng tuyển chuyển vào menu tài khoản; nút CTA "Khám phá nghề" chỉ hiện ở màn > 1480px; ≤ 900px ẩn icon menu; điện thoại hiện Hợp nghề · Workspace · Hồ sơ (đang ở Career Map thì hiện Khám phá thay Workspace).
+  - Trắc nghiệm nhanh 2 phút gộp vào Flow 1: nút "Phân tích đầy đủ" điền sẵn sở thích (câu 1, 2, 4) vào form Flow 1.
+  - Career Map: dải mời / tóm tắt Career Map riêng, chip lọc "Nghề của bạn", viền màu theo nhánh (xanh lá Best-fit, xanh dương Adjacent, cam Stretch).
+  - Hồ sơ: thẻ "Hành trình nghề nghiệp"; Workspace: nút "Năng lực được cập nhật" trên thẻ bài đã chấm. Hướng dẫn người mới thêm bước giới thiệu Nghề hợp với bạn.

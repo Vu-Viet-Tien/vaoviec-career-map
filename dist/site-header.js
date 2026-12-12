@@ -1,6 +1,8 @@
 const siteHeader = document.querySelector(".site-header");
 
 const headerItems = [
+  // 12/12: Flow 1 Career Matching đứng đầu menu; trên điện thoại rút gọn thành "Hợp nghề".
+  ["match", "Nghề hợp với bạn", '<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>', "Hợp nghề"],
   ["explore", "Khám phá", '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'],
   ["workspace", "Workspace", '<rect x="5" y="4" width="14" height="11" rx="1"/><path d="m5 15-3 4h20l-3-4"/>'],
   ["apply", "Ứng tuyển", '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/>'],
@@ -8,19 +10,19 @@ const headerItems = [
 ];
 
 // Feedback 16–17/11: Workspace mở danh sách case (/#/workspace), Hồ sơ mở trang tổng hợp (/#/ho-so), ở mọi trang.
-const HEADER_URLS = { workspace: "/#/workspace", apply: "/#/ung-tuyen", profile: "/#/ho-so" };
+const HEADER_URLS = { match: "/#/career-matching", workspace: "/#/workspace", apply: "/#/ung-tuyen", profile: "/#/ho-so" };
 function renderSiteHeader({ active, exploreUrl }) {
   siteHeader.innerHTML = `
     <a class="site-header-logo" href="/" aria-label="VAOVIEC. – Trang chủ">
       <span class="vaoviec-wordmark"><img src="/vaoviec-logo.png" alt="" width="1200" height="390"></span>
     </a>
     <nav class="site-header-nav" aria-label="Điều hướng chính">
-      ${headerItems.map(([key, label, icon]) => {
+      ${headerItems.map(([key, label, icon, short]) => {
         const content = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><span>${label}</span>`;
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><span${short ? ` class="nav-long"` : ""}>${label}</span>${short ? `<span class="nav-short" aria-hidden="true">${short}</span>` : ""}`;
         const current = active === key ? ' aria-current="page"' : "";
         const url = key === "explore" ? (exploreUrl.startsWith("#") && location.pathname !== "/" ? "/" + exploreUrl : exploreUrl) : HEADER_URLS[key];
-        return `<a href="${url}"${current}>${content}</a>`;
+        return `<a href="${url}"${current}${short ? ` aria-label="${label}"` : ""}>${content}</a>`;
       }).join("")}
     </nav>
     <a class="site-header-cta" href="${exploreUrl}">Khám phá nghề</a>

@@ -127,7 +127,7 @@ const mapX = (() => {
     ["Google Analytics", /ga4|google analytics/], ["Nền tảng quảng cáo / mạng xã hội", /tiktok|meta|facebook|google ads|capcut/], ["Jira / quản lý dự án", /jira|servicenow|trello|asana/]
   ];
   const toolsOf = role => TOOLS.filter(([, re]) => role.common_tools.some(t => re.test(norm(t)))).map(([n]) => n);
-  const state = { tool: "", major: "", compass: null };
+  const state = { tool: "", major: "", compass: null, mine: false };
   function fillFilters() {
     const toolSel = document.querySelector("#tool-filter"), majorSel = document.querySelector("#major-filter");
     if (toolSel && toolSel.options.length <= 1) {
@@ -141,10 +141,11 @@ const mapX = (() => {
     if (toolSel) toolSel.value = state.tool;
     if (majorSel) majorSel.value = state.major;
   }
-  const pass = role => (!state.tool || toolsOf(role).includes(state.tool)) && (!state.major || majorsOf(role).includes(state.major)) && (!state.compass || state.compass.includes(role.role_id));
-  const active = () => !!(state.tool || state.major || state.compass);
-  const label = () => [state.compass ? "gợi ý cho bạn" : "", state.tool ? `dùng ${state.tool}` : "", state.major ? `gợi ý cho ngành ${state.major}` : ""].filter(Boolean).join(", ");
-  function reset() { state.tool = ""; state.major = ""; state.compass = null; fillFilters(); }
+  const pass = role => (!state.tool || toolsOf(role).includes(state.tool)) && (!state.major || majorsOf(role).includes(state.major)) && (!state.compass || state.compass.includes(role.role_id)) && (!state.mine || !!window.flows?.tierOf(role));
+  const active = () => !!(state.tool || state.major || state.compass || state.mine);
+  const label = () => [state.mine ? "trong Career Map của bạn" : "", state.compass ? "gợi ý cho bạn" : "", state.tool ? `dùng ${state.tool}` : "", state.major ? `gợi ý cho ngành ${state.major}` : ""].filter(Boolean).join(", ");
+  function reset() { state.tool = ""; state.major = ""; state.compass = null; state.mine = false; fillFilters(); }
+  const mine = () => state.mine;
   const isPick = role => !!state.compass?.includes(role.role_id);
 
   // ---------- Gợi ý nghề phù hợp trong 2 phút ----------
@@ -207,8 +208,8 @@ const mapX = (() => {
       dlg.innerHTML = `<div class="vv-dialog-body">${head}<div class="mx-cbody">
         <p class="mx-qnum">Kết quả</p><h3 class="mx-q">3 nghề nên xem trước</h3>
         <ol class="mx-results">${top.map(({ role }) => `<li><a href="#/roles/${esc(role.role_slug)}" data-mx-go><strong>${esc(role.role_name)}</strong><span>${esc(role.role_name_vi)} · ${esc(role.industry_group)}${role.simulation_status === "available" ? " · Có mô phỏng" : ""}</span></a></li>`).join("")}</ol>
-        <p class="ref-note">Gợi ý dựa trên sở thích bạn chọn và nhóm kỹ năng của từng nghề, chỉ để bắt đầu khám phá. Hãy đọc chi tiết nghề hoặc thử mô phỏng để tự cảm nhận.</p>
-        <div class="mx-cactions"><button type="button" class="vv-btn vv-btn-ghost" data-mx-again>Làm lại</button><button type="button" class="vv-btn vv-btn-primary" data-mx-show="${top.map(x => x.role.role_id).join(",")}">Đánh dấu 3 nghề trên bản đồ</button></div>
+        <p class="ref-note">Gợi ý nhanh chỉ dựa trên sở thích. Thêm ngành học và trải nghiệm (hoặc CV) ở <strong>Nghề hợp với bạn</strong> để thấy nghề hợp nhất, nghề gần, nghề có thể vươn tới và năng lực bạn đã có. Câu trả lời ở đây được điền sẵn.</p>
+        <div class="mx-cactions"><button type="button" class="vv-btn vv-btn-ghost" data-mx-again>Làm lại</button><button type="button" class="vv-btn vv-btn-ghost" data-mx-show="${top.map(x => x.role.role_id).join(",")}">Đánh dấu 3 nghề trên bản đồ</button><button type="button" class="vv-btn vv-btn-primary" data-mx-full>Phân tích đầy đủ →</button></div>
       </div></div>`;
       dlg.querySelector("[data-mx-show]").focus();
     };
@@ -222,6 +223,8 @@ const mapX = (() => {
       const show = e.target.closest("[data-mx-show]");
       if (show) { state.compass = show.dataset.mxShow.split(","); dlg.close(); dlg.remove(); if (location.hash !== "#/career-map") location.hash = "#/career-map"; else if (typeof renderTree === "function") renderTree(); document.querySelector("#tree")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
       if (e.target.closest("[data-mx-go]")) { dlg.close(); dlg.remove(); }
+      // Gộp với Flow 1: câu 1, 2, 4 có cùng thứ tự lựa chọn với LIKES, WORK, ENV trong matching.js.
+      if (e.target.closest("[data-mx-full]")) { window.flows?.prefill(answers); dlg.close(); dlg.remove(); location.hash = "#/career-matching"; }
     });
     paint();
     dlg.showModal();
@@ -234,12 +237,13 @@ const mapX = (() => {
     const mj = e.target.closest("[data-mx-major]");
     if (mj) { state.major = mj.dataset.mxMajor; fillFilters(); if (typeof renderTree === "function") renderTree(); document.querySelector("#major-filter")?.scrollIntoView({ block: "nearest" }); return; }
     if (e.target.closest("#compass-open")) openCompass();
+    if (e.target.closest("#mine-filter")) { state.mine = !state.mine; if (typeof renderTree === "function") renderTree(); }
   });
   document.addEventListener("change", e => {
     if (e.target.id === "tool-filter") { state.tool = e.target.value; if (typeof renderTree === "function") renderTree(); }
     if (e.target.id === "major-filter") { state.major = e.target.value; if (typeof renderTree === "function") renderTree(); }
   });
 
-  return { marketHtml, matchBadge, matchHint, skillMatched, voteHtml, loadCount, pass, active, label, reset, isPick, fillFilters, groupsOf, groupName, scoreRoles };
+  return { marketHtml, matchBadge, matchHint, skillMatched, voteHtml, loadCount, pass, active, label, reset, isPick, mine, fillFilters, groupsOf, groupName, scoreRoles };
 })();
 window.mapX = mapX;

@@ -1,6 +1,41 @@
 /* Flow 1 · Career Matching và Flow 2 · Career Simulation (matching.js). Dùng token của ds.css, khung .hub-page của hub.css. */
-.home-match { display: block; margin-top: 14px; color: var(--vv-blue); font-weight: 650; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
-.home-match:hover { color: var(--vv-blue-hover); }
+/* Trang chủ (12/12): Flow 1 là nút chính, bản đồ 82 nghề là nút phụ. */
+.home-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; margin-top: clamp(21px, 1.8vw, 31px); }
+.home-ctas .home-action { margin-top: 0; }
+.home-action-alt { display: inline-flex; align-items: center; justify-content: center; min-height: clamp(50px, 3.9vw, 64px); padding: .4em 1.4em; border: 2px solid #0057d8; border-radius: 999px; background: #ffffffcc; color: #0057d8; font-size: clamp(16px, 1.35vw, 22px); font-weight: 700; text-decoration: none; }
+.home-action-alt:is(:hover, :focus-visible) { background: #eaf2ff; }
+.home-hero .home-action-note { margin-top: 10px !important; color: #4a5878 !important; font-size: 13px !important; }
+html[data-theme="dark"] .home-action-alt { background: transparent; border-color: #6ea8ff; color: #9cc4ff; }
+html[data-theme="dark"] .home-hero .home-action-note { color: #9fb0cc !important; }
+@media (max-width: 560px) { .home-ctas { flex-direction: column; } .home-action-alt { min-width: min(100%, 260px); } }
+
+/* Menu: "Nghề hợp với bạn" rút gọn thành "Hợp nghề" khi hẹp. */
+.site-header-nav .nav-short { display: none; }
+@media (max-width: 1280px) { .site-header-nav .nav-long { display: none; } .site-header-nav .nav-short { display: inline; } }
+/* Thêm mục mới nên Ứng tuyển chuyển vào menu tài khoản sớm hơn (trước đây ≤ 680px). */
+@media (max-width: 1280px) { .site-header-nav a[href="/#/ung-tuyen"]:not([aria-current]) { display: none; } }
+/* Điện thoại chỉ đủ chỗ 3 mục: Hợp nghề · Workspace · Hồ sơ. Khám phá (Career Map) vẫn vào từ nút "Khám phá 82 nghề"
+   ở trang chủ và từ trang Nghề hợp với bạn; đang ở Career Map thì mục này hiện thay cho Workspace. */
+@media (max-width: 900px) { .site-header-nav a > svg { display: none; } }
+@media (max-width: 480px) {
+  .site-header-nav:not(:has(a[href*="career-map"][aria-current], a[href*="#/roles"][aria-current], a[href*="#/explore"][aria-current])) a:is([href*="career-map"], [href*="#/roles"], [href*="#/explore"]) { display: none; }
+  .site-header-nav:has(a:is([href*="career-map"], [href*="#/roles"], [href*="#/explore"])[aria-current]) a[href="/#/workspace"] { display: none; }
+}
+
+/* Career Map tổng thể */
+.mx-compass-btn.mx-primary { background: var(--vv-blue, #1b4fc4); border-color: var(--vv-blue, #1b4fc4); color: #fff; }
+.mx-compass-btn.mx-primary:hover { filter: brightness(1.08); }
+.cm-mapband { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 14px; padding: 11px 16px; border-radius: 14px; background: var(--vv-blue-soft, #eaf2ff); color: var(--vv-ink, #14213d); font-size: 14px; line-height: 1.5; }
+.cm-mapband[hidden] { display: none; }
+.cm-mapband .hub-btn { white-space: nowrap; }
+.cm-dot { display: inline-block; width: 9px; height: 9px; margin: 0 4px 0 2px; border-radius: 50%; background: var(--tier); vertical-align: 0; }
+.tier-best { --tier: #1b8a5a; } .tier-adjacent { --tier: #2467c2; } .tier-stretch { --tier: #b26b00; }
+.role.tier-best, .role.tier-adjacent, .role.tier-stretch { box-shadow: inset 4px 0 0 var(--tier), 0 0 0 1.5px var(--tier); }
+.mine-chip[aria-pressed="true"] { background: var(--vv-blue, #1b4fc4); border-color: var(--vv-blue, #1b4fc4); color: #fff; }
+
+/* Thẻ Hành trình trong Hồ sơ */
+.cm-pcard-profile { border: 1px solid var(--vv-blue, #1b4fc4); background: var(--vv-blue-soft, #eaf2ff); }
+.cm-pcard-profile p { line-height: 1.55; }
 
 .cm-eyebrow { margin: 0 0 6px !important; color: var(--vv-blue) !important; font-size: 12.5px; font-weight: 750; letter-spacing: .06em; }
 .cm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 24px; padding: 12px 16px; border-radius: var(--vv-r-md); background: var(--vv-surface); border: 1px solid var(--vv-line); color: var(--vv-muted); font-size: 14px; }
@@ -135,3 +170,6 @@
 }
 .hub-page button.hub-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 650; cursor: pointer; }
 .cm-axis { margin: 0 0 6px !important; color: var(--vv-muted); font-size: 12.5px; }
+/* Nút CTA "Khám phá nghề" trùng mục Khám phá trên menu; có thêm mục mới nên chỉ hiện ở màn rất rộng. */
+@media (max-width: 1480px) { .site-header .site-header-cta { display: none; } }
+.mine-chip[hidden] { display: none !important; }

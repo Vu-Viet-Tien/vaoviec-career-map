@@ -50,8 +50,12 @@
       <span class="tagline-line tagline-line-accent">Thực hành để <span class="tagline-gradient">mở cơ hội.</span></span>
     </h1>
     <p>VAOVIEC. giúp sinh viên thử công việc trước khi ứng tuyển, đồng thời giúp doanh nghiệp kết nối với ứng viên thông qua minh chứng thực hành.</p>
-    <a class="home-action" href="#/career-map">Khám phá nghề <span aria-hidden="true">→</span></a>
-    <a class="home-match" href="#/career-matching">Hoặc tìm nghề hợp với ngành học và kinh nghiệm của bạn</a>
+    <!-- 12/12: Flow 1 là cửa chính (người mới thường chưa biết hợp nghề nào); bản đồ 82 nghề là lựa chọn phụ. -->
+    <div class="home-ctas">
+      <a class="home-action" href="#/career-matching">Tìm nghề hợp với bạn <span aria-hidden="true">→</span></a>
+      <a class="home-action-alt" href="#/career-map">Khám phá 82 nghề</a>
+    </div>
+    <p class="home-action-note">Dán CV hoặc trả lời vài câu, khoảng 3 phút. Chưa cần đăng ký.</p>
     <p id="home-continue" class="home-continue" hidden></p>
     <!-- Đề xuất 4b: khách lần đầu thấy ngay nhiệm vụ trông thế nào và vào thẳng, không cần đăng ký. Ẩn khi đã có lượt làm (app.js). -->
     <aside id="home-try" class="home-try" aria-labelledby="home-try-title">
@@ -336,12 +340,13 @@
   <a class="text-link" href="/workspace/employer-branding">Thử mô phỏng này</a>
 </section>
 <main id="explore" hidden>
-<div class="mx-head"><h1>Bản đồ nghề nghiệp</h1><button type="button" id="compass-open" class="mx-compass-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Gợi ý nghề phù hợp trong 2 phút</button><a class="mx-compass-btn" href="#/career-matching">Nghề hợp với bạn (từ CV)</a><a class="mx-compass-btn" href="#/doanh-nghiep">Bên trong doanh nghiệp</a></div>
+<div class="mx-head"><h1>Bản đồ nghề nghiệp</h1><a class="mx-compass-btn mx-primary" href="#/career-matching"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Nghề hợp với bạn</a><button type="button" id="compass-open" class="mx-compass-btn">Trắc nghiệm nhanh 2 phút</button><a class="mx-compass-btn" href="#/doanh-nghiep">Bên trong doanh nghiệp</a></div>
+<div id="map-match" class="cm-mapband" hidden></div>
 <nav id="tabs" aria-label="Lĩnh vực"></nav>
 <div id="map-recent" class="map-recent" hidden></div>
 <div class="layout">
 <section class="map" aria-label="Các vị trí trong ngành">
-<div class="toolbar"><strong>Các vị trí trong ngành</strong><button id="playable-filter" class="filter-chip" type="button" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.6v6.8L9.4 6Z"/></svg>Có thể trải nghiệm <b>0</b></button><button id="saved-filter" class="filter-chip saved-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>Đã lưu <b>0</b></button><input id="search" type="search" placeholder="Tìm trong tất cả lĩnh vực…" aria-label="Tìm vị trí trong tất cả lĩnh vực"><input id="skill-filter" type="search" list="skill-options" placeholder="Lọc theo kỹ năng…" aria-label="Lọc nghề theo kỹ năng"><datalist id="skill-options"></datalist><select id="tool-filter" class="mx-select" aria-label="Lọc theo công cụ thường dùng"><option value="">Mọi công cụ</option></select><select id="major-filter" class="mx-select" aria-label="Lọc theo ngành học gợi ý"><option value="">Mọi ngành học</option></select></div>
+<div class="toolbar"><strong>Các vị trí trong ngành</strong><button id="playable-filter" class="filter-chip" type="button" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.6v6.8L9.4 6Z"/></svg>Có thể trải nghiệm <b>0</b></button><button id="mine-filter" class="filter-chip mine-chip" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Nghề của bạn <b>0</b></button><button id="saved-filter" class="filter-chip saved-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>Đã lưu <b>0</b></button><input id="search" type="search" placeholder="Tìm trong tất cả lĩnh vực…" aria-label="Tìm vị trí trong tất cả lĩnh vực"><input id="skill-filter" type="search" list="skill-options" placeholder="Lọc theo kỹ năng…" aria-label="Lọc nghề theo kỹ năng"><datalist id="skill-options"></datalist><select id="tool-filter" class="mx-select" aria-label="Lọc theo công cụ thường dùng"><option value="">Mọi công cụ</option></select><select id="major-filter" class="mx-select" aria-label="Lọc theo ngành học gợi ý"><option value="">Mọi ngành học</option></select></div>
 <div id="tree"></div>
 </section>
 <aside class="detail" id="detail" aria-label="Chi tiết nghề" tabindex="-1"></aside>

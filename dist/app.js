@@ -258,7 +258,7 @@ function treeMarkup(industryId, matches) {
         <div class="group">
           <div class="branch">${escape(group.branch.function)}</div>
           <div class="roles">${group.roles.map(role => `
-            <a class="role${role === selected ? " selected" : ""}${isPlayable(role) ? " playable" : ""}${window.mapX?.isPick(role) ? " compass-pick" : ""}" href="${escape(rolePath(role))}"
+            <a class="role${role === selected ? " selected" : ""}${isPlayable(role) ? " playable" : ""}${window.mapX?.isPick(role) ? " compass-pick" : ""}${window.flows?.tierClass(role) ?? ""}" href="${escape(rolePath(role))}"
               data-role="${escape(role.role_id)}"${role === selected ? ' aria-current="true"' : ""}>
               ${escape(role.role_name)}${isSaved(role) ? '<span class="role-saved" title="Đã lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span class="sr-only"> (đã lưu)</span></span>' : ""}${isPlayable(role) ? '<span class="role-play" title="Có thể trải nghiệm"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.6v6.8L9.4 6Z"/></svg><span class="sr-only"> (có thể trải nghiệm)</span></span>' : ""}
             </a>`).join("")}</div>
@@ -456,8 +456,8 @@ const pages = {
   "#/luyen-tap": { key: "practice", el: "#practice", title: "Luyện tập", draw: () => practice.render() },
   "#/doanh-nghiep": { key: "explore", el: "#company", title: "Bên trong doanh nghiệp", draw: () => companyMap.render() },
   // Flow 1 · Career Matching và Flow 2 · Career Simulation (12/12): matching.js. Trang con: #/career-matching/<slug>, #/trai-nghiem/<slug>.
-  "#/career-matching": { key: "explore", el: "#matching", title: "Nghề hợp với bạn", draw: () => flows.render() },
-  "#/trai-nghiem": { key: "explore", el: "#journey", title: "Trải nghiệm công việc", draw: () => flows.render() },
+  "#/career-matching": { key: "match", el: "#matching", title: "Nghề hợp với bạn", draw: () => flows.render() },
+  "#/trai-nghiem": { key: "match", el: "#journey", title: "Trải nghiệm công việc", draw: () => flows.render() },
   "#/hanh-trinh": { key: "profile", el: "#journey", title: "Hành trình nghề nghiệp", draw: () => flows.render() },
   // Trung tâm thông báo (19/11), vẽ bởi ux.js.
   "#/thong-bao": { key: null, el: "#notifs", title: "Thông báo", draw: () => window.vv?.renderNotifPage() }
@@ -554,6 +554,7 @@ function renderFilter() {
   if (sb) { sb.setAttribute("aria-pressed", String(savedOnly)); sb.querySelector("b").textContent = roles.filter(isSaved).length; }
   tabs.classList.toggle("dimmed", playableOnly || savedOnly || !!normalize(skillInput?.value) || !!window.mapX?.active());
   window.mapX?.fillFilters();
+  window.flows?.paintMap();
 }
 // Đã xem gần đây + số nghề đã khám phá (lịch sử lưu ở ux.js).
 function renderRecentRoles() {
