@@ -1,5 +1,32 @@
 # Changelog
 
+## 13/12/2026 · Feedback "Sửa trang chủ" và Refactor Khám phá
+
+### Trang chủ
+- Chỉ còn: logo và khẩu hiệu → "Hôm nay bạn muốn bắt đầu từ đâu?" (3 thẻ) → "VAOVIEC. đồng hành cùng bạn như thế nào?" (2 bước) → "Cách VAOVIEC hoạt động" → chân trang.
+- Bỏ khỏi trang chủ: hai nút ở hero, khối email "Thử 15 phút", khối chuỗi ngày và mục tiêu, khối "Một đoạn bài trông như thế nào?".
+- Thẻ 1 đổi thành "Tìm nghề phù hợp với tôi" (`#/career-map?for-you`): chưa có hồ sơ thì vào tạo hồ sơ nền tảng, đã có thì mở Bản đồ nghề nghiệp ở "Dành cho bạn".
+- "Cách VAOVIEC hoạt động": chú thích mới cho 3 bước; bước 3 đổi tên thành "Hồ sơ năng lực".
+
+### Điều hướng
+- Menu chính còn Khám phá, Workspace, Hồ sơ. Bỏ "Hợp nghề". Tạm ẩn Ứng tuyển và Cộng đồng; các trang vẫn mở được bằng đường dẫn, bật lại menu đầy đủ bằng cờ `FEATURE_FULL_NAV`.
+- Bỏ nút "Khám phá nghề" trùng chức năng trên header. Thanh dưới màn hình điện thoại: Trang chủ, Khám phá, Thực hành, Hồ sơ.
+- Chân trang bỏ liên kết Cộng đồng và Kết nối mentor.
+
+### Bản đồ nghề nghiệp
+- Thêm "Dành cho bạn" ở đầu hàng lĩnh vực. Dùng chính mind map hiện có: gốc "Hồ sơ của bạn" → Best-fit (xanh lá), Adjacent (xanh dương), Stretch (vàng cam) → nghề được đề xuất từ Career Matching. Mỗi nhánh hiện 6 nghề, có nút mở thêm.
+- Chưa có hồ sơ: hiện "Khám phá những nghề phù hợp với bạn" với hai nút Tạo hồ sơ nền tảng / Khám phá nghề trước. Hồ sơ chờ xác nhận hoặc chưa phân tích: dùng lại hồ sơ đã có.
+- Đã có kết quả: hiện cơ sở đề xuất, ngày cập nhật và menu "Cập nhật hồ sơ" (`#/career-matching?buoc=info|confirm|interest`). Mở "Khám phá" sẽ ưu tiên "Dành cho bạn".
+- Bộ lọc và tìm kiếm áp dụng trên danh sách đề xuất khi đang ở "Dành cho bạn"; nghề khớp nằm ngoài danh sách có nút chuyển sang lĩnh vực tương ứng.
+- Bỏ các nút "Nghề hợp với bạn", "Trắc nghiệm nhanh 2 phút", "Bên trong doanh nghiệp", dải mời Career Matching, chip "Nghề của bạn" và thanh "Đã xem gần đây".
+- Khung bên phải thành Career Preview: tên, tên tiếng Việt, lĩnh vực, mô tả 3 dòng, nhóm đề xuất và Profile/Interest Match (nếu có), 5 kỹ năng trọng tâm, nhiệm vụ mô phỏng rút gọn, nút "Xem chi tiết công việc", Lưu nghề, So sánh.
+- Career Details thành cửa sổ nổi trên bản đồ (01 Personalized Insights, 02 Job Brief, 03 Competency Matching, 04 Career Opportunities, 05 Try this career, Nguồn tham khảo). Đầu và chân cố định, thân cuộn riêng; đóng bằng X, Esc hoặc bấm ra ngoài; trả focus về nút mở; giữ nguyên lĩnh vực, bộ lọc và vị trí cuộn của bản đồ. Nghề liên quan đổi nội dung ngay trong cửa sổ.
+- Tạm ẩn "Trong doanh nghiệp" và "Góc chia sẻ" khỏi chi tiết nghề (dữ liệu và component vẫn giữ).
+- Đường dẫn cũ `#/career-matching/<slug>` chuyển sang `#/roles/<slug>?chi-tiet`, mở thẳng cửa sổ chi tiết. Nút Chia sẻ dùng đường dẫn này.
+- Trang `#/career-matching` chỉ còn quy trình tạo hồ sơ; xong là về Bản đồ nghề nghiệp ở "Dành cho bạn". Nút bỏ qua đổi thành "Bỏ qua, khám phá các lĩnh vực" (`#/career-map?linh-vuc`).
+- Bỏ các nhãn kỹ thuật "FLOW 1 · CAREER MATCHING", "FLOW 2 · CAREER SIMULATION", "Chuyển sang Flow 2" khỏi giao diện.
+- Không đổi thuật toán Career Matching và dữ liệu đã lưu (`vaoviec-user-matching`, nghề đã lưu, lịch sử thực hành).
+
 ## 12/12/2026
 - Thêm `docs/ARCHITECTURE.md`, `docs/ROADMAP-gap-features.md`, `docs/DATA-SCHEMA.md`.
 

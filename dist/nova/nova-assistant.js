@@ -12,7 +12,7 @@ const HISTORY_KEY = 'vaoviec-nova-chat';
 const FIRST_KEY = 'vaoviec-nova-firstrun';
 const firstRun = () => { try { return !localStorage.getItem(FIRST_KEY); } catch { return false; } };
 const WELCOME = [
-  { text: 'Bước 1: trả lời vài câu (khoảng 3 phút) để xem những nghề nên thử trước.', cta: 'Tìm nghề hợp với mình', url: '/#/career-matching' },
+  { text: 'Bước 1: trả lời vài câu (khoảng 3 phút) để xem những nghề nên thử trước.', cta: 'Tìm nghề hợp với mình', url: '/#/career-map?for-you' },
   { text: 'Bước 2: thử một mô phỏng công việc khoảng 15 phút, nhận nhận xét theo 4 tiêu chí.', cta: 'Chọn một mô phỏng', url: '/#/workspace' },
   { text: 'Bước 3: khi đã có nghề nhắm tới, đặt tháng nộp đơn để có lộ trình từng tuần.', cta: 'Đặt lộ trình', url: '/#/luyen-tap' }
 ];

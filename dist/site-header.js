@@ -1,12 +1,13 @@
 const siteHeader = document.querySelector(".site-header");
 
 const headerItems = [
-  // Phase 0 (12/12): một menu duy nhất cho mọi trang, nhãn ngắn để không phải ẩn bớt mục ở màn hình hẹp.
-  ["match", "Hợp nghề", '<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>'],
+  // Phase 0 (12/12): một menu duy nhất cho mọi trang.
+  // Feedback "Sửa trang chủ" 12/12: bỏ "Hợp nghề" (gộp vào Khám phá · Dành cho bạn), tạm ẩn Ứng tuyển và Cộng đồng.
+  // Các trang #/ung-tuyen, #/cong-dong vẫn mở được bằng đường dẫn; bật lại bằng cờ FEATURE_FULL_NAV.
   ["explore", "Khám phá", '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'],
   ["workspace", "Workspace", '<rect x="5" y="4" width="14" height="11" rx="1"/><path d="m5 15-3 4h20l-3-4"/>'],
-  ["apply", "Ứng tuyển", '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/>'],
-  ["community", "Cộng đồng", '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M15.5 14.2A4 4 0 0 1 21 18v1"/>'],
+  ...(window.vvFlag?.("FEATURE_FULL_NAV") ? [["apply", "Ứng tuyển", '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/>'],
+  ["community", "Cộng đồng", '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M15.5 14.2A4 4 0 0 1 21 18v1"/>']] : []),
   ["profile", "Hồ sơ", '<circle cx="12" cy="7" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2z"/>']
 ];
 
@@ -25,7 +26,6 @@ function renderSiteHeader({ active, exploreUrl }) {
         return `<a href="${url}"${current} aria-label="${label}">${content}</a>`;
       }).join("")}
     </nav>
-    <a class="site-header-cta" href="${exploreUrl}">Khám phá nghề</a>
     <span class="site-header-tools"></span>
     ${themeButton()}
     <span class="site-header-account">${accountMarkup()}</span>`;
@@ -36,10 +36,9 @@ function renderSiteHeader({ active, exploreUrl }) {
 // Không hiện trong trang nhiệm vụ /workspace/... để không che ô nhập và nút nộp.
 const BOTTOM_ITEMS = [
   ["home", "Trang chủ", "/", '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>'],
-  ["match", "Hợp nghề", "/#/career-matching", headerItems[0][2]],
-  ["workspace", "Thực hành", "/#/workspace", headerItems[2][2]],
-  ["community", "Cộng đồng", "/#/cong-dong", headerItems[4][2]],
-  ["profile", "Hồ sơ", "/#/ho-so", headerItems[5][2]]
+  ["explore", "Khám phá", "/#/career-map", headerItems.find(x => x[0] === "explore")[2]],
+  ["workspace", "Thực hành", "/#/workspace", headerItems.find(x => x[0] === "workspace")[2]],
+  ["profile", "Hồ sơ", "/#/ho-so", headerItems.find(x => x[0] === "profile")[2]]
 ];
 function renderBottomNav(active) {
   if (location.pathname.startsWith("/workspace/")) return;
@@ -90,10 +89,9 @@ function accountMarkup() {
       <p><strong>${escapeHeader(account.name)}</strong><span>${escapeHeader(account.email)}</span>${account.school ? `<span>${escapeHeader(account.school)}</span>` : ""}</p>
       <p class="account-sync" data-sync-status>${syncLabel()}</p>
       <a role="menuitem" href="/#/ho-so">Hồ sơ trải nghiệm</a>
-      <a role="menuitem" href="/#/career-matching">Nghề hợp với bạn</a>
+      <a role="menuitem" href="/#/career-map?for-you">Nghề dành cho bạn</a>
       <a role="menuitem" href="/#/hanh-trinh">Hành trình nghề nghiệp</a>
       <a role="menuitem" href="/#/luyen-tap">Luyện tập</a>
-      <a role="menuitem" href="/#/ung-tuyen">Ứng tuyển</a>
       <button type="button" role="menuitem" data-account="edit">Sửa thông tin</button>
       <button type="button" role="menuitem" data-account="logout">Đăng xuất</button>
     </div>`;

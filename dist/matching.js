@@ -224,7 +224,7 @@ const flows = (() => {
         </section>
       </div>
       ${errorBox()}
-      <div class="cm-foot"><a class="vv-btn vv-btn-ghost" href="#/trai-nghiem">Bỏ qua, thử nghề trước</a>${d.analysis ? '<button type="button" class="hub-link" data-cm-step="map">Huỷ</button>' : ""}<button class="hub-btn">Tiếp tục</button></div>
+      <div class="cm-foot"><a class="vv-btn vv-btn-ghost" href="#/career-map?linh-vuc">Bỏ qua, khám phá các lĩnh vực</a>${d.analysis ? '<button type="button" class="hub-link" data-cm-step="map">Huỷ</button>' : ""}<button class="hub-btn">Tiếp tục</button></div>
     </form>`;
   }
   // Xác nhận trước khi gửi cho AI (tab "chỗ tick đồng ý" mục 2): xem dữ liệu sắp gửi, Quay lại sửa / Đồng ý và phân tích.
@@ -274,7 +274,7 @@ const flows = (() => {
       <details class="cm-more"${(bg.strengths ?? []).length || (bg.grow ?? []).length ? " open" : ""}><summary>Thế mạnh và năng lực muốn phát triển <small>không bắt buộc</small></summary>
         ${q("Thế mạnh bạn tự nhận diện", "", G.map(([id]) => chip("strengths", id, (bg.strengths ?? []).includes(id))).join(""))}
         ${q("Năng lực bạn muốn phát triển thêm", "", G.map(([id]) => chip("grow", id, (bg.grow ?? []).includes(id))).join(""))}</details>
-      <div class="cm-foot"><button type="button" class="vv-btn vv-btn-ghost" data-cm="skip-interest">Bỏ qua bước này</button><button class="hub-btn">Xem nghề dành cho bạn</button></div>
+      <div class="cm-foot"><button type="button" class="vv-btn vv-btn-ghost" data-cm="skip-interest">Bỏ qua bước này</button><button class="hub-btn">Xem bản đồ dành cho bạn</button></div>
     </form>`;
   }
 
@@ -358,16 +358,22 @@ const flows = (() => {
   }
   function render() {
     const parts = location.hash.split("?")[0].split("/");
-    if (parts[2]) return renderDetail(decodeURIComponent(parts[2]));
+    // Refactor Khám phá 12/12: Career Details cũ của Flow 1 chuyển thành cửa sổ chi tiết trên Bản đồ nghề nghiệp.
+    if (parts[2]) { location.replace(`#/roles/${encodeURIComponent(decodeURIComponent(parts[2]))}?chi-tiet`); return; }
+    // #/career-matching?buoc=info|review|confirm|interest: mở thẳng một bước (nút "Cập nhật hồ sơ" trên Bản đồ nghề nghiệp).
+    const want = new URLSearchParams(location.hash.split("?")[1] ?? "").get("buoc");
+    if (want) { ui.step = ["info", "review", "confirm", "interest"].includes(want) ? want : null; ui.error = ""; history.replaceState(null, "", "#/career-matching"); }
     const d = data(), a = d.analysis;
     let step = ui.step ?? (!a ? "info" : a.confirmed === false ? "confirm" : "map");
     if ((step === "confirm" || step === "interest") && !a) step = "info";
     if (step === "review" && !d.input) step = "info";
     const r = step === "map" ? compute() : null;
     if (step === "map" && !r) step = "info";
+    // Kết quả không còn hiện thành ba cột ở đây: chuyển về Bản đồ nghề nghiệp, lựa chọn "Dành cho bạn".
+    if (step === "map") { location.replace("#/career-map?for-you"); return; }
     const head = step === "map"
-      ? `<div class="hub-hero cm-head"><p class="cm-eyebrow">FLOW 1 · CAREER MATCHING</p><h1>Nghề dành cho bạn</h1><p class="hub-lead">Đề xuất để khám phá, dựa trên thông tin bạn đã xác nhận${r.ev.done.length ? ` và ${r.ev.done.length} mô phỏng bạn đã làm` : ""}. Cập nhật ${new Date(r.at || Date.now()).toLocaleDateString("vi-VN")}.</p></div>`
-      : `<div class="hub-hero cm-head"><p class="cm-eyebrow">FLOW 1 · CAREER MATCHING</p><h1>${{ info: "Tạo hồ sơ nền tảng", review: "Tạo hồ sơ nền tảng", confirm: "Xác nhận thông tin của bạn", interest: "Sở thích và mục tiêu" }[step]}</h1><p class="hub-lead">${{ info: "Tải CV hoặc kể vài trải nghiệm. Có thể bỏ qua và chọn nghề để thử ngay.", review: "Kiểm tra trước khi gửi cho AI phân tích.", confirm: "Kiểm tra thông tin trước khi dùng để đề xuất nghề.", interest: "Giúp đề xuất sát với điều bạn muốn. Không bắt buộc." }[step]}</p></div>`;
+      ? `<div class="hub-hero cm-head"><h1>Nghề dành cho bạn</h1><p class="hub-lead">Đề xuất để khám phá, dựa trên thông tin bạn đã xác nhận${r.ev.done.length ? ` và ${r.ev.done.length} mô phỏng bạn đã làm` : ""}. Cập nhật ${new Date(r.at || Date.now()).toLocaleDateString("vi-VN")}.</p></div>`
+      : `<div class="hub-hero cm-head"><h1>${{ info: "Tạo hồ sơ nền tảng", review: "Tạo hồ sơ nền tảng", confirm: "Xác nhận thông tin của bạn", interest: "Sở thích và mục tiêu" }[step]}</h1><p class="hub-lead">${{ info: "Tải CV hoặc kể vài trải nghiệm. Có thể bỏ qua và chọn nghề để thử ngay.", review: "Kiểm tra trước khi gửi cho AI phân tích.", confirm: "Kiểm tra thông tin trước khi dùng để đề xuất nghề.", interest: "Giúp đề xuất sát với điều bạn muốn. Không bắt buộc." }[step]}</p></div>`;
     el().innerHTML = head + (step === "map" ? `${mapHtml(r)}${shareToggle()}${analysisHtml(r)}` : { info: infoHtml, review: reviewHtml, confirm: confirmHtml, interest: interestHtml }[step]());
   }
 
@@ -484,8 +490,8 @@ const flows = (() => {
     const r = data().analysis ? compute() : null;
     const rank = new Map(r?.list.map((x, i) => [x.role, { i, tier: x.tier }]) ?? []);
     const list = playable().sort((a, b) => r ? rank.get(a).i - rank.get(b).i : a.industry_id.localeCompare(b.industry_id));
-    box.innerHTML = `<div class="hub-hero cm-head"><p class="cm-eyebrow">FLOW 2 · CAREER SIMULATION</p><h1>Thử công việc</h1><p class="hub-lead">Chọn một nghề để trải nghiệm nhiệm vụ thực tế. Không cần làm Career Matching trước.</p></div>
-      ${r ? "" : '<p class="cm-banner">Chưa biết chọn nghề nào? <a href="#/career-matching">Tìm nghề hợp với bạn</a> trước, hoặc cứ thử một nghề bên dưới.</p>'}
+    box.innerHTML = `<div class="hub-hero cm-head"><h1>Thử công việc</h1><p class="hub-lead">Chọn một nghề để trải nghiệm nhiệm vụ thực tế. Không cần làm Career Matching trước.</p></div>
+      ${r ? "" : '<p class="cm-banner">Chưa biết chọn nghề nào? <a href="#/career-map?for-you">Tìm nghề phù hợp với bạn</a> trước, hoặc cứ thử một nghề bên dưới.</p>'}
       <ul class="cm-picks">${list.map(role => {
         const m = missions[role.mission_id], [st, stLabel] = taskState({ kind: "mission", mid: role.mission_id }), tier = rank.get(role)?.tier;
         return `<li><a class="cm-card" href="#/trai-nghiem/${esc(role.role_slug)}"><strong>${esc(role.role_name)}</strong><span class="cm-vi">${esc(role.role_name_vi)} · ${esc(industryLabel(role))}</span>
@@ -502,7 +508,7 @@ const flows = (() => {
     const purpose = flow().purpose?.[role.mission_id] ?? "";
     const noFlow1 = !compute();
     const head = `<nav class="vv-crumbs" aria-label="Breadcrumb"><a href="#/trai-nghiem">Thử công việc</a><span aria-hidden="true">/</span><a href="${noFlow1 ? `#/roles/${esc(role.role_slug)}` : `#/career-matching/${esc(role.role_slug)}`}">${esc(role.role_name)}</a><span aria-hidden="true">/</span><span>Trải nghiệm</span></nav>
-      <div class="hub-hero cm-head"><p class="cm-eyebrow">FLOW 2 · CAREER SIMULATION</p><h1>${purpose && !ui.pickPurpose ? "Nhiệm vụ cho mục tiêu của bạn" : `Trải nghiệm ${esc(role.role_name)}`}</h1><p class="hub-lead">${purpose && !ui.pickPurpose ? `${esc(role.role_name)} / ${purpose === "explore" ? "Khám phá công việc" : "Phát triển năng lực"}` : "Bạn muốn trải nghiệm với mục đích gì?"}</p></div>`;
+      <div class="hub-hero cm-head"><h1>${purpose && !ui.pickPurpose ? "Nhiệm vụ cho mục tiêu của bạn" : `Trải nghiệm ${esc(role.role_name)}`}</h1><p class="hub-lead">${purpose && !ui.pickPurpose ? `${esc(role.role_name)} / ${purpose === "explore" ? "Khám phá công việc" : "Phát triển năng lực"}` : "Bạn muốn trải nghiệm với mục đích gì?"}</p></div>`;
     if (!mission) {
       const alt = role.related_role_ids.map(id => roleList().find(y => y.role_id === id)).filter(y => y?.simulation_status === "available");
       box.innerHTML = `${head}<p>Nghề này chưa có mô phỏng.</p>${window.mapX?.voteHtml(role) ?? ""}${alt.length ? `<p>Nghề gần đã có mô phỏng: ${alt.map(y => `<a class="hub-link" href="#/trai-nghiem/${esc(y.role_slug)}">${esc(y.role_name)}</a>`).join(" · ")}</p>` : ""}`;
@@ -518,7 +524,7 @@ const flows = (() => {
         <div class="cm-purpose" role="radiogroup" aria-label="Mục đích trải nghiệm">${opts.map(([id, en, vi, need, logic, focus]) => `<button type="button" role="radio" aria-checked="${purpose === id}" class="cm-pcard${purpose === id ? " on" : ""}" data-cm-purpose="${id}" data-mid="${esc(role.mission_id)}">
           <strong>${en}</strong><span class="cm-vi">${vi}</span><span class="cm-need">“${need}”</span><span class="cm-logic"><b>Logic đề xuất</b>${logic}</span><span class="cm-logic"><b>Trọng tâm</b>${focus}</span></button>`).join("")}</div>
         <p class="ref-note">Mục đích quyết định thứ tự nhiệm vụ và phần kết quả được ưu tiên, không phải độ khó. Đổi mục đích bất cứ lúc nào mà không mất bài nháp.</p>
-        ${noFlow1 ? `<p class="ref-note cm-skip">Bạn đang vào thẳng Flow 2, chưa làm Career Matching. <a href="#/career-matching">Làm Career Matching</a> để đề xuất sát hồ sơ hơn.</p>` : ""}`;
+        ${noFlow1 ? `<p class="ref-note cm-skip">Bạn chưa tạo hồ sơ nền tảng. <a href="#/career-matching">Tạo hồ sơ nền tảng</a> để đề xuất sát với bạn hơn.</p>` : ""}`;
       return;
     }
     const lib = ui.lib === "all" ? "all" : "pick";
@@ -526,7 +532,7 @@ const flows = (() => {
     box.innerHTML = `${head}
       <div class="cm-views"><div class="vv-seg" role="group" aria-label="Thư viện nhiệm vụ"><button type="button" data-cm-lib="pick" aria-pressed="${lib === "pick"}">Được gợi ý</button><button type="button" data-cm-lib="all" aria-pressed="${lib === "all"}">Tất cả nhiệm vụ</button></div>
         <button type="button" class="vv-btn vv-btn-ghost" data-cm="purpose-change">Đổi mục đích</button></div>
-      ${noFlow1 && purpose === "develop" ? `<p class="ref-note cm-skip">Skill Gaps đang tính theo năng lực cốt lõi của nghề vì bạn chưa làm Career Matching. <a href="#/career-matching">Làm Career Matching</a> để gợi ý sát hồ sơ hơn.</p>` : ""}
+      ${noFlow1 && purpose === "develop" ? `<p class="ref-note cm-skip">Skill Gaps đang tính theo năng lực cốt lõi của nghề vì bạn chưa tạo hồ sơ nền tảng. <a href="#/career-matching">Tạo hồ sơ nền tảtching</a> để gợi ý sát hồ sơ hơn.</p>` : ""}
       <ol class="cm-tasklist">${tasks.map((t, i) => taskCard(t, lib === "pick" ? i : null, role)).join("")}</ol>
       <p class="ref-note">Dùng chung thư viện nhiệm vụ cho cả hai mục đích. Khi vào nhiệm vụ, bạn chọn <strong>Làm quen</strong> (có hướng dẫn: kiến thức nền, hướng dẫn từng bước, gợi ý) hoặc <strong>Thử sức</strong> (tự thực hiện theo yêu cầu và tài liệu). Chế độ không phụ thuộc mục đích.</p>
       <p><a class="hub-link" href="#/hanh-trinh?m=${esc(role.mission_id)}">Xem kết quả và hồ sơ năng lực sau nhiệm vụ →</a></p>`;
@@ -589,7 +595,7 @@ const flows = (() => {
       <div class="cm-bar"><span><strong>${esc(role.role_name)}</strong> · ${esc(mission.caseName)}</span>
         <span class="vv-seg" role="group" aria-label="Mục đích trải nghiệm"><button type="button" data-cm-purpose="explore" data-mid="${esc(mid)}" aria-pressed="${purpose === "explore"}">Career Exploration</button><button type="button" data-cm-purpose="develop" data-mid="${esc(mid)}" aria-pressed="${purpose === "develop"}">Skill Development</button></span></div>
       ${sec("01", "Performance Evaluation", `<p><strong>Đạt ${latest.pass}/${latest.total} tiêu chí</strong>${latest.effort ? ` · Mức độ đầu tư: ${esc(latest.effort)}` : ""}</p><ul class="cm-crit">${crit.map(c => `<li class="${c.ok ? "ok" : "no"}"><span aria-hidden="true">${c.ok ? "✓" : "!"}</span>${esc(c.title)}<small>${c.ok ? "Đạt" : "Cần bổ sung"}</small></li>`).join("")}</ul>${latest.priority ? `<p><strong>Nên sửa trước:</strong> ${esc(latest.priority)}</p>` : ""}<a class="hub-link" href="${esc(resultUrl)}">Xem bài làm và nhận xét chi tiết →</a>${shareToggle()}`, "Áp dụng chung cho cả hai nhóm người dùng")}
-      ${sec("02", "Competency Update", `<p>Ở Flow 1, năng lực chủ yếu được suy luận từ CV và Background. Ở Flow 2, hệ thống có thêm minh chứng từ bài làm mô phỏng.</p><div class="cm-scroll"><table class="cm-table"><thead><tr><th>Năng lực</th><th>Flow 1</th><th>Sau Flow 2</th></tr></thead><tbody>${rows.map(([s, f1, f2, ok]) => `<tr><th scope="row">${esc(s)}</th><td>${esc(f1)}</td><td class="${ok ? "ok" : ok === false ? "no" : ""}">${esc(f2)}</td></tr>`).join("")}</tbody></table></div><p class="ref-note">Hồ sơ năng lực không còn chỉ dựa trên những gì bạn tự khai, mà được bổ sung bằng những gì bạn đã thực hiện. Đây là kết quả AI chấm bài mô phỏng, không phải chứng chỉ.</p>`)}
+      ${sec("02", "Competency Update", `<p>Trước khi làm mô phỏng, năng lực chủ yếu được suy luận từ CV và thông tin bạn kể. Sau mô phỏng, hệ thống có thêm minh chứng từ bài làm.</p><div class="cm-scroll"><table class="cm-table"><thead><tr><th>Năng lực</th><th>Flow 1</th><th>Sau Flow 2</th></tr></thead><tbody>${rows.map(([s, f1, f2, ok]) => `<tr><th scope="row">${esc(s)}</th><td>${esc(f1)}</td><td class="${ok ? "ok" : ok === false ? "no" : ""}">${esc(f2)}</td></tr>`).join("")}</tbody></table></div><p class="ref-note">Hồ sơ năng lực không còn chỉ dựa trên những gì bạn tự khai, mà được bổ sung bằng những gì bạn đã thực hiện. Đây là kết quả AI chấm bài mô phỏng, không phải chứng chỉ.</p>`)}
       ${purpose === "explore" ? sec("03", "Career Reflection", `<p>Hệ thống ghi nhận riêng hai yếu tố: Performance (kết quả bài) và Interest (mức hứng thú bạn tự chọn).</p>
           <div class="cm-interest" role="radiogroup" aria-label="Mức hứng thú với ${esc(role.role_name)}">${LEVELS.map(l => `<button type="button" role="radio" aria-checked="${lvl === l}" data-cm-interest="${esc(l)}" data-key="${esc(mission.storageKey)}">${esc(l)}</button>`).join("")}</div>
           <p class="cm-axis">Hàng trên: làm tốt · hàng dưới: chưa tốt · cột trái: ít hứng thú · cột phải: hứng thú cao</p>
@@ -838,9 +844,17 @@ const flows = (() => {
       <ul class="hub-stats"><li><b>${ev.done.length}</b> nhiệm vụ có kết quả</li><li><b>${ev.skills.size}</b> kỹ năng đã thể hiện</li><li><b>${n}</b> nghề trong Career Map của bạn</li></ul>
       <p>${r ? `${best.length ? `Hợp nhất lúc này: <strong>${best.map(esc).join(", ")}</strong>. ` : ""}Career Map được tính lại sau mỗi nhiệm vụ bạn làm.` : "Bạn chưa có Career Map riêng. Dán CV hoặc kể vài trải nghiệm để biết nghề nào hợp và năng lực nào cần bổ sung."}</p>
       ${sourcesHtml(ev)}
-      <div class="hub-actions">${ev.done.length ? '<a class="hub-btn" href="#/hanh-trinh">Xem năng lực được cập nhật</a>' : ""}<a class="${ev.done.length ? "hub-link" : "hub-btn"}" href="#/career-matching">${r ? "Mở Career Map của bạn" : "Tìm nghề hợp với bạn"}</a></div>
+      <div class="hub-actions">${ev.done.length ? '<a class="hub-btn" href="#/hanh-trinh">Xem năng lực được cập nhật</a>' : ""}<a class="${ev.done.length ? "hub-link" : "hub-btn"}" href="#/career-map?for-you">${r ? "Mở bản đồ nghề dành cho bạn" : "Tìm nghề phù hợp với bạn"}</a></div>
     </section>`;
   }
-  return { render: route, renderTry, renderJourney, roleBanner, compute, tierOf, tierClass, paintMap, prefill, profileCard, shareToggle };
+  // Bản đồ nghề nghiệp · Dành cho bạn (app.js) dùng chung dữ liệu và cách giải thích của Career Matching.
+  function status() {
+    const d = data();
+    if (d.analysis) return d.analysis.confirmed === false ? "unconfirmed" : "ready";
+    return d.input?.bg && (d.input.bg.major || d.input.bg.story || read(CV_KEY, "")) ? "input" : "none";
+  }
+  const forYou = () => status() === "ready" ? cached() : null;
+  const fitOf = role => forYou()?.list.find(x => x.role === role) ?? null;
+  return { status, forYou, fitOf, whyList, competencyHtml, rulesHtml, tierName, TIERS, statusLabel, majorsOf, render: route, renderTry, renderJourney, roleBanner, compute, tierOf, tierClass, paintMap, prefill, profileCard, shareToggle };
 })();
 window.flows = flows;

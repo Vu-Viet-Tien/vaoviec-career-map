@@ -776,7 +776,6 @@
   // ---------- Hướng dẫn người mới ----------
   const TOUR_KEY = "vaoviec-tour-done";
   const TOUR = [
-    { sel: '.site-header-nav a[href*="career-matching"]', title: "Nghề hợp với bạn", body: "Dán CV hoặc trả lời vài câu để có Career Map riêng: nghề hợp nhất, nghề gần, nghề có thể vươn tới, kèm năng lực đã có và cần bổ sung." },
     { sel: '.site-header-nav a[href*="career-map"]', title: "Khám phá nghề", body: "Bản đồ 82 nghề trong 6 lĩnh vực. Mỗi nghề có việc hằng ngày, kỹ năng, công cụ và nguồn tham khảo. Nghề có ▶ là đã có mô phỏng để thử." },
     { sel: '.site-header-nav a[href*="workspace"]', title: "Workspace", body: "Nơi bạn làm mô phỏng 15–20 phút: đọc dữ liệu, ra quyết định, nộp bài và nhận nhận xét từ AI theo 4 tiêu chí." },
     { sel: '.site-header-nav a[href*="ho-so"]', title: "Hồ sơ trải nghiệm", body: "Lưu mọi bài đã làm, phiên bản và nhận xét. Thêm ảnh, giới thiệu, kỹ năng, CV và chọn bài nổi bật để chia sẻ." },
