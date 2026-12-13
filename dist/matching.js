@@ -872,8 +872,19 @@ const flows = (() => {
   function fillFromCv(a, file) {
     const f = draft();
     if (!f.major && !f.noMajor && a.major) f.major = a.major;
-    const y = String(a.year ?? "").match(/năm\s*(\d)/i)?.[1] ?? String(a.year ?? "").match(/^(\d)$/)?.[1];
-    if (!f.stage) f.stage = y ? "study" : /tốt nghiệp/i.test(a.year ?? "") ? "grad" : "";
+    let y = String(a.year ?? "").match(/năm\s*(\d)/i)?.[1] ?? String(a.year ?? "").match(/^(\d)$/)?.[1];
+    // AI không ghi năm học: suy từ mục Học vấn (bắt đầu MM/YYYY, kết thúc "Hiện tại" thì đang học, có ngày kết thúc đã qua thì đã tốt nghiệp).
+    const edu = (a.items ?? []).find(i => /Học vấn/.test(i.kind ?? "") && /\d{4}/.test(i.start ?? ""));
+    let eduStage = "";
+    if (!y && edu) {
+      const [sm, sy] = (edu.start.match(/(\d{1,2})\/(\d{4})/) ?? [, "9", edu.start.match(/\d{4}/)[0]]).slice(1).map(Number);
+      const now = new Date(), ey = (edu.end ?? "").match(/\d{4}/)?.[0];
+      if (/hiện tại|dự kiến|expected/i.test(edu.end ?? "") || !ey || +ey > now.getFullYear()) {
+        const n = Math.floor((now.getFullYear() * 12 + now.getMonth() - (sy * 12 + sm - 1)) / 12) + 1;
+        if (n >= 1 && n <= YEARS.length) { y = String(n); eduStage = "study"; }
+      } else eduStage = "grad";
+    }
+    if (!f.stage) f.stage = y ? "study" : eduStage || (/tốt nghiệp/i.test(a.year ?? "") ? "grad" : "");
     if (f.stage === "study" && !f.year && y && YEARS[+y - 1]) f.year = YEARS[+y - 1];
     const have = new Set(f.exps.map(x => norm(x.did)));
     const items = a.items ?? [];
