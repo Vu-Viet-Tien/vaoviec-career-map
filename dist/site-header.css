@@ -230,3 +230,8 @@ html[data-theme="dark"] .account-sync { color: #6ee7a8 !important; border-color:
 /* Phase 0: menu 6 mục dùng chung; màn hình vừa thì bỏ icon thay vì ẩn mục. */
 @media (max-width: 1320px) { .site-header-nav a > svg { display: none; } .site-header .site-header-nav { gap: 4px; } .site-header-nav a { padding-inline: 9px; } }
 @media (max-width: 1080px) { .site-header-cta { display: none !important; } .site-header-nav a { font-size: 13px; padding-inline: 7px; } }
+
+/* 13/12: tìm kiếm, thông báo, sáng/tối và tài khoản dồn về góc phải header (logo + menu chính ở bên trái). */
+.site-header > .site-header-tools:not(:empty) { margin-inline-start: auto; }
+.site-header > .site-header-tools:empty + .theme-toggle { margin-inline-start: auto; }
+.site-header > .site-header-tools:not(:empty) ~ :is(.theme-toggle, .site-header-account) { margin-inline-start: 0 !important; }
