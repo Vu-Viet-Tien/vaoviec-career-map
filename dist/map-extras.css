@@ -198,3 +198,53 @@ html[data-theme="dark"] .crd-modal :is(h2, h3, strong) { color: #eef3fb; }
 html[data-theme="dark"] .crd-modal .fit-tier { background: #16213a; color: color-mix(in srgb, var(--tier) 55%, #fff); }
 html[data-theme="dark"] .crd-sec > h3:first-child span { background: #1b2a48; color: #9cc0ff; }
 html[data-theme="dark"] .crd-foot span, html[data-theme="dark"] .pv-mission-meta { color: #a9b8cf; }
+
+/* ===== Tab "SỬA CV + MAP" 13/12: thanh công cụ gọn, % trên ô nghề, xem nhanh có "Vì sao gợi ý" ===== */
+.map .toolbar { gap: 10px; margin-bottom: 14px; }
+.map .toolbar #search { flex: 1 1 200px; max-width: 300px; }
+.filter-toggle b[hidden] { display: none; }
+.filter-toggle[aria-expanded="true"] { border-color: #6491e8; background: #edf4ff; color: #164baf; }
+.filter-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.filter-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-basis: 100%; padding: 10px 12px; border: 1px solid #dbe6f5; border-radius: 12px; background: #f7faff; }
+.filter-panel[hidden] { display: none; }
+.filter-panel input, .filter-panel select { width: auto; flex: 1 1 160px; min-width: 0; }
+/* Ô "Lọc theo kỹ năng" từng bị chữ đầu che (tab "Sửa hiển thị"): bỏ biểu tượng nền, chừa đủ lề trái. */
+#skill-filter, #search { padding-left: 12px !important; background-image: none !important; text-indent: 0 !important; }
+.you-tools[hidden] { display: none; }
+.you-tools { display: contents; }
+.you-meta { display: block; margin: -4px 0 12px; padding: 0; border: 0; background: none; }
+.you-basis-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 2px; border: 0; background: none; color: #2255bb; font: 650 13.5px/1.4 inherit; cursor: pointer; }
+.you-basis-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .15s; }
+.you-basis-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.you-meta p { margin: 6px 0 0; padding: 9px 12px; border: 1px solid #dbe6f5; border-radius: 10px; background: #fff; font-size: 13px; }
+.tree-you .groups { gap: 12px; }
+.tree-you .roles { gap: 6px; }
+.tree-you .role { display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 10px; }
+.role-pct { margin-left: auto; padding-left: 8px; color: #164baf; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+.tree-you .branch small { font-size: 11.5px; }
+.you-more { margin: 12px 0 0; text-align: center; }
+.you-more .text-link { font-weight: 700; }
+.you-empty-alt { margin-top: 12px; font-weight: 650; }
+.tree ~ .cm-share.compact, .you-more + .cm-share.compact { border-color: #dbe6f5; }
+.pv-why { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #f3f7ff; }
+.pv-why h3 { margin: 0 0 3px; font-size: 13px; color: #164baf; }
+.pv-why p { margin: 0; color: #22324f; font-size: 13.5px; line-height: 1.5; }
+.pv-sk { display: grid; gap: 6px; margin-top: 8px; }
+.pv-sk p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.pv-sk p > span { width: 100%; color: #5b6b86; font-size: 12px; font-weight: 650; }
+.pv-sk b { padding: 4px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 650; }
+.pv-sk b.ok { background: #e7f6ee; color: #157347; border: 1px solid #b7e2c8; }
+.pv-sk b.gap { background: #fff6e8; color: #9a5b00; border: 1px solid #f1d3a2; }
+.crd-next { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.crd-foot-acts { display: inline-flex; gap: 8px; align-items: center; }
+.crd-foot-acts .primary { width: auto; margin: 0; padding: 9px 16px; }
+@media (min-width: 961px) { .layout > .detail { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; } }
+html[data-theme="dark"] .filter-panel, html[data-theme="dark"] .you-meta p { background: #121b2e; border-color: #2a3a5c; }
+html[data-theme="dark"] .pv-why { background: #16213a; } html[data-theme="dark"] .pv-why p { color: #c9d5e8; } html[data-theme="dark"] .pv-why h3, html[data-theme="dark"] .role-pct, html[data-theme="dark"] .you-basis-btn { color: #8fb4ff; }
+html[data-theme="dark"] .pv-sk b.ok { background: #12352a; color: #6ee7a8; border-color: #1f5a43; } html[data-theme="dark"] .pv-sk b.gap { background: #3a2a10; color: #fcd38d; border-color: #5c4318; }
+.tree-you .role > :is(.role-saved, .role-play) { position: static; inset: auto; translate: none; transform: none; margin-left: 6px; flex: none; }
+.tree-you .role > :is(.role-saved, .role-play, .role-pct):first-of-type { margin-left: auto; }
+.tree-you .role-pct { margin-left: 8px; padding-left: 0; }
+.tree-you .role > .role-pct:first-of-type { margin-left: auto; }
+.map.is-you .toolbar > strong { display: none; }
+.map.is-you .toolbar #search { max-width: none; }

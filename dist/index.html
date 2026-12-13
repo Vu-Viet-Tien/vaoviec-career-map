@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="./home.css">
 <link rel="stylesheet" href="./landing.css">
 <link rel="stylesheet" href="./landing-steps.css">
+<link rel="stylesheet" href="./subnav.css">
 <link rel="stylesheet" href="/site-header.css">
 <script src="/flags.js" defer></script><script src="/store.js" defer></script><script src="/ui.js" defer></script><script src="/site-header.js" defer></script><script src="/analytics.js" defer></script><script src="/ux.js" defer></script>
 <script src="./career-data.js" defer></script>
@@ -27,7 +28,7 @@
 <script src="./hub-extras.js" defer></script>
 <script src="./qr.js" defer></script><script src="./hub.js" defer></script>
 <script src="./recruit-test.js" defer></script><script src="./practice-data.js" defer></script><script src="./aptitude-data.js" defer></script><script src="./recruit-prep.js" defer></script><script src="./practice.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="./matching.js" defer></script><script src="./legal.js" defer></script><script src="/discuss.js" defer></script><script src="./community-data.js" defer></script><script src="./community.js" defer></script><script src="./progress.js" defer></script><script src="./library.js" defer></script><script src="./guide-data.js" defer></script><script src="./guide.js" defer></script><script src="./pricing-config.js" defer></script><script src="./support.js" defer></script>
-<script src="./app.js" defer></script>
+<script src="./app.js" defer></script><script src="./subnav.js" defer></script>
 <link rel="stylesheet" href="/nova/nova.css">
 <script type="module" src="/nova/nova-assistant.js"></script>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./community.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./guide.css"><link rel="stylesheet" href="./support.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"></head>
@@ -69,7 +70,7 @@
         <path class="home-icon-accent" d="M68 21c0 9-13 24-13 24S42 30 42 21a13 13 0 1 1 26 0Z" fill="#0975f3" stroke="white"/>
         <circle cx="55" cy="21" r="5" fill="white" stroke="none"/>
       </svg>
-      <span class="home-start"><b>Tìm nghề phù hợp với tôi</b><small>Khám phá nghề từ nền tảng và năng lực hiện tại.</small></span>
+      <span class="home-start"><b>Tìm nghề phù hợp với tôi</b><small>Tạo bản đồ nghề từ CV và thông tin cá nhân.</small></span>
       <a class="home-feature-link" href="#/career-map?for-you" aria-label="Tìm nghề phù hợp với tôi"></a>
     </li>
     <li>
@@ -77,7 +78,7 @@
         <path d="M12 59V21a7 7 0 0 1 7-7h50a7 7 0 0 1 7 7v38M5 59h78v4a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7z"/>
         <path class="home-icon-accent" d="m39 27 16 11-16 11z" fill="#0975f3" stroke="none"/>
       </svg>
-      <span class="home-start"><b>Thử công việc</b><small>Đã có nghề quan tâm? Chọn một nhiệm vụ để trải nghiệm.</small></span>
+      <span class="home-start"><b>Thử công việc</b><small>Trải nghiệm nhiệm vụ của nghề bạn quan tâm.</small></span>
       <a class="home-feature-link" href="#/trai-nghiem" aria-label="Thử công việc: chọn nghề để thử"></a>
     </li>
     <li>
@@ -85,255 +86,89 @@
         <path d="M30 16H17a6 6 0 0 0-6 6v49a6 6 0 0 0 6 6h54a6 6 0 0 0 6-6V22a6 6 0 0 0-6-6H58M30 20v-7h9a5 5 0 1 1 10 0h9v7ZM44 40h19M44 58h19"/>
         <path class="home-icon-accent" d="m23 40 4 4 8-9m-12 23 4 4 8-9" stroke="#0975f3"/>
       </svg>
-      <span class="home-start"><b>Chuẩn bị theo JD</b><small>Có vị trí muốn ứng tuyển? Xem nên thử và luyện điều gì.</small></span>
+      <span class="home-start"><b>Chuẩn bị theo JD</b><small>Biết cần chuẩn bị gì cho công việc mục tiêu.</small></span>
       <a class="home-feature-link" href="#/ung-tuyen?tab=jd" aria-label="Chuẩn bị theo JD: phân tích JD"></a>
     </li>
   </ul>
 </main>
-<section class="home-journey home-only" aria-labelledby="journey-title">
-  <h2 id="journey-title">VAOVIEC. đồng hành cùng bạn như thế nào?</h2>
-  <ol class="hj-steps">
-    <li>
-      <span class="hj-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path class="hj-fill" d="m31 17-4.5 9.5L17 31l4.5-9.5z"/></svg></span>
-      <h3>Khám phá nghề phù hợp</h3>
-      <p>Tìm hiểu cơ hội nghề nghiệp dựa trên nền tảng cá nhân và kiểm chứng lựa chọn qua trải nghiệm công việc.</p>
-    </li>
-    <li class="hj-arrow" aria-hidden="true"><svg viewBox="0 0 160 20" preserveAspectRatio="none"><path d="M4 10H150" stroke-dasharray="9 9"/><path d="m140 2 10 8-10 8"/></svg></li>
-    <li>
-      <span class="hj-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="26" r="16"/><circle cx="22" cy="26" r="10"/><circle class="hj-fill" cx="22" cy="26" r="3.6"/><path d="M22 26 39 9M32 8h7.5v7.5"/></svg></span>
-      <h3>Phát triển đúng năng lực</h3>
-      <p>Xác định kỹ năng cần bổ sung, định hướng tự học, thực hành và đánh giá khả năng vận dụng vào công việc.</p>
-    </li>
-  </ol>
-</section>
-<section id="how" class="how home-only" aria-labelledby="how-title">
-  <div class="how-inner">
-    <h2 id="how-title">Cách VAOVIEC hoạt động</h2>
-    <p class="how-lead">Tìm hiểu công việc, thử một nhiệm vụ và xem lại bài làm của bạn.</p>
-    <div class="how-grid">
-      <ol class="how-steps">
-        <li><button type="button" class="how-step is-active" data-step="1" aria-controls="how-panel-1" aria-expanded="true">
-          <span class="how-num">01</span>
-          <span class="how-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
-          <span class="how-text"><strong>Bản đồ nghề nghiệp</strong><span class="how-desc">Khám phá nghề nghiệp phù hợp với bản thân, hiểu yêu cầu công việc và xác định năng lực cần phát triển.</span></span>
-        </button></li>
-        <li><button type="button" class="how-step" data-step="2" aria-controls="how-panel-2" aria-expanded="false">
-          <span class="how-num">02</span>
-          <span class="how-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="11" rx="1"/><path d="m5 15-3 4h20l-3-4"/></svg></span>
-          <span class="how-text"><strong>Mô phỏng công việc</strong><span class="how-desc">Trải nghiệm các nhiệm vụ đặc trưng của nghề, thực hành kỹ năng và nhận phản hồi để cải thiện.</span></span>
-        </button></li>
-        <li><button type="button" class="how-step" data-step="3" aria-controls="how-panel-3" aria-expanded="false">
-          <span class="how-num">03</span>
-          <span class="how-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="2.2"/><path d="M8.5 18a3.6 3.6 0 0 1 7 0"/></svg></span>
-          <span class="how-text"><strong>Hồ sơ năng lực</strong><span class="how-desc">Tổng hợp minh chứng năng lực, lưu trữ kết quả thực hành.</span></span>
-        </button></li>
-      </ol>
-      <div class="how-preview">
-        <div class="how-bar"><img src="/vaoviec-logo.png" alt="VAOVIEC." width="1200" height="390"><span class="how-bar-title">Bản đồ nghề nghiệp</span></div>
-        <div class="how-panels">
-          <figure id="how-panel-1" class="how-panel is-active" data-title="Bản đồ nghề nghiệp" aria-label="Minh hoạ Bản đồ nghề nghiệp: cây nghề mở từ Nhân sự tới Talent Acquisition Intern và thẻ chi tiết nghề">
-            <svg class="s1" viewBox="0 0 960 456" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="s1-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3effc"/><stop offset=".72" stop-color="#f4f8fe"/><stop offset="1" stop-color="#eef3fa"/></linearGradient>
-    <linearGradient id="s1-desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead9c3"/><stop offset="1" stop-color="#dcc5a8"/></linearGradient>
-    <filter id="s1-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
-    <filter id="s1-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1b4fc4" flood-opacity=".16"/></filter>
-    <filter id="s1-soft" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#12305b" flood-opacity=".13"/></filter>
-    <pattern id="s1-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#d5e2f5"/></pattern>
-    <linearGradient id="s1-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f9af5"/><stop offset="1" stop-color="#1f5bd6"/></linearGradient>
-  </defs>
-  <rect width="960" height="456" fill="url(#s1-bg)"/>
-  <g filter="url(#s1-blur)" opacity=".75">
-    <rect x="30" y="14" width="150" height="200" rx="10" fill="#cfe3fa"/><rect x="200" y="14" width="150" height="200" rx="10" fill="#d7e8fb"/>
-    <rect x="610" y="14" width="150" height="200" rx="10" fill="#d3e5fb"/><rect x="780" y="14" width="150" height="200" rx="10" fill="#cfe3fa"/>
-    <circle cx="920" cy="268" r="44" fill="#bfe3c9"/><circle cx="40" cy="276" r="40" fill="#c6e6cf"/>
-  </g>
-  <path d="M0 372H960V456H0Z" fill="url(#s1-desk)"/><path d="M0 372H960" stroke="#f5ead9" stroke-width="3"/>
-  <ellipse cx="480" cy="390" rx="380" ry="16" fill="#8a6b45" opacity=".14"/>
-  <g filter="url(#s1-shadow)"><rect x="70" y="34" width="820" height="336" rx="22" fill="#fff"/></g>
-  <path d="M70 56Q70 34 92 34H868Q890 34 890 56V72H70Z" fill="#f6f9fe"/><path d="M70 72H890" stroke="#e3ebf6"/>
-  <circle cx="94" cy="53" r="5" fill="#ff8f8f"/><circle cx="111" cy="53" r="5" fill="#ffd27a"/><circle cx="128" cy="53" r="5" fill="#8fdcaa"/>
-  <text x="480" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#4b5f80">Bản đồ nghề nghiệp</text>
-  <text x="96" y="98" font-size="12" font-weight="700" fill="#8193b0" letter-spacing=".04em">LĨNH VỰC</text>
-  <g><rect x="96" y="112" width="146" height="32" rx="9" fill="#e3eeff"/><circle cx="114" cy="128" r="6" fill="#2f6fe0"/><text x="128" y="133" font-size="13.5" font-weight="700" fill="#1b4fc4">Nhân sự</text></g><g><rect x="96" y="152" width="146" height="32" rx="9" fill="transparent"/><circle cx="114" cy="168" r="6" fill="#c3d3ea"/><text x="128" y="173" font-size="13.5" font-weight="600" fill="#4b5f80">Marketing</text></g><g><rect x="96" y="192" width="146" height="32" rx="9" fill="transparent"/><circle cx="114" cy="208" r="6" fill="#c3d3ea"/><text x="128" y="213" font-size="13.5" font-weight="600" fill="#4b5f80">Tài chính</text></g><g><rect x="96" y="232" width="146" height="32" rx="9" fill="transparent"/><circle cx="114" cy="248" r="6" fill="#c3d3ea"/><text x="128" y="253" font-size="13.5" font-weight="600" fill="#4b5f80">Kinh doanh</text></g><g><rect x="96" y="272" width="146" height="32" rx="9" fill="transparent"/><circle cx="114" cy="288" r="6" fill="#c3d3ea"/><text x="128" y="293" font-size="13.5" font-weight="600" fill="#4b5f80">Dữ liệu</text></g>
-  <path d="M258 72V370" stroke="#e3ebf6"/>
-  <rect x="259" y="73" width="630" height="296" rx="0" fill="url(#s1-dots)"/>
-  <path class="s1-c0" d="M372 202C391.0 202 391.0 112 410 112" fill="none" stroke="#5b95ec" stroke-width="2.2" stroke-linecap="round"/><path class="s1-c1" d="M372 202C391.0 202 391.0 202 410 202" fill="none" stroke="#5b95ec" stroke-width="2.2" stroke-linecap="round"/><path class="s1-c2" d="M372 202C391.0 202 391.0 292 410 292" fill="none" stroke="#5b95ec" stroke-width="2.2" stroke-linecap="round"/>
-  <path class="s1-d0" d="M560 112C580.0 112 580.0 88 600 88" fill="none" stroke="#5b95ec" stroke-width="2.2" stroke-linecap="round"/><path class="s1-d1" d="M560 112C580.0 112 580.0 136 600 136" fill="none" stroke="#5b95ec" stroke-width="2.2" stroke-linecap="round"/><path class="s1-d2" d="M560 202C580.0 202 580.0 200 600 200" fill="none" stroke="#5b95ec" stroke-width="2.2" stroke-linecap="round"/><path class="s1-d3" d="M560 292C580.0 292 580.0 290 600 290" fill="none" stroke="#5b95ec" stroke-width="2.2" stroke-linecap="round"/>
-  <g class="s1-root"><rect x="276" y="182" width="96" height="40" rx="12" fill="#dceaff" stroke="#8db6f2" stroke-width="1.5" filter="url(#s1-soft)"/><text x="324.0" y="207.0" text-anchor="middle" font-size="15" font-weight="800" fill="#1b4fc4">Nhân sự</text></g>
-  <g class="s1-b0"><rect x="410" y="92" width="150" height="40" rx="12" fill="#f3f8ff" stroke="#cfdcf0" stroke-width="1.5" filter="url(#s1-soft)"/><text x="485.0" y="117.0" text-anchor="middle" font-size="14" font-weight="700" fill="#16284a">Tuyển dụng</text></g><g class="s1-b1"><rect x="410" y="182" width="150" height="40" rx="12" fill="#f3f8ff" stroke="#cfdcf0" stroke-width="1.5" filter="url(#s1-soft)"/><text x="485.0" y="207.0" text-anchor="middle" font-size="14" font-weight="700" fill="#16284a">Đào tạo</text></g><g class="s1-b2"><rect x="410" y="272" width="150" height="40" rx="12" fill="#f3f8ff" stroke="#cfdcf0" stroke-width="1.5" filter="url(#s1-soft)"/><text x="485.0" y="297.0" text-anchor="middle" font-size="14" font-weight="700" fill="#16284a">Lương thưởng</text></g>
-  <g class="s1-r0"><rect x="600" y="70" width="210" height="36" rx="18.0" fill="#fff" stroke="#cfdcf0" stroke-width="1.5" filter="url(#s1-soft)"/><text x="705.0" y="93.0" text-anchor="middle" font-size="13" font-weight="700" fill="#16284a">Talent Acquisition Intern</text></g><g class="s1-r1"><rect x="600" y="118" width="210" height="36" rx="18.0" fill="#fff" stroke="#cfdcf0" stroke-width="1.5" filter="url(#s1-soft)"/><text x="705.0" y="141.0" text-anchor="middle" font-size="13" font-weight="700" fill="#16284a">Employer Branding</text></g><g class="s1-r2"><rect x="600" y="182" width="210" height="36" rx="18.0" fill="#fff" stroke="#cfdcf0" stroke-width="1.5" filter="url(#s1-soft)"/><text x="705.0" y="205.0" text-anchor="middle" font-size="13" font-weight="700" fill="#16284a">L&amp;D Specialist</text></g><g class="s1-r3"><rect x="600" y="272" width="210" height="36" rx="18.0" fill="#fff" stroke="#cfdcf0" stroke-width="1.5" filter="url(#s1-soft)"/><text x="705.0" y="295.0" text-anchor="middle" font-size="13" font-weight="700" fill="#16284a">C&amp;B Specialist</text></g>
-  <g class="s1-ta-hi"><rect x="600" y="70" width="210" height="36" rx="18" fill="#e5efff" stroke="#2f6fe0" stroke-width="2"/><text x="705" y="93" text-anchor="middle" font-size="13" font-weight="800" fill="#1b4fc4">Talent Acquisition Intern</text></g>
-  <circle class="s1-ripple" cx="752" cy="92" r="16" fill="none" stroke="#2f6fe0" stroke-width="2.5"/>
-  <g class="s1-detail" filter="url(#s1-shadow)">
-    <rect x="560" y="126" width="306" height="226" rx="18" fill="#fff" stroke="#dbe6f5"/>
-    <rect x="580" y="146" width="124" height="22" rx="11" fill="#e3f7ec"/><text x="642" y="161" text-anchor="middle" font-size="11.5" font-weight="700" fill="#136c3f">Có thể trải nghiệm</text>
-    <text x="580" y="194" font-size="18" font-weight="800" fill="#08234d">Talent Acquisition Intern</text>
-    <text x="580" y="214" font-size="12.5" fill="#5b6b86">Thực tập sinh Tuyển dụng · Nhân sự</text>
-    <text x="580" y="242" font-size="11.5" font-weight="700" fill="#8193b0" letter-spacing=".04em">KỸ NĂNG</text>
-    <rect x="580" y="252" width="88" height="24" rx="7" fill="#edf3ff"/><text x="624" y="268" text-anchor="middle" font-size="12" fill="#234884">Đọc CV</text>
-    <rect x="676" y="252" width="62" height="24" rx="7" fill="#edf3ff"/><text x="707" y="268" text-anchor="middle" font-size="12" fill="#234884">ATS</text>
-    <rect x="746" y="252" width="100" height="24" rx="7" fill="#edf3ff"/><text x="796" y="268" text-anchor="middle" font-size="12" fill="#234884">Phỏng vấn</text>
-    <rect class="s1-cta" x="580" y="294" width="266" height="38" rx="12" fill="#1b4fc4"/><text x="713" y="318" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Trải nghiệm thử →</text>
-  </g>
-  <g class="s1-cursor"><path d="M0 0L0 22L6 16.5L10.5 26L14.5 24.2L10.2 15H18Z" fill="#12223f" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
-</svg>
-          </figure>
-          <figure id="how-panel-2" class="how-panel" data-title="Mô phỏng công việc" aria-label="Minh hoạ Workspace: thư ứng tuyển về Inbox, thêm CV vào ATS, chọn Đề xuất phỏng vấn và gửi cho chị Mai">
-            <svg class="s2" viewBox="0 0 960 456" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="s2-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3effc"/><stop offset=".72" stop-color="#f4f8fe"/><stop offset="1" stop-color="#eef3fa"/></linearGradient>
-    <linearGradient id="s2-desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead9c3"/><stop offset="1" stop-color="#dcc5a8"/></linearGradient>
-    <filter id="s2-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
-    <filter id="s2-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1b4fc4" flood-opacity=".16"/></filter>
-    <filter id="s2-soft" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#12305b" flood-opacity=".13"/></filter>
-    <pattern id="s2-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#d5e2f5"/></pattern>
-    <linearGradient id="s2-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f9af5"/><stop offset="1" stop-color="#1f5bd6"/></linearGradient>
-  </defs>
-  <rect width="960" height="456" fill="url(#s2-bg)"/>
-  <g filter="url(#s2-blur)" opacity=".75">
-    <rect x="30" y="14" width="150" height="200" rx="10" fill="#cfe3fa"/><rect x="200" y="14" width="150" height="200" rx="10" fill="#d7e8fb"/>
-    <rect x="610" y="14" width="150" height="200" rx="10" fill="#d3e5fb"/><rect x="780" y="14" width="150" height="200" rx="10" fill="#cfe3fa"/>
-    <circle cx="920" cy="268" r="44" fill="#bfe3c9"/><circle cx="40" cy="276" r="40" fill="#c6e6cf"/>
-  </g>
-  <path d="M0 372H960V456H0Z" fill="url(#s2-desk)"/><path d="M0 372H960" stroke="#f5ead9" stroke-width="3"/>
-  <defs>
-    <linearGradient id="s2-alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f7"/><stop offset="1" stop-color="#b9c4d3"/></linearGradient>
-    <linearGradient id="s2-mug" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8ec1f7"/><stop offset="1" stop-color="#5a9cf0"/></linearGradient>
-    <clipPath id="s2-screen"><rect x="214" y="44" width="532" height="282" rx="6"/></clipPath>
-  </defs>
-  <!-- Đồ trên bàn -->
-  <g><rect x="40" y="318" width="120" height="62" rx="6" fill="#fff" stroke="#d9e3f1"/><rect x="40" y="318" width="120" height="10" fill="#5a9cf0"/><path d="M58 348h80M58 362h60" stroke="#dbe5f3" stroke-width="5" stroke-linecap="round"/></g>
-  <g><path d="M832 300h56v62q0 14-14 14h-28q-14 0-14-14z" fill="url(#s2-mug)"/><path d="M888 314q20 0 20 18t-20 18" fill="none" stroke="#5a9cf0" stroke-width="7"/><ellipse cx="860" cy="300" rx="28" ry="6" fill="#3d2a1c"/>
-    <path class="s2-steam" d="M850 286q-6-10 0-20t0-20M866 286q-6-10 0-20t0-20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
-  <ellipse cx="480" cy="384" rx="330" ry="14" fill="#8a6b45" opacity=".2"/>
-  <!-- Laptop -->
-  <rect x="198" y="28" width="564" height="314" rx="18" fill="#22314d"/>
-  <rect x="214" y="44" width="532" height="282" rx="6" fill="#f5f9ff"/>
-  <path d="M150 342H810L790 372Q786 378 776 378H184Q174 378 170 372Z" fill="url(#s2-alu)"/>
-  <path d="M420 342H540L534 350H426Z" fill="#a3afc0"/>
-  <g clip-path="url(#s2-screen)">
-    <rect x="214" y="44" width="532" height="34" fill="#fff"/><path d="M214 78H746" stroke="#e3ebf6"/>
-    <text x="230" y="66" font-size="13" font-weight="800" fill="#08234d">NOVA Commerce</text>
-    <text x="364" y="66" font-size="11.5" font-weight="700" fill="#4b5f80">Inbox</text>
-    <text x="419" y="66" font-size="11.5" font-weight="700" fill="#4b5f80">ATS mini</text>
-    <text x="489" y="66" font-size="11.5" font-weight="700" fill="#4b5f80">Bàn giao</text>
-    <rect class="s2-tabline" x="360" y="75" width="38" height="3" rx="1.5" fill="#1b4fc4"/>
-    <!-- Màn Inbox -->
-    <g class="s2-inbox">
-      <text x="230" y="102" font-size="12" font-weight="800" fill="#08234d">Hộp thư đến</text>
-      <g class="s2-m0"><rect x="228" y="116" width="236" height="44" rx="10" fill="#fff" stroke="#e1e9f5"/>
-      <circle cx="248" cy="138" r="11" fill="#dceaff"/><text x="248" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1b4fc4">K</text>
-      <text x="266" y="135" font-size="12" font-weight="700" fill="#16284a">Khánh Linh</text><text x="266" y="150" font-size="10.5" fill="#6a7c99">Ứng tuyển CSKH · CV.pdf</text>
-      <rect x="420" y="124" width="36" height="16" rx="8" fill="#ffe9e3"/><text x="438" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">Mới</text></g>
-      <g class="s2-m1"><rect x="228" y="168" width="236" height="44" rx="10" fill="#fff" stroke="#e1e9f5"/>
-      <circle cx="248" cy="190" r="11" fill="#dceaff"/><text x="248" y="194" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1b4fc4">M</text>
-      <text x="266" y="187" font-size="12" font-weight="700" fill="#16284a">Minh An</text><text x="266" y="202" font-size="10.5" fill="#6a7c99">CV ứng tuyển ca chiều</text>
-      <rect x="420" y="176" width="36" height="16" rx="8" fill="#ffe9e3"/><text x="438" y="188" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">Mới</text></g>
-      <g class="s2-m2"><rect x="228" y="220" width="236" height="44" rx="10" fill="#fff" stroke="#e1e9f5"/>
-      <circle cx="248" cy="242" r="11" fill="#dceaff"/><text x="248" y="246" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1b4fc4">G</text>
-      <text x="266" y="239" font-size="12" font-weight="700" fill="#16284a">Gia Huy</text><text x="266" y="254" font-size="10.5" fill="#6a7c99">Hỏi về ca làm</text>
-      </g>
-      <g class="s2-open"><rect x="476" y="92" width="256" height="220" rx="12" fill="#fff" stroke="#e1e9f5"/>
-        <text x="492" y="118" font-size="13" font-weight="800" fill="#16284a">Ứng tuyển CSKH</text><text x="492" y="136" font-size="11" fill="#6a7c99">Khánh Linh · 09:42</text>
-        <path d="M492 156h210M492 172h180M492 188h196" stroke="#e6edf7" stroke-width="7" stroke-linecap="round"/>
-        <rect x="492" y="208" width="120" height="34" rx="8" fill="#f3f7fd" stroke="#dbe5f3"/><rect x="500" y="216" width="18" height="18" rx="3" fill="#e5484d"/><text x="509" y="229" text-anchor="middle" font-size="7" font-weight="800" fill="#fff">PDF</text><text x="526" y="230" font-size="11" font-weight="700" fill="#22385f">CV_Linh.pdf</text>
-        <g class="s2-add"><rect x="492" y="260" width="130" height="34" rx="10" fill="#1b4fc4"/><text x="557" y="282" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Thêm vào ATS</text></g>
-      </g>
-    </g>
-    <!-- Màn ATS -->
-    <g class="s2-ats">
-      <rect x="214" y="79" width="532" height="247" fill="#f5f9ff"/>
-      <g><rect x="228" y="94" width="132" height="40" rx="9" fill="#e5efff" stroke="#8db6f2"/><text x="240" y="111" font-size="11.5" font-weight="800" fill="#16284a">Khánh Linh</text><text x="240" y="126" font-size="9.5" fill="#6a7c99">Đang xem</text></g>
-      <g><rect x="228" y="140" width="132" height="40" rx="9" fill="#fff" stroke="#e1e9f5"/><text x="240" y="157" font-size="11.5" font-weight="700" fill="#16284a">Minh An</text><text x="240" y="172" font-size="9.5" fill="#6a7c99">Chưa quyết định</text></g>
-      <g><rect x="228" y="186" width="132" height="40" rx="9" fill="#fff" stroke="#e1e9f5"/><text x="240" y="203" font-size="11.5" font-weight="700" fill="#16284a">Tường Vy</text><text x="240" y="218" font-size="9.5" fill="#6a7c99">Chưa quyết định</text></g>
-      <g class="s2-cv"><rect x="370" y="94" width="176" height="222" rx="8" fill="#fff" stroke="#e1e9f5" filter="url(#s2-soft)"/>
-        <circle cx="392" cy="118" r="12" fill="#dceaff"/><text x="410" y="116" font-size="11.5" font-weight="800" fill="#08234d">Nguyễn Khánh Linh</text><text x="410" y="129" font-size="9" fill="#6a7c99">Chăm sóc khách hàng</text>
-        <path d="M382 150h150M382 164h128M382 178h140M382 200h150M382 214h110M382 228h136M382 250h150M382 264h96" stroke="#e8eef7" stroke-width="6" stroke-linecap="round"/>
-        <path class="s2-hl" d="M380 200h154M380 214h114" stroke="#ffe58f" stroke-width="11" stroke-linecap="round" opacity=".7"/>
-      </g>
-      <g><text x="558" y="110" font-size="11" font-weight="800" fill="#8193b0" letter-spacing=".04em">QUYẾT ĐỊNH</text>
-        <rect x="558" y="118" width="174" height="30" rx="8" fill="#fff" stroke="#d4e0f1"/><text x="572" y="137" font-size="11.5" font-weight="700" fill="#4b5f80">Đề xuất phỏng vấn</text>
-        <g class="s2-pick"><rect x="558" y="118" width="174" height="30" rx="8" fill="#1b4fc4"/><text x="572" y="137" font-size="11.5" font-weight="700" fill="#fff">✓ Đề xuất phỏng vấn</text></g>
-        <rect x="558" y="154" width="174" height="30" rx="8" fill="#fff" stroke="#d4e0f1"/><text x="572" y="173" font-size="11.5" font-weight="700" fill="#4b5f80">Cần xác minh</text>
-        <rect x="558" y="190" width="174" height="30" rx="8" fill="#fff" stroke="#d4e0f1"/><text x="572" y="209" font-size="11.5" font-weight="700" fill="#4b5f80">Dừng</text>
-        <rect x="558" y="228" width="174" height="48" rx="8" fill="#fff" stroke="#b9cbe6" stroke-dasharray="4 3"/>
-        <path class="s2-type1" d="M568 245h150" stroke="#9fb3cf" stroke-width="6" stroke-linecap="round"/><path class="s2-type2" d="M568 261h104" stroke="#9fb3cf" stroke-width="6" stroke-linecap="round"/>
-        <g class="s2-save"><rect x="660" y="284" width="72" height="30" rx="9" fill="#1b4fc4"/><text x="696" y="303" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Lưu</text></g>
-      </g>
-    </g>
-    <g class="s2-toast"><rect x="334" y="270" width="292" height="40" rx="12" fill="#12305b"/><circle cx="358" cy="290" r="10" fill="#38c27a"/><path d="M353 290l4 4 7-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="376" y="295" font-size="12.5" font-weight="700" fill="#fff">Đã gửi đề xuất cho chị Mai</text></g>
-    <g class="s2-cursor"><path d="M0 0L0 22L6 16.5L10.5 26L14.5 24.2L10.2 15H18Z" fill="#12223f" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
-  </g>
-  <circle cx="480" cy="36" r="3" fill="#3b4c6b"/>
-</svg>
-          </figure>
-          <figure id="how-panel-3" class="how-panel" data-title="Hồ sơ năng lực" aria-label="Minh hoạ Hồ sơ năng lực: bài làm được chấm theo bốn tiêu chí và lưu vào hồ sơ">
-            <svg class="s3" viewBox="0 0 960 456" role="img" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="s3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3effc"/><stop offset=".72" stop-color="#f4f8fe"/><stop offset="1" stop-color="#eef3fa"/></linearGradient>
-                <linearGradient id="s3-desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead9c3"/><stop offset="1" stop-color="#dcc5a8"/></linearGradient>
-                <linearGradient id="s3-fback" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f9af5"/><stop offset="1" stop-color="#2459cf"/></linearGradient>
-                <linearGradient id="s3-ffront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc3ff"/><stop offset=".55" stop-color="#5a9cf3"/><stop offset="1" stop-color="#3a78e3"/></linearGradient>
-                <linearGradient id="s3-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2f6fc"/></linearGradient>
-                <radialGradient id="s3-ava" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6e6fb"/></radialGradient>
-                <filter id="s3-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
-                <filter id="s3-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1b4fc4" flood-opacity=".16"/></filter>
-                <filter id="s3-soft" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#12305b" flood-opacity=".12"/></filter>
-              </defs>
-              <rect width="960" height="456" fill="url(#s3-bg)"/>
-              <g filter="url(#s3-blur)" opacity=".75">
-                <rect x="40" y="18" width="150" height="190" rx="10" fill="#cfe3fa"/><rect x="210" y="18" width="150" height="190" rx="10" fill="#d7e8fb"/>
-                <rect x="600" y="18" width="150" height="190" rx="10" fill="#d3e5fb"/><rect x="770" y="18" width="150" height="190" rx="10" fill="#cfe3fa"/>
-                <circle cx="905" cy="260" r="46" fill="#bfe3c9"/><circle cx="60" cy="270" r="40" fill="#c6e6cf"/>
-              </g>
-              <path d="M0 362H960V456H0Z" fill="url(#s3-desk)"/>
-              <path d="M0 362H960" stroke="#f5ead9" stroke-width="3"/>
-              <ellipse cx="300" cy="392" rx="190" ry="16" fill="#8a6b45" opacity=".18"/>
-              <ellipse cx="665" cy="388" rx="200" ry="14" fill="#8a6b45" opacity=".14"/>
-
-              <!-- Bìa hồ sơ -->
-              <g class="s3-folder">
-                <path d="M118 150Q118 132 136 132H226Q238 132 245 143L254 156H462Q480 156 480 174V370Q480 386 464 386H134Q118 386 118 370Z" fill="url(#s3-fback)"/>
-                <g class="s3-sheet">
-                  <rect x="150" y="118" width="300" height="230" rx="14" fill="url(#s3-paper)" filter="url(#s3-soft)"/>
-                  <circle cx="198" cy="166" r="26" fill="url(#s3-ava)" stroke="#bcd5f6" stroke-width="2"/>
-                  <circle cx="198" cy="160" r="9" fill="#2f6fe0"/><path d="M182 182a16 13 0 0 1 32 0" fill="#2f6fe0"/>
-                  <rect x="238" y="148" width="132" height="12" rx="6" fill="#c9d9f1"/><rect x="238" y="170" width="92" height="9" rx="4.5" fill="#e0e9f6"/>
-                  <rect x="176" y="212" width="248" height="9" rx="4.5" fill="#e6edf7"/><rect x="176" y="232" width="212" height="9" rx="4.5" fill="#e6edf7"/><rect x="176" y="252" width="230" height="9" rx="4.5" fill="#e6edf7"/>
-                </g>
-                <path d="M106 222Q106 204 124 204H476Q494 204 491 222L474 372Q472 390 454 390H138Q120 390 118 372Z" fill="url(#s3-ffront)"/>
-                <path d="M124 214H470" stroke="#b9dcff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-                <rect x="236" y="268" width="122" height="38" rx="19" fill="#ffffff" opacity=".92"/>
-                <text x="297" y="293" text-anchor="middle" class="s3-label">VAOVIEC.</text>
-              </g>
-
-              <!-- Phiếu kết quả -->
-              <g class="s3-card" filter="url(#s3-shadow)">
-                <rect x="530" y="56" width="350" height="300" rx="22" fill="#fff"/>
-              </g>
-              <g class="s3-card-body">
-                <text x="556" y="94" class="s3-title">Kết quả bài làm</text>
-                <g class="s3-effort"><rect x="556" y="108" width="186" height="28" rx="14" fill="#e3f7ec"/><text x="649" y="127" text-anchor="middle" class="s3-effort-t">Mức độ đầu tư: Nghiêm túc</text></g>
-                <g class="s3-row s3-r1"><rect x="556" y="148" width="298" height="34" rx="10" fill="#f6f9fe" stroke="#e1e9f5"/><text x="570" y="170" class="s3-row-t">Tin tuyển dụng bám JD</text><g class="s3-pill"><rect x="794" y="155" width="50" height="20" rx="10" fill="#e3f7ec"/><text x="819" y="169" text-anchor="middle" class="s3-ok">Đạt</text></g></g>
-                <g class="s3-row s3-r2"><rect x="556" y="188" width="298" height="34" rx="10" fill="#f6f9fe" stroke="#e1e9f5"/><text x="570" y="210" class="s3-row-t">Quyết định khớp CV và JD</text><g class="s3-pill"><rect x="794" y="195" width="50" height="20" rx="10" fill="#e3f7ec"/><text x="819" y="209" text-anchor="middle" class="s3-ok">Đạt</text></g></g>
-                <g class="s3-row s3-r3"><rect x="556" y="228" width="298" height="34" rx="10" fill="#f6f9fe" stroke="#e1e9f5"/><text x="570" y="250" class="s3-row-t">Lý do có căn cứ cụ thể</text><g class="s3-pill"><rect x="794" y="235" width="50" height="20" rx="10" fill="#e3f7ec"/><text x="819" y="249" text-anchor="middle" class="s3-ok">Đạt</text></g></g>
-                <g class="s3-row s3-r4"><rect x="556" y="268" width="298" height="34" rx="10" fill="#f6f9fe" stroke="#e1e9f5"/><text x="570" y="290" class="s3-row-t">Khuyến nghị cho chị Mai</text><g class="s3-pill"><rect x="794" y="275" width="50" height="20" rx="10" fill="#e3f7ec"/><text x="819" y="289" text-anchor="middle" class="s3-ok">Đạt</text></g></g>
-                <g class="s3-save"><rect x="556" y="312" width="298" height="30" rx="15" fill="#1b4fc4"/><text x="705" y="332" text-anchor="middle" class="s3-save-t">Lưu vào Hồ sơ thực hành</text></g>
-              </g>
-
-              <!-- Thẻ "minh chứng" bay vào bìa hồ sơ -->
-              <g class="s3-fly">
-                <rect x="600" y="300" width="170" height="44" rx="12" fill="#fff" stroke="#bcd5f6" filter="url(#s3-soft)"/>
-                <path d="M616 322l7 7 13-14" fill="none" stroke="#18a058" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                <text x="646" y="327" class="s3-fly-t">Minh chứng · Bản 2</text>
-              </g>
-              <g class="s3-spark" fill="#4fb3ff"><path d="M500 98l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M908 80l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#8cc8ff"/><circle cx="512" cy="330" r="4" fill="#9fd4ff"/></g>
-            </svg>
-          </figure>
+<!-- Tab "Sửa hiển thị" 13/12: gộp "đồng hành" và "Cách VAOVIEC hoạt động" thành một Product Journey dạng timeline dọc. -->
+<section id="how" class="pj home-only" aria-labelledby="pj-title">
+  <div class="pj-inner">
+    <p class="pj-eyebrow">Cách VAOVIEC hoạt động</p>
+    <h2 id="pj-title">Từ hiểu nghề đến <span>làm được việc.</span></h2>
+    <p class="pj-sub">Một hành trình, từ nền tảng của bạn đến minh chứng năng lực.</p>
+    <ol class="pj-steps">
+      <li class="pj-track" aria-hidden="true"><i></i></li>
+      <li class="pj-step">
+        <span class="pj-node" aria-hidden="true">01</span>
+        <div class="pj-text">
+          <p class="pj-kicker">Khám phá nghề phù hợp</p>
+          <h3>Bản đồ nghề nghiệp</h3>
+          <p>Tìm những hướng đi phù hợp với nền tảng và sở thích của bạn.</p>
+          <a class="pj-link" href="#/career-map?for-you">Tạo bản đồ nghề <span aria-hidden="true">→</span></a>
         </div>
-      </div>
-    </div>
+        <figure class="pj-art pj-map" aria-label="Minh hoạ bản đồ nghề: từ hồ sơ của bạn mở ra ba nhóm Best-fit, Adjacent, Stretch và các nghề gợi ý">
+          <svg viewBox="0 0 400 230" aria-hidden="true" focusable="false">
+            <g class="pj-lines" fill="none" stroke-width="2" stroke-linecap="round">
+              <path pathLength="1" d="M96 115C118 115 112 44 138 44" stroke="#22a06b"/>
+              <path pathLength="1" d="M96 115H138" stroke="#2f6fe0"/>
+              <path pathLength="1" d="M96 115C118 115 112 186 138 186" stroke="#e08a1e"/>
+              <path pathLength="1" d="M222 44C234 44 230 30 242 30M222 44C234 44 230 60 242 60" stroke="#22a06b"/>
+              <path pathLength="1" d="M222 115C234 115 230 101 242 101M222 115C234 115 230 131 242 131" stroke="#2f6fe0"/>
+              <path pathLength="1" d="M222 186H242" stroke="#e08a1e"/>
+            </g>
+            <g class="pj-root"><rect x="12" y="92" width="84" height="46" rx="10" fill="#eef4ff" stroke="#b9cff6"/><text x="54" y="111" text-anchor="middle" class="t-b">Hồ sơ</text><text x="54" y="127" text-anchor="middle" class="t-b">của bạn</text></g>
+            <g class="pj-tier"><rect x="138" y="30" width="84" height="28" rx="7" fill="#e9f8f0" stroke="#9fdcbd"/><text x="180" y="48" text-anchor="middle" class="t-tier" fill="#14804f">Best-fit</text></g>
+            <g class="pj-tier"><rect x="138" y="101" width="84" height="28" rx="7" fill="#eaf1fe" stroke="#a9c4f3"/><text x="180" y="119" text-anchor="middle" class="t-tier" fill="#2457c5">Adjacent</text></g>
+            <g class="pj-tier"><rect x="138" y="172" width="84" height="28" rx="7" fill="#fdf3e6" stroke="#f0c98f"/><text x="180" y="190" text-anchor="middle" class="t-tier" fill="#b06612">Stretch</text></g>
+            <g class="pj-role"><rect x="242" y="19" width="152" height="22" rx="6"/><text x="250" y="34">Content Marketing</text><text x="386" y="34" text-anchor="end" class="t-pct">82%</text></g>
+            <g class="pj-role"><rect x="242" y="49" width="152" height="22" rx="6"/><text x="250" y="64">Employer Branding</text><text x="386" y="64" text-anchor="end" class="t-pct">76%</text></g>
+            <g class="pj-role"><rect x="242" y="90" width="152" height="22" rx="6"/><text x="250" y="105">Business Operations</text><text x="386" y="105" text-anchor="end" class="t-pct">64%</text></g>
+            <g class="pj-role"><rect x="242" y="120" width="152" height="22" rx="6"/><text x="250" y="135">Sales Operations</text><text x="386" y="135" text-anchor="end" class="t-pct">58%</text></g>
+            <g class="pj-role"><rect x="242" y="175" width="152" height="22" rx="6"/><text x="250" y="190">Data Analyst</text><text x="386" y="190" text-anchor="end" class="t-pct">47%</text></g>
+          </svg>
+        </figure>
+      </li>
+      <li class="pj-step">
+        <span class="pj-node" aria-hidden="true">02</span>
+        <div class="pj-text">
+          <p class="pj-kicker">Kiểm chứng qua trải nghiệm</p>
+          <h3>Mô phỏng công việc</h3>
+          <p>Thử những nhiệm vụ đặc trưng của nghề, thực hành và nhận phản hồi.</p>
+          <a class="pj-link" href="#/trai-nghiem">Chọn nhiệm vụ để thử <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="pj-art pj-mail" aria-label="Minh hoạ Workspace: email giao nhiệm vụ từ quản lý trực tiếp và ba bước thực hiện">
+          <div class="pj-mail-bar"><i></i><i></i><i></i><span>Workspace · Hộp thư</span></div>
+          <div class="pj-mail-body">
+            <div class="pj-mail-from"><span class="pj-av" aria-hidden="true">QL</span><div><b>Quản lý trực tiếp</b><small>NOVA Commerce · 9:02</small></div></div>
+            <p class="pj-mail-subj">Nhiệm vụ: Tuyển nhân viên CSKH ca chiều</p>
+            <p class="pj-mail-txt">Em đọc JD, sàng lọc CV và đề xuất tối đa 3 ứng viên phỏng vấn giúp chị nhé.</p>
+            <ol class="pj-mail-steps">
+              <li><span>1</span>Đọc brief và tài liệu</li>
+              <li><span>2</span>Thực hiện nhiệm vụ</li>
+              <li><span>3</span>Nộp bài và nhận phản hồi</li>
+            </ol>
+          </div>
+        </figure>
+      </li>
+      <li class="pj-step">
+        <span class="pj-node" aria-hidden="true">03</span>
+        <div class="pj-text">
+          <p class="pj-kicker">Phát triển đúng năng lực</p>
+          <h3>Hồ sơ năng lực</h3>
+          <p>Lưu minh chứng từ bài làm, nhận diện kỹ năng cần bổ sung và theo dõi tiến bộ.</p>
+          <a class="pj-link" href="/#/ho-so">Xem hồ sơ năng lực <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="pj-art pj-prof" aria-label="Minh hoạ Hồ sơ năng lực: ba nguồn thông tin, minh chứng thực hành được đánh dấu đã có">
+          <ul>
+            <li><span class="pj-dot self" aria-hidden="true"></span><div><b>Kinh nghiệm &amp; hoạt động</b><small>Do bạn cung cấp</small></div></li>
+            <li><span class="pj-dot ai" aria-hidden="true"></span><div><b>Năng lực suy luận</b><small>Từ hồ sơ, chưa kiểm chứng</small></div></li>
+            <li class="pj-proof"><span class="pj-dot ok" aria-hidden="true"></span><div><b>Minh chứng thực hành</b><small>Từ kết quả mô phỏng</small></div><svg class="pj-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="m7 12.5 3.2 3.2L17 9"/></svg></li>
+          </ul>
+        </figure>
+      </li>
+    </ol>
+    <p class="pj-close">Hiểu mình. Sẵn sàng cho công việc. Kết nối nhà tuyển dụng.</p>
   </div>
 </section>
 <main id="explore" hidden>
@@ -341,7 +176,8 @@
 <nav id="tabs" aria-label="Lĩnh vực"></nav>
 <div class="layout">
 <section class="map" aria-label="Các vị trí trong ngành">
-<div class="toolbar"><strong>Các vị trí trong ngành</strong><button id="playable-filter" class="filter-chip" type="button" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.6v6.8L9.4 6Z"/></svg>Có thể trải nghiệm <b>0</b></button><button id="saved-filter" class="filter-chip saved-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>Đã lưu <b>0</b></button><input id="search" type="search" placeholder="Tìm trong tất cả lĩnh vực…" aria-label="Tìm vị trí trong tất cả lĩnh vực"><input id="skill-filter" type="search" list="skill-options" placeholder="Lọc theo kỹ năng…" aria-label="Lọc nghề theo kỹ năng"><datalist id="skill-options"></datalist><select id="tool-filter" class="mx-select" aria-label="Lọc theo công cụ thường dùng"><option value="">Mọi công cụ</option></select><select id="major-filter" class="mx-select" aria-label="Lọc theo ngành học gợi ý"><option value="">Mọi ngành học</option></select></div>
+<div class="toolbar"><strong>Các vị trí trong ngành</strong><span id="you-tools" class="you-tools" hidden></span><input id="search" type="search" placeholder="Tìm trong tất cả lĩnh vực…" aria-label="Tìm vị trí trong tất cả lĩnh vực"><button id="saved-filter" class="filter-chip saved-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>Đã lưu <b>0</b></button><button id="filter-toggle" class="filter-chip filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Lọc<b hidden>0</b></button>
+<div id="filter-panel" class="filter-panel" hidden><button id="playable-filter" class="filter-chip" type="button" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.6v6.8L9.4 6Z"/></svg>Có thể trải nghiệm <b>0</b></button><input id="skill-filter" type="search" list="skill-options" placeholder="Lọc theo kỹ năng…" aria-label="Lọc nghề theo kỹ năng"><datalist id="skill-options"></datalist><select id="tool-filter" class="mx-select" aria-label="Lọc theo công cụ thường dùng"><option value="">Mọi công cụ</option></select><select id="major-filter" class="mx-select" aria-label="Lọc theo ngành học gợi ý"><option value="">Mọi ngành học</option></select></div></div>
 <div id="tree"></div>
 </section>
 <aside class="detail" id="detail" aria-label="Chi tiết nghề" tabindex="-1"></aside>

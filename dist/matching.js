@@ -53,7 +53,44 @@ const flows = (() => {
     ["social", "Gặp gỡ nhiều người, nhiều tương tác", { ind: { HR: 1, OPS: 1 }, grp: { sales: 2, people: 1, comms: 1 } }],
     ["money", "Gần với tài chính, đầu tư, doanh nghiệp", { ind: { FIN: 3 }, grp: { finance: 3, research: 1 } }]
   ];
-  const YEARS = ["Năm 1", "Năm 2", "Năm 3", "Năm 4", "Mới tốt nghiệp"];
+  const YEARS = ["Năm 1", "Năm 2", "Năm 3", "Năm 4", "Năm 5"];
+  const STAGES = [["study", "Đang đi học"], ["grad", "Mới tốt nghiệp"], ["work", "Đang đi làm"]];
+  const EXP_TYPES = [["work", "Kinh nghiệm làm việc"], ["project", "Dự án, cuộc thi"], ["activity", "Hoạt động, CLB"]];
+  // 5 câu sở thích (tab "SỬA CV + MAP" 13/12). Trọng số {ind, grp} cùng dạng với LIKES/WORK/ENV để Interest Match tính như cũ;
+  // câu 3 (làm tốt phần nào) là thế mạnh tự nhận diện, đi vào Profile Match giống mục "Thế mạnh" trước đây.
+  const QUESTIONS = [
+    { id: "goal", title: "Bạn muốn VAOVIEC. giúp gì lúc này?", max: 1, opts: [["find", "Tìm hướng nghề để bắt đầu"], ["compare", "So sánh những nghề mình đang cân nhắc"], ["intern", "Chuẩn bị cho kỳ thực tập hoặc công việc đầu tiên"], ["switch", "Khám phá một hướng khác với ngành học hoặc công việc hiện tại"], ["unsure", "Mình chưa rõ"]] },
+    { id: "act", title: "Nếu được thử, bạn muốn làm những việc nào nhất?", max: 3, opts: [
+      ["numbers", "Phân tích số liệu để tìm nguyên nhân", { ind: { DATA: 3, FIN: 1 }, grp: { data: 3, research: 2 } }],
+      ["interview", "Phỏng vấn, quan sát để hiểu nhu cầu của người khác", { ind: { MKT: 1, HR: 1 }, grp: { research: 3, people: 1 } }],
+      ["create", "Viết, thiết kế hoặc tạo nội dung", { ind: { MKT: 3 }, grp: { writing: 3, marketing: 2 } }],
+      ["care", "Hướng dẫn, chăm sóc hoặc hỗ trợ người khác", { ind: { HR: 3 }, grp: { people: 3, comms: 1 } }],
+      ["persuade", "Tư vấn, thuyết phục hoặc đàm phán", { ind: { OPS: 2 }, grp: { sales: 3, comms: 2 } }],
+      ["plan", "Lên kế hoạch và điều phối công việc", { ind: { SC: 1, OPS: 2 }, grp: { process: 3 } }],
+      ["check", "Kiểm tra chi tiết để tìm lỗi", { ind: { FIN: 2 }, grp: { risk: 3, finance: 1 } }],
+      ["build", "Tạo công cụ số hoặc tự động hóa việc lặp lại", { ind: { DATA: 2 }, grp: { product: 3, data: 1 } }],
+      ["machine", "Lắp ráp, vận hành hoặc sửa thiết bị", { ind: { SC: 2 }, grp: { supply: 2 } }],
+      ["field", "Quan sát, đo đạc hoặc thu thập thông tin tại hiện trường", { ind: { SC: 1, MKT: 1 }, grp: { research: 2, supply: 1 } }],
+      ["unsure", "Mình chưa rõ"]] },
+    { id: "good", title: "Khi học, làm việc nhóm hoặc làm thêm, bạn thường làm tốt phần nào?", max: 2, opts: [
+      ["find", "Tìm thông tin và rút ra ý chính", null, ["research"]],
+      ["explain", "Giải thích hoặc trình bày để người khác dễ hiểu", null, ["writing"]],
+      ["idea", "Nghĩ ra ý tưởng hoặc cách làm mới", null, ["marketing", "product"]],
+      ["organize", "Sắp xếp công việc và theo dõi tiến độ", null, ["process"]],
+      ["listen", "Lắng nghe và phối hợp với mọi người", null, ["comms", "people"]],
+      ["detail", "Kiểm tra chi tiết và phát hiện chỗ sai", null, ["risk"]],
+      ["hands", "Dùng công cụ hoặc làm việc thực hành", null, ["supply", "data"]],
+      ["unsure", "Mình chưa biết thế mạnh của mình"]] },
+    { id: "style", title: "Bạn thích làm việc theo cách nào?", max: 2, opts: [
+      ["clear", "Có quy trình và hướng dẫn rõ ràng", { ind: { FIN: 1 }, grp: { risk: 1, process: 1, finance: 1 } }],
+      ["free", "Được tự chọn cách giải quyết vấn đề", { grp: { product: 1, research: 1 } }],
+      ["team", "Trao đổi và phối hợp với nhiều người", { ind: { HR: 1, OPS: 1 }, grp: { comms: 1, sales: 1, people: 1 } }],
+      ["focus", "Có thời gian tập trung làm độc lập", { ind: { DATA: 1, FIN: 1 }, grp: { data: 1, research: 1 } }],
+      ["varied", "Được làm nhiều loại nhiệm vụ khác nhau", { ind: { MKT: 1, OPS: 1 }, grp: { marketing: 1, process: 1 } }],
+      ["unsure", "Mình chưa rõ"]] },
+    { id: "start", title: "Khi thấy một nghề thú vị, bạn muốn bắt đầu bằng gì?", max: 1, opts: [["day", "Xem một ngày làm việc của nghề đó"], ["task", "Thử một nhiệm vụ ngắn"], ["skill", "Học một kỹ năng nền rồi thử thực hành"], ["path", "Xem lộ trình học và điều kiện để theo nghề"], ["unsure", "Mình chưa rõ"]] }
+  ];
+  const strengthsOf = q => [...new Set([].concat(q?.good ?? []).flatMap(id => QUESTIONS[2].opts.find(o => o[0] === id)?.[3] ?? []))];
 
   // ---------- Bằng chứng từ mô phỏng (Flow 2 cập nhật hồ sơ) ----------
   // Kỹ năng có tiêu chí "Đạt" ở bất kỳ bản nộp nào = đã có minh chứng qua thực hành.
@@ -121,6 +158,8 @@ const flows = (() => {
     (bg.work ?? []).forEach(id => { const x = WORK.find(l => l[0] === id); if (x) add(x[2]); });
     const env = ENV.find(l => l[0] === bg.env); if (env) add(env[2]);
     (bg.grow ?? []).forEach(g => { grp[g] = (grp[g] ?? 0) + 2; });
+    // 5 câu sở thích mới: câu 2 (việc muốn thử) và câu 4 (cách làm việc).
+    [[1, "act"], [3, "style"]].forEach(([n, k]) => [].concat(bg.q?.[k] ?? []).forEach(id => { const o = QUESTIONS[n].opts.find(x => x[0] === id); if (o?.[2]) add(o[2]); }));
     return Object.keys(ind).length || Object.keys(grp).length ? { ind, grp } : null;
   }
   // Năng lực suy ra từ hồ sơ (Flow 1), chưa tính mô phỏng.
@@ -188,93 +227,153 @@ const flows = (() => {
     ["stretch", "Stretch", "Những nghề có thể hướng tới nếu phát triển thêm năng lực."]
   ];
   const tierName = t => TIERS.find(x => x[0] === t)?.[1] ?? "";
-  const GOALS = [["find", "Tìm hướng nghề phù hợp"], ["intern", "Chuẩn bị thực tập, việc làm đầu tiên"], ["switch", "Chuyển sang lĩnh vực mới"], ["unsure", "Chưa xác định"]];
-  // step: info (S02) → review (xác nhận dữ liệu gửi AI) → confirm (S03) → interest (S02b) → bản đồ (S04).
-  const ui = { busy: false, error: "", step: null, more: {}, q: "", ind: "", sim: false, editing: null, adding: false };
+  // ---------- Luồng tạo bản đồ nghề (tab "SỬA CV + MAP" 13/12): Hồ sơ → Sở thích → Gợi ý nghề ----------
+  // Bước Hồ sơ gom vào một khung: CV (đọc bằng AI sau khi đồng ý trong popup) + thông tin cơ bản, trải nghiệm, kỹ năng, chứng chỉ.
+  // Bước Sở thích: 5 câu, mỗi màn một câu. Xong thì về Khám phá → Dành cho bạn.
+  const GOALS = QUESTIONS[0].opts.map(([id, label]) => [id, label]);
+  const ui = { busy: false, error: "", step: null, more: {}, q: "", ind: "", sim: false, editing: null, adding: false, errs: {}, open: null, qi: 0, checked: false };
   const SHARE_KEY = "vaoviec-user-share";
-
-  // ---------- Flow 1 · trang chính ----------
   const el = () => document.querySelector("#matching");
-  const chip = (name, id, on, type = "checkbox") => `<label class="cm-chip"><input type="${type}" name="${name}" value="${esc(id)}"${on ? " checked" : ""}><span>${esc(groupName(id))}</span></label>`;
-  const opt = (name, list, sel, type = "checkbox") => list.map(([id, label]) => `<label class="cm-chip"><input type="${type}" name="${name}" value="${esc(id)}"${(Array.isArray(sel) ? sel.includes(id) : sel === id) ? " checked" : ""}><span>${esc(label)}</span></label>`).join("");
-  const stepper = n => `<ol class="cm-stepper" aria-label="Các bước tạo hồ sơ">${["Thông tin", "Xác nhận", "Sở thích"].map((t, i) => `<li${i + 1 === n ? ' aria-current="step"' : ""}${i + 1 < n ? ' class="done"' : ""}><b>${i + 1}</b>${t}</li>`).join("")}</ol>`;
+  const ICONS = {
+    upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    work: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+    project: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    activity: '<circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3.3 3-5 6-5s5.4 1.7 6 5M16 4.5a3 3 0 0 1 0 6M18 15c2 .6 3 2.2 3.4 5"/>',
+    award: '<circle cx="12" cy="9" r="5"/><path d="m8.5 13-1.5 8 5-3 5 3-1.5-8"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    chev: '<path d="m6 9 6 6 6-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    swap: '<path d="M7 7h12l-3-3M17 17H5l3 3"/>',
+    check: '<path d="m5 12 4.5 4.5L19 7"/>',
+    back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    next: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    x: '<path d="M6 6l12 12M18 6 6 18"/>'
+  };
+  const ic = (k, cls = "") => `<svg class="cm-ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+  const stepper = n => `<nav class="cm-stepper-wrap" aria-label="Tiến trình tạo bản đồ nghề"><ol class="cm-stepper">${["Hồ sơ", "Sở thích", "Gợi ý nghề"].map((t, i) => {
+    const cur = i + 1 === n, done = i + 1 < n;
+    const inner = `<b>${done ? ic("check") : i + 1}</b>${t}`;
+    return `<li class="${cur ? "on" : done ? "done" : ""}"${cur ? ' aria-current="step"' : ""}>${done && i === 0 ? `<button type="button" data-cm-step="info">${inner}</button>` : `<span>${inner}</span>`}</li>`;
+  }).join('<li class="cm-sep" aria-hidden="true"></li>')}</ol></nav>`;
   const errorBox = () => ui.error ? `<p class="ap-error" role="alert">${esc(ui.error)}</p>` : "";
-  // Gộp phần "Kinh nghiệm / dự án" + "Bạn đã trực tiếp làm gì" + trải nghiệm khác thành đoạn kể gửi cho AI.
-  const storyOf = bg => [bg.exp && bg.did ? `${bg.exp}: ${bg.did}` : bg.exp || bg.did, bg.more].filter(Boolean).join("\n").slice(0, 1500);
 
+  // Bản nháp của bước Hồ sơ: đọc từ dữ liệu đã lưu (kể cả dạng cũ: exp/did/more và kết quả phân tích cũ).
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const kindToType = k => /làm việc/i.test(k ?? "") ? "work" : /cuộc thi|dự án/i.test(k ?? "") ? "project" : "activity";
+  const monthOf = s => { const m = String(s ?? "").match(/(\d{1,2})\s*[\/.-]\s*(\d{4})/); return m ? `${m[2]}-${m[1].padStart(2, "0")}` : (String(s ?? "").match(/^(\d{4})-(\d{2})$/) ? s : ""); };
+  function draft() {
+    if (ui.draft) return ui.draft;
+    const d = data(), bg = d.input?.bg ?? {}, a = d.analysis, p = window.vv?.profile?.() ?? {};
+    let exps = bg.exps;
+    if (!exps) {
+      exps = (a?.items ?? []).filter(i => !/Học vấn|Chứng chỉ|Công cụ|Kỹ năng/.test(i.kind ?? "")).map(i => ({ id: uid(), type: kindToType(i.kind), role: i.title ?? "", org: i.org ?? "", start: monthOf(i.start), end: monthOf(i.end), now: /hiện tại/i.test(i.end ?? ""), did: i.text ?? "" }));
+      if (!exps.length && (bg.exp || bg.did)) exps = [{ id: uid(), type: "work", role: bg.exp ?? "", org: "", start: "", end: "", now: false, did: bg.did ?? "" }];
+      if (bg.more) bg.more.split(/\n+/).map(s => s.trim()).filter(Boolean).forEach(s => exps.push({ id: uid(), type: "activity", role: "", org: "", start: "", end: "", now: false, did: s }));
+    }
+    const year = YEARS.includes(bg.year) ? bg.year : YEARS.includes(p.cohort) ? p.cohort : "";
+    ui.draft = {
+      stage: bg.stage ?? (bg.year === "Mới tốt nghiệp" ? "grad" : bg.year ? "study" : ""),
+      major: bg.major ?? p.major ?? "", noMajor: !!bg.noMajor, year,
+      exps: exps.map(x => ({ ...x, id: x.id ?? uid() })), noExp: !!bg.noExp,
+      skills: [...(bg.skills ?? a?.tools ?? [])], noSkill: !!bg.noSkill,
+      certs: [...(bg.certs ?? (a?.items ?? []).filter(i => /Chứng chỉ/.test(i.kind ?? "")).map(i => i.title || i.text))],
+      cvName: bg.cvName ?? "", cvSize: bg.cvSize ?? 0, q: { ...(bg.q ?? {}) }
+    };
+    if (ui.draft.exps.length) ui.open ??= null;
+    return ui.draft;
+  }
+  const kb = n => n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+  const typeLabel = t => EXP_TYPES.find(x => x[0] === t)?.[1] ?? EXP_TYPES[0][1];
+  const expSummary = x => [x.role, x.org].filter(Boolean).join(" · ") || (x.did ? x.did.slice(0, 60) + (x.did.length > 60 ? "…" : "") : "Chưa điền");
+  const fmtMonth = m => m ? m.split("-").reverse().join("/") : "";
+  // Nội dung gửi AI phân tích (khi người dùng tự điền hoặc sửa sau khi đọc CV). Không gửi nguyên văn CV lần nữa.
+  function storyFrom(f) {
+    const stage = STAGES.find(s => s[0] === f.stage)?.[1];
+    const lines = [`Giai đoạn: ${stage ?? "chưa rõ"}${f.stage === "study" && f.year ? ` (${f.year})` : ""}. Ngành học: ${f.noMajor ? "chưa có chuyên ngành" : f.major || "chưa rõ"}.`];
+    const exps = f.noExp ? [] : f.exps.filter(x => x.role || x.did);
+    if (exps.length) lines.push("Trải nghiệm:", ...exps.map(x => `- [${typeLabel(x.type)}] ${[x.role, x.org && `tại ${x.org}`].filter(Boolean).join(" ")}${x.start || x.end || x.now ? ` (${fmtMonth(x.start) || "?"} – ${x.now ? "hiện tại" : fmtMonth(x.end) || "?"})` : ""}${x.did ? `: ${x.did}` : ""}`));
+    if (!f.noSkill && f.skills.length) lines.push(`Kỹ năng & công cụ: ${f.skills.join(", ")}.`);
+    if (f.certs.filter(Boolean).length) lines.push(`Chứng chỉ & giải thưởng: ${f.certs.filter(Boolean).join("; ")}.`);
+    return lines.join("\n").slice(0, 6000);
+  }
+  // Dấu vân tay của hồ sơ: không đổi thì dùng lại kết quả phân tích, không gửi AI lần nữa.
+  const sigOf = f => { const s = JSON.stringify([f.stage, f.major, f.noMajor, f.year, f.noExp ? [] : f.exps.map(x => [x.type, x.role, x.org, x.start, x.end, x.now, x.did]), f.noSkill ? [] : f.skills, f.certs]); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); };
+  const needsAi = f => { const d = data(); return !(d.analysis && d.analysis.sig === sigOf(f)) && storyFrom(f).length >= 60 && (!f.noExp && f.exps.some(x => x.role || x.did) || !f.noSkill && f.skills.length >= 2); };
+  // Lưu nháp ngay khi sửa để không mất dữ liệu đã nhập (dùng chung với Hồ sơ).
+  function saveDraft() {
+    const f = draft(), d = data(), prev = d.input?.bg ?? {};
+    const bg = { ...prev, stage: f.stage, major: f.noMajor ? "" : f.major.trim(), noMajor: f.noMajor, year: f.stage === "study" ? f.year : "", exps: f.exps, noExp: f.noExp, skills: f.skills, noSkill: f.noSkill, certs: f.certs.filter(Boolean), cvName: f.cvName, cvSize: f.cvSize, q: f.q };
+    bg.story = storyFrom(f).slice(0, 1500);
+    delete bg.exp; delete bg.did; delete bg.more;
+    write(KEY, { ...d, input: { ...(d.input ?? {}), bg }, updatedAt: Date.now() });
+  }
+  const isEditing = () => data().analysis?.confirmed === true && !!draft().q?.goal;
+  const err = k => ui.errs[k] ? `<p class="cm-err" id="cm-e-${k}">${esc(ui.errs[k])}</p>` : "";
+  const inv = k => ui.errs[k] ? ` aria-invalid="true" aria-describedby="cm-e-${k}"` : "";
+  function expHtml(x, i) {
+    const open = ui.open === x.id;
+    return `<li class="cm-x${open ? " open" : ""}" data-x="${x.id}">
+      <div class="cm-x-head">${ic(x.type)}<button type="button" class="cm-x-toggle" data-cm-x="toggle" aria-expanded="${open}" aria-controls="cm-xb-${x.id}"><strong>${esc(typeLabel(x.type))}</strong><small>${esc(expSummary(x))}</small></button>
+        <button type="button" class="cm-icon" data-cm-x="toggle" aria-label="Sửa trải nghiệm ${i + 1}">${ic("edit")}</button><button type="button" class="cm-icon" data-cm-x="del" aria-label="Xoá trải nghiệm ${i + 1}">${ic("trash")}</button><button type="button" class="cm-icon cm-chev" data-cm-x="toggle" aria-hidden="true" tabindex="-1">${ic("chev")}</button></div>
+      <div class="cm-x-body" id="cm-xb-${x.id}"${open ? "" : " hidden"}>
+        <div class="ap-field"><span class="cm-lbl">Loại trải nghiệm</span><div class="cm-seg" role="radiogroup" aria-label="Loại trải nghiệm">${EXP_TYPES.map(([t, l]) => `<label><input type="radio" name="type-${x.id}" value="${t}" data-xf="type"${x.type === t ? " checked" : ""}><span>${esc(l)}</span></label>`).join("")}</div></div>
+        <div class="cm-grid2"><div class="ap-field"><label for="cm-r-${x.id}">${x.type === "work" ? "Vị trí" : "Vai trò"}</label><input id="cm-r-${x.id}" data-xf="role" maxlength="120" value="${esc(x.role)}" placeholder="${x.type === "work" ? "Ví dụ: Thực tập sinh Marketing" : "Ví dụ: Trưởng nhóm nghiên cứu"}"></div>
+          <div class="ap-field"><label for="cm-o-${x.id}">${x.type === "work" ? "Nơi làm việc" : "Tổ chức, CLB hoặc cuộc thi"}</label><input id="cm-o-${x.id}" data-xf="org" maxlength="120" value="${esc(x.org)}" placeholder="${x.type === "work" ? "Ví dụ: Studio Mây" : "Ví dụ: CLB Kinh doanh"}"></div></div>
+        <div class="cm-grid2"><div class="ap-field"><label for="cm-s-${x.id}">Bắt đầu</label><input id="cm-s-${x.id}" type="month" data-xf="start" value="${esc(x.start)}"></div>
+          <div class="ap-field"><label for="cm-n-${x.id}">Kết thúc</label><input id="cm-n-${x.id}" type="month" data-xf="end" value="${esc(x.end)}"${x.now ? " disabled" : ""}><label class="cm-check sm"><input type="checkbox" data-xf="now"${x.now ? " checked" : ""}> Đang làm</label></div></div>
+        <div class="ap-field"><label for="cm-d-${x.id}">Bạn đã trực tiếp làm gì?</label><textarea id="cm-d-${x.id}" data-xf="did" rows="2" maxlength="300" placeholder="Ví dụ: Lập lịch nội dung, viết bài và theo dõi lượt tương tác.">${esc(x.did)}</textarea></div>
+        <div class="cm-x-foot"><button type="button" class="hub-link" data-cm-x="toggle">Thu gọn</button></div>
+      </div></li>`;
+  }
   function infoHtml() {
-    const d = data(), bg = d.input?.bg ?? {}, p = window.vv?.profile?.() ?? {};
-    const cv = read(CV_KEY, "");
+    const f = draft(), d = data();
     const majors = [...new Set(roleList().flatMap(majorsOf))].sort((x, y) => x.localeCompare(y, "vi"));
-    return `${stepper(1)}<form class="cm-form" data-cm-form="info" novalidate>
-      <div class="cm-start">
-        <section class="cm-box"><h2>Bắt đầu bằng CV</h2>
-          <label class="cm-drop" data-cm-drop><input type="file" accept=".pdf,.txt" data-cm-file><strong>Kéo thả CV vào đây</strong><span>PDF hoặc TXT, tối đa 5 MB</span><span class="hub-btn" aria-hidden="true">Chọn tệp CV</span></label>
-          <div class="ap-field"><label for="cm-cv">Hoặc dán nội dung CV</label><textarea id="cm-cv" name="cv" rows="6" maxlength="10000" placeholder="Ví dụ: Sinh viên năm 3 Kinh tế đối ngoại. Trưởng ban đối ngoại CLB, phụ trách tìm nhà tài trợ cho sự kiện 200 người...">${esc(cv)}</textarea></div>
-          <p class="ref-note">Email và số điện thoại được che trước khi gửi đi. CV gốc chỉ lưu trên máy này.</p>
-        </section>
-        <section class="cm-box"><h2>Hoặc kể về trải nghiệm của bạn</h2>
-          <div class="cm-grid2">
-            <div class="ap-field"><label for="cm-major">Ngành học</label><input id="cm-major" name="major" list="cm-majors" maxlength="120" value="${esc(bg.major ?? p.major ?? "")}" placeholder="Ví dụ: Quản trị kinh doanh"><datalist id="cm-majors">${majors.map(m => `<option value="${esc(m)}">`).join("")}</datalist></div>
-            <div class="ap-field"><label for="cm-year">Năm học</label><select id="cm-year" name="year"><option value="">Chọn</option>${YEARS.map(y => `<option${(bg.year ?? p.cohort) === y ? " selected" : ""}>${y}</option>`).join("")}</select></div>
-          </div>
-          <div class="ap-field"><label for="cm-exp">Kinh nghiệm / dự án</label><input id="cm-exp" name="exp" maxlength="160" value="${esc(bg.exp ?? "")}" placeholder="Ví dụ: Nghiên cứu thị trường trong cuộc thi"></div>
-          <div class="ap-field"><label for="cm-did">Bạn đã trực tiếp làm gì?</label><input id="cm-did" name="did" maxlength="240" value="${esc(bg.did ?? "")}" placeholder="Ví dụ: Thiết kế khảo sát và phân tích kết quả"></div>
-          <div class="ap-field"><label for="cm-more">Trải nghiệm khác <small>không bắt buộc</small></label><textarea id="cm-more" name="more" rows="3" maxlength="1200" placeholder="Việc làm thêm, CLB, cuộc thi, dự án môn học... mỗi dòng một trải nghiệm">${esc(bg.more ?? (bg.exp || bg.did ? "" : bg.story ?? ""))}</textarea></div>
-        </section>
-      </div>
+    const skillList = [...new Set([...roleList().flatMap(r => r.required_skills), "Excel", "Google Sheets", "PowerPoint", "Canva", "SQL", "Power BI", "Python", "Tiếng Anh", "Word", "Figma", "Photoshop", "CapCut"])].sort((x, y) => x.localeCompare(y, "vi"));
+    const ai = needsAi(f);
+    const cvBox = f.cvName
+      ? `<div class="cm-filebar">${ic("file")}<span><strong>${esc(f.cvName)}</strong>${f.cvSize ? `<small>${/\.txt$/i.test(f.cvName) ? "TXT" : "PDF"} · ${kb(f.cvSize)}</small>` : ""}</span><span class="cm-read">${ic("check")}Đã đọc</span><label class="hub-link cm-change">${ic("swap")}Đổi tệp<input type="file" accept=".pdf,.txt,application/pdf,text/plain" data-cm-file class="sr-only"></label></div>`
+      : `<label class="cm-drop" data-cm-drop>${ic("upload", "cm-up")}<span><strong>Kéo thả CV vào đây</strong><span>PDF hoặc TXT, tối đa 5 MB</span><span class="hub-btn cm-pick">Chọn tệp CV</span></span><input type="file" accept=".pdf,.txt,application/pdf,text/plain" data-cm-file class="sr-only"></label>`;
+    return `${stepper(1)}<form class="cm-form cm-sheet" data-cm-form="info" novalidate>
+      <section class="cm-part"><h2>Bắt đầu bằng CV</h2>${cvBox}${err("cv")}<p class="cm-hint">${f.cvName ? "Kiểm tra lại thông tin bên dưới. Trường chưa đọc được để trống cho bạn bổ sung." : "Bạn sẽ xác nhận trước khi CV được gửi để AI đọc. Không có CV thì điền trực tiếp bên dưới."}</p></section>
+      <section class="cm-part"><div class="cm-part-h"><h2>Thông tin cơ bản</h2><span class="cm-req-note"><b>*</b> Thông tin cần có</span></div>
+        <fieldset class="ap-field cm-fs"><legend>Bạn đang ở giai đoạn nào? <b class="cm-req">*</b></legend><div class="cm-radios"${inv("stage")}>${STAGES.map(([id, l]) => `<label class="cm-radio"><input type="radio" name="stage" value="${id}" data-f="stage"${f.stage === id ? " checked" : ""}><span>${l}</span></label>`).join("")}</div>${err("stage")}</fieldset>
+        <div class="cm-grid2"><div class="ap-field"><label for="cm-major">Ngành học <b class="cm-req">*</b></label><input id="cm-major" data-f="major" list="cm-majors" maxlength="120" value="${esc(f.major)}" placeholder="Nhập hoặc chọn ngành học"${f.noMajor ? " disabled" : ""}${inv("major")}><datalist id="cm-majors">${majors.map(m => `<option value="${esc(m)}">`).join("")}</datalist>
+            <label class="cm-check"><input type="checkbox" data-f="noMajor"${f.noMajor ? " checked" : ""}> Chưa có chuyên ngành</label>${err("major")}</div>
+          ${f.stage === "study" ? `<div class="ap-field"><label for="cm-year">Năm học <b class="cm-req">*</b></label><select id="cm-year" data-f="year"${inv("year")}><option value="">Chọn năm học</option>${YEARS.map(y => `<option${f.year === y ? " selected" : ""}>${y}</option>`).join("")}</select>${err("year")}</div>` : ""}</div>
+      </section>
+      <section class="cm-part"><div class="cm-part-h"><h2>Trải nghiệm của bạn <b class="cm-req">*</b></h2>${f.noExp ? "" : `<div class="cm-add"><button type="button" class="hub-link" data-cm-x="add" aria-haspopup="true" aria-expanded="${!!ui.addMenu}">${ic("plus")}Thêm trải nghiệm</button>${ui.addMenu ? `<div class="cm-add-menu" role="menu">${EXP_TYPES.map(([t, l]) => `<button type="button" role="menuitem" data-cm-x="new" data-type="${t}">${ic(t)}${esc(l)}</button>`).join("")}</div>` : ""}</div>`}</div>
+        ${f.noExp ? "" : f.exps.length ? `<ul class="cm-xs">${f.exps.map(expHtml).join("")}</ul>` : `<button type="button" class="cm-x-empty" data-cm-x="new" data-type="work">${ic("work")}<span><strong>Kinh nghiệm làm việc / dự án / hoạt động</strong><small>Thực tập, làm thêm, CLB, cuộc thi, dự án môn học…</small></span>${ic("plus")}</button>`}
+        <label class="cm-check"><input type="checkbox" data-f="noExp"${f.noExp ? " checked" : ""}> Mình chưa có trải nghiệm</label>${err("exps")}</section>
+      <section class="cm-part"><div class="cm-part-h"><h2>Kỹ năng &amp; công cụ <b class="cm-req">*</b></h2></div>
+        ${f.noSkill ? "" : `${f.skills.length ? `<ul class="cm-tags" aria-label="Kỹ năng đã thêm">${f.skills.map((s, i) => `<li>${esc(s)}<button type="button" data-cm-skill-del="${i}" aria-label="Xoá ${esc(s)}">${ic("x")}</button></li>`).join("")}</ul>` : ""}
+        <div class="cm-tag-add"><label class="sr-only" for="cm-skill">Thêm kỹ năng, công cụ hoặc ngoại ngữ</label><input id="cm-skill" list="cm-skills" maxlength="60" placeholder="Chọn kỹ năng, công cụ hoặc ngoại ngữ rồi nhấn Enter"${inv("skills")}><datalist id="cm-skills">${skillList.map(s => `<option value="${esc(s)}">`).join("")}</datalist><button type="button" class="hub-link" data-cm="skill-add">${ic("plus")}Thêm kỹ năng</button></div>
+        ${f.cvName && f.skills.length ? '<p class="cm-hint">Kiểm tra lại các kỹ năng được đọc từ CV.</p>' : ""}`}
+        <label class="cm-check"><input type="checkbox" data-f="noSkill"${f.noSkill ? " checked" : ""}> Mình chưa rõ thế mạnh</label>${err("skills")}</section>
+      <details class="cm-part cm-certs"${f.certs.length ? " open" : ""}><summary>${ic("award")}<strong>Chứng chỉ &amp; giải thưởng</strong><span class="cm-opt-tag">${f.certs.filter(Boolean).length ? `${f.certs.filter(Boolean).length} mục` : "không bắt buộc"}</span>${ic("chev", "cm-chev")}</summary>
+        <ul class="cm-certlist">${f.certs.map((c, i) => `<li><label class="sr-only" for="cm-c-${i}">Chứng chỉ hoặc giải thưởng ${i + 1}</label><input id="cm-c-${i}" data-cert="${i}" maxlength="160" value="${esc(c)}" placeholder="Ví dụ: IELTS 7.0, Giải Nhì cuộc thi Marketing Arena 2025"><button type="button" class="cm-icon" data-cm-cert-del="${i}" aria-label="Xoá mục ${i + 1}">${ic("trash")}</button></li>`).join("")}</ul>
+        <button type="button" class="hub-link" data-cm="cert-add">${ic("plus")}Thêm minh chứng</button></details>
+      ${ai ? `<div class="cm-ai"><strong>Phân tích hồ sơ bằng AI</strong><p>VAOVIEC. dùng Gemini của Google để đọc trải nghiệm và gợi ý hướng nghề. Email, số điện thoại được che trước khi gửi.</p>
+        <p class="cm-ai-links"><button type="button" class="hub-link" data-cm="preview-send" aria-expanded="${!!ui.preview}">Xem dữ liệu sẽ gửi</button> · <a class="hub-link" href="#/dieu-khoan?muc=du-lieu" target="_blank" rel="noopener">Cách xử lý dữ liệu</a></p>
+        ${ui.preview ? `<pre class="cm-sendpre" tabindex="0" aria-label="Dữ liệu sẽ gửi cho AI">${esc(redact(storyFrom(f)))}</pre><p class="cm-hint">Muốn sửa thì chỉnh trực tiếp các trường phía trên.</p>` : ""}</div>` : ""}
       ${errorBox()}
-      <div class="cm-foot"><a class="vv-btn vv-btn-ghost" href="#/career-map?linh-vuc">Bỏ qua, khám phá các lĩnh vực</a>${d.analysis ? '<button type="button" class="hub-link" data-cm-step="map">Huỷ</button>' : ""}<button class="hub-btn">Tiếp tục</button></div>
+      <div class="cm-foot"><a class="hub-link" href="#/career-map?linh-vuc">Khám phá nghề</a>${d.analysis?.confirmed ? '<a class="vv-btn vv-btn-ghost" href="#/career-map?for-you">Huỷ</a>' : ""}<button class="hub-btn cm-next"${ui.busy ? " disabled" : ""}>${ui.busy ? "Đang phân tích hồ sơ…" : isEditing() ? (ai ? "Đồng ý và cập nhật bản đồ" : "Lưu và cập nhật bản đồ") : ai ? "Đồng ý và tiếp tục" : "Tiếp tục"}${ui.busy ? "" : ic("next")}</button></div>
+      ${ui.busy ? '<p class="sr-only" role="status">Đang phân tích hồ sơ, thường mất 5–20 giây.</p>' : ""}
     </form>`;
   }
-  // Xác nhận trước khi gửi cho AI (tab "chỗ tick đồng ý" mục 2): xem dữ liệu sắp gửi, Quay lại sửa / Đồng ý và phân tích.
-  function reviewHtml() {
-    const d = data(), bg = d.input?.bg ?? {}, cv = redact(read(CV_KEY, "")), story = storyOf(bg);
-    const rows = [["Ngành học", bg.major], ["Năm học", bg.year], ["Trải nghiệm bạn kể", story]].filter(([, v]) => v);
-    return `${stepper(1)}<section class="cm-box cm-review" aria-labelledby="cm-rv-h"><h2 id="cm-rv-h">Kiểm tra dữ liệu sắp gửi cho AI</h2>
-      <p>VAOVIEC. gửi nội dung dưới đây tới <strong>Gemini của Google</strong> để trích xuất kinh nghiệm và chuyển thành năng lực có liên quan. Email và số điện thoại đã được che. Máy chủ VAOVIEC. không lưu nguyên văn CV; kết quả phân tích được lưu cùng hồ sơ của bạn và bạn sẽ kiểm tra lại ở bước sau.</p>
-      <dl class="cm-sent">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}
-        ${cv ? `<div><dt>CV <small>${cv.length.toLocaleString("vi-VN")} ký tự</small></dt><dd><details><summary>${esc(cv.slice(0, 220))}${cv.length > 220 ? "…" : ""}</summary><pre>${esc(cv)}</pre></details></dd></div>` : ""}</dl>
-      ${errorBox()}
-      <div class="cm-foot"><button type="button" class="vv-btn vv-btn-ghost" data-cm-step="info">Quay lại sửa</button><a class="hub-link" href="#/dieu-khoan?muc=du-lieu" target="_blank" rel="noopener">Chính sách dữ liệu và AI</a><button type="button" class="hub-btn" data-cm="send" ${ui.busy ? "disabled" : ""}>${ui.busy ? "Đang phân tích hồ sơ…" : "Đồng ý và phân tích"}</button></div>
-      ${ui.busy ? '<div role="status"><p class="vv-skeleton-label">Đang đọc hồ sơ và nhận diện năng lực… thường mất 5–20 giây.</p><div class="vv-skeleton" aria-hidden="true"><i></i><i></i><i class="card"></i></div></div>' : ""}
-    </section>`;
-  }
-  // S03: sửa từng kinh nghiệm; năng lực luôn ghi nguồn và trạng thái chưa kiểm chứng. Xác nhận xong mới matching.
-  function confirmHtml() {
-    const a = data().analysis, items = a.items ?? [];
-    const comps = new Map();
-    items.forEach((it, i) => (it.competencies ?? []).forEach(c => { if (!comps.has(c)) comps.set(c, { src: it.text, i }); }));
-    const itemCard = (it, i) => ui.editing === i
-      ? `<li class="cm-exp editing"><form data-cm-form="item" data-i="${i}"><label class="sr-only" for="cm-it-${i}">Sửa trải nghiệm</label><textarea id="cm-it-${i}" name="text" rows="3" maxlength="240">${esc(it.text)}</textarea><div class="cm-foot"><button type="button" class="hub-link" data-cm-item="cancel">Huỷ</button><button class="hub-btn">Lưu</button></div></form></li>`
-      : `<li class="cm-exp"><div><span class="cm-src">${esc(it.source === "CV" ? "Từ CV" : it.kind === "Bạn thêm" ? "Bạn thêm" : "Từ thông tin bạn kể")}${it.kind && !["Khác", "Bạn thêm"].includes(it.kind) ? ` · ${esc(it.kind)}` : ""}</span><p>${esc(it.text)}</p></div><span class="cm-exp-act"><button type="button" class="hub-link" data-cm-item="edit" data-i="${i}">Sửa</button><button type="button" class="hub-link" data-cm-item="del" data-i="${i}" aria-label="Xoá trải nghiệm ${i + 1}">Xoá</button></span></li>`;
-    return `${stepper(2)}<div class="cm-confirm">
-      <section class="cm-box"><h2>Kinh nghiệm đã ghi nhận</h2>
-        <p>${a.major ? `Ngành học: <strong>${esc(a.major)}</strong>${a.year ? ` · ${esc(a.year)}` : ""}. ` : ""}Sửa lại nếu hệ thống hiểu sai vai trò bạn thực sự đảm nhận.${a.ai ? "" : " Đây là bản phân tích nhanh theo từ khoá (AI chưa sẵn sàng), nên kiểm tra kỹ."}</p>
-        ${items.length ? `<ol class="cm-exps">${items.map(itemCard).join("")}</ol>` : '<p class="vv-empty"><strong>Chưa nhận ra trải nghiệm nào.</strong><span>Thêm một trải nghiệm để kết quả sát hơn.</span></p>'}
-        ${ui.adding ? `<form class="cm-exp editing" data-cm-form="add"><label for="cm-add">Trải nghiệm mới</label><textarea id="cm-add" name="text" rows="3" maxlength="240" placeholder="Ví dụ: Tổ chức sự kiện 200 người cho CLB, phụ trách hậu cần"></textarea><div class="cm-foot"><button type="button" class="hub-link" data-cm-item="cancel">Huỷ</button><button class="hub-btn">Thêm</button></div></form>` : items.length < 12 ? '<button type="button" class="vv-btn vv-btn-ghost" data-cm-item="add">+ Thêm kinh nghiệm</button>' : ""}
-        ${a.tools?.length ? `<p class="cm-tools">Công cụ, ngoại ngữ: ${a.tools.map(esc).join(", ")}</p>` : ""}
-      </section>
-      <section class="cm-box"><h2>Năng lực có liên quan</h2>
-        ${comps.size ? `<ul class="cm-comps">${[...comps].slice(0, 12).map(([c, x]) => `<li><strong>${esc(c)}</strong><span>Suy luận từ: ${esc(x.src.length > 80 ? x.src.slice(0, 78) + "…" : x.src)}</span><em>Chưa kiểm chứng</em></li>`).join("")}</ul>` : '<p class="cm-none">Chưa có năng lực nào được suy luận.</p>'}
-        <p class="ref-note"><em>Các năng lực được suy luận từ kinh nghiệm, chưa được kiểm chứng qua thực hành.</em></p>
-        <div class="cm-foot"><button type="button" class="vv-btn vv-btn-ghost" data-cm-step="info">Quay lại sửa thông tin</button><button type="button" class="hub-btn" data-cm="confirm" ${ui.editing != null || ui.adding ? "disabled" : ""}>Xác nhận và tiếp tục</button></div>
-      </section>
-    </div>`;
-  }
-  // S02b: chọn nhiều hoạt động, một môi trường, một mục tiêu; không chọn sẵn; được bỏ qua.
+  // Bước Sở thích: mỗi màn một câu, giữ đáp án khi quay lại.
   function interestHtml() {
-    const bg = data().input?.bg ?? {};
-    const q = (title, hint, body) => `<div class="cm-q"><p class="cm-ql">${title}${hint ? ` <small>${hint}</small>` : ""}</p><div class="cm-chips">${body}</div></div>`;
-    return `${stepper(3)}<form class="cm-form cm-box" data-cm-form="interest"><h2>Sở thích và mục tiêu</h2><p>Dùng để tính Interest Match, tách riêng với mức đáp ứng năng lực. Bạn có thể bỏ qua bước này.</p>
-      ${q("Hoạt động bạn thích", "chọn nhiều", opt("likes", LIKES, bg.likes ?? []) + opt("work", WORK, bg.work ?? []))}
-      ${q("Môi trường làm việc mong muốn", "chọn một", opt("env", [...ENV, ["", "Chưa xác định"]], bg.env ?? null, "radio"))}
-      ${q("Mục tiêu hiện tại", "chọn một", opt("goalType", GOALS, bg.goalType ?? null, "radio"))}
-      <div class="ap-field"><label for="cm-goal">Mục tiêu cụ thể <small>không bắt buộc</small></label><input id="cm-goal" name="goal" maxlength="400" value="${esc(bg.goal ?? "")}" placeholder="Ví dụ: làm trong mảng xuất nhập khẩu hoặc tư vấn sau khi ra trường"></div>
-      <details class="cm-more"${(bg.strengths ?? []).length || (bg.grow ?? []).length ? " open" : ""}><summary>Thế mạnh và năng lực muốn phát triển <small>không bắt buộc</small></summary>
-        ${q("Thế mạnh bạn tự nhận diện", "", G.map(([id]) => chip("strengths", id, (bg.strengths ?? []).includes(id))).join(""))}
-        ${q("Năng lực bạn muốn phát triển thêm", "", G.map(([id]) => chip("grow", id, (bg.grow ?? []).includes(id))).join(""))}</details>
-      <div class="cm-foot"><button type="button" class="vv-btn vv-btn-ghost" data-cm="skip-interest">Bỏ qua bước này</button><button class="hub-btn">Xem bản đồ dành cho bạn</button></div>
+    const f = draft(), i = Math.min(Math.max(ui.qi, 0), QUESTIONS.length - 1), Q = QUESTIONS[i];
+    const sel = [].concat(f.q[Q.id] ?? []).filter(Boolean), full = Q.max > 1 && sel.length >= Q.max && !sel.includes("unsure");
+    const type = Q.max === 1 ? "radio" : "checkbox";
+    return `${stepper(2)}<form class="cm-form cm-sheet cm-qcard" data-cm-form="interest" data-q="${Q.id}" novalidate>
+      <div class="cm-qhead"><span>Câu ${i + 1}/${QUESTIONS.length}</span><span>${Q.max === 1 ? "Chọn 1" : `Chọn tối đa ${Q.max}`}</span></div>
+      <div class="cm-qbar" aria-hidden="true">${QUESTIONS.map((_, k) => `<i${k <= i ? ' class="on"' : ""}></i>`).join("")}</div>
+      <fieldset class="cm-qset"><legend><h2 id="cm-qt">${esc(Q.title)}</h2></legend>
+        <div class="cm-opts">${Q.opts.map(([id, label]) => { const on = sel.includes(id); return `<label class="cm-opt${on ? " on" : ""}"><input type="${type}" name="${Q.id}" value="${id}"${on ? " checked" : ""}${full && !on ? " disabled" : ""}><span class="cm-mark" aria-hidden="true">${ic("check")}</span><span>${esc(label)}</span></label>`; }).join("")}</div>
+        <p class="cm-hint" aria-live="polite">${full ? `Bạn đã chọn đủ ${Q.max}. Bỏ một lựa chọn để đổi.` : ""}</p></fieldset>
+      <div class="cm-foot"><button type="button" class="hub-link cm-back" data-cm="q-back">${ic("back")}Quay lại</button><button class="hub-btn cm-next"${sel.length ? "" : " disabled"}>${i === QUESTIONS.length - 1 ? "Xem bản đồ nghề" : "Tiếp tục"}${ic("next")}</button></div>
     </form>`;
   }
 
@@ -283,11 +382,15 @@ const flows = (() => {
   // Một dòng lý do ngắn trên thẻ nghề (S04).
   function reason(x) {
     const p = x.skills.find(s => s.status === "verified") ?? x.skills.find(s => s.status === "inferred");
-    if (p?.status === "verified") return `Đã thể hiện ${p.skill} trong mô phỏng.`;
-    if (p) return `Trải nghiệm của bạn gần với ${p.skill}.`;
-    if (x.mf === 1) return "Ngành học của bạn thường được tuyển cho nghề này.";
-    const gap = x.skills.find(s => s.status === "gap");
-    return gap ? `Cần tìm hiểu thêm ${gap.skill}.` : "Có năng lực chuyển đổi từ hồ sơ của bạn.";
+    const short = t => { t = String(t ?? ""); return t.length > 70 ? t.slice(0, 68).trim() + "…" : t; };
+    let out = p?.status === "verified" ? `Bạn đã thể hiện ${p.skill} trong mô phỏng.`
+      : p?.src ? `Trải nghiệm “${short(p.src)}” cho thấy năng lực gần với ${p.skill}.`
+      : p ? `Trải nghiệm của bạn gần với ${p.skill}.`
+      : x.mf === 1 ? "Ngành học của bạn thường được tuyển cho nghề này."
+      : x.skills.find(s => s.status === "self") ? `Nghề cần ${x.skills.find(s => s.status === "self").skill}, gần với thế mạnh bạn chọn.`
+      : "Có năng lực chuyển đổi từ hồ sơ của bạn.";
+    if (x.interest != null && x.interest >= 60) out += " Nghề cũng gần với những việc bạn muốn thử.";
+    return out;
   }
   function card(x) {
     const ok = x.skills.filter(s => s.status !== "gap").length;
@@ -319,8 +422,9 @@ const flows = (() => {
     </details>`;
   // Công tắc chia sẻ hồ sơ với nhà tuyển dụng (tab "chỗ tick đồng ý" mục 3): mặc định tắt, dùng chung trạng thái ở mọi nơi.
   const shareOn = () => !!read(SHARE_KEY, {})?.on;
-  function shareToggle() {
+  function shareToggle(compact = false) {
     const on = shareOn(), signed = typeof readAccount === "function" && !!readAccount()?.id;
+    if (compact) return `<div class="cm-share compact"><svg class="cm-ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS.activity}</svg><strong id="cm-share-l">Chia sẻ hồ sơ với nhà tuyển dụng</strong><p id="cm-share-d">Cho phép nhà tuyển dụng đối tác xem hồ sơ tuyển dụng của bạn để liên hệ về cơ hội phù hợp.${on && !signed ? " Đăng nhập để lựa chọn này gắn với tài khoản." : ""}</p><button type="button" role="switch" aria-checked="${on}" class="cm-switch" data-cm="share" aria-labelledby="cm-share-l" aria-describedby="cm-share-d"><i aria-hidden="true"></i></button></div>`;
     return `<div class="cm-share"><button type="button" role="switch" aria-checked="${on}" class="cm-switch" data-cm="share" aria-labelledby="cm-share-l" aria-describedby="cm-share-d"><i aria-hidden="true"></i></button>
       <div><strong id="cm-share-l">Chia sẻ hồ sơ với nhà tuyển dụng</strong><p id="cm-share-d">Cho phép nhà tuyển dụng đối tác xem hồ sơ tuyển dụng của bạn để liên hệ về cơ hội phù hợp.</p>
       <small>${on ? "Đang bật cho nhóm đối tác. " : ""}Chỉ chia sẻ hồ sơ tuyển dụng đã lập; bài vừa làm và điểm AI không tự được gửi.${on && !signed ? " Đăng nhập để lựa chọn này gắn với tài khoản của bạn." : ""} <a href="#/dieu-khoan?muc=chia-se">Họ thấy những gì?</a></small></div></div>`;
@@ -360,21 +464,21 @@ const flows = (() => {
     const parts = location.hash.split("?")[0].split("/");
     // Refactor Khám phá 12/12: Career Details cũ của Flow 1 chuyển thành cửa sổ chi tiết trên Bản đồ nghề nghiệp.
     if (parts[2]) { location.replace(`#/roles/${encodeURIComponent(decodeURIComponent(parts[2]))}?chi-tiet`); return; }
-    // #/career-matching?buoc=info|review|confirm|interest: mở thẳng một bước (nút "Cập nhật hồ sơ" trên Bản đồ nghề nghiệp).
+    // #/career-matching?buoc=info|interest: mở thẳng một bước (nút "Cập nhật thông tin" trên bản đồ và trong Hồ sơ).
+    // Bước "review" và "confirm" cũ đã gộp vào bước Hồ sơ.
     const want = new URLSearchParams(location.hash.split("?")[1] ?? "").get("buoc");
-    if (want) { ui.step = ["info", "review", "confirm", "interest"].includes(want) ? want : null; ui.error = ""; history.replaceState(null, "", "#/career-matching"); }
+    if (want) { ui.step = want === "interest" ? "interest" : "info"; ui.qi = 0; ui.error = ""; ui.errs = {}; ui.draft = null; history.replaceState(null, "", "#/career-matching"); }
     const d = data(), a = d.analysis;
-    let step = ui.step ?? (!a ? "info" : a.confirmed === false ? "confirm" : "map");
-    if ((step === "confirm" || step === "interest") && !a) step = "info";
-    if (step === "review" && !d.input) step = "info";
-    const r = step === "map" ? compute() : null;
-    if (step === "map" && !r) step = "info";
-    // Kết quả không còn hiện thành ba cột ở đây: chuyển về Bản đồ nghề nghiệp, lựa chọn "Dành cho bạn".
+    let step = ui.step ?? (!a ? "info" : a.confirmed === false ? "interest" : "map");
+    if (step === "interest" && !a) step = "info";
+    // Đã có bản đồ: về Khám phá → Dành cho bạn.
     if (step === "map") { location.replace("#/career-map?for-you"); return; }
-    const head = step === "map"
-      ? `<div class="hub-hero cm-head"><h1>Nghề dành cho bạn</h1><p class="hub-lead">Đề xuất để khám phá, dựa trên thông tin bạn đã xác nhận${r.ev.done.length ? ` và ${r.ev.done.length} mô phỏng bạn đã làm` : ""}. Cập nhật ${new Date(r.at || Date.now()).toLocaleDateString("vi-VN")}.</p></div>`
-      : `<div class="hub-hero cm-head"><h1>${{ info: "Tạo hồ sơ nền tảng", review: "Tạo hồ sơ nền tảng", confirm: "Xác nhận thông tin của bạn", interest: "Sở thích và mục tiêu" }[step]}</h1><p class="hub-lead">${{ info: "Tải CV hoặc kể vài trải nghiệm. Có thể bỏ qua và chọn nghề để thử ngay.", review: "Kiểm tra trước khi gửi cho AI phân tích.", confirm: "Kiểm tra thông tin trước khi dùng để đề xuất nghề.", interest: "Giúp đề xuất sát với điều bạn muốn. Không bắt buộc." }[step]}</p></div>`;
-    el().innerHTML = head + (step === "map" ? `${mapHtml(r)}${shareToggle()}${analysisHtml(r)}` : { info: infoHtml, review: reviewHtml, confirm: confirmHtml, interest: interestHtml }[step]());
+    const f = draft();
+    const head = {
+      info: [f.cvName ? "Kiểm tra hồ sơ của bạn" : "Tạo hồ sơ nền tảng", f.cvName ? "Thông tin đã được điền từ CV. Bạn có thể chỉnh sửa hoặc bổ sung." : "Thêm thông tin để nhận gợi ý nghề phù hợp."],
+      interest: ["Sở thích & mục tiêu", "Chia sẻ điều bạn muốn để nhận gợi ý nghề phù hợp hơn."]
+    }[step];
+    el().innerHTML = `<div class="cmo-flow"><div class="cm-head"><h1 tabindex="-1">${head[0]}</h1><p>${head[1]}</p></div>${step === "interest" ? interestHtml() : infoHtml()}</div>`;
   }
 
   // ---------- Flow 1 · Career Details ----------
@@ -634,64 +738,200 @@ const flows = (() => {
   const redact = t => t.replace(/[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+/g, "[email]").replace(/(?:\+?84|0)(?:[ .()-]{0,2}\d){8,10}(?!\d)/g, "[số điện thoại]");
 
   const setStep = (step, focus = true) => {
-    ui.step = step === "map" ? null : step; ui.error = ""; ui.editing = null; ui.adding = false;
-    if (step === "map" && data().analysis?.confirmed === false) { const d = data(); put({ analysis: { ...d.analysis, confirmed: true } }); }
+    ui.step = step === "map" ? null : step; ui.error = ""; ui.errs = {}; ui.addMenu = false; ui.preview = false;
+    if (step === "info") ui.draft = null;
+    if (step === "map") { location.hash = "#/career-map?for-you"; return; }
     render();
-    if (focus) { scrollTo({ top: 0, behavior: "smooth" }); el().querySelector("h1")?.focus?.(); }
+    if (focus) { scrollTo({ top: 0, behavior: "smooth" }); el().querySelector("h1")?.focus?.({ preventScroll: true }); }
   };
-  // Bước 1: lưu thông tin, sang bước xác nhận dữ liệu gửi AI.
-  function saveInfo(form) {
-    const f = new FormData(form), d = data();
-    const prev = d.input?.bg ?? {};
-    const bg = { ...prev, major: f.get("major")?.trim() ?? "", year: f.get("year") ?? "", exp: f.get("exp")?.trim() ?? "", did: f.get("did")?.trim() ?? "", more: f.get("more")?.trim() ?? "" };
-    bg.story = storyOf(bg);
-    const cv = (f.get("cv") ?? "").trim();
-    write(CV_KEY, cv);
-    write(KEY, { ...d, input: { ...(d.input ?? {}), bg }, updatedAt: Date.now() });
-    if (cv.length < 40 && bg.story.length < 20 && !bg.major) { ui.error = "Cần nội dung CV, ngành học hoặc vài dòng kể về trải nghiệm của bạn."; render(); el().querySelector(".ap-error")?.scrollIntoView({ block: "center" }); return; }
-    setStep("review");
+  // Kiểm tra trường cần có (màn 1), báo lỗi ngay dưới trường.
+  function validate(f) {
+    const e = {};
+    if (!f.stage) e.stage = "Chọn giai đoạn hiện tại của bạn.";
+    if (!f.noMajor && !f.major.trim()) e.major = "Nhập ngành học hoặc chọn “Chưa có chuyên ngành”.";
+    if (f.stage === "study" && !f.year) e.year = "Chọn năm học.";
+    if (!f.noExp && !f.exps.some(x => x.role.trim() || x.did.trim())) e.exps = "Thêm ít nhất một trải nghiệm (vị trí hoặc việc đã làm) hoặc chọn “Mình chưa có trải nghiệm”.";
+    if (!f.noSkill && !f.skills.length) e.skills = "Thêm ít nhất một kỹ năng hoặc chọn “Mình chưa rõ thế mạnh”.";
+    return e;
   }
-  // Chỉ gửi sau khi người dùng bấm "Đồng ý và phân tích".
-  async function send() {
+  const FIELD_OF = { stage: '[data-f="stage"]', major: "#cm-major", year: "#cm-year", exps: '[data-cm-x="add"], [data-cm-x="new"], [data-f="noExp"]', skills: "#cm-skill" };
+  async function submitInfo() {
     if (ui.busy) return;
-    const d = data(), bg = d.input?.bg ?? {}, cv = read(CV_KEY, "");
-    ui.busy = true; ui.error = ""; render();
-    let analysis;
-    try {
-      const res = await fetch("/api/career", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ step: "profile", cv: redact(cv), background: { major: bg.major, year: bg.year, strengths: bg.strengths ?? [], goal: bg.goal ?? "", story: bg.story ?? "" }, skills: [...new Set(roleList().flatMap(r => r.required_skills))] }) });
-      const out = await res.json().catch(() => ({}));
-      if (res.status === 400) throw Object.assign(new Error(out.error), { user: true });
-      if (!res.ok) throw new Error(out.error);
-      analysis = out;
-    } catch (e) {
-      if (e.user && (bg.story ?? "").length < 20 && !bg.major) { ui.busy = false; ui.error = e.message; render(); return; }
-      analysis = localAnalysis(cv, bg);
+    const f = draft();
+    f.exps = f.exps.filter(x => x.role.trim() || x.org.trim() || x.did.trim());
+    ui.errs = validate(f); ui.error = "";
+    saveDraft();
+    if (Object.keys(ui.errs).length) {
+      render();
+      const k = Object.keys(ui.errs)[0];
+      const box = el().querySelector(FIELD_OF[k]);
+      box?.scrollIntoView({ block: "center", behavior: "smooth" }); box?.focus({ preventScroll: true });
+      return;
     }
-    if (!analysis.major) analysis.major = bg.major;
-    if (!analysis.year) analysis.year = bg.year;
-    put({ analysis: { ...analysis, at: Date.now(), confirmed: false } });
-    ui.busy = false;
-    if (!location.hash.startsWith("#/career-matching")) return;
-    window.vvToast?.(analysis.ai ? "Đã phân tích hồ sơ. Kiểm tra lại trước khi xem nghề." : "Đã phân tích nhanh theo từ khoá (AI chưa sẵn sàng). Kiểm tra kỹ trước khi xem nghề.", "success", 4200);
-    setStep("confirm");
-  }
-  // S03: sửa, xoá, thêm trải nghiệm trước khi matching.
-  function editItems(fn) {
-    const d = data(), items = [...(d.analysis.items ?? [])];
-    fn(items);
-    put({ analysis: { ...d.analysis, items } });
-    ui.editing = null; ui.adding = false; render();
-  }
-  const newItem = text => { const gs = groupsOf(text).slice(0, 3); return { source: "Background", kind: "Bạn thêm", text, competencies: gs.map(groupName), groups: gs, skills: [] }; };
-  function saveInterest(form, skip) {
-    const d = data(), bg = { ...(d.input?.bg ?? {}) };
-    if (!skip) {
-      const f = new FormData(form);
-      Object.assign(bg, { likes: f.getAll("likes"), work: f.getAll("work"), env: f.get("env") ?? "", goalType: f.get("goalType") ?? "", goal: f.get("goal")?.trim() ?? "", strengths: f.getAll("strengths"), grow: f.getAll("grow") });
+    const d = data(), sig = sigOf(f);
+    if (!(d.analysis && d.analysis.sig === sig)) {
+      let analysis;
+      if (needsAi(f)) {
+        ui.busy = true; render();
+        try {
+          const res = await fetch("/api/career", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ step: "profile", cv: redact(storyFrom(f)), background: { major: f.noMajor ? "" : f.major, year: f.year, strengths: strengthsOf(f.q), goal: "" }, skills: [...new Set(roleList().flatMap(r => r.required_skills))] }) });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(out.error);
+          analysis = out;
+        } catch { analysis = localAnalysis(storyFrom(f), {}); }
+        ui.busy = false;
+      } else analysis = localAnalysis(storyFrom(f), {});
+      const prev = d.analysis;
+      put({ analysis: { ...analysis, major: f.noMajor ? "" : f.major.trim(), year: f.year, tools: f.noSkill ? [] : f.skills, sig, at: Date.now(), confirmed: prev?.confirmed === true } });
+      if (!location.hash.startsWith("#/career-matching")) return;
     }
-    write(KEY, { ...d, input: { ...(d.input ?? {}), bg }, analysis: { ...d.analysis, confirmed: true }, updatedAt: Date.now() });
-    window.vvToast?.("Đã cập nhật Career Map của bạn.", "success");
-    setStep("map");
+    // Đang sửa bản đồ đã có (đã trả lời sở thích): lưu xong về thẳng bản đồ đã cập nhật.
+    if (isEditing()) { saveInterest(true); return; }
+    ui.qi = 0;
+    setStep("interest");
+  }
+  // Đáp án đang chọn của câu hiện tại.
+  function readQ(form) {
+    const Q = QUESTIONS[ui.qi], vals = [...form.querySelectorAll(`input[name="${Q.id}"]:checked`)].map(i => i.value);
+    draft().q[Q.id] = Q.max === 1 ? vals[0] ?? "" : vals;
+  }
+  function saveInterest(fromInfo = false) {
+    const f = draft(), d = data(), q = f.q;
+    saveDraft();
+    const bg = { ...(data().input?.bg ?? {}), q, goalType: q.goal ?? "", strengths: strengthsOf(q) };
+    // Câu hỏi cũ (likes/work/env/grow) không còn trên giao diện: bỏ để Interest Match chỉ theo 5 câu mới.
+    delete bg.likes; delete bg.work; delete bg.env; delete bg.grow;
+    write(KEY, { ...data(), input: { ...(d.input ?? {}), bg }, analysis: { ...data().analysis, confirmed: true }, updatedAt: Date.now() });
+    ui.draft = null; ui.step = null;
+    window.vvToast?.(fromInfo ? "Đã cập nhật hồ sơ và bản đồ nghề của bạn." : "Đã tạo bản đồ nghề dành cho bạn.", "success");
+    location.hash = "#/career-map?for-you";
+  }
+
+  // ---------- Đọc CV: popup đồng ý → popup đang đọc → điền vào biểu mẫu ----------
+  let cvJob = null;
+  function cvDialog(file) {
+    const dlg = document.createElement("dialog");
+    dlg.className = "cm-dlg";
+    dlg.setAttribute("aria-labelledby", "cm-dlg-h");
+    const type = /\.txt$/i.test(file.name) ? "TXT" : "PDF";
+    const ask = () => `<button type="button" class="cm-dlg-x" data-dlg="back" aria-label="Đóng">${ic("x")}</button>
+      <span class="cm-dlg-icon">${ic("file")}</span><h2 id="cm-dlg-h">Đọc thông tin từ CV?</h2>
+      <div class="cm-dlg-file">${ic("file")}<span><strong>${esc(file.name)}</strong><small>${type} · ${kb(file.size)}</small></span></div>
+      <p>Cho phép VAOVIEC. dùng AI đọc CV để điền thông tin vào hồ sơ. Bạn có thể kiểm tra và chỉnh sửa sau đó.</p>
+      <details class="cm-dlg-more"><summary>Dữ liệu và cách xử lý ${ic("chev")}</summary><ul>
+        <li>Chữ trong CV được lấy ra ngay trên trình duyệt của bạn.</li><li>Email và số điện thoại được che trước khi gửi tới Gemini của Google để trích xuất học vấn, trải nghiệm và kỹ năng.</li>
+        <li>Máy chủ VAOVIEC. không lưu nguyên văn CV. Bản gốc chỉ lưu trên máy này để bạn đọc lại.</li><li><a href="#/dieu-khoan?muc=du-lieu" target="_blank" rel="noopener">Chính sách dữ liệu và AI</a></li></ul></details>
+      <div class="cm-dlg-foot"><button type="button" class="vv-btn vv-btn-ghost" data-dlg="back">Quay lại</button><button type="button" class="hub-btn" data-dlg="ok">Đồng ý và đọc CV</button></div>`;
+    const loading = () => `<span class="cm-dlg-icon busy">${ic("file")}<i class="cm-spin" aria-hidden="true"></i></span><h2 id="cm-dlg-h">Đang đọc CV…</h2>
+      <p role="status">Thông tin sẽ được điền vào hồ sơ khi hoàn tất.</p><span class="cm-dlg-pill">${esc(file.name)}</span>
+      <button type="button" class="hub-link" data-dlg="stop">Dừng đọc CV</button>`;
+    dlg.innerHTML = `<div class="cm-dlg-body">${ask()}</div>`;
+    document.body.append(dlg);
+    const opener = document.activeElement;
+    const close = () => { dlg.close(); dlg.remove(); document.documentElement.classList.remove("crd-lock"); (el().querySelector(".cm-drop, .cm-change") ?? opener)?.focus?.(); };
+    dlg.addEventListener("cancel", e => { e.preventDefault(); if (cvJob) cvJob.abort(); close(); });
+    dlg.addEventListener("click", async e => {
+      const act = e.target.closest("[data-dlg]")?.dataset.dlg;
+      if (e.target === dlg && !cvJob) return close();
+      if (act === "back") return close();
+      if (act === "stop") { cvJob?.abort(); close(); window.vvToast?.("Đã dừng đọc CV. Bạn có thể điền thông tin trực tiếp.", "info"); return; }
+      if (act !== "ok") return;
+      dlg.querySelector(".cm-dlg-body").innerHTML = loading();
+      dlg.querySelector('[data-dlg="stop"]').focus();
+      const job = cvJob = new AbortController();
+      try {
+        const text = await readFile(file);
+        if (job.signal.aborted) return;
+        if (text.trim().length < 40) throw Object.assign(new Error("Không đọc được chữ trong tệp này (có thể là ảnh scan). Thử tệp khác hoặc điền trực tiếp."), { user: true });
+        write(CV_KEY, text);
+        let a;
+        try {
+          const res = await fetch("/api/career", { method: "POST", signal: job.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ step: "profile", cv: redact(text), background: {}, skills: [...new Set(roleList().flatMap(r => r.required_skills))] }) });
+          const out = await res.json().catch(() => ({}));
+          if (res.status === 400) throw Object.assign(new Error(out.error), { user: true });
+          if (!res.ok) throw new Error(out.error);
+          a = out;
+        } catch (ex) { if (ex.name === "AbortError" || ex.user) throw ex; a = localAnalysis(text, {}); }
+        if (job.signal.aborted) return;
+        fillFromCv(a, file);
+        cvJob = null; close();
+        window.vvToast?.(a.ai ? "Đã điền thông tin từ CV. Kiểm tra lại trước khi tiếp tục." : "AI chưa sẵn sàng nên mới điền được một phần. Kiểm tra và bổ sung giúp mình nhé.", a.ai ? "success" : "info", 4200);
+        el().querySelector("h1")?.focus();
+      } catch (ex) {
+        cvJob = null;
+        if (ex.name === "AbortError") return;
+        close();
+        ui.errs = { cv: ex.user ? ex.message : "Không đọc được tệp này. Thử tệp khác hoặc điền trực tiếp." }; render();
+      }
+    });
+    dlg.showModal();
+    document.documentElement.classList.add("crd-lock");
+    dlg.querySelector('[data-dlg="ok"]').focus();
+  }
+  // Điền kết quả đọc CV vào biểu mẫu: không ghi đè trường người dùng đã nhập, trường chưa đọc được để trống.
+  function fillFromCv(a, file) {
+    const f = draft();
+    if (!f.major && !f.noMajor && a.major) f.major = a.major;
+    const y = String(a.year ?? "").match(/năm\s*(\d)/i)?.[1] ?? String(a.year ?? "").match(/^(\d)$/)?.[1];
+    if (!f.stage) f.stage = y ? "study" : /tốt nghiệp/i.test(a.year ?? "") ? "grad" : "";
+    if (f.stage === "study" && !f.year && y && YEARS[+y - 1]) f.year = YEARS[+y - 1];
+    const have = new Set(f.exps.map(x => norm(x.did)));
+    const items = a.items ?? [];
+    items.filter(i => !/Học vấn|Chứng chỉ|Công cụ|Kỹ năng/.test(i.kind ?? "") && !have.has(norm(i.text))).slice(0, 8)
+      .forEach(i => f.exps.push({ id: uid(), type: kindToType(i.kind), role: i.title ?? "", org: i.org ?? "", start: monthOf(i.start), end: /hiện tại/i.test(i.end ?? "") ? "" : monthOf(i.end), now: /hiện tại/i.test(i.end ?? ""), did: i.text ?? "" }));
+    if (f.exps.length) f.noExp = false;
+    const sk = [...(a.tools ?? []), ...items.flatMap(i => i.skills ?? [])];
+    for (const s of sk) if (f.skills.length < 15 && !f.skills.some(x => norm(x) === norm(s))) f.skills.push(s);
+    if (f.skills.length) f.noSkill = false;
+    items.filter(i => /Chứng chỉ/.test(i.kind ?? "")).forEach(i => { const t = i.title || i.text; if (t && !f.certs.includes(t)) f.certs.push(t); });
+    f.cvName = file.name; f.cvSize = file.size;
+    ui.open = f.exps[0]?.id ?? null; ui.errs = {};
+    saveDraft();
+    // Kết quả AI dùng luôn cho bước tiếp theo nếu người dùng không sửa gì.
+    put({ analysis: { ...a, major: f.noMajor ? "" : f.major, year: f.year, tools: f.skills, sig: sigOf(f), at: Date.now(), confirmed: data().analysis?.confirmed === true } });
+    render();
+  }
+  function pickCv(file) {
+    if (!file) return;
+    if (!/\.(pdf|txt)$/i.test(file.name)) { ui.errs = { ...ui.errs, cv: "Chỉ nhận tệp PDF hoặc TXT." }; render(); return; }
+    if (file.size > 5 * 1024 * 1024) { ui.errs = { ...ui.errs, cv: "Tệp lớn hơn 5 MB. Chọn tệp nhỏ hơn." }; render(); return; }
+    delete ui.errs.cv; render();
+    cvDialog(file);
+  }
+  // Đồng bộ ô nhập vào bản nháp mà không vẽ lại (giữ con trỏ); thay đổi cấu trúc thì vẽ lại.
+  function syncField(t) {
+    const f = draft();
+    const xi = t.closest("[data-x]")?.dataset.x, x = xi && f.exps.find(e => e.id === xi);
+    if (x && t.dataset.xf) {
+      const k = t.dataset.xf;
+      x[k] = t.type === "checkbox" ? t.checked : t.value;
+      if (k === "now" || k === "type") { if (k === "now" && x.now) x.end = ""; saveDraft(); render(); el().querySelector(`[data-x="${xi}"] [data-xf="${k}"]${k === "type" ? ":checked" : ""}`)?.focus(); return; }
+      const sum = t.closest(".cm-x")?.querySelector(".cm-x-toggle small"); if (sum) sum.textContent = expSummary(x);
+      return saveDraftSoon();
+    }
+    if (t.dataset.cert != null) { f.certs[+t.dataset.cert] = t.value; return saveDraftSoon(); }
+    const k = t.dataset.f;
+    if (!k) return;
+    f[k] = t.type === "checkbox" ? t.checked : t.value;
+    if (ui.errs[k] && (k === "major" ? f.major.trim() : true)) delete ui.errs[k];
+    if (["noMajor", "noExp", "noSkill", "stage", "year"].includes(k)) {
+      if (k === "noMajor" && f.noMajor) delete ui.errs.major;
+      if (k === "noExp" && f.noExp) delete ui.errs.exps;
+      if (k === "noSkill" && f.noSkill) delete ui.errs.skills;
+      saveDraft(); render(); el().querySelector(`[data-f="${k}"]${t.type === "radio" ? ":checked" : ""}`)?.focus(); return;
+    }
+    saveDraftSoon();
+  }
+  let saveT;
+  const saveDraftSoon = () => { clearTimeout(saveT); saveT = setTimeout(() => { saveDraft(); refreshAi(); }, 400); };
+  // Khối "Phân tích hồ sơ bằng AI" và nhãn nút chỉ đổi khi nội dung đổi.
+  const refreshAi = () => { const want = needsAi(draft()), has = !!el()?.querySelector(".cm-ai"); if (want !== has && el()?.querySelector('[data-cm-form="info"]')) { const a = document.activeElement?.id; render(); if (a) document.getElementById(a)?.focus(); } };
+  function addSkill() {
+    const box = el().querySelector("#cm-skill"), v = box?.value.trim();
+    if (!v) { box?.focus(); return; }
+    const f = draft();
+    if (!f.skills.some(s => norm(s) === norm(v))) f.skills.push(v.slice(0, 60));
+    delete ui.errs.skills; saveDraft(); render(); el().querySelector("#cm-skill")?.focus();
   }
 
   // ---------- Sự kiện ----------
@@ -699,60 +939,80 @@ const flows = (() => {
     const kind = e.target.dataset.cmForm;
     if (!kind) return;
     e.preventDefault();
-    if (kind === "info") saveInfo(e.target);
-    if (kind === "interest") saveInterest(e.target, false);
-    if (kind === "item") { const text = e.target.elements.text.value.trim(), i = +e.target.dataset.i; if (text.length >= 4) editItems(items => { const gs = [...new Set([...(items[i].groups ?? []), ...groupsOf(text)])].slice(0, 4); items[i] = { ...items[i], text, groups: gs }; }); }
-    if (kind === "add") { const text = e.target.elements.text.value.trim(); if (text.length >= 4) editItems(items => items.push(newItem(text))); else e.target.elements.text.focus(); }
+    if (kind === "info") submitInfo();
+    if (kind === "interest") {
+      readQ(e.target);
+      const v = draft().q[QUESTIONS[ui.qi].id];
+      if (!v || !v.length) return;
+      saveDraft();
+      if (ui.qi >= QUESTIONS.length - 1) return saveInterest();
+      ui.qi++; render(); el().querySelector("#cm-qt")?.closest("form")?.querySelector("input")?.focus();
+    }
   });
-  document.addEventListener("change", async e => {
+  document.addEventListener("change", e => {
     const t = e.target;
     if (t.matches("[data-cm-filter]")) { const k = t.dataset.cmFilter; ui[k] = t.type === "checkbox" ? t.checked : t.value; if (k !== "q") { render(); el().querySelector(`[data-cm-filter="${k}"]`)?.focus(); } return; }
-    if (!t.matches("[data-cm-file]")) return;
-    const file = t.files?.[0];
-    if (file) loadCv(file);
+    if (t.matches("[data-cm-file]")) { const file = t.files?.[0]; t.value = ""; pickCv(file); return; }
+    const qf = t.closest('[data-cm-form="interest"]');
+    if (qf && t.name) {
+      // "Mình chưa rõ" không đi cùng lựa chọn khác.
+      const Q = QUESTIONS[ui.qi];
+      if (Q.max > 1 && t.checked) qf.querySelectorAll(`input[name="${t.name}"]`).forEach(i => { if (i !== t && (t.value === "unsure" || i.value === "unsure")) i.checked = false; });
+      readQ(qf); render();
+      el().querySelector(`input[name="${t.name}"][value="${t.value}"]`)?.focus();
+      return;
+    }
+    if (t.closest('[data-cm-form="info"]')) syncField(t);
   });
   document.addEventListener("input", e => {
-    if (!e.target.matches('[data-cm-filter="q"]')) return;
-    ui.q = e.target.value;
-    clearTimeout(ui.qt);
-    ui.qt = setTimeout(() => { const pos = e.target.selectionStart; render(); const box = el().querySelector("#cm-q"); box?.focus(); box?.setSelectionRange(pos, pos); }, 180);
+    const t = e.target;
+    if (t.matches('[data-cm-filter="q"]')) {
+      ui.q = t.value;
+      clearTimeout(ui.qt);
+      ui.qt = setTimeout(() => { const pos = t.selectionStart; render(); const box = el().querySelector("#cm-q"); box?.focus(); box?.setSelectionRange(pos, pos); }, 180);
+      return;
+    }
+    if (t.closest('[data-cm-form="info"]') && t.type !== "radio" && t.type !== "checkbox" && t.tagName !== "SELECT") syncField(t);
   });
-  async function loadCv(file) {
-    try { el().querySelector("#cm-cv").value = await readFile(file); window.vvToast?.("Đã đọc nội dung CV. Kiểm tra lại rồi bấm Tiếp tục.", "success"); }
-    catch (err) { window.vvToast?.(err.message || "Không đọc được file này. Thử dán nội dung CV.", "error"); }
-  }
-  // Kéo thả CV vào ô (S02).
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.id === "cm-skill") { e.preventDefault(); addSkill(); }
+    if (e.key === "Escape" && ui.addMenu) { ui.addMenu = false; render(); el().querySelector('[data-cm-x="add"]')?.focus(); }
+  });
+  // Kéo thả CV vào ô.
   document.addEventListener("dragover", e => { const z = e.target.closest?.("[data-cm-drop]"); if (z) { e.preventDefault(); z.classList.add("over"); } });
   document.addEventListener("dragleave", e => e.target.closest?.("[data-cm-drop]")?.classList.remove("over"));
-  document.addEventListener("drop", e => { const z = e.target.closest?.("[data-cm-drop]"); if (!z) return; e.preventDefault(); z.classList.remove("over"); const f = e.dataTransfer?.files?.[0]; if (f) loadCv(f); });
+  document.addEventListener("drop", e => { const z = e.target.closest?.("[data-cm-drop]"); if (!z) return; e.preventDefault(); z.classList.remove("over"); pickCv(e.dataTransfer?.files?.[0]); });
   document.addEventListener("click", e => {
     const t = e.target;
+    if (ui.addMenu && !t.closest(".cm-add")) { ui.addMenu = false; if (el()?.querySelector(".cm-add-menu")) render(); }
     const step = t.closest("[data-cm-step]");
     if (step) { setStep(step.dataset.cmStep); return; }
+    const xa = t.closest("[data-cm-x]");
+    if (xa && el()?.contains(xa)) {
+      const f = draft(), k = xa.dataset.cmX, id = xa.closest("[data-x]")?.dataset.x;
+      if (k === "add") { ui.addMenu = !ui.addMenu; render(); el().querySelector(ui.addMenu ? ".cm-add-menu button" : '[data-cm-x="add"]')?.focus(); return; }
+      if (k === "new") { const x = { id: uid(), type: xa.dataset.type || "work", role: "", org: "", start: "", end: "", now: false, did: "" }; f.exps.push(x); f.noExp = false; ui.open = x.id; ui.addMenu = false; delete ui.errs.exps; render(); el().querySelector(`#cm-r-${x.id}`)?.focus(); return; }
+      if (k === "toggle") { ui.open = ui.open === id ? null : id; render(); el().querySelector(`[data-x="${id}"] .cm-x-toggle`)?.focus(); return; }
+      if (k === "del") { f.exps = f.exps.filter(x => x.id !== id); saveDraft(); render(); (el().querySelector(".cm-x-toggle") ?? el().querySelector('[data-cm-x="add"]'))?.focus(); window.vvToast?.("Đã xoá trải nghiệm.", "info"); return; }
+    }
+    const sd = t.closest("[data-cm-skill-del]");
+    if (sd) { draft().skills.splice(+sd.dataset.cmSkillDel, 1); saveDraft(); render(); el().querySelector("#cm-skill")?.focus(); return; }
+    const cd = t.closest("[data-cm-cert-del]");
+    if (cd) { draft().certs.splice(+cd.dataset.cmCertDel, 1); saveDraft(); render(); return; }
     const cm = t.closest("[data-cm]")?.dataset.cm;
-    if (cm === "send") { send(); return; }
-    if (cm === "confirm") { const d = data(); put({ analysis: { ...d.analysis, confirmed: true } }); setStep("interest"); return; }
-    if (cm === "skip-interest") { saveInterest(null, true); return; }
-    if (cm === "mapview") { window.mapX?.setMine(true); location.hash = "#/career-map"; return; }
+    if (cm === "skill-add") { addSkill(); return; }
+    if (cm === "cert-add") { draft().certs.push(""); render(); const all = el().querySelectorAll("[data-cert]"); all[all.length - 1]?.focus(); return; }
+    if (cm === "preview-send") { ui.preview = !ui.preview; render(); el().querySelector('[data-cm="preview-send"]')?.focus(); return; }
+    if (cm === "q-back") { readQ(t.closest("form")); saveDraft(); if (ui.qi > 0) { ui.qi--; render(); el().querySelector(".cm-opts input")?.focus(); } else setStep("info"); return; }
+    if (cm === "mapview") { location.hash = "#/career-map?for-you"; return; }
     if (cm === "share") {
       const on = !shareOn();
       write(SHARE_KEY, { on, at: Date.now() });
       document.querySelectorAll('[data-cm="share"]').forEach(b => b.setAttribute("aria-checked", String(on)));
       window.vvToast?.(on ? "Đã bật chia sẻ hồ sơ tuyển dụng với nhóm nhà tuyển dụng đối tác." : "Đã tắt chia sẻ. Đối tác không còn xem được hồ sơ của bạn trên VAOVIEC.", "success", 4200);
-      const box = t.closest(".cm-share"); if (box) { box.outerHTML = shareToggle(); document.querySelector('.cm-share [data-cm="share"]')?.focus(); }
+      const box = t.closest(".cm-share"); if (box) { const compact = box.classList.contains("compact"); box.outerHTML = shareToggle(compact); document.querySelector('.cm-share [data-cm="share"]')?.focus(); }
       return;
     }
-    const it = t.closest("[data-cm-item]");
-    if (it) {
-      const k = it.dataset.cmItem, i = +it.dataset.i;
-      if (k === "edit") { ui.editing = i; ui.adding = false; render(); el().querySelector(`#cm-it-${i}`)?.focus(); }
-      if (k === "add") { ui.adding = true; ui.editing = null; render(); el().querySelector("#cm-add")?.focus(); }
-      if (k === "cancel") { ui.editing = null; ui.adding = false; render(); }
-      if (k === "del") editItems(items => items.splice(i, 1));
-      return;
-    }
-    const more = t.closest("[data-cm-more]");
-    if (more) { ui.more[more.dataset.cmMore] = !ui.more[more.dataset.cmMore]; render(); return; }
     const p = t.closest("[data-cm-purpose]");
     if (p) { setPurpose(p.dataset.mid, p.dataset.cmPurpose); ui.pickPurpose = false; route(); return; }
     if (t.closest('[data-cm="purpose-change"]')) { ui.pickPurpose = true; route(); return; }
@@ -830,10 +1090,20 @@ const flows = (() => {
     if (!self.length && !inferred.length && !done.length) return "";
     const list = (xs, f, empty) => xs.length ? `<ul>${xs.slice(0, 5).map(f).join("")}</ul>${xs.length > 5 ? `<small>+${xs.length - 5} mục khác</small>` : ""}` : `<p class="cm-src-empty">${empty}</p>`;
     return `<div class="cm-sources" role="list">
-      <div role="listitem" class="cm-srccol"><h3><span class="cm-dot self" aria-hidden="true"></span>Bạn tự khai</h3>${list(self, t => `<li>${esc(t)}</li>`, "Chưa có. Thêm ở Khám phá nghề.")}</div>
-      <div role="listitem" class="cm-srccol"><h3><span class="cm-dot ai" aria-hidden="true"></span>AI suy luận <span class="cm-unv">Chưa kiểm chứng</span></h3>${list(inferred, t => `<li>${esc(t)}</li>`, "Chưa có. AI suy ra năng lực sau khi bạn xác nhận hồ sơ.")}</div>
-      <div role="listitem" class="cm-srccol"><h3><span class="cm-dot ok" aria-hidden="true"></span>Minh chứng thực hành</h3>${list(done, ([k, src]) => `<li><strong>${esc(k)}</strong><small>${esc(src)}</small></li>`, "Chưa có. Làm một nhiệm vụ để có minh chứng đầu tiên.")}</div>
+      <div role="listitem" class="cm-srccol"><h3><span class="cm-dot self" aria-hidden="true"></span>Kinh nghiệm &amp; hoạt động<small>Do bạn cung cấp</small></h3>${list(self, t => `<li>${esc(t)}</li>`, "Chưa có. Thêm ở Khám phá → Dành cho bạn.")}</div>
+      <div role="listitem" class="cm-srccol"><h3><span class="cm-dot ai" aria-hidden="true"></span>Năng lực suy luận<small>Từ hồ sơ · Chưa kiểm chứng</small></h3>${list(inferred, t => `<li>${esc(t)}</li>`, "Chưa có. Năng lực được suy ra sau khi bạn tạo hồ sơ nền tảng.")}</div>
+      <div role="listitem" class="cm-srccol"><h3><span class="cm-dot ok" aria-hidden="true"></span>Minh chứng thực hành<small>Từ kết quả mô phỏng</small></h3>${list(done, ([k, src]) => `<li><strong>${esc(k)}</strong><small>${esc(src)}</small></li>`, "Chưa có. Làm một nhiệm vụ để có minh chứng đầu tiên.")}</div>
     </div>`;
+  }
+  // Thông tin nền tảng đã nhập (giai đoạn, ngành, trải nghiệm, kỹ năng, sở thích): xem nhanh và sửa, dùng chung với Khám phá → Dành cho bạn.
+  function basisHtml() {
+    const bg = data().input?.bg;
+    if (!bg) return "";
+    const stage = STAGES.find(s => s[0] === bg.stage)?.[1];
+    const exps = (bg.exps ?? []).filter(x => x.role || x.did).length;
+    const rows = [["Giai đoạn", [stage, bg.stage === "study" ? bg.year : ""].filter(Boolean).join(" · ")], ["Ngành học", bg.noMajor ? "Chưa có chuyên ngành" : bg.major], ["Trải nghiệm", bg.noExp ? "Chưa có" : exps ? `${exps} mục` : ""], ["Kỹ năng", bg.noSkill ? "Chưa rõ" : (bg.skills ?? []).slice(0, 4).join(", ") + ((bg.skills ?? []).length > 4 ? "…" : "")], ["Sở thích", bg.q?.goal ? "Đã trả lời 5 câu" : ""]].filter(([, v]) => v);
+    if (!rows.length) return "";
+    return `<div class="cm-basis" aria-label="Thông tin nền tảng"><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><a class="hub-link" href="#/career-matching?buoc=info">Sửa thông tin nền</a><a class="hub-link" href="#/career-matching?buoc=interest">Sửa sở thích</a></div>`;
   }
   function profileCard() {
     const ev = evidence(), r = cached();
@@ -843,6 +1113,7 @@ const flows = (() => {
       <h2 id="cm-prof-h">Hành trình nghề nghiệp</h2>
       <ul class="hub-stats"><li><b>${ev.done.length}</b> nhiệm vụ có kết quả</li><li><b>${ev.skills.size}</b> kỹ năng đã thể hiện</li><li><b>${n}</b> nghề trong Career Map của bạn</li></ul>
       <p>${r ? `${best.length ? `Hợp nhất lúc này: <strong>${best.map(esc).join(", ")}</strong>. ` : ""}Career Map được tính lại sau mỗi nhiệm vụ bạn làm.` : "Bạn chưa có Career Map riêng. Dán CV hoặc kể vài trải nghiệm để biết nghề nào hợp và năng lực nào cần bổ sung."}</p>
+      ${basisHtml()}
       ${sourcesHtml(ev)}
       <div class="hub-actions">${ev.done.length ? '<a class="hub-btn" href="#/hanh-trinh">Xem năng lực được cập nhật</a>' : ""}<a class="${ev.done.length ? "hub-link" : "hub-btn"}" href="#/career-map?for-you">${r ? "Mở bản đồ nghề dành cho bạn" : "Tìm nghề phù hợp với bạn"}</a></div>
     </section>`;
@@ -855,6 +1126,6 @@ const flows = (() => {
   }
   const forYou = () => status() === "ready" ? cached() : null;
   const fitOf = role => forYou()?.list.find(x => x.role === role) ?? null;
-  return { status, forYou, fitOf, whyList, competencyHtml, rulesHtml, tierName, TIERS, statusLabel, majorsOf, render: route, renderTry, renderJourney, roleBanner, compute, tierOf, tierClass, paintMap, prefill, profileCard, shareToggle };
+  return { status, forYou, fitOf, reason, whyList, competencyHtml, rulesHtml, tierName, TIERS, statusLabel, majorsOf, render: route, renderTry, renderJourney, roleBanner, compute, tierOf, tierClass, paintMap, prefill, profileCard, shareToggle };
 })();
 window.flows = flows;

@@ -423,9 +423,8 @@ function renderProfile() {
       </div>
     </section>
     ${comp && comp.pct < 100 ? `<section class="pf-complete pf-noprint" aria-labelledby="pf-comp">
-      <div class="pf-comp-head"><h2 id="pf-comp">Hồ sơ hoàn thiện <b>${comp.pct}%</b></h2><span class="hub-meta">Không bắt buộc, nhưng hồ sơ đầy đủ thuyết phục hơn khi chia sẻ.</span></div>
-      <div class="pf-comp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${comp.pct}" aria-label="Mức hoàn thiện hồ sơ"><i style="width:${comp.pct}%"></i></div>
-      <div class="pf-comp-todo">${comp.missing.map(m => `<button type="button" data-vv="edit-profile" data-section="${m.go}">+ ${escape(m.label)} <small>${m.w}%</small></button>`).join("")}</div>
+      <div class="pf-comp-head"><h2 id="pf-comp">Hồ sơ hoàn thiện <b>${comp.pct}%</b></h2><button type="button" class="pf-comp-cta" data-vv="complete-profile">Hoàn thiện hồ sơ</button></div>
+      <button type="button" class="pf-comp-bar" data-vv="complete-profile" aria-label="Hồ sơ hoàn thiện ${comp.pct}%. Mở các bước hoàn thiện hồ sơ"><i style="width:${comp.pct}%"></i></button>
     </section>` : comp ? `<p class="pf-sync on pf-noprint"><span>Hồ sơ đã hoàn thiện 100%. Tuyệt vời!</span></p>` : ""}
     ${account?.id
       ? `<p class="pf-sync on pf-noprint"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5h9a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5.3 8.6a3 3 0 0 0 .2 5.9z"/><path d="m7.6 11 1.7 1.7 3.2-3.4"/></svg><span>Hồ sơ đang lưu vào tài khoản <strong>${escape(account.email)}</strong>, mở lại được trên mọi thiết bị.</span></p>`

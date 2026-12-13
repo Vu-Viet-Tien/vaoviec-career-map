@@ -416,16 +416,27 @@
   // ---------- Trình sửa hồ sơ ----------
   const LINK_FIELDS = [["linkedin", "LinkedIn", "https://www.linkedin.com/in/…"], ["github", "GitHub", "https://github.com/…"], ["portfolio", "Portfolio / website", "https://…"]];
   const validUrl = v => { if (!v) return true; try { const u = new URL(v); return u.protocol === "https:" || u.protocol === "http:"; } catch { return false; } };
-  function openProfileEditor(section = "info") {
-    if (section === "mission") { location.href = "/#/workspace"; return; }
+  // Hoàn thiện hồ sơ theo từng bước (tab "Sửa hiển thị"): dùng lại đúng hộp thoại và cách lưu của "Chỉnh sửa hồ sơ",
+  // mỗi bước chỉ hiện phần cần điền. Ưu tiên bước chưa xong; bỏ qua không làm tăng tỷ lệ; đóng lúc nào cũng được.
+  const WIZ = [["avatar", "photo", "Ảnh đại diện"], ["study", "study", "Trường và chuyên ngành"], ["cohort", "cohort", "Khoá học"], ["bio", "bio", "Giới thiệu bản thân"], ["skills", "skills", "Kỹ năng"], ["links", "links", "Liên kết LinkedIn / GitHub / Portfolio"], ["cv", "cv", "CV cá nhân"], ["mission", "mission", "Trải nghiệm và nộp một bài mô phỏng"]];
+  function openCompletion(startId) {
+    const missing = new Set(completion().missing.map(m => m.id));
+    if (missing.has("name")) missing.add("study");
+    let steps = WIZ.filter(([id]) => missing.has(id));
+    if (!steps.length) steps = WIZ;
+    let i = Math.max(0, steps.findIndex(([id]) => id === startId));
+    openProfileEditor(steps[i][1], { steps, i });
+  }
+  function openProfileEditor(section = "info", wiz = null) {
+    if (section === "mission" && !wiz) { location.href = "/#/workspace"; return; }
     const p = profile();
     const name = displayName();
     const dlg = document.createElement("dialog");
-    dlg.className = "vv-dialog vv-editor";
+    dlg.className = "vv-dialog vv-editor" + (wiz ? " vv-wizard" : "");
     let skills = [...(p.skills ?? [])];
     let avatar = p.avatar, cover = p.cover;
     dlg.innerHTML = `<form class="vv-dialog-body" novalidate>
-      <header class="vv-dialog-head"><h2>Chỉnh sửa hồ sơ</h2><button type="button" class="vv-icon-btn" data-x aria-label="Đóng">${icon(I.close)}</button></header>
+      <header class="vv-dialog-head"><h2 data-wiz-title>${wiz ? "Hoàn thiện hồ sơ" : "Chỉnh sửa hồ sơ"}</h2><button type="button" class="vv-icon-btn" data-x aria-label="Đóng">${icon(I.close)}</button></header>
       <nav class="vv-editor-nav" aria-label="Mục hồ sơ">${[["photo", "Ảnh"], ["info", "Thông tin"], ["bio", "Giới thiệu"], ["skills", "Kỹ năng"], ["links", "Liên kết"], ["cv", "CV"]].map(([id, l]) => `<a href="#pe-${id}" data-jump="${id}">${l}</a>`).join("")}</nav>
       <div class="vv-editor-scroll">
         <section id="pe-photo"><h3>Ảnh đại diện &amp; ảnh bìa</h3>
@@ -435,10 +446,10 @@
             <button type="button" class="vv-btn vv-btn-ghost" data-act="cover">Đổi ảnh bìa</button><button type="button" class="vv-btn vv-btn-text" data-act="cover-del">Xoá ảnh bìa</button></div></div>
           <p class="vv-hint">JPG, JPEG, PNG hoặc WebP, tối đa 8 MB. Ảnh được cắt và nén trước khi lưu.</p></section>
         <section id="pe-info"><h3>Thông tin</h3>
-          <label>Tên hiển thị<input name="name" maxlength="60" value="${esc(name)}" autocomplete="name"></label>
-          <div class="vv-two"><label>Trường đại học<input name="university" maxlength="80" value="${esc(p.university || account()?.school || "")}" placeholder="VD: ĐH Kinh tế Quốc dân"></label>
+          <label data-part="name">Tên hiển thị<input name="name" maxlength="60" value="${esc(name)}" autocomplete="name"></label>
+          <div class="vv-two" data-part="study"><label>Trường đại học<input name="university" maxlength="80" value="${esc(p.university || account()?.school || "")}" placeholder="VD: ĐH Kinh tế Quốc dân"></label>
           <label>Chuyên ngành<input name="major" maxlength="80" value="${esc(p.major)}" placeholder="VD: Tài chính doanh nghiệp"></label></div>
-          <label>Khoá học<input name="cohort" maxlength="40" value="${esc(p.cohort)}" placeholder="VD: K64 · Năm 3"></label></section>
+          <label data-part="cohort">Khoá học<input name="cohort" maxlength="40" value="${esc(p.cohort)}" placeholder="VD: K64 · Năm 3"></label></section>
         <section id="pe-bio"><h3>Giới thiệu bản thân</h3>
           <label><span class="vv-sr">Giới thiệu</span><textarea name="bio" maxlength="600" rows="4" placeholder="2–3 câu về bạn: đang học gì, quan tâm nghề nào, muốn thử sức ở đâu.">${esc(p.bio)}</textarea></label><p class="vv-hint" data-bio-count></p></section>
         <section id="pe-skills"><h3>Kỹ năng</h3>
@@ -447,9 +458,12 @@
           <datalist id="vv-skill-list">${[...new Set(roleList().flatMap(r => r.required_skills))].slice(0, 300).map(s => `<option value="${esc(s)}">`).join("")}</datalist></section>
         <section id="pe-links"><h3>Liên kết</h3>${LINK_FIELDS.map(([k, l, ph]) => `<label>${l}<input name="link-${k}" type="url" maxlength="200" value="${esc(p.links?.[k] ?? "")}" placeholder="${ph}"></label>`).join("")}</section>
         <section id="pe-cv"><h3>CV cá nhân</h3><div data-cv></div></section>
+        ${wiz ? `<section id="pe-mission"><h3>Trải nghiệm và nộp một bài mô phỏng</h3><p class="vv-hint">Chọn một nghề có thể trải nghiệm, làm nhiệm vụ và nộp bài. Bước này chỉ được ghi nhận khi bạn thực sự nộp bài.</p><a class="vv-btn vv-btn-primary" href="/#/career-map?linh-vuc&amp;trai-nghiem" data-x-go>Chọn mô phỏng để thử</a></section>` : ""}
       </div>
       <p class="vv-error" role="alert" hidden></p>
-      <footer class="vv-dialog-foot"><span class="vv-hint">Không bắt buộc điền đủ. Lưu lúc nào cũng được.</span><button type="button" class="vv-btn vv-btn-ghost" data-x>Huỷ</button><button type="submit" class="vv-btn vv-btn-primary">Lưu hồ sơ</button></footer>
+      ${wiz ? `<div class="vv-wiz-prog"><span data-wiz-step></span><i aria-hidden="true"><b data-wiz-bar></b></i></div>
+      <footer class="vv-dialog-foot vv-wiz-foot"><button type="button" class="vv-btn vv-btn-text" data-wiz="back">Quay lại</button><span class="vv-wiz-sp"></span><button type="button" class="vv-btn vv-btn-ghost" data-wiz="skip">Bỏ qua</button><button type="submit" class="vv-btn vv-btn-primary" data-wiz-save>Lưu và tiếp tục</button></footer>`
+      : `<footer class="vv-dialog-foot"><span class="vv-hint">Không bắt buộc điền đủ. Lưu lúc nào cũng được.</span><button type="button" class="vv-btn vv-btn-ghost" data-x>Huỷ</button><button type="submit" class="vv-btn vv-btn-primary">Lưu hồ sơ</button></footer>`}
     </form>`;
     document.body.append(dlg);
     const f = dlg.querySelector("form"), err = dlg.querySelector(".vv-error");
@@ -474,11 +488,34 @@
       f.elements.skill.value = ""; paint();
     };
     const close = () => { dlg.close(); dlg.remove(); };
+    const showStep = () => {
+      if (!wiz) return;
+      const [, sec, title] = wiz.steps[wiz.i];
+      const secId = sec === "study" || sec === "cohort" ? "info" : sec;
+      dlg.querySelectorAll(".vv-editor-scroll > section").forEach(x => { x.hidden = x.id !== "pe-" + secId; });
+      dlg.querySelectorAll("#pe-info [data-part]").forEach(x => { x.hidden = !(x.dataset.part === sec || x.dataset.part === "name" && sec === "study" && !displayName()); });
+      dlg.querySelector("#pe-" + secId + " h3").hidden = true;
+      dlg.querySelector("[data-wiz-title]").textContent = title;
+      dlg.querySelector("[data-wiz-step]").textContent = `Bước ${wiz.i + 1}/${wiz.steps.length} · Hồ sơ hoàn thiện ${completion().pct}%`;
+      dlg.querySelector("[data-wiz-bar]").style.width = completion().pct + "%";
+      dlg.querySelector('[data-wiz="back"]').disabled = wiz.i === 0;
+      const last = wiz.i === wiz.steps.length - 1, mission = sec === "mission";
+      const save = dlg.querySelector("[data-wiz-save]");
+      save.hidden = mission; save.textContent = last ? "Lưu và hoàn tất" : "Lưu và tiếp tục";
+      dlg.querySelector('[data-wiz="skip"]').textContent = last ? "Đóng" : "Bỏ qua";
+      err.hidden = true;
+      requestAnimationFrame(() => dlg.querySelector(`#pe-${secId} :is(input:not([hidden]), textarea, button, a)`)?.focus());
+    };
+    const go = d => { const n = wiz.i + d; if (n < 0) return; if (n >= wiz.steps.length) { close(); return; } wiz.i = n; showStep(); };
     dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });
     f.elements.skill.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addSkill(); } });
     f.elements.bio.addEventListener("input", () => { dlg.querySelector("[data-bio-count]").textContent = `${f.elements.bio.value.length}/600 ký tự`; });
     dlg.addEventListener("click", async e => {
       if (e.target.closest("[data-x]")) return close();
+      if (e.target.closest("[data-x-go]")) { close(); return; }
+      const w = e.target.closest("[data-wiz]")?.dataset.wiz;
+      if (w === "back") return go(-1);
+      if (w === "skip") return go(1);
       const jump = e.target.closest("[data-jump]");
       if (jump) { e.preventDefault(); dlg.querySelector("#pe-" + jump.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
       const del = e.target.closest("[data-skill-del]");
@@ -520,6 +557,7 @@
           if (typeof remember === "function") remember(d.user);
         }
         saveProfile({ name: newName, avatar, cover, bio: el.bio.value.trim(), university: el.university.value.trim(), major: el.major.value.trim(), cohort: el.cohort.value.trim(), skills, links });
+        if (wiz) { window.vvToast?.(`Đã lưu. Hồ sơ hoàn thiện ${completion().pct}%.`, "success", 2200); go(1); return; }
         close();
         window.vvToast?.("Đã lưu hồ sơ.", "success");
       } catch (ex) { err.hidden = false; err.textContent = ex.message; }
@@ -527,7 +565,8 @@
     });
     paint();
     dlg.showModal();
-    requestAnimationFrame(() => dlg.querySelector("#pe-" + section)?.scrollIntoView({ block: "start" }));
+    if (wiz) showStep();
+    else requestAnimationFrame(() => dlg.querySelector("#pe-" + section)?.scrollIntoView({ block: "start" }));
   }
 
 
@@ -845,6 +884,7 @@
       if (a === "shortcuts") openShortcuts();
       if (a === "tour") { e.preventDefault(); if (!location.pathname.match(/^\/(index\.html)?$/)) { location.href = "/#tour"; return; } startTour(true); }
       if (a === "edit-profile") openProfileEditor(t.dataset.section || "info");
+      if (a === "complete-profile") openCompletion(t.dataset.step);
       if (a === "share") share({ title: t.dataset.title || document.title, url: t.dataset.url || location.href });
       if (a === "copy") copy(new URL(t.dataset.url || location.href, location.origin).href);
       return;
@@ -873,7 +913,7 @@
 
   window.vv = {
     esc, norm, icon, I, fav, recent, pins, notifs, share, copy, profile, saveProfile, displayName, avatarSrc, avatarHTML, initialsOf,
-    completion, openProfileEditor, cv, openSearch, startTour, renderNotifPage, headerTools, duration, submissionsOf, timeAgo,
+    completion, openProfileEditor, openCompletion, cv, openSearch, startTour, renderNotifPage, headerTools, duration, submissionsOf, timeAgo,
     portfolio: S.portfolio, compareMax: MAX, ensureCareerData, missionMeta, publicCard, cropImage, refreshBell
   };
 

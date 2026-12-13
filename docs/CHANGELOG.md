@@ -1,5 +1,37 @@
 # Changelog
 
+## 13/12/2026 · Feedback "Sửa CV + Map", "Sửa hiển thị" và "NOTE"
+
+### Tạo bản đồ nghề (Hồ sơ → Sở thích → Gợi ý nghề)
+- Một khung duy nhất ở giữa, thanh bước dính trên đầu khi cuộn. Giữ "Bắt đầu bằng CV", bỏ ô dán CV.
+- Bắt buộc: giai đoạn (Đang đi học / Mới tốt nghiệp / Đang đi làm), ngành học hoặc "Chưa có chuyên ngành", năm học (chỉ khi đang đi học), ít nhất một trải nghiệm hoặc "Mình chưa có trải nghiệm", ít nhất một kỹ năng hoặc "Mình chưa rõ thế mạnh". Chứng chỉ & giải thưởng không bắt buộc. Báo lỗi ngay dưới từng trường.
+- Trải nghiệm: chọn loại (kinh nghiệm làm việc / dự án, cuộc thi / hoạt động, CLB), vai trò, tổ chức, thời gian, việc đã làm; mỗi mục thu gọn được, sửa, xoá.
+- Tải CV: hộp thoại xác nhận (tên tệp, dung lượng, dữ liệu và cách xử lý) → chỉ gửi khi bấm "Đồng ý và đọc CV" → hộp "Đang đọc CV…" có nút "Dừng đọc CV". Đọc xong: tiêu đề "Kiểm tra hồ sơ của bạn", thanh tệp "Đã đọc · Đổi tệp", các trường được điền sẵn (không ghi đè dữ liệu đã nhập). Bỏ bước Xác nhận riêng.
+- Khối đồng ý AI gọn một đoạn, có "Xem dữ liệu sẽ gửi" và "Cách xử lý dữ liệu". Email, số điện thoại được che trước khi gửi.
+- Sở thích: 5 câu, mỗi màn một câu, có tiến độ và giới hạn chọn; cả ô bấm được; "Mình chưa rõ" loại trừ các lựa chọn khác; Quay lại / Tiếp tục giữ câu trả lời; nút cuối "Xem bản đồ nghề".
+- Sửa lại từ bản đồ hoặc Hồ sơ: lưu xong về thẳng bản đồ đã cập nhật.
+- API `/api/career` (bước profile) trả thêm `title`, `org`, `start`, `end` cho từng trải nghiệm và loại "Chứng chỉ, giải thưởng". Khớp sở thích dùng 5 câu mới qua bảng trọng số cùng dạng; thuật toán tính điểm không đổi.
+
+### Bản đồ nghề "Dành cho bạn"
+- Mặc định khi mở Khám phá. Chưa có hồ sơ: "Nghề nghiệp nào phù hợp với bạn?" + "Tạo bản đồ nghề của tôi" + "Khám phá các lĩnh vực".
+- 3 nghề mỗi nhánh (9 nghề), ưu tiên các hướng khác nhau; % khớp ở bên phải mỗi nghề. Bỏ "+N nghề khác", thêm "Khám phá thêm nghề →".
+- Thanh công cụ gọn: "Cập nhật thông tin", tìm kiếm, "Đã lưu", nút "Lọc" gom các bộ lọc. Dòng cơ sở thu gọn "Đề xuất từ hồ sơ và sở thích của bạn".
+- Khung xem nhanh dính khi cuộn: "Vì sao gợi ý cho bạn", 3 kỹ năng liên quan, 1 kỹ năng cần bổ sung, "Khớp hồ sơ" và "Khớp sở thích" tách riêng.
+- Công tắc "Chia sẻ hồ sơ với nhà tuyển dụng" dưới bản đồ (mặc định tắt, dùng chung trạng thái).
+- Nghề chưa có mô phỏng: nút "Xem kỹ năng cần học" / "Xem lộ trình" trong cửa sổ chi tiết.
+- Sửa ô "Lọc theo kỹ năng" bị cắt chữ.
+
+### Hồ sơ
+- "Hồ sơ hoàn thiện X%" chỉ còn tiêu đề, thanh tiến độ và nút "Hoàn thiện hồ sơ". Bấm mở hộp thoại từng bước (ảnh, trường và chuyên ngành, khoá học, giới thiệu, kỹ năng, liên kết, CV, nộp một bài mô phỏng); bước chưa xong lên trước; Quay lại / Bỏ qua / Lưu và tiếp tục; bỏ qua không tăng tỷ lệ. Bước mô phỏng mở bản đồ với bộ lọc "Có thể trải nghiệm".
+- Hành trình nghề nghiệp: bỏ khung viền; ba cột "Kinh nghiệm & hoạt động" (Do bạn cung cấp), "Năng lực suy luận" (Từ hồ sơ · Chưa kiểm chứng), "Minh chứng thực hành" (Từ kết quả mô phỏng). Thêm khối thông tin nền có liên kết sửa.
+
+### Trang chủ
+- Logo nhỏ hơn khoảng 25%, hero gọn hơn. Ba thẻ có mô tả mới, cao bằng nhau, nền trắng, viền mảnh, nổi lên khi rê chuột.
+- Gộp "đồng hành" và "Cách VAOVIEC hoạt động" thành một timeline dọc "Từ hiểu nghề đến làm được việc." với 3 giai đoạn và hình minh hoạ giao diện (bản đồ nghề mini, email giao nhiệm vụ, ba nguồn hồ sơ năng lực). Đường timeline tô xanh theo tiến độ cuộn; hiệu ứng chạy một lần, tắt khi bật giảm chuyển động.
+
+### Điều hướng
+- Thanh điều hướng phụ bên trái trên màn rộng (≥1280px) cho Khám phá, Workspace, Hồ sơ.
+
 ## 13/12/2026 · Feedback "Sửa trang chủ" và Refactor Khám phá
 
 ### Trang chủ
