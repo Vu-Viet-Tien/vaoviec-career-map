@@ -392,25 +392,6 @@ const flows = (() => {
     if (x.interest != null && x.interest >= 60) out += " Nghề cũng gần với những việc bạn muốn thử.";
     return out;
   }
-  function card(x) {
-    const ok = x.skills.filter(s => s.status !== "gap").length;
-    return `<li><a class="cm-card" href="#/career-matching/${esc(x.role.role_slug)}">
-      <strong>${esc(x.role.role_name)}</strong><span class="cm-vi">${esc(x.role.role_name_vi)} · ${esc(industryLabel(x.role))}</span>
-      <span class="cm-reason">${esc(reason(x))}</span>
-      <span class="cm-meta">${ok}/${x.skills.length} năng lực cốt lõi đã có${x.role.simulation_status === "available" ? ' · <b class="cm-sim">Có mô phỏng</b>' : ""}</span>
-      <span class="cm-meters"><span title="Mức độ tương thích của học vấn, kinh nghiệm và năng lực hiện tại với nghề">Profile ${x.profile}%</span>${x.interest != null ? `<span title="Mức độ tương thích với sở thích và mong muốn cá nhân">Interest ${x.interest}%</span>` : ""}</span>
-      <span class="cm-go">Xem nghề và lý do →</span>
-    </a></li>`;
-  }
-  function analysisHtml(r) {
-    const items = r.a.items ?? [];
-    return `<details class="pr-block cm-analysis"><summary><h2>Hồ sơ đã xác nhận</h2><span>${items.length} trải nghiệm${r.ev.done.length ? ` · ${r.ev.done.length} mô phỏng` : ""}</span></summary>
-      <p>${r.a.major ? `Ngành học: <strong>${esc(r.a.major)}</strong>${r.a.year ? ` · ${esc(r.a.year)}` : ""}. ` : ""}Hệ thống chuyển các trải nghiệm thành năng lực có liên quan.</p>
-      ${items.length ? `<ol class="cm-items">${items.map(i => `<li><span class="cm-src">${esc(i.source === "CV" ? "Từ CV" : i.kind === "Bạn thêm" ? "Bạn thêm" : "Từ thông tin bạn kể")}${i.kind && !["Khác", "Bạn thêm"].includes(i.kind) ? ` · ${esc(i.kind)}` : ""}</span><p>${esc(i.text)}</p><span class="cm-arrow" aria-hidden="true">↓</span><div class="cm-comp">${(i.competencies ?? []).map(c => `<span>${esc(c)}</span>`).join("")}</div></li>`).join("")}</ol>` : ""}
-      ${r.a.tools?.length ? `<p class="cm-tools">Công cụ, ngoại ngữ: ${r.a.tools.map(esc).join(", ")}</p>` : ""}
-      ${r.ev.skills.size ? `<p class="cm-tools">Đã kiểm chứng qua ${r.ev.done.length} mô phỏng: ${[...r.ev.skills.keys()].slice(0, 8).map(esc).join(", ")}${r.ev.skills.size > 8 ? "…" : ""}</p>` : ""}
-      <p class="ref-note"><em>Các năng lực được suy luận từ kinh nghiệm, chưa được kiểm chứng qua thực hành.</em> <button type="button" class="hub-link" data-cm-step="confirm">Sửa kinh nghiệm</button></p></details>`;
-  }
   const rulesHtml = () => `<details class="cm-rules" open><summary>Quy tắc phân nhóm Best-fit / Adjacent / Stretch</summary>
       <div class="cm-scroll"><table class="cm-table"><thead><tr><th>Nhánh</th><th>Profile Match</th><th>Điều kiện bổ sung</th></tr></thead><tbody>
         <tr><td>Best-fit</td><td>Từ 70% trở lên</td><td>Có ít nhất một liên hệ trực tiếp với nghề: ngành học thường được tuyển, hồ sơ có trải nghiệm đúng nghề, hoặc đã đạt từ 2 tiêu chí trong mô phỏng của nghề</td></tr>
@@ -428,37 +409,6 @@ const flows = (() => {
     return `<div class="cm-share"><button type="button" role="switch" aria-checked="${on}" class="cm-switch" data-cm="share" aria-labelledby="cm-share-l" aria-describedby="cm-share-d"><i aria-hidden="true"></i></button>
       <div><strong id="cm-share-l">Chia sẻ hồ sơ với nhà tuyển dụng</strong><p id="cm-share-d">Cho phép nhà tuyển dụng đối tác xem hồ sơ tuyển dụng của bạn để liên hệ về cơ hội phù hợp.</p>
       <small>${on ? "Đang bật cho nhóm đối tác. " : ""}Chỉ chia sẻ hồ sơ tuyển dụng đã lập; bài vừa làm và điểm AI không tự được gửi.${on && !signed ? " Đăng nhập để lựa chọn này gắn với tài khoản của bạn." : ""} <a href="#/dieu-khoan?muc=chia-se">Họ thấy những gì?</a></small></div></div>`;
-  }
-  function mapHtml(r) {
-    const inds = [...new Set(r.list.filter(x => x.tier).map(x => x.role.industry_id))];
-    const q = norm(ui.q);
-    const keep = x => (!q || norm(`${x.role.role_name} ${x.role.role_name_vi} ${x.role.search_aliases.join(" ")}`).includes(q)) && (!ui.ind || x.role.industry_id === ui.ind) && (!ui.sim || x.role.simulation_status === "available");
-    const shown = TIERS.map(([t, label, desc]) => {
-      const all = r.list.filter(x => x.tier === t && keep(x)), n = ui.more[t] ? all.length : 4;
-      return `<div class="cm-tier cm-${t}"><h3><span class="cm-tag-tier">${label}</span> <small>${all.length} nghề</small></h3><p>${desc}</p>
-        ${all.length ? `<ol class="cm-cards">${all.slice(0, n).map(card).join("")}</ol>${all.length > 4 ? `<button type="button" class="hub-link" data-cm-more="${t}">${ui.more[t] ? "Thu gọn" : `Xem thêm ${all.length - 4} nghề`}</button>` : ""}` : `<p class="cm-none">${q || ui.ind || ui.sim ? "Không có nghề nào khớp bộ lọc." : t === "best" ? "Chưa có nghề nào đủ điều kiện. Bổ sung trải nghiệm hoặc làm một mô phỏng để có thêm minh chứng." : "Chưa có nghề nào trong nhánh này."}</p>`}</div>`;
-    }).join("");
-    return `<section class="pr-block cm-mapsec" aria-labelledby="cm-map-h"><h2 id="cm-map-h" class="sr-only">Nghề dành cho bạn</h2>
-      <div class="cm-views"><div class="vv-seg" role="group" aria-label="Cách xem"><button type="button" aria-pressed="true">Dành cho bạn</button><a href="#/career-map">Tất cả nghề</a><button type="button" data-cm="mapview">Xem bản đồ</button></div>
-        <details class="cm-update"><summary class="vv-btn vv-btn-ghost">Cập nhật hồ sơ</summary><div><button type="button" data-cm-step="info">Sửa thông tin và CV</button><button type="button" data-cm-step="confirm">Sửa kinh nghiệm đã ghi nhận</button><button type="button" data-cm-step="interest">Sửa sở thích và mục tiêu</button></div></details></div>
-      <div class="cm-filter"><label class="sr-only" for="cm-q">Tìm nghề</label><input id="cm-q" type="search" placeholder="Tìm nghề…" value="${esc(ui.q)}" data-cm-filter="q">
-        <label class="sr-only" for="cm-ind">Lĩnh vực</label><select id="cm-ind" data-cm-filter="ind"><option value="">Mọi lĩnh vực</option>${inds.map(i => `<option value="${esc(i)}"${ui.ind === i ? " selected" : ""}>${esc((typeof industryTabs !== "undefined" && industryTabs[i]) || i)}</option>`).join("")}</select>
-        <label class="cm-chip"><input type="checkbox" data-cm-filter="sim"${ui.sim ? " checked" : ""}><span>Có mô phỏng</span></label></div>
-      ${fallbackHtml(r)}<div class="cm-tiers">${shown}</div>
-      ${rulesHtml()}</section>`;
-  }
-  // Phase 0: cả ba nhánh đều trống thì không để người dùng đứng yên. Gợi ý nghề nên thử tiếp theo lĩnh vực đã làm
-  // và nói rõ còn thiếu gì để vào nhánh Adjacent (hồ sơ khớp từ 50%) hoặc Best-fit (từ 70% và có minh chứng trực tiếp).
-  function fallbackHtml(r) {
-    if (r.list.some(x => x.tier)) return "";
-    const tried = new Set(r.ev.done.map(x => x.role.industry_id));
-    const pool = r.list.filter(x => !tried.size || tried.has(x.role.industry_id));
-    const picks = [...pool.filter(x => x.role.simulation_status === "available"), ...pool].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4);
-    if (!picks.length) return "";
-    const missing = x => { const gap = x.skills.filter(k => k.status === "gap").slice(0, 2).map(k => k.skill); return `Hồ sơ khớp ${Math.round(x.profile)}%, cần từ 50% để vào Adjacent.${gap.length ? ` Còn thiếu minh chứng: ${gap.map(esc).join(", ")}.` : ""}`; };
-    return `<div class="cm-fallback" role="region" aria-labelledby="cm-fb-h"><h3 id="cm-fb-h">Nghề nên thử tiếp</h3>
-      <p>Chưa nghề nào đủ điều kiện vào ba nhánh bên dưới${tried.size ? ", nên mình gợi ý theo lĩnh vực bạn đã thử" : ""}. Làm thêm một mô phỏng hoặc bổ sung trải nghiệm vào hồ sơ để Career Map chính xác hơn.</p>
-      <ol class="cm-cards">${picks.map(x => `<li><a class="cm-card cm-fbcard" href="#/career-matching/${esc(x.role.role_slug)}"><strong>${esc(x.role.role_name)}</strong><small>${esc(x.role.industry_group)}${x.role.simulation_status === "available" ? " · Có mô phỏng" : ""}</small><span class="cm-reason">${missing(x)}</span></a></li>`).join("")}</ol></div>`;
   }
   function render() {
     const parts = location.hash.split("?")[0].split("/");
