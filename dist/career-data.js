@@ -500,8 +500,8 @@ const careerData = {
       "role_name_vi": "Lương thưởng và phúc lợi",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Lương thưởng & Phúc lợi",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_017",
       "role_description": "Vận hành lương, bảo hiểm và phúc lợi; kiểm tra dữ liệu để các khoản chi trả đúng căn cứ và đúng hạn. Phạm vi thiết kế chính sách đãi ngộ thay đổi theo doanh nghiệp và cấp độ.",
       "daily_tasks": [
         "Đối chiếu công và nghỉ phép",
@@ -4427,8 +4427,8 @@ const careerData = {
       "role_name_vi": "Điều phối logistics",
       "industry_group": "Chuỗi cung ứng & Logistics",
       "function": "Điều phối vận tải & Logistics",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_018",
       "role_description": "Điều phối yêu cầu vận chuyển, theo dõi tiến độ và xử lý phát sinh để việc bàn giao đúng lịch.",
       "daily_tasks": [
         "Tiếp nhận yêu cầu vận chuyển và phân công tuyến hoặc tài xế",

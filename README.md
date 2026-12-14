@@ -94,6 +94,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_014 `/workspace/warehouse-inventory` | SC_003 Vận hành kho và tồn kho (Chuỗi cung ứng) | Kiểm kê khu A kho Bắc Ninh, anh Quang | Tổng −7 che 127 chiếc lệch: phiếu xuất 40 nồi chiên, nhập 48 máy xay chưa ghi nhận, đếm nhầm BL-02/BL-03, 15 ấm chưa rõ; xử lý trước flash sale |
 | MISSION_015 `/workspace/customer-service` | OPS_012 Dịch vụ khách hàng (Kinh doanh & Vận hành) | 180 ticket sau sale 12/12, chị Ngân | Hoàn tiền chạy lô 2 lần/tuần nhưng hứa 3 ngày, 60/72 đơn trễ cùng tuyến, lô MX-15 thiếu cối; voucher tối đa 100k |
 | MISSION_016 `/workspace/social-media` | MKT_010 Truyền thông mạng xã hội (Marketing) | Nội dung bán nồi chiên dịp Tết, chị Trang | Minigame tiếp cận cao nhưng click 0,2%; review khách click 2,1%; câu hỏi máy rửa bát 31 lần; không ghi 'rẻ hơn 50%' |
+| MISSION_017 `/workspace/compensation-benefits` | HR_002 Lương thưởng và phúc lợi (Nhân sự) | Rà bảng lương CSKH tháng 12, chị Hạnh | Người nghỉ việc, người mới vào được tính đủ công, làm thêm ngày thường tính 300% (dư ~10,5 triệu); thưởng miệng chưa có quyết định |
+| MISSION_018 `/workspace/logistics-coordination` | OPS_005 Điều phối logistics (Kinh doanh & Vận hành) | 1.200 đơn miền Trung trước Tết, anh Phong | Bên cước rẻ nhất tổng chi phí cao nhất (~42k/đơn), giao 4–6 ngày có thể trễ; 360 đơn dễ vỡ; lời hứa miệng của sale |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
