@@ -346,6 +346,26 @@ const missions = {
     url: "/workspace/crm-marketing",
     // Trùng CASE.ui.storageKey trong workspace/crm-marketing-assets/case.js.
     storageKey: "vaoviec-workspace-mission-034-v1"
+  },
+  MISSION_035: {
+    company: "NOVA Commerce",
+    caseName: "Kiểm tra dữ liệu sản phẩm trước đợt đồng bộ giá Tết",
+    description: "Kỹ thuật muốn xoá tự động bản ghi trùng, có người muốn tắt quy tắc giá cho báo cáo đẹp: đọc kết quả kiểm tra 8.400 sản phẩm, ưu tiên lỗi theo tác động và để đúng chủ dữ liệu sửa.",
+    duration: "15–20 phút",
+    deliverable: "3 lỗi ưu tiên có số liệu, 1 email gửi chủ dữ liệu, việc xử lý kèm 2 chỉ số chất lượng dữ liệu.",
+    url: "/workspace/data-quality",
+    // Trùng CASE.ui.storageKey trong workspace/data-quality-assets/case.js.
+    storageKey: "vaoviec-workspace-mission-035-v1"
+  },
+  MISSION_036: {
+    company: "NOVA Commerce",
+    caseName: "Thông báo lịch ca kho mùa Tết giữa lúc có tin đồn",
+    description: "Tin đồn \"cắt thưởng, bắt tăng ca\" đang lan, có người muốn gửi một email toàn công ty là xong: đọc khảo sát kênh nhận tin, chính sách đã duyệt, chuẩn bị trưởng ca và thông báo đúng người.",
+    duration: "15–20 phút",
+    deliverable: "3 nhận định có số liệu, 1 thông báo cho nhân viên kho, kênh và hoạt động kèm 2 chỉ số đo mức hiểu đúng.",
+    url: "/workspace/internal-communications",
+    // Trùng CASE.ui.storageKey trong workspace/internal-communications-assets/case.js.
+    storageKey: "vaoviec-workspace-mission-036-v1"
   }
 };
 
@@ -900,7 +920,7 @@ function setDescription(text) {
   if (m) m.content = text || DEFAULT_DESC;
 }
 const pages = {
-  "#/workspace": { key: "workspace", el: "#hub", title: "Workspace", desc: "34 mô phỏng công việc tại NOVA Commerce, có chế độ Làm quen và Thử sức, chấm AI theo 4 tiêu chí.", draw: () => renderHub() },
+  "#/workspace": { key: "workspace", el: "#hub", title: "Workspace", desc: "36 mô phỏng công việc tại NOVA Commerce, có chế độ Làm quen và Thử sức, chấm AI theo 4 tiêu chí.", draw: () => renderHub() },
   "#/ho-so": { key: "profile", el: "#profile", title: "Hồ sơ trải nghiệm", desc: "Hồ sơ trải nghiệm: bài làm, kỹ năng đã thể hiện và minh chứng thực hành của bạn.", draw: () => { renderProfile(); window.vvCommunity?.mountFeatured(document.querySelector("#profile")); } },
   // Đề xuất của Nhi và Hà Anh (07/12): apply.js, company-map.js.
   "#/ung-tuyen": { key: "apply", el: "#apply", title: "Ứng tuyển", desc: "Đối chiếu JD, CV từ bài làm, luyện vòng tuyển dụng và theo dõi đơn ứng tuyển.", draw: () => applyPage.render() },

@@ -1035,8 +1035,8 @@ const careerData = {
       "role_name_vi": "Truyền thông nội bộ",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Truyền thông & Trải nghiệm nhân viên",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_036",
       "role_description": "Truyền tải thông tin đến nhân viên và duy trì các kênh truyền thông trong tổ chức.",
       "daily_tasks": [
         "Lập lịch truyền thông",
@@ -5480,8 +5480,8 @@ const careerData = {
       "role_name_vi": "Phân tích chất lượng dữ liệu",
       "industry_group": "Dữ liệu & Phân tích nghiệp vụ",
       "function": "Kỹ thuật & Quản trị dữ liệu",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_035",
       "role_description": "Phát hiện và theo dõi lỗi dữ liệu để dữ liệu đáp ứng quy tắc chất lượng đã thống nhất.",
       "daily_tasks": [
         "Xây quy tắc kiểm tra",

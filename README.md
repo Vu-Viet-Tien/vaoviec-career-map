@@ -112,6 +112,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_032 `/workspace/influencer-marketing` | MKT_002 Marketing qua người có ảnh hưởng (Marketing) | Chọn người có ảnh hưởng cho chiến dịch Tết, chị Trang | Người 1,2 triệu theo dõi chủ yếu dưới 18, 1,5 triệu/đơn; B, C 53–71 nghìn/đơn; D 35% ảo; ghi rõ #hoptac |
 | MISSION_033 `/workspace/tax-accounting` | FIN_015 Kế toán thuế (Tài chính) | Rà hoá đơn trước tờ khai GTGT tháng 11, chị Thu | Hoá đơn sai mã số thuế, trả tiền mặt, chi phí cá nhân; 360 triệu doanh thu chưa xuất hoá đơn; không dời kỳ, không lùi ngày |
 | MISSION_034 `/workspace/crm-marketing` | MKT_007 Marketing quan hệ khách hàng (Marketing) | Kéo khách quay lại trước Tết, chị Quyên | Nhóm sắp rời 14.000 đã đồng ý, thử nghiệm 6,5% so với 2,0%; mã 30% cho tất cả ≈ 1,53 tỷ; không gửi người đã huỷ; giữ nhóm đối chứng |
+| MISSION_035 `/workspace/data-quality` | DATA_009 Phân tích chất lượng dữ liệu (Dữ liệu) | Kiểm tra dữ liệu sản phẩm trước đồng bộ giá Tết, chị Linh | 46 sản phẩm giá thấp hơn giá vốn, 1.150 thiếu khối lượng (bù ~85 triệu), 312 trùng; chủ dữ liệu sửa, không xoá tự động, không tắt quy tắc |
+| MISSION_036 `/workspace/internal-communications` | HR_011 Truyền thông nội bộ (Nhân sự) | Thông báo ca kho Tết giữa tin đồn, chị Hạnh | 58% nghe tin cắt thưởng, 72% không dùng email; trưởng ca trước, Zalo nhóm ca, bảng tin; ca đêm tự nguyện, không viết 'bắt buộc' |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
