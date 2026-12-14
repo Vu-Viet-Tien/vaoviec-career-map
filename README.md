@@ -98,6 +98,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_018 `/workspace/logistics-coordination` | OPS_005 Điều phối logistics (Kinh doanh & Vận hành) | 1.200 đơn miền Trung trước Tết, anh Phong | Bên cước rẻ nhất tổng chi phí cao nhất (~42k/đơn), giao 4–6 ngày có thể trễ; 360 đơn dễ vỡ; lời hứa miệng của sale |
 | MISSION_019 `/workspace/bi-analyst` | DATA_002 Phân tích và báo cáo BI (Dữ liệu) | Kiểm tra số doanh thu tuần 50 trước họp, chị Linh | Dashboard báo +18% do đơn Hủy bởi khách (~140 triệu) và dữ liệu nạp trùng (~80 triệu); số đúng ~+7% khớp Kế toán |
 | MISSION_020 `/workspace/general-accountant` | FIN_010 Kế toán tổng hợp (Tài chính) | Đối chiếu TGNH trước khoá sổ tháng 11, chị Thu | Chênh 85 triệu: khoản thu chưa ghi, nhập sai, phí, lãi và UNC lệch thời điểm; không ghi thu nhập khác cho khớp |
+| MISSION_021 `/workspace/learning-development` | HR_003 Đào tạo và phát triển (Nhân sự) | Chương trình cho 40 CSKH mới, chị Ngọc | Workshop được chấm 4,8 nhưng QA 72→73; kèm cặp QA 71→83; 58% lỗi là sai chính sách; ngân sách 60 triệu |
+| MISSION_022 `/workspace/seo` | MKT_006 Tối ưu công cụ tìm kiếm (Marketing) | Click tự nhiên giảm 31% sau khi đổi web, anh Khôi | 120 URL thiếu 301, blog còn noindex, canonical sai; không mua backlink, không nhồi từ khoá |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

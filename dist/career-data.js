@@ -567,8 +567,8 @@ const careerData = {
       "role_name_vi": "Đào tạo và phát triển",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Đào tạo & Phát triển nhân tài",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_021",
       "role_description": "Tổ chức đào tạo nội bộ, cập nhật học liệu và theo dõi kết quả học tập của nhân viên.",
       "daily_tasks": [
         "Phối hợp các bộ phận lên lịch và tổ chức lớp",
@@ -1334,8 +1334,8 @@ const careerData = {
       "role_name_vi": "Tối ưu công cụ tìm kiếm",
       "industry_group": "Marketing & Truyền thông",
       "function": "Nội dung & Tìm kiếm tự nhiên",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_022",
       "role_description": "Cải thiện khả năng xuất hiện của website trên tìm kiếm tự nhiên thông qua nội dung, kỹ thuật và đo lường hiệu quả.",
       "daily_tasks": [
         "Nghiên cứu từ khóa và nhu cầu tìm kiếm",
