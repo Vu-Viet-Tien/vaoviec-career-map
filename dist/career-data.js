@@ -1883,8 +1883,8 @@ const careerData = {
       "role_name_vi": "Marketing sản phẩm",
       "industry_group": "Marketing & Truyền thông",
       "function": "Thương hiệu, Sản phẩm & Nghiên cứu",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_029",
       "role_description": "Chuyển đặc điểm sản phẩm thành thông điệp dễ hiểu và phối hợp đưa sản phẩm ra thị trường.",
       "daily_tasks": [
         "Tìm hiểu sản phẩm và vấn đề của khách hàng mục tiêu",
@@ -4355,8 +4355,8 @@ const careerData = {
       "role_name_vi": "Quản lý ngành hàng",
       "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
       "function": "Thương mại điện tử & Ngành hàng",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_030",
       "role_description": "Theo dõi danh mục sản phẩm, đối tác và hiệu quả thương mại của một ngành hàng.",
       "daily_tasks": [
         "Phân tích danh mục và doanh số",

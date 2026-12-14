@@ -106,6 +106,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_026 `/workspace/public-relations` | MKT_015 Quan hệ công chúng (Marketing) | Bài báo về clip nồi chiên bốc khói, chị Hương | Máy trong clip không phải NC-5L; minh bạch 14 phản ánh dây nguồn lô tháng 9; không doạ kiện, không trả tiền gỡ bài |
 | MISSION_027 `/workspace/hr-generalist` | HR_004 Nhân sự tổng hợp (Nhân sự) | Nhân viên kho nghỉ việc 18%, chị Hạnh | 55% nghỉ vì đổi ca đột xuất, 25% vì làm thêm trả chậm, lương ngang thị trường; không tăng lương đại trà, không phạt |
 | MISSION_028 `/workspace/sales-admin` | OPS_007 Hỗ trợ hành chính kinh doanh (Kinh doanh & Vận hành) | Kiểm tra 6 đơn đại lý trước giờ chốt kho, chị Lan | Đơn thiếu PO ký, sai bảng giá (thiếu 9,6 triệu), vượt hạn mức, đơn trùng; không xuất hết cho kịp chỉ tiêu |
+| MISSION_029 `/workspace/product-marketing` | MKT_011 Marketing sản phẩm (Marketing) | Định vị máy hút bụi V2 trước ra mắt, anh Minh | 46% khách than pin, V2 pin 45 phút, nhẹ 1,3 kg; không dùng 'lâu nhất, êm nhất' vì đối thủ hơn; giá chưa công bố không gửi KOL |
+| MISSION_030 `/workspace/category-management` | OPS_015 Quản lý ngành hàng (Kinh doanh & Vận hành) | Sắp xếp ngành hàng bếp trước Tết, chị Vân | NC-5L 56% doanh thu, Tết +60%; BN-3, CC-26 tồn 160/140 ngày; trả 30% theo hợp đồng; không nhận 3.000 bộ để lấy 5% |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
