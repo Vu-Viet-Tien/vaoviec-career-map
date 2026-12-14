@@ -1,5 +1,5 @@
 // Bên trong doanh nghiệp (#/doanh-nghiep), đề xuất "Inside the Company" của Hà Anh (07/12).
-// Lớp dữ liệu nối các nghề có sẵn (theo function_id của career-data.js) thành các bộ phận và cách họ phối hợp.
+// Lớp dữ liệu nối 82 nghề có sẵn (theo function_id của career-data.js) thành các bộ phận và cách họ phối hợp.
 // Không thêm nghề mới. Nội dung là mô hình giản lược của một công ty bán lẻ trực tuyến, bản nháp chờ nhóm duyệt.
 // gives: [bộ phận nhận, thứ bàn giao]
 const COMPANY_MAP = {
