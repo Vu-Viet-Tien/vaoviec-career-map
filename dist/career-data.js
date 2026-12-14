@@ -10,7 +10,7 @@ const careerData = {
       "function_id": "hr_recruit",
       "function": "Tuyển dụng & Thương hiệu tuyển dụng",
       "function_order": 1,
-      "role_count": 2
+      "role_count": 3
     },
     {
       "industry_id": "HR",
@@ -100,7 +100,7 @@ const careerData = {
       "function_id": "mkt_growth",
       "function": "Tăng trưởng & Hiệu suất",
       "function_order": 3,
-      "role_count": 3
+      "role_count": 4
     },
     {
       "industry_id": "MKT",
@@ -136,7 +136,7 @@ const careerData = {
       "function_id": "mkt_creative",
       "function": "Sáng tạo nội dung quảng cáo",
       "function_order": 7,
-      "role_count": 1
+      "role_count": 2
     },
     {
       "industry_id": "MKT",
@@ -181,7 +181,7 @@ const careerData = {
       "function_id": "fin_risk",
       "function": "Quản trị rủi ro",
       "function_order": 4,
-      "role_count": 2
+      "role_count": 3
     },
     {
       "industry_id": "FIN",
@@ -226,7 +226,7 @@ const careerData = {
       "function_id": "ops_sales",
       "function": "Phát triển & Hỗ trợ kinh doanh",
       "function_order": 1,
-      "role_count": 4
+      "role_count": 5
     },
     {
       "industry_id": "OPS",
@@ -271,7 +271,7 @@ const careerData = {
       "function_id": "sc_planning",
       "function": "Hoạch định nhu cầu & Cung ứng",
       "function_order": 2,
-      "role_count": 3
+      "role_count": 4
     },
     {
       "industry_id": "SC",
@@ -491,6 +491,90 @@ const careerData = {
           "market": "Hà Nội",
           "type": "JD doanh nghiệp trên LinkedIn",
           "url": "https://vn.linkedin.com/jobs/view/hr-innovation-employer-branding-executive-at-th-group-4410503386"
+        }
+      ]
+    },
+    {
+      "role_id": "HR_016",
+      "role_name": "Executive Search",
+      "role_name_vi": "Tư vấn tuyển dụng (Headhunter)",
+      "industry_group": "Nhân sự & Phát triển tổ chức",
+      "function": "Tuyển dụng & Thương hiệu tuyển dụng",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Tìm kiếm, tiếp cận và giới thiệu ứng viên cho các vị trí khó tuyển hoặc cấp quản lý theo yêu cầu của doanh nghiệp khách hàng.",
+      "daily_tasks": [
+        "Làm rõ yêu cầu vị trí với khách hàng (kỹ năng, văn hoá, khung lương)",
+        "Tìm và chủ động tiếp cận ứng viên qua mạng lưới, LinkedIn, điện thoại",
+        "Phỏng vấn sơ bộ và đánh giá mức độ phù hợp",
+        "Giới thiệu hồ sơ, điều phối phỏng vấn và đàm phán đề nghị",
+        "Theo dõi ứng viên sau khi nhận việc và chăm sóc khách hàng"
+      ],
+      "required_skills": [
+        "Tìm nguồn và tiếp cận ứng viên chủ động",
+        "Phỏng vấn sơ bộ, đánh giá ứng viên",
+        "Hiểu thị trường lao động và ngành của khách hàng",
+        "Thuyết phục và đàm phán",
+        "Quản lý quan hệ khách hàng"
+      ],
+      "common_tools": [
+        "LinkedIn Recruiter",
+        "Hệ thống quản lý tuyển dụng (ATS/CRM)",
+        "Excel"
+      ],
+      "typical_outputs": [
+        "Danh sách ứng viên phù hợp kèm đánh giá",
+        "Báo cáo tiến độ tuyển cho khách hàng",
+        "Ứng viên nhận việc thành công"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Headhunter",
+        "Executive Search Consultant",
+        "Recruitment Consultant"
+      ],
+      "experience_note": "Thường làm tại công ty tư vấn nhân sự, thu nhập gồm lương cứng và thưởng theo ứng viên nhận việc. Nhiều công ty nhận người mới ở vị trí Associate / Research. Yêu cầu tùy JD.",
+      "related_role_ids": [
+        "HR_001",
+        "OPS_002",
+        "OPS_016"
+      ],
+      "search_aliases": [
+        "Headhunter",
+        "Executive Search",
+        "Recruitment Consultant",
+        "săn đầu người",
+        "tư vấn tuyển dụng",
+        "thợ săn nhân tài"
+      ],
+      "role_slug": "executive-search",
+      "industry_id": "HR",
+      "function_id": "hr_recruit",
+      "role_order": 3,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp công khai; chưa đối chiếu JD cụ thể của công ty headhunt.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Headhunter là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/headhunter-la-gi"
+        },
+        {
+          "org": "CareerLink",
+          "title": "Headhunter là gì? Mọi điều cần biết về Executive Search tại VN",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.careerlink.vn/cam-nang-viec-lam/tu-van-nghe-nghiep/headhunter-la-gi"
+        },
+        {
+          "org": "Cake",
+          "title": "Headhunter là gì? Sự khác biệt giữa headhunter và recruiter",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.cake.me/resources/career-planning/headhunter-va-recruiter"
         }
       ]
     },
@@ -1897,6 +1981,85 @@ const careerData = {
       ]
     },
     {
+      "role_id": "MKT_018",
+      "role_name": "Digital Marketing",
+      "role_name_vi": "Marketing số tổng hợp",
+      "industry_group": "Marketing & Truyền thông",
+      "function": "Tăng trưởng & Hiệu suất",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Triển khai và theo dõi các hoạt động marketing trên kênh số (website, mạng xã hội, quảng cáo, SEO) cho một thương hiệu hoặc sản phẩm.",
+      "daily_tasks": [
+        "Lên kế hoạch nội dung và lịch đăng cho các kênh số",
+        "Thiết lập và theo dõi chiến dịch quảng cáo trực tuyến cơ bản",
+        "Cập nhật nội dung website và tối ưu SEO cơ bản",
+        "Đo lường chỉ số (lượt tiếp cận, chuyển đổi, chi phí) và báo cáo định kỳ",
+        "Phối hợp với thiết kế, nội dung và bán hàng để triển khai chiến dịch"
+      ],
+      "required_skills": [
+        "Lập kế hoạch chiến dịch trên kênh số",
+        "Quảng cáo trực tuyến cơ bản",
+        "SEO và nội dung website",
+        "Đo lường chỉ số và báo cáo",
+        "Phối hợp nhiều bộ phận"
+      ],
+      "common_tools": [
+        "Meta Ads / Google Ads",
+        "Google Analytics",
+        "Excel / Google Sheets",
+        "Canva"
+      ],
+      "typical_outputs": [
+        "Kế hoạch nội dung và quảng cáo tháng",
+        "Báo cáo hiệu quả chiến dịch",
+        "Đề xuất tối ưu ngân sách và kênh"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Nhân viên Digital Marketing",
+        "Digital Marketing Executive",
+        "Digital Marketing Specialist"
+      ],
+      "experience_note": "Nhiều tin yêu cầu tốt nghiệp Marketing, Truyền thông hoặc ngành liên quan; một số tin cấp chuyên viên yêu cầu khoảng 2 năm kinh nghiệm. Vị trí thực tập, nhân viên mới thường có ở doanh nghiệp vừa và nhỏ.",
+      "related_role_ids": [
+        "MKT_003",
+        "MKT_006",
+        "MKT_010",
+        "MKT_005"
+      ],
+      "search_aliases": [
+        "Digital Marketing",
+        "Digital Marketing Executive",
+        "marketing online",
+        "marketing số",
+        "nhân viên marketing",
+        "Marketing Executive"
+      ],
+      "role_slug": "digital-marketing",
+      "industry_id": "MKT",
+      "function_id": "mkt_growth",
+      "role_order": 4,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích); phạm vi 'digital marketing' rất khác nhau giữa doanh nghiệp. Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Nhân viên Digital Marketing là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/nhan-vien-digital-marketing-la-gi"
+        },
+        {
+          "org": "VietnamWorks",
+          "title": "Digital Marketing",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên VietnamWorks",
+          "url": "https://vietnamworks.com/digital-marketing--1871924-jv"
+        }
+      ]
+    },
+    {
       "role_id": "MKT_004",
       "role_name": "Brand Marketing",
       "role_name_vi": "Marketing thương hiệu",
@@ -2346,6 +2509,95 @@ const careerData = {
           "market": "Việt Nam",
           "type": "JD doanh nghiệp",
           "url": "https://vn.linkedin.com/jobs/view/copywriter-trainee-at-publicis-groupe-vietnam-4487683290"
+        }
+      ]
+    },
+    {
+      "role_id": "MKT_019",
+      "role_name": "Short-form Video Content",
+      "role_name_vi": "Sáng tạo video ngắn",
+      "industry_group": "Marketing & Truyền thông",
+      "function": "Sáng tạo nội dung quảng cáo",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Lên ý tưởng, viết kịch bản, quay và dựng video ngắn cho TikTok, Reels, Shorts để thu hút khách hàng và xây dựng nhận diện thương hiệu.",
+      "daily_tasks": [
+        "Theo dõi xu hướng, âm thanh và định dạng video mới",
+        "Lên ý tưởng và viết kịch bản video ngắn",
+        "Quay hoặc phối hợp quay, dựng video, thêm hiệu ứng, chữ, âm thanh",
+        "Đăng video và theo dõi lượt xem, tương tác, chuyển đổi",
+        "Điều chỉnh nội dung dựa trên số liệu"
+      ],
+      "required_skills": [
+        "Lên ý tưởng và viết kịch bản video",
+        "Quay và dựng video ngắn cho mạng xã hội",
+        "Bắt xu hướng mạng xã hội",
+        "Đọc chỉ số video và tối ưu nội dung",
+        "Hiểu thông điệp thương hiệu"
+      ],
+      "common_tools": [
+        "CapCut",
+        "Adobe Premiere Pro",
+        "TikTok / Instagram / YouTube (công cụ nhà sáng tạo)",
+        "Điện thoại, thiết bị quay cơ bản"
+      ],
+      "typical_outputs": [
+        "Kịch bản video",
+        "Video ngắn hoàn chỉnh",
+        "Báo cáo hiệu quả video theo tuần"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Content Creator TikTok",
+        "Video Editor",
+        "Video Creator"
+      ],
+      "experience_note": "Yêu cầu dao động từ không cần kinh nghiệm (thực tập edit video) đến 1–3 năm; nhiều tin yêu cầu thành thạo CapCut hoặc Premiere và có sản phẩm mẫu.",
+      "related_role_ids": [
+        "MKT_010",
+        "MKT_014",
+        "MKT_001",
+        "MKT_002"
+      ],
+      "search_aliases": [
+        "Video",
+        "Video Editor",
+        "Content Creator",
+        "TikTok",
+        "edit video",
+        "dựng video",
+        "video ngắn",
+        "Reels",
+        "CapCut"
+      ],
+      "role_slug": "short-video-content",
+      "industry_id": "MKT",
+      "function_id": "mkt_creative",
+      "role_order": 2,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích). Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Video Editor là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/video-editor-la-gi"
+        },
+        {
+          "org": "Big Joy Việt Nam",
+          "title": "Nhân Viên Content Creator",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên JobsGO",
+          "url": "https://jobsgo.vn/viec-lam/nhan-vien-content-creator-28129400923.html"
+        },
+        {
+          "org": "TRIOQ MEDIA",
+          "title": "Edit Video Tiktok",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên JobsGO",
+          "url": "https://jobsgo.vn/viec-lam/edit-video-tiktok-28039467206.html"
         }
       ]
     },
@@ -3089,6 +3341,90 @@ const careerData = {
           "market": "Việt Nam",
           "type": "Trang tuyển dụng doanh nghiệp",
           "url": "https://mxv.com.vn/thong-tin/tuyen-dung/chuyen-vien-quan-ly-rui-ro-i129.html"
+        }
+      ]
+    },
+    {
+      "role_id": "FIN_021",
+      "role_name": "Insurance Underwriting",
+      "role_name_vi": "Thẩm định bảo hiểm",
+      "industry_group": "Tài chính, Kế toán & Ngân hàng",
+      "function": "Quản trị rủi ro",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Đánh giá rủi ro của từng hồ sơ yêu cầu bảo hiểm để quyết định chấp nhận, điều kiện kèm theo và mức phí phù hợp.",
+      "daily_tasks": [
+        "Thu thập và kiểm tra thông tin hồ sơ yêu cầu bảo hiểm",
+        "Đánh giá mức độ rủi ro theo hướng dẫn thẩm định của công ty",
+        "Đề xuất chấp nhận, tăng phí, loại trừ, hoãn hoặc từ chối hồ sơ",
+        "Trao đổi với đại lý, tư vấn viên hoặc khách hàng để bổ sung thông tin",
+        "Cập nhật hệ thống và theo dõi thời gian xử lý hồ sơ"
+      ],
+      "required_skills": [
+        "Đánh giá rủi ro hồ sơ",
+        "Đọc và kiểm tra hồ sơ, chứng từ",
+        "Hiểu sản phẩm và quy tắc bảo hiểm",
+        "Ra quyết định có căn cứ theo quy định thẩm định",
+        "Giao tiếp với đại lý và khách hàng"
+      ],
+      "common_tools": [
+        "Hệ thống quản lý hợp đồng bảo hiểm (nhóm công cụ)",
+        "Excel",
+        "Hướng dẫn thẩm định nội bộ"
+      ],
+      "typical_outputs": [
+        "Quyết định thẩm định từng hồ sơ",
+        "Ghi chú căn cứ đánh giá rủi ro",
+        "Báo cáo tình hình hồ sơ"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Underwriting Executive",
+        "New Business Underwriting Specialist",
+        "Chuyên viên thẩm định bảo hiểm"
+      ],
+      "experience_note": "Nhánh nhân thọ (đọc hồ sơ sức khoẻ) và phi nhân thọ (đánh giá tài sản, rủi ro kỹ thuật) gần như là hai nghề riêng. Tin cấp cao yêu cầu tốt nghiệp Bảo hiểm, Tài chính hoặc Kinh tế. Lưu ý: nhiều tin ghi 'thẩm định' nhưng thực chất là giám định bồi thường.",
+      "related_role_ids": [
+        "FIN_008",
+        "FIN_003",
+        "FIN_019"
+      ],
+      "search_aliases": [
+        "Underwriter",
+        "Underwriting",
+        "thẩm định bảo hiểm",
+        "bảo hiểm nhân thọ",
+        "bảo hiểm phi nhân thọ",
+        "insurance"
+      ],
+      "role_slug": "insurance-underwriting",
+      "industry_id": "FIN",
+      "function_id": "fin_risk",
+      "role_order": 3,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích); chưa tách riêng nhánh nhân thọ và phi nhân thọ. Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "CareerLink",
+          "title": "Nghề thẩm định bảo hiểm (Underwriter)",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.careerlink.vn/cam-nang-viec-lam/dinh-huong-nghe-nghiep/nghe-tham-dinh-bao-hiem-underwriter"
+        },
+        {
+          "org": "VietnamWorks",
+          "title": "Underwriting Executive",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên VietnamWorks",
+          "url": "https://vietnamworks.com/underwriting-executive--1822376-jv"
+        },
+        {
+          "org": "VietnamWorks",
+          "title": "New Business Underwriting Senior Specialist",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên VietnamWorks",
+          "url": "https://vietnamworks.com/new-business-underwriting-senior-specialist-1814809-jv"
         }
       ]
     },
@@ -4041,6 +4377,84 @@ const careerData = {
       ]
     },
     {
+      "role_id": "OPS_019",
+      "role_name": "Retail Store Management",
+      "role_name_vi": "Quản lý cửa hàng bán lẻ",
+      "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
+      "function": "Phát triển & Hỗ trợ kinh doanh",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Điều hành một cửa hàng: nhân viên, hàng hoá, trải nghiệm khách hàng và doanh số, đảm bảo đúng tiêu chuẩn của chuỗi.",
+      "daily_tasks": [
+        "Phân ca, giao việc và theo dõi hiệu suất nhân viên",
+        "Theo dõi tồn kho, đặt hàng và trưng bày theo tiêu chuẩn",
+        "Theo dõi doanh số theo ngày, tuần và đề xuất hành động",
+        "Xử lý tình huống, phản hồi của khách hàng",
+        "Đào tạo nhân viên và báo cáo cho quản lý khu vực"
+      ],
+      "required_skills": [
+        "Quản lý và đào tạo nhân viên",
+        "Theo dõi doanh số và chỉ số cửa hàng",
+        "Quản lý tồn kho và trưng bày",
+        "Chăm sóc và xử lý tình huống khách hàng",
+        "Lập kế hoạch ca và ưu tiên công việc"
+      ],
+      "common_tools": [
+        "Phần mềm bán hàng (POS)",
+        "Excel / Google Sheets",
+        "Báo cáo doanh số của chuỗi"
+      ],
+      "typical_outputs": [
+        "Lịch ca và phân công",
+        "Báo cáo doanh số, tồn kho",
+        "Kế hoạch cải thiện cửa hàng"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Cửa hàng trưởng",
+        "Store Manager",
+        "Assistant Store Manager"
+      ],
+      "experience_note": "Lộ trình phổ biến: nhân viên bán hàng → trưởng ca → cửa hàng phó → cửa hàng trưởng → quản lý khu vực. Một số chuỗi tuyển sinh viên mới tốt nghiệp qua chương trình quản trị viên tập sự.",
+      "related_role_ids": [
+        "OPS_016",
+        "OPS_012",
+        "OPS_015",
+        "SC_003"
+      ],
+      "search_aliases": [
+        "Store Manager",
+        "cửa hàng trưởng",
+        "quản lý cửa hàng",
+        "bán lẻ",
+        "retail",
+        "Assistant Store Manager"
+      ],
+      "role_slug": "retail-store-management",
+      "industry_id": "OPS",
+      "function_id": "ops_sales",
+      "role_order": 5,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp công khai; ở chuỗi quản lý tập trung, trụ sở quyết định danh mục, giá và trưng bày, cửa hàng chủ yếu đảm bảo tiêu chuẩn.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Quản lý cửa hàng là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/quan-ly-cua-hang-la-gi"
+        },
+        {
+          "org": "MISA AMIS",
+          "title": "Mô tả công việc quản lý cửa hàng",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://amis.misa.vn/122568/mo-ta-cong-viec-quan-ly-cua-hang/"
+        }
+      ]
+    },
+    {
       "role_id": "OPS_006",
       "role_name": "Key Account Management",
       "role_name_vi": "Quản lý khách hàng trọng điểm",
@@ -4987,6 +5401,90 @@ const careerData = {
           "market": "Việt Nam",
           "type": "JD doanh nghiệp",
           "url": "https://unilever.wd3.myworkdayjobs.com/en-US/Unilever_Experienced_Professionals/job/Oral-Vietnam-Production-Planner_R-1183162"
+        }
+      ]
+    },
+    {
+      "role_id": "SC_008",
+      "role_name": "Supply Chain Analysis",
+      "role_name_vi": "Phân tích chuỗi cung ứng",
+      "industry_group": "Chuỗi cung ứng & Logistics",
+      "function": "Hoạch định nhu cầu & Cung ứng",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Phân tích dữ liệu tồn kho, vận chuyển và đơn hàng để tìm điểm nghẽn, dựng báo cáo và hỗ trợ ra quyết định cho chuỗi cung ứng.",
+      "daily_tasks": [
+        "Thu thập và làm sạch dữ liệu tồn kho, đơn hàng, vận chuyển",
+        "Dựng dashboard theo dõi chỉ số chuỗi cung ứng",
+        "Phân tích nguyên nhân thiếu hàng, tồn kho cao, giao hàng trễ",
+        "Mô phỏng kịch bản phân phối và đề xuất phương án",
+        "Phối hợp với kế hoạch, mua hàng và kho để triển khai cải tiến"
+      ],
+      "required_skills": [
+        "Phân tích dữ liệu chuỗi cung ứng",
+        "Dựng dashboard và báo cáo",
+        "Hiểu tồn kho, vận chuyển và kế hoạch cung ứng",
+        "Mô hình hoá kịch bản",
+        "Phối hợp nhiều bộ phận"
+      ],
+      "common_tools": [
+        "Excel",
+        "Power BI / Tableau",
+        "SQL",
+        "ERP (nhóm công cụ)"
+      ],
+      "typical_outputs": [
+        "Dashboard chỉ số chuỗi cung ứng",
+        "Báo cáo phân tích nguyên nhân",
+        "Đề xuất kịch bản phân phối"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Supply Chain Analyst",
+        "Planning & Analytics Officer"
+      ],
+      "experience_note": "Tin tham khảo thường nêu Supply Chain Management, Data Analysis, Inventory Management; nhà tuyển dụng ưu tiên ứng viên làm việc dựa trên dữ liệu. Cấp độ và kinh nghiệm tùy JD.",
+      "related_role_ids": [
+        "OPS_008",
+        "SC_004",
+        "SC_003",
+        "DATA_001"
+      ],
+      "search_aliases": [
+        "Supply Chain Analyst",
+        "phân tích chuỗi cung ứng",
+        "supply chain",
+        "Planning & Analytics",
+        "chuỗi cung ứng"
+      ],
+      "role_slug": "supply-chain-analysis",
+      "industry_id": "SC",
+      "function_id": "sc_planning",
+      "role_order": 4,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ tin tuyển dụng công khai (đọc qua đoạn trích). Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "VietnamWorks",
+          "title": "Supply Chain Analyst",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên VietnamWorks",
+          "url": "https://vietnamworks.com/supply-chain-analyst--1852705-jv"
+        },
+        {
+          "org": "Tuổi Trẻ Việc Làm",
+          "title": "Senior Supply Chain Analyst",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên Tuổi Trẻ Việc Làm",
+          "url": "https://vieclam.tuoitre.vn/vi/tim-viec-lam/senior-supply-chain-analyst.35C5E53E.html"
+        },
+        {
+          "org": "Joboko",
+          "title": "Planning & Analytics Officer",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên Joboko",
+          "url": "https://vn.joboko.com/viec-lam-planning-analytics-officer-xvi6637104"
         }
       ]
     },
