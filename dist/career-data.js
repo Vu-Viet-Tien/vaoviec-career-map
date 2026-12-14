@@ -1400,8 +1400,8 @@ const careerData = {
       "role_name_vi": "Truyền thông mạng xã hội",
       "industry_group": "Marketing & Truyền thông",
       "function": "Mạng xã hội & Creator",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_016",
       "role_description": "Vận hành các kênh mạng xã hội theo lịch đăng, duy trì tương tác cộng đồng và cải thiện nội dung từ số liệu.",
       "daily_tasks": [
         "Lập lịch nội dung theo từng nền tảng",

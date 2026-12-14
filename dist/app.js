@@ -156,6 +156,16 @@ const missions = {
     url: "/workspace/customer-service",
     // Trùng CASE.ui.storageKey trong workspace/customer-service-assets/case.js.
     storageKey: "vaoviec-workspace-mission-015-v1"
+  },
+  MISSION_016: {
+    company: "NOVA Commerce",
+    caseName: "Nội dung mạng xã hội bán nồi chiên dịp Tết",
+    description: "Minigame tiếp cận cao nhưng ít đơn, khách hỏi mãi một câu chưa ai trả lời: đọc số liệu 4 tuần theo click và đơn hàng, viết bài đăng đúng sự thật, lên lịch nội dung 2 tuần trước Tết.",
+    duration: "15–20 phút",
+    deliverable: "3 nhận định có số liệu, 1 bài đăng mạng xã hội, lịch nội dung kèm 2 chỉ số đo bán hàng.",
+    url: "/workspace/social-media",
+    // Trùng CASE.ui.storageKey trong workspace/social-media-assets/case.js.
+    storageKey: "vaoviec-workspace-mission-016-v1"
   }
 };
 
@@ -710,7 +720,7 @@ function setDescription(text) {
   if (m) m.content = text || DEFAULT_DESC;
 }
 const pages = {
-  "#/workspace": { key: "workspace", el: "#hub", title: "Workspace", desc: "15 mô phỏng công việc tại NOVA Commerce, có chế độ Làm quen và Thử sức, chấm AI theo 4 tiêu chí.", draw: () => renderHub() },
+  "#/workspace": { key: "workspace", el: "#hub", title: "Workspace", desc: "16 mô phỏng công việc tại NOVA Commerce, có chế độ Làm quen và Thử sức, chấm AI theo 4 tiêu chí.", draw: () => renderHub() },
   "#/ho-so": { key: "profile", el: "#profile", title: "Hồ sơ trải nghiệm", desc: "Hồ sơ trải nghiệm: bài làm, kỹ năng đã thể hiện và minh chứng thực hành của bạn.", draw: () => { renderProfile(); window.vvCommunity?.mountFeatured(document.querySelector("#profile")); } },
   // Đề xuất của Nhi và Hà Anh (07/12): apply.js, company-map.js.
   "#/ung-tuyen": { key: "apply", el: "#apply", title: "Ứng tuyển", desc: "Đối chiếu JD, CV từ bài làm, luyện vòng tuyển dụng và theo dõi đơn ứng tuyển.", draw: () => applyPage.render() },

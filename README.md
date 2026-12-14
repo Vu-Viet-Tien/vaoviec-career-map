@@ -90,6 +90,10 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_010 `/workspace/ecommerce-operations` | OPS_004 Vận hành TMĐT | Kiểm tra 6 SKU trước flash sale 12/12, chị Ngọc | NV-103 nhập 25k thay vì 199k (lỗ ~47,5 tr), NV-102 vượt tồn (huỷ 8,8% > 3%), NV-106 sai xuất xứ, NV-105 giá sale > giá thường. Bẫy: thêm NV-107 chưa có hàng, "giá đã duyệt" |
 | MISSION_011 `/workspace/credit-analyst` | FIN_003 Phân tích tín dụng | Ngân hàng An Tâm (giả lập) thẩm định khoản vay 5 tỷ của Bao Bì Xanh Việt, anh Tuấn | Số ngày thu tiền 65 → 126, Đại Lộc quá hạn 5,1 tỷ, Nợ vay/EBITDA 3,9 > 3,5, tài sản đã thế chấp → chưa duyệt 5 tỷ, xem xét ~2 tỷ có điều kiện. Bẫy: tăng 29% (2024), LOI xuất khẩu, chưa nợ xấu, quan hệ |
 | MISSION_012 `/workspace/business-analyst` | OPS_001 Phân tích nghiệp vụ phần mềm (Dữ liệu) | Yêu cầu tính năng đổi trả trên app trong 2 sprint, chị Phương | Khách tự gửi yêu cầu + ảnh (3,9/6,5 ngày chờ ảnh), kiểm tra 7 ngày/còn tem, hoàn đúng phương thức. Bẫy: chatbot AI, bỏ 7 ngày, hoàn vào ví, làm lại giao diện |
+| MISSION_013 `/workspace/import-export-documentation` | SC_001 Chứng từ xuất nhập khẩu (Chuỗi cung ứng) | Bộ chứng từ lô hàng nhập PO NV-1127, chị Mai | Invoice tính 1.800 ấm nhưng giao 1.600, C/O ghi INV-2411, B/L sai tên người nhận; không tự sửa chứng từ, không khai giá thấp |
+| MISSION_014 `/workspace/warehouse-inventory` | SC_003 Vận hành kho và tồn kho (Chuỗi cung ứng) | Kiểm kê khu A kho Bắc Ninh, anh Quang | Tổng −7 che 127 chiếc lệch: phiếu xuất 40 nồi chiên, nhập 48 máy xay chưa ghi nhận, đếm nhầm BL-02/BL-03, 15 ấm chưa rõ; xử lý trước flash sale |
+| MISSION_015 `/workspace/customer-service` | OPS_012 Dịch vụ khách hàng (Kinh doanh & Vận hành) | 180 ticket sau sale 12/12, chị Ngân | Hoàn tiền chạy lô 2 lần/tuần nhưng hứa 3 ngày, 60/72 đơn trễ cùng tuyến, lô MX-15 thiếu cối; voucher tối đa 100k |
+| MISSION_016 `/workspace/social-media` | MKT_010 Truyền thông mạng xã hội (Marketing) | Nội dung bán nồi chiên dịp Tết, chị Trang | Minigame tiếp cận cao nhưng click 0,2%; review khách click 2,1%; câu hỏi máy rửa bát 31 lần; không ghi 'rẻ hơn 50%' |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
