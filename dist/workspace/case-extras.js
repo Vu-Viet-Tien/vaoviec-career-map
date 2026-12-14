@@ -37,7 +37,9 @@ const caseX = (() => {
     MISSION_019: [["Phát hiện đúng nguồn lệch, có số liệu", PICK], ["Email báo số đúng, rõ ràng, bảo vệ dữ liệu khách", WRITE], ["Sửa đúng gốc lỗi và chỉ số đo độ tin cậy", PLAN], ["Ý kiến cho chị Linh", ADVISE]],
     MISSION_020: [["Giải thích đúng khoản chênh, có số và cách xử lý", PICK], ["Email trình duyệt rõ ràng, có chứng từ, bảo mật sao kê", WRITE], ["Xử lý đúng nguyên tắc và chỉ số chất lượng khoá sổ", PLAN], ["Ý kiến cho chị Thu", ADVISE]],
     MISSION_021: [["Nhận định dựa trên kết quả công việc, có số liệu", PICK], ["Email đề xuất rõ ràng, có căn cứ, bảo mật điểm cá nhân", WRITE], ["Chương trình đúng nhu cầu và chỉ số đo hiệu quả thật", PLAN], ["Đề xuất cho chị Ngọc", ADVISE]],
-    MISSION_022: [["Nguyên nhân đúng, giải thích được click bị mất", PICK], ["Email cho nhóm Web rõ ràng, có thứ tự ưu tiên, an toàn", WRITE], ["Việc sửa đúng quy định và chỉ số đo phục hồi", PLAN], ["Ý kiến cho anh Khôi", ADVISE]]
+    MISSION_022: [["Nguyên nhân đúng, giải thích được click bị mất", PICK], ["Email cho nhóm Web rõ ràng, có thứ tự ưu tiên, an toàn", WRITE], ["Việc sửa đúng quy định và chỉ số đo phục hồi", PLAN], ["Ý kiến cho anh Khôi", ADVISE]],
+    MISSION_023: [["Ưu tiên đúng khoản nợ rủi ro, có số liệu", PICK], ["Thư nhắc nợ đúng người, có hoá đơn, lịch sự, bảo mật", WRITE], ["Xử lý đúng quy chế và chỉ số đo công nợ", PLAN], ["Ý kiến cho chị Thu", ADVISE]],
+    MISSION_024: [["Nhận định đúng chỉ số giá trị, có độ chắc chắn", PICK], ["Email kết luận rõ ràng, nêu rủi ro, bảo vệ dữ liệu", WRITE], ["Bước tiếp an toàn và chỉ số quyết định đúng", PLAN], ["Ý kiến cho chị Mai Anh", ADVISE]]
   };
   function criteria(id) {
     const list = CRITERIA[id];

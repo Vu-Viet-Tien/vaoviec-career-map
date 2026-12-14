@@ -3077,8 +3077,8 @@ const careerData = {
       "role_name_vi": "Kế toán phải thu",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Kế toán doanh nghiệp",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_023",
       "role_description": "Đối soát doanh thu và số phải thu, theo dõi thanh toán và xử lý chênh lệch hoặc khoản nợ quá hạn.",
       "daily_tasks": [
         "Kiểm tra ghi nhận doanh thu và khoản phải thu",
@@ -5271,8 +5271,8 @@ const careerData = {
       "role_name_vi": "Phân tích sản phẩm",
       "industry_group": "Dữ liệu & Phân tích nghiệp vụ",
       "function": "Phân tích dữ liệu, BI & Sản phẩm",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_024",
       "role_description": "Phân tích cách người dùng đi qua luồng sản phẩm và đánh giá thay đổi để cân bằng kết quả nghiệp vụ với trải nghiệm.",
       "daily_tasks": [
         "Xác định sự kiện và chỉ số cần theo dõi theo luồng",

@@ -100,6 +100,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_020 `/workspace/general-accountant` | FIN_010 Kế toán tổng hợp (Tài chính) | Đối chiếu TGNH trước khoá sổ tháng 11, chị Thu | Chênh 85 triệu: khoản thu chưa ghi, nhập sai, phí, lãi và UNC lệch thời điểm; không ghi thu nhập khác cho khớp |
 | MISSION_021 `/workspace/learning-development` | HR_003 Đào tạo và phát triển (Nhân sự) | Chương trình cho 40 CSKH mới, chị Ngọc | Workshop được chấm 4,8 nhưng QA 72→73; kèm cặp QA 71→83; 58% lỗi là sai chính sách; ngân sách 60 triệu |
 | MISSION_022 `/workspace/seo` | MKT_006 Tối ưu công cụ tìm kiếm (Marketing) | Click tự nhiên giảm 31% sau khi đổi web, anh Khôi | 120 URL thiếu 301, blog còn noindex, canonical sai; không mua backlink, không nhồi từ khoá |
+| MISSION_023 `/workspace/accounts-receivable` | FIN_011 Kế toán phải thu (Tài chính) | Rà công nợ đại lý trước Tết, chị Thu | Gia Phúc vượt hạn mức, 140 triệu quá hạn trên 30 ngày; Minh An thiếu hoá đơn điều chỉnh; Hồng Phát mất liên lạc; không dọa kiện |
+| MISSION_024 `/workspace/product-analyst` | DATA_004 Phân tích sản phẩm (Dữ liệu) | Thử nghiệm A/B nút Mua lại nhanh, chị Mai Anh | Doanh thu/người dùng +4% (KTC +1–7%), giá trị đơn −6%, hiệu ứng mới lạ, Android văng 2,1%; lượt bấm không phải thước đo |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
