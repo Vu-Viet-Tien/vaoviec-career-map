@@ -208,7 +208,7 @@ const careerData = {
       "function_id": "fin_retail",
       "function": "Ngân hàng bán lẻ",
       "function_order": 7,
-      "role_count": 2
+      "role_count": 3
     },
     {
       "industry_id": "FIN",
@@ -226,7 +226,7 @@ const careerData = {
       "function_id": "ops_sales",
       "function": "Phát triển & Hỗ trợ kinh doanh",
       "function_order": 1,
-      "role_count": 6
+      "role_count": 7
     },
     {
       "industry_id": "OPS",
@@ -271,7 +271,7 @@ const careerData = {
       "function_id": "sc_planning",
       "function": "Hoạch định nhu cầu & Cung ứng",
       "function_order": 2,
-      "role_count": 4
+      "role_count": 6
     },
     {
       "industry_id": "SC",
@@ -4233,6 +4233,91 @@ const careerData = {
       ]
     },
     {
+      "role_id": "FIN_023",
+      "role_name": "Debt Collection",
+      "role_name_vi": "Thu hồi nợ",
+      "industry_group": "Tài chính, Kế toán & Ngân hàng",
+      "function": "Ngân hàng bán lẻ",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Liên hệ khách hàng quá hạn khoản vay tiêu dùng, thẻ tín dụng để nhắc nợ, thương lượng phương án trả và theo dõi đến khi thu hồi.",
+      "daily_tasks": [
+        "Gọi điện nhắc khách hàng quá hạn theo danh sách được phân",
+        "Thương lượng phương án thanh toán phù hợp",
+        "Cập nhật kết quả liên hệ và cam kết trả nợ vào hệ thống",
+        "Báo cáo cấp quản lý các trường hợp có dấu hiệu gian lận hoặc cần chuyển xử lý pháp lý",
+        "Theo dõi tỷ lệ thu hồi và báo cáo định kỳ"
+      ],
+      "required_skills": [
+        "Giao tiếp và đàm phán với khách hàng",
+        "Tuân thủ quy định về thu hồi nợ",
+        "Ghi chép và cập nhật dữ liệu chính xác",
+        "Giữ bình tĩnh khi xử lý khách hàng khó",
+        "Hiểu sản phẩm cho vay tiêu dùng, thẻ tín dụng"
+      ],
+      "common_tools": [
+        "Hệ thống quản lý nợ (nhóm công cụ)",
+        "Tổng đài / softphone",
+        "Excel"
+      ],
+      "typical_outputs": [
+        "Danh sách khách hàng đã liên hệ và cam kết trả",
+        "Báo cáo tỷ lệ thu hồi",
+        "Hồ sơ chuyển xử lý"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Nhân viên thu hồi nợ qua điện thoại",
+        "Chuyên viên nhắc nợ",
+        "Collection Officer"
+      ],
+      "experience_note": "Nhiều tin không yêu cầu bằng Đại học hoặc kinh nghiệm, một số tin yêu cầu Cao đẳng trở lên và 1 năm kinh nghiệm. Pháp luật nghiêm cấm đe doạ, quấy rối khách hàng và người thân. Cẩn trọng với tin tuyển dụng yêu cầu nộp phí.",
+      "related_role_ids": [
+        "FIN_018",
+        "FIN_008",
+        "OPS_020",
+        "FIN_020"
+      ],
+      "search_aliases": [
+        "Collection",
+        "thu hồi nợ",
+        "nhắc nợ",
+        "xử lý nợ",
+        "tài chính tiêu dùng",
+        "thẻ tín dụng"
+      ],
+      "role_slug": "debt-collection",
+      "industry_id": "FIN",
+      "function_id": "fin_retail",
+      "role_order": 3,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích); quy định về hoạt động thu hồi nợ cần đối chiếu văn bản pháp luật hiện hành.",
+      "sources": [
+        {
+          "org": "CareerViet",
+          "title": "Công việc của nhân viên thu hồi nợ và kỹ năng cần trang bị",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://careerviet.vn/vi/talentcommunity/cong-viec-cua-nhan-vien-thu-hoi-no-va-ky-nang-can-trang-bi.35A52047.html"
+        },
+        {
+          "org": "Joboko",
+          "title": "Mô tả công việc của nhân viên xử lý nợ",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://vn.joboko.com/blog/mo-ta-cong-viec-nhan-vien-xu-ly-no-nwi3713"
+        },
+        {
+          "org": "VietnamWorks",
+          "title": "Consumer Banking Collection Operations Staff",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên VietnamWorks",
+          "url": "https://vietnamworks.com/consumer-banking-collection-operations-staff--1858878-jv"
+        }
+      ]
+    },
+    {
       "role_id": "FIN_019",
       "role_name": "AML & Financial Crime Compliance",
       "role_name_vi": "Phòng chống rửa tiền và tuân thủ tài chính",
@@ -4706,6 +4791,91 @@ const careerData = {
           "market": "Việt Nam",
           "type": "Bài hướng nghiệp",
           "url": "https://jobsgo.vn/blog/telesale-la-gi/"
+        }
+      ]
+    },
+    {
+      "role_id": "OPS_021",
+      "role_name": "Admissions Counseling",
+      "role_name_vi": "Tư vấn tuyển sinh",
+      "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
+      "function": "Phát triển & Hỗ trợ kinh doanh",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Tư vấn chương trình học cho học viên, phụ huynh và hướng dẫn hoàn tất hồ sơ nhập học tại trường, trung tâm đào tạo.",
+      "daily_tasks": [
+        "Liên hệ, tiếp nhận và tìm hiểu nhu cầu người học",
+        "Giới thiệu, giải thích nội dung khoá học, chương trình",
+        "Hướng dẫn hồ sơ, thủ tục nhập học và học phí",
+        "Phối hợp tổ chức hội thảo, buổi tư vấn tại trường học, đối tác",
+        "Theo dõi danh sách học viên tiềm năng và chỉ tiêu tuyển sinh"
+      ],
+      "required_skills": [
+        "Tư vấn và thuyết phục khách hàng",
+        "Giao tiếp và lắng nghe nhu cầu",
+        "Hiểu chương trình đào tạo",
+        "Chăm sóc khách hàng sau tư vấn",
+        "Ghi chép dữ liệu khách hàng vào CRM"
+      ],
+      "common_tools": [
+        "CRM",
+        "Điện thoại / Zalo",
+        "Excel / Google Sheets"
+      ],
+      "typical_outputs": [
+        "Danh sách học viên tiềm năng và tình trạng",
+        "Hồ sơ nhập học hoàn tất",
+        "Báo cáo tuyển sinh"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Chuyên viên tư vấn tuyển sinh",
+        "Admissions Counselor",
+        "Admissions Officer"
+      ],
+      "experience_note": "Nhiều tin nhận người chưa có kinh nghiệm (Cao đẳng trở lên); tin ở trung tâm quốc tế, du học thường yêu cầu tiếng Anh và 1–2 năm kinh nghiệm. Có chỉ tiêu tuyển sinh.",
+      "related_role_ids": [
+        "OPS_020",
+        "OPS_016",
+        "OPS_012",
+        "MKT_016"
+      ],
+      "search_aliases": [
+        "Admissions",
+        "tuyển sinh",
+        "tư vấn tuyển sinh",
+        "tư vấn khoá học",
+        "giáo dục",
+        "education sales"
+      ],
+      "role_slug": "admissions-counseling",
+      "industry_id": "OPS",
+      "function_id": "ops_sales",
+      "role_order": 7,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích). Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "CareerLink",
+          "title": "Nhân viên tư vấn tuyển sinh làm gì, làm ở đâu và áp lực chỉ tiêu ra sao",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.careerlink.vn/cam-nang-viec-lam/tu-van-nghe-nghiep/nhan-vien-tu-van-tuyen-sinh"
+        },
+        {
+          "org": "JobsGO",
+          "title": "Mô tả công việc chuyên viên tư vấn tuyển sinh",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://jobsgo.vn/blog/mo-ta-cong-viec-chuyen-vien-tu-van-tuyen-sinh/"
+        },
+        {
+          "org": "Glints",
+          "title": "Nhân viên tư vấn tuyển sinh là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://glints.com/vn/blog/nhan-vien-tu-van-tuyen-sinh-la-gi/"
         }
       ]
     },
@@ -5826,6 +5996,175 @@ const careerData = {
           "market": "Việt Nam",
           "type": "Tin tuyển dụng trên Joboko",
           "url": "https://vn.joboko.com/viec-lam-planning-analytics-officer-xvi6637104"
+        }
+      ]
+    },
+    {
+      "role_id": "SC_010",
+      "role_name": "Garment Merchandising",
+      "role_name_vi": "Merchandiser (theo dõi đơn hàng may mặc)",
+      "industry_group": "Chuỗi cung ứng & Logistics",
+      "function": "Hoạch định nhu cầu & Cung ứng",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Làm cầu nối giữa khách hàng và nhà máy may: nhận yêu cầu, theo dõi mẫu, nguyên phụ liệu và tiến độ sản xuất để giao hàng đúng hạn, đúng chất lượng.",
+      "daily_tasks": [
+        "Nhận yêu cầu, mẫu thiết kế từ khách hàng và gửi lại mẫu chỉnh sửa",
+        "Lập kế hoạch làm mẫu và theo dõi duyệt mẫu",
+        "Theo dõi nguyên phụ liệu từ khi đặt đến khi về nhà máy",
+        "Đốc thúc tiến độ sản xuất từ cắt, may đến hoàn thiện",
+        "Trao đổi email hằng ngày với khách hàng và nhà máy về tiến độ, vấn đề phát sinh"
+      ],
+      "required_skills": [
+        "Theo dõi đơn hàng và tiến độ sản xuất",
+        "Hiểu sản phẩm và nguyên phụ liệu",
+        "Viết email và giao tiếp với khách hàng nước ngoài",
+        "Lập kế hoạch và quản lý nhiều đơn cùng lúc",
+        "Xử lý vấn đề phát sinh với nhà cung cấp"
+      ],
+      "common_tools": [
+        "Email",
+        "Excel",
+        "Bảng theo dõi đơn hàng (Order tracking)"
+      ],
+      "typical_outputs": [
+        "Bảng theo dõi tiến độ đơn hàng",
+        "Lịch làm mẫu và duyệt mẫu",
+        "Báo cáo nguyên phụ liệu"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Merchandiser",
+        "Senior Merchandiser",
+        "Nhân viên theo dõi đơn hàng"
+      ],
+      "experience_note": "Phổ biến trong ngành may mặc xuất khẩu; thường cần tiếng Anh tốt. Một số nơi nhận nhân viên mới, cấp senior yêu cầu nhiều năm kinh nghiệm. Yêu cầu tùy JD.",
+      "related_role_ids": [
+        "SC_005",
+        "OPS_009",
+        "SC_001"
+      ],
+      "search_aliases": [
+        "Merchandiser",
+        "Merchandise",
+        "theo dõi đơn hàng",
+        "may mặc",
+        "garment",
+        "dệt may"
+      ],
+      "role_slug": "garment-merchandising",
+      "industry_id": "SC",
+      "function_id": "sc_planning",
+      "role_order": 5,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp công khai; 'merchandiser' trong bán lẻ (trưng bày hàng) là nghề khác. Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "Glints",
+          "title": "Merchandiser là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://glints.com/vn/blog/merchandiser-la-gi/"
+        },
+        {
+          "org": "CareerLink",
+          "title": "Merchandise là gì? Làm gì để trở thành một Merchandiser giỏi",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.careerlink.vn/cam-nang-viec-lam/tu-van-nghe-nghiep/merchandise-la-gi-lam-gi-de-tro-thanh-mot-merchandiser-gioi"
+        },
+        {
+          "org": "Tuổi Trẻ",
+          "title": "Merchandiser là gì? Tổng hợp từ thông tin nghề nghiệp Merchandise",
+          "market": "Việt Nam",
+          "type": "Bài báo",
+          "url": "https://tuoitre.vn/merchandiser-la-gi-tong-hop-tu-thong-tin-nghe-nghiep-merchandise-2023083117270707.htm"
+        }
+      ]
+    },
+    {
+      "role_id": "SC_011",
+      "role_name": "Quality Control",
+      "role_name_vi": "Kiểm soát chất lượng sản xuất (QC)",
+      "industry_group": "Chuỗi cung ứng & Logistics",
+      "function": "Hoạch định nhu cầu & Cung ứng",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Kiểm tra nguyên liệu đầu vào, sản phẩm trong quá trình và thành phẩm theo tiêu chuẩn; ghi nhận lỗi và phối hợp xử lý.",
+      "daily_tasks": [
+        "Kiểm tra nguyên liệu, bao bì đầu vào theo tiêu chuẩn",
+        "Giám sát và kiểm tra chất lượng trên chuyền sản xuất",
+        "Ghi nhận kết quả kiểm tra và lập báo cáo lỗi",
+        "Phối hợp với sản xuất xử lý sản phẩm không đạt",
+        "Đề xuất cải tiến quy trình để giảm lỗi"
+      ],
+      "required_skills": [
+        "Kiểm tra sản phẩm theo tiêu chuẩn chất lượng",
+        "Ghi nhận kết quả và lập báo cáo",
+        "Hiểu quy trình sản xuất",
+        "Phối hợp với bộ phận sản xuất",
+        "Phân tích nguyên nhân lỗi"
+      ],
+      "common_tools": [
+        "Excel",
+        "Dụng cụ đo, kiểm tra theo ngành",
+        "Biểu mẫu kiểm tra chất lượng"
+      ],
+      "typical_outputs": [
+        "Biên bản kiểm tra",
+        "Báo cáo lỗi và xử lý",
+        "Đề xuất cải tiến"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Nhân viên QC",
+        "QA/QC Staff",
+        "IQC / PQC / OQC"
+      ],
+      "experience_note": "Nhiều vị trí nhận tốt nghiệp trung cấp, cao đẳng trở lên, ưu tiên có kinh nghiệm QA/QC; tiêu chuẩn và dụng cụ kiểm tra khác nhau rất nhiều theo ngành (thực phẩm, điện tử, may mặc...).",
+      "related_role_ids": [
+        "SC_005",
+        "SC_003",
+        "FIN_017"
+      ],
+      "search_aliases": [
+        "QC",
+        "QA",
+        "Quality Control",
+        "kiểm soát chất lượng",
+        "kiểm tra chất lượng",
+        "IQC",
+        "PQC"
+      ],
+      "role_slug": "quality-control",
+      "industry_id": "SC",
+      "function_id": "sc_planning",
+      "role_order": 6,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích); nội dung chung, chưa tách theo ngành sản xuất.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Nhân viên QC là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/nhan-vien-qc-la-gi"
+        },
+        {
+          "org": "Joboko",
+          "title": "Tuyển Nhân viên QC",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://vn.joboko.com/blog/nhan-vien-qc-nwi1015"
+        },
+        {
+          "org": "TPN Company",
+          "title": "Nhân Viên QC",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên JobsGO",
+          "url": "https://jobsgo.vn/viec-lam/nhan-vien-qc-28977708211.html"
         }
       ]
     },
