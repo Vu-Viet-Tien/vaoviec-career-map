@@ -34,5 +34,7 @@ const SKILL_MAP = {
   MISSION_029: { C1: "Xây dựng thông điệp có căn cứ", C2: "Viết nội dung trung thực, đúng người đọc", C3: "Chọn kênh và chỉ số đo lường", C4: "Đề xuất cho người quản lý" },
   MISSION_030: { C1: "Phân tích số liệu kinh doanh", C2: "Viết email công việc rõ ràng", C3: "Lập kế hoạch vận hành", C4: "Đề xuất cho người quản lý" },
   MISSION_031: { C1: "Kiểm tra dữ liệu, phát hiện lỗi", C2: "Viết email công việc rõ ràng", C3: "Nhận diện và kiểm soát rủi ro", C4: "Đề xuất cho người quản lý" },
-  MISSION_032: { C1: "Phân tích số liệu kênh", C2: "Viết nội dung trung thực, đúng người đọc", C3: "Chọn kênh và chỉ số đo lường", C4: "Đề xuất cho người quản lý" }
+  MISSION_032: { C1: "Phân tích số liệu kênh", C2: "Viết nội dung trung thực, đúng người đọc", C3: "Chọn kênh và chỉ số đo lường", C4: "Đề xuất cho người quản lý" },
+  MISSION_033: { C1: "Kiểm tra dữ liệu, phát hiện lỗi", C2: "Viết email công việc rõ ràng", C3: "Nhận diện và kiểm soát rủi ro", C4: "Đề xuất cho người quản lý" },
+  MISSION_034: { C1: "Phân tích dữ liệu khách hàng", C2: "Viết nội dung trung thực, đúng người đọc", C3: "Chọn kênh và chỉ số đo lường", C4: "Đề xuất cho người quản lý" }
 };

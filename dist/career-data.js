@@ -1752,8 +1752,8 @@ const careerData = {
       "role_name_vi": "Marketing quan hệ và vòng đời khách hàng",
       "industry_group": "Marketing & Truyền thông",
       "function": "Tăng trưởng & Hiệu suất",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_034",
       "role_description": "Dùng dữ liệu khách hàng để phân nhóm, triển khai chương trình khách hàng thân thiết và theo dõi hiệu quả truyền thông.",
       "daily_tasks": [
         "Phân nhóm khách hàng theo dữ liệu và hành vi mua",
@@ -3202,8 +3202,8 @@ const careerData = {
       "role_name_vi": "Kế toán thuế",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Kế toán doanh nghiệp",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_033",
       "role_description": "Đối chiếu dữ liệu kế toán và chuẩn bị hồ sơ phục vụ nghĩa vụ thuế theo phân công.",
       "daily_tasks": [
         "Kiểm tra chứng từ",

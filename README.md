@@ -110,6 +110,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_030 `/workspace/category-management` | OPS_015 Quản lý ngành hàng (Kinh doanh & Vận hành) | Sắp xếp ngành hàng bếp trước Tết, chị Vân | NC-5L 56% doanh thu, Tết +60%; BN-3, CC-26 tồn 160/140 ngày; trả 30% theo hợp đồng; không nhận 3.000 bộ để lấy 5% |
 | MISSION_031 `/workspace/accounts-payable` | FIN_013 Kế toán phải trả (Tài chính) | Duyệt đợt thanh toán nhà cung cấp, chị Thu | Hàng thiếu 20 chiếc (26 triệu), hoá đơn đã trả 6/12, email giả danh đổi số tài khoản; trả 820 triệu, xác minh qua kênh trong hợp đồng |
 | MISSION_032 `/workspace/influencer-marketing` | MKT_002 Marketing qua người có ảnh hưởng (Marketing) | Chọn người có ảnh hưởng cho chiến dịch Tết, chị Trang | Người 1,2 triệu theo dõi chủ yếu dưới 18, 1,5 triệu/đơn; B, C 53–71 nghìn/đơn; D 35% ảo; ghi rõ #hoptac |
+| MISSION_033 `/workspace/tax-accounting` | FIN_015 Kế toán thuế (Tài chính) | Rà hoá đơn trước tờ khai GTGT tháng 11, chị Thu | Hoá đơn sai mã số thuế, trả tiền mặt, chi phí cá nhân; 360 triệu doanh thu chưa xuất hoá đơn; không dời kỳ, không lùi ngày |
+| MISSION_034 `/workspace/crm-marketing` | MKT_007 Marketing quan hệ khách hàng (Marketing) | Kéo khách quay lại trước Tết, chị Quyên | Nhóm sắp rời 14.000 đã đồng ý, thử nghiệm 6,5% so với 2,0%; mã 30% cho tất cả ≈ 1,53 tỷ; không gửi người đã huỷ; giữ nhóm đối chứng |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
