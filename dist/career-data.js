@@ -2269,8 +2269,8 @@ const careerData = {
       "role_name_vi": "Quan hệ công chúng",
       "industry_group": "Marketing & Truyền thông",
       "function": "Quan hệ công chúng & Sự kiện",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_026",
       "role_description": "Xây dựng quan hệ với các nhóm công chúng và quản lý thông tin truyền thông tổ chức.",
       "daily_tasks": [
         "Chuẩn bị thông tin truyền thông",
@@ -3826,8 +3826,8 @@ const careerData = {
       "role_name_vi": "Bán hàng",
       "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
       "function": "Phát triển & Hỗ trợ kinh doanh",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_025",
       "role_description": "Tư vấn giải pháp và theo dõi cơ hội đến thương lượng, chốt bán và bàn giao.",
       "daily_tasks": [
         "Tìm hiểu nhu cầu",

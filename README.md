@@ -102,6 +102,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_022 `/workspace/seo` | MKT_006 Tối ưu công cụ tìm kiếm (Marketing) | Click tự nhiên giảm 31% sau khi đổi web, anh Khôi | 120 URL thiếu 301, blog còn noindex, canonical sai; không mua backlink, không nhồi từ khoá |
 | MISSION_023 `/workspace/accounts-receivable` | FIN_011 Kế toán phải thu (Tài chính) | Rà công nợ đại lý trước Tết, chị Thu | Gia Phúc vượt hạn mức, 140 triệu quá hạn trên 30 ngày; Minh An thiếu hoá đơn điều chỉnh; Hồng Phát mất liên lạc; không dọa kiện |
 | MISSION_024 `/workspace/product-analyst` | DATA_004 Phân tích sản phẩm (Dữ liệu) | Thử nghiệm A/B nút Mua lại nhanh, chị Mai Anh | Doanh thu/người dùng +4% (KTC +1–7%), giá trị đơn −6%, hiệu ứng mới lạ, Android văng 2,1%; lượt bấm không phải thước đo |
+| MISSION_025 `/workspace/sales` | OPS_016 Bán hàng (Kinh doanh & Vận hành) | 300 phần quà Tết cho khách doanh nghiệp, anh Dũng | 68% nhân viên khách chọn nồi chiên; gói B 366/450 triệu; tồn kho chỉ đủ giao 2 đợt; chiết khấu tối đa 5%, không giảm 15% |
+| MISSION_026 `/workspace/public-relations` | MKT_015 Quan hệ công chúng (Marketing) | Bài báo về clip nồi chiên bốc khói, chị Hương | Máy trong clip không phải NC-5L; minh bạch 14 phản ánh dây nguồn lô tháng 9; không doạ kiện, không trả tiền gỡ bài |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
