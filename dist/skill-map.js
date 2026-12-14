@@ -14,5 +14,6 @@ const SKILL_MAP = {
   MISSION_009: { C1: "Phân tích số liệu tìm nguyên nhân", C2: "Viết email chuyên nghiệp", C3: "Đề xuất hành động kèm chỉ số", C4: "Đề xuất cho người quản lý" },
   MISSION_010: { C1: "Kiểm tra dữ liệu, phát hiện lỗi", C2: "Viết báo cáo ngắn gọn, bảo mật dữ liệu", C3: "Nhận diện và kiểm soát rủi ro", C4: "Đề xuất cho người quản lý" },
   MISSION_011: { C1: "Đọc báo cáo tài chính", C2: "Viết báo cáo ngắn gọn, bảo mật dữ liệu", C3: "Nhận diện và kiểm soát rủi ro", C4: "Đề xuất cho người quản lý" },
-  MISSION_012: { C1: "Phân tích yêu cầu nghiệp vụ", C2: "Viết user story và tiêu chí nghiệm thu", C3: "Ưu tiên phạm vi công việc", C4: "Đề xuất cho người quản lý" }
+  MISSION_012: { C1: "Phân tích yêu cầu nghiệp vụ", C2: "Viết user story và tiêu chí nghiệm thu", C3: "Ưu tiên phạm vi công việc", C4: "Đề xuất cho người quản lý" },
+  MISSION_013: { C1: "Kiểm tra dữ liệu, phát hiện lỗi", C2: "Viết email chuyên nghiệp", C3: "Nhận diện và kiểm soát rủi ro", C4: "Đề xuất cho người quản lý" }
 };

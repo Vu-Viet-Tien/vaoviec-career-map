@@ -4738,8 +4738,8 @@ const careerData = {
       "role_name_vi": "Chứng từ xuất nhập khẩu",
       "industry_group": "Chuỗi cung ứng & Logistics",
       "function": "Xuất nhập khẩu & Giao nhận quốc tế",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_013",
       "role_description": "Kiểm tra và phối hợp luân chuyển chứng từ cho các lô hàng xuất nhập khẩu.",
       "daily_tasks": [
         "Kiểm tra dữ liệu/chứng từ lô hàng",

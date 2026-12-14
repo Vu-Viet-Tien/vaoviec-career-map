@@ -126,6 +126,16 @@ const missions = {
     url: "/workspace/business-analyst",
     // Trùng CASE.ui.storageKey trong workspace/business-analyst-assets/case.js.
     storageKey: "vaoviec-workspace-mission-012-v1"
+  },
+  MISSION_013: {
+    company: "NOVA Commerce",
+    caseName: "Kiểm tra bộ chứng từ lô hàng nhập",
+    description: "Tàu chở lô máy xay và ấm siêu tốc sắp cập Hải Phòng: đối chiếu đơn hàng, invoice, packing list, vận đơn và C/O, tìm sai lệch, đề nghị bên phát hành sửa và giữ tiến độ thông quan.",
+    duration: "15–20 phút",
+    deliverable: "3 sai lệch có số liệu đối chiếu, 1 email đề nghị sửa chứng từ, việc cần làm kèm 2 chỉ số theo dõi lô hàng.",
+    url: "/workspace/import-export-documentation",
+    // Trùng CASE.ui.storageKey trong workspace/import-export-documentation-assets/case.js.
+    storageKey: "vaoviec-workspace-mission-013-v1"
   }
 };
 
@@ -680,7 +690,7 @@ function setDescription(text) {
   if (m) m.content = text || DEFAULT_DESC;
 }
 const pages = {
-  "#/workspace": { key: "workspace", el: "#hub", title: "Workspace", desc: "12 mô phỏng công việc tại NOVA Commerce, có chế độ Làm quen và Thử sức, chấm AI theo 4 tiêu chí.", draw: () => renderHub() },
+  "#/workspace": { key: "workspace", el: "#hub", title: "Workspace", desc: "13 mô phỏng công việc tại NOVA Commerce, có chế độ Làm quen và Thử sức, chấm AI theo 4 tiêu chí.", draw: () => renderHub() },
   "#/ho-so": { key: "profile", el: "#profile", title: "Hồ sơ trải nghiệm", desc: "Hồ sơ trải nghiệm: bài làm, kỹ năng đã thể hiện và minh chứng thực hành của bạn.", draw: () => { renderProfile(); window.vvCommunity?.mountFeatured(document.querySelector("#profile")); } },
   // Đề xuất của Nhi và Hà Anh (07/12): apply.js, company-map.js.
   "#/ung-tuyen": { key: "apply", el: "#apply", title: "Ứng tuyển", desc: "Đối chiếu JD, CV từ bài làm, luyện vòng tuyển dụng và theo dõi đơn ứng tuyển.", draw: () => applyPage.render() },

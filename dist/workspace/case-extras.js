@@ -27,7 +27,8 @@ const caseX = (() => {
     MISSION_009: [['Nhận định đúng và có số liệu', PICK], ['Email đề xuất rõ ràng, trung thực, an toàn dữ liệu', WRITE], ['Điều chỉnh và chỉ số đúng hiệu quả thật', PLAN], ['Khuyến nghị cho anh Khoa', ADVISE]],
     MISSION_010: [['Phát hiện đúng lỗi nghiêm trọng, có số liệu', PICK], ['Tin nhắn báo cáo rõ ràng, an toàn dữ liệu', WRITE], ['Việc sửa và chỉ số đúng rủi ro', PLAN], ['Khuyến nghị cho chị Ngọc', ADVISE]],
     MISSION_011: [['Điểm rủi ro đúng và có số liệu', PICK], ['Tờ trình rõ ràng, độc lập, bảo mật', WRITE], ['Điều kiện và chỉ số giám sát đúng rủi ro', PLAN], ['Ý kiến cho anh Tuấn', ADVISE]],
-    MISSION_012: [['Yêu cầu cốt lõi đúng và có căn cứ', PICK], ['User story và tiêu chí nghiệm thu kiểm thử được', 'Người khác đọc là kiểm thử được, gồm cả trường hợp bị từ chối.'], ['Phạm vi bản đầu và chỉ số đúng vấn đề', PLAN], ['Đề xuất cho chị Phương', ADVISE]]
+    MISSION_012: [['Yêu cầu cốt lõi đúng và có căn cứ', PICK], ['User story và tiêu chí nghiệm thu kiểm thử được', 'Người khác đọc là kiểm thử được, gồm cả trường hợp bị từ chối.'], ['Phạm vi bản đầu và chỉ số đúng vấn đề', PLAN], ['Đề xuất cho chị Phương', ADVISE]],
+    MISSION_013: [["Phát hiện đúng sai lệch, có số liệu đối chiếu", PICK], ["Email đề nghị sửa đúng bên, rõ số cần sửa, giữ bảo mật", WRITE], ["Việc cần làm hợp lệ và chỉ số đúng rủi ro", PLAN], ["Ý kiến cho chị Mai", ADVISE]]
   };
   function criteria(id) {
     const list = CRITERIA[id];

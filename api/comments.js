@@ -9,7 +9,7 @@ import { AuthError, sessionUserId, loadUser, loadData, rateLimit } from '../lib/
 // POST { action: 'delete' | 'report', thread, id }       cần đăng nhập; xoá chỉ dành cho người viết
 // POST { action: 'remove' | 'restore', thread, id }      cần x-stats-password
 // Đủ 3 người báo cáo thì bình luận tự ẩn, chờ nhóm xem ở /thong-ke.
-const THREADS = Array.from({ length: 12 }, (_, i) => `MISSION_${String(i + 1).padStart(3, '0')}`);
+const THREADS = Array.from({ length: 90 }, (_, i) => `MISSION_${String(i + 1).padStart(3, '0')}`);
 const KINDS = ['nghe', 'case', 'thuc-te'];
 const HIDDEN = 'vv:cm-hidden';
 const MAX = 300, REPORTS = 3;

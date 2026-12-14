@@ -16,7 +16,7 @@ import { AuthError, sessionUserId, loadUser, loadData, rateLimit } from '../lib/
 // Không trả uid ra ngoài; client chỉ nhận cờ "mine".
 const KINDS = ['bai-lam', 'hoi-dap', 'ung-tuyen', 'hanh-trinh', 'tai-nguyen'];
 const INDUSTRIES = ['HR', 'MKT', 'FIN', 'OPS', 'SC', 'DATA'];
-const MISSIONS = Array.from({ length: 12 }, (_, i) => `MISSION_${String(i + 1).padStart(3, '0')}`);
+const MISSIONS = Array.from({ length: 90 }, (_, i) => `MISSION_${String(i + 1).padStart(3, '0')}`);
 const LIVE = 'vv:posts', QUEUE = 'vv:posts:queue', MAX = 500, PAGE = 20, REPORTS = 3;
 const pkey = id => `vv:post:${id}`;
 
