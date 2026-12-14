@@ -19,7 +19,7 @@ const careerData = {
       "function_id": "hr_rewards",
       "function": "Lương thưởng & Phúc lợi",
       "function_order": 2,
-      "role_count": 1
+      "role_count": 2
     },
     {
       "industry_id": "HR",
@@ -208,7 +208,7 @@ const careerData = {
       "function_id": "fin_retail",
       "function": "Ngân hàng bán lẻ",
       "function_order": 7,
-      "role_count": 1
+      "role_count": 2
     },
     {
       "industry_id": "FIN",
@@ -244,7 +244,7 @@ const careerData = {
       "function_id": "ops_process",
       "function": "Vận hành & Điều phối dự án",
       "function_order": 3,
-      "role_count": 3
+      "role_count": 4
     },
     {
       "industry_id": "OPS",
@@ -253,7 +253,7 @@ const careerData = {
       "function_id": "ops_ecommerce",
       "function": "Thương mại điện tử & Ngành hàng",
       "function_order": 4,
-      "role_count": 2
+      "role_count": 3
     },
     {
       "industry_id": "SC",
@@ -289,7 +289,7 @@ const careerData = {
       "function_id": "sc_trade",
       "function": "Xuất nhập khẩu & Giao nhận quốc tế",
       "function_order": 4,
-      "role_count": 2
+      "role_count": 3
     },
     {
       "industry_id": "SC",
@@ -325,7 +325,7 @@ const careerData = {
       "function_id": "data_analysis",
       "function": "Phân tích dữ liệu, BI & Sản phẩm",
       "function_order": 2,
-      "role_count": 3
+      "role_count": 4
     },
     {
       "industry_id": "DATA",
@@ -558,6 +558,92 @@ const careerData = {
           "market": "Việt Nam",
           "type": "Trang tuyển dụng doanh nghiệp",
           "url": "https://www.citics.vn/chi-tiet-tuyen-dung/4972"
+        }
+      ]
+    },
+    {
+      "role_id": "HR_015",
+      "role_name": "Payroll",
+      "role_name_vi": "Tính lương & bảo hiểm",
+      "industry_group": "Nhân sự & Phát triển tổ chức",
+      "function": "Lương thưởng & Phúc lợi",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Tổng hợp chấm công, tính lương, thuế thu nhập cá nhân và bảo hiểm bắt buộc, trả lời thắc mắc của nhân viên về thu nhập.",
+      "daily_tasks": [
+        "Tổng hợp dữ liệu chấm công, nghỉ phép, tăng ca",
+        "Tính lương, phụ cấp, thưởng và các khoản khấu trừ",
+        "Tính thuế thu nhập cá nhân, bảo hiểm xã hội, y tế, thất nghiệp",
+        "Đối chiếu bảng lương trước khi chi trả và lưu hồ sơ",
+        "Giải đáp thắc mắc của nhân viên về lương, bảo hiểm, nghỉ việc"
+      ],
+      "required_skills": [
+        "Tính lương và đối chiếu số liệu",
+        "Hiểu quy định lao động, thuế thu nhập cá nhân và bảo hiểm",
+        "Excel và kiểm tra dữ liệu",
+        "Bảo mật thông tin nhân viên",
+        "Giao tiếp, giải thích chính sách lương thưởng"
+      ],
+      "common_tools": [
+        "Excel",
+        "Phần mềm tính lương / HRIS (nhóm công cụ)",
+        "Cổng thông tin bảo hiểm xã hội, thuế điện tử"
+      ],
+      "typical_outputs": [
+        "Bảng lương tháng đã đối chiếu",
+        "Báo cáo bảo hiểm và thuế thu nhập cá nhân",
+        "Giải đáp thắc mắc về thu nhập"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Payroll Specialist",
+        "Chuyên viên tiền lương",
+        "Kế toán tiền lương"
+      ],
+      "experience_note": "Các tin tham khảo thường nêu Excel, hệ thống tính lương, quy định thuế và luật lao động; cấp độ từ chuyên viên trở lên. Yêu cầu kinh nghiệm tùy JD.",
+      "related_role_ids": [
+        "HR_002",
+        "HR_010",
+        "FIN_010"
+      ],
+      "search_aliases": [
+        "Payroll",
+        "Payroll Specialist",
+        "C&B",
+        "tính lương",
+        "tiền lương",
+        "kế toán tiền lương",
+        "bảo hiểm xã hội",
+        "thuế TNCN"
+      ],
+      "role_slug": "payroll-specialist",
+      "industry_id": "HR",
+      "function_id": "hr_rewards",
+      "role_order": 2,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và danh sách tin tuyển dụng công khai; tỷ lệ đóng bảo hiểm, biểu thuế theo quy định hiện hành. Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Kế toán tiền lương",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/ke-toan-tien-luong"
+        },
+        {
+          "org": "Netcompany Việt Nam",
+          "title": "Payroll Specialist",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên TopDev",
+          "url": "https://topdev.vn/viec-lam/payroll-specialist-cong-ty-tnhh-netcompany-viet-nam-2092306"
+        },
+        {
+          "org": "VietnamWorks",
+          "title": "Payroll And Compliance Specialist",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên VietnamWorks",
+          "url": "https://vietnamworks.com/payroll-and-compliance-specialist-1857322-jv"
         }
       ]
     },
@@ -3564,6 +3650,82 @@ const careerData = {
       ]
     },
     {
+      "role_id": "FIN_020",
+      "role_name": "Bank Teller",
+      "role_name_vi": "Giao dịch viên ngân hàng",
+      "industry_group": "Tài chính, Kế toán & Ngân hàng",
+      "function": "Ngân hàng bán lẻ",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Thực hiện giao dịch tại quầy cho khách hàng cá nhân và doanh nghiệp, tư vấn sản phẩm cơ bản và đảm bảo giao dịch đúng quy định.",
+      "daily_tasks": [
+        "Tiếp đón và thực hiện giao dịch nộp, rút, chuyển tiền, mở tài khoản",
+        "Kiểm tra giấy tờ tùy thân và chứng từ theo quy định nhận biết khách hàng",
+        "Giới thiệu sản phẩm cơ bản (thẻ, tiết kiệm, ngân hàng số) và chuyển nhu cầu phù hợp",
+        "Kiểm đếm, đối chiếu quỹ và chứng từ cuối ngày",
+        "Ghi nhận và chuyển phản hồi, khiếu nại của khách hàng"
+      ],
+      "required_skills": [
+        "Giao tiếp và chăm sóc khách hàng",
+        "Kiểm tra giấy tờ và chứng từ giao dịch",
+        "Đối chiếu số liệu chính xác",
+        "Tuân thủ quy định nội bộ và phòng chống rửa tiền",
+        "Tư vấn sản phẩm ngân hàng bán lẻ"
+      ],
+      "common_tools": [
+        "Hệ thống core banking (nhóm công cụ)",
+        "Excel",
+        "Máy đếm tiền"
+      ],
+      "typical_outputs": [
+        "Giao dịch hoàn tất đúng quy định",
+        "Bảng đối chiếu quỹ cuối ngày",
+        "Danh sách khách hàng có nhu cầu sản phẩm"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Giao dịch viên",
+        "Bank Teller"
+      ],
+      "experience_note": "Nhiều ngân hàng tuyển sinh viên mới tốt nghiệp các ngành kinh tế (Tài chính, Kế toán, Quản trị kinh doanh) qua chương trình thi tuyển; một số tin yêu cầu 1 năm kinh nghiệm. Yêu cầu cụ thể tùy ngân hàng.",
+      "related_role_ids": [
+        "FIN_018",
+        "FIN_019",
+        "OPS_012"
+      ],
+      "search_aliases": [
+        "Bank Teller",
+        "Teller",
+        "GDV",
+        "giao dịch viên",
+        "nhân viên ngân hàng",
+        "dịch vụ khách hàng ngân hàng"
+      ],
+      "role_slug": "bank-teller",
+      "industry_id": "FIN",
+      "function_id": "fin_retail",
+      "role_order": 2,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp công khai; quy trình cụ thể khác nhau giữa các ngân hàng. Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Công việc của giao dịch viên ngân hàng là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://topcv.vn/cong-viec-cua-giao-dich-vien-ngan-hang-la-gi"
+        },
+        {
+          "org": "Glints",
+          "title": "Công việc của giao dịch viên là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://glints.com/vn/blog/cong-viec-cua-giao-dich-vien-la-gi/"
+        }
+      ]
+    },
+    {
       "role_id": "FIN_019",
       "role_name": "AML & Financial Crime Compliance",
       "role_name_vi": "Phòng chống rửa tiền và tuân thủ tài chính",
@@ -4263,6 +4425,85 @@ const careerData = {
       ]
     },
     {
+      "role_id": "OPS_018",
+      "role_name": "Office Administration",
+      "role_name_vi": "Hành chính văn phòng",
+      "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
+      "function": "Vận hành & Điều phối dự án",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Quản lý giấy tờ, lịch làm việc, văn phòng phẩm và các thủ tục hành chính để văn phòng vận hành trơn tru.",
+      "daily_tasks": [
+        "Tiếp nhận, lưu trữ công văn, hợp đồng và tài liệu",
+        "Sắp xếp lịch họp, đặt phòng và hỗ trợ sự kiện nội bộ",
+        "Theo dõi và đặt mua văn phòng phẩm, thiết bị",
+        "Hỗ trợ chấm công và các thủ tục hành chính cho nhân viên",
+        "Làm việc với nhà cung cấp dịch vụ văn phòng"
+      ],
+      "required_skills": [
+        "Quản lý hồ sơ và tài liệu",
+        "Lập lịch và điều phối công việc",
+        "Tin học văn phòng (Excel, Word, PowerPoint)",
+        "Giao tiếp và phối hợp các bộ phận",
+        "Cẩn thận, tổ chức công việc theo thứ tự ưu tiên"
+      ],
+      "common_tools": [
+        "Excel",
+        "Word",
+        "Google Workspace / Microsoft 365"
+      ],
+      "typical_outputs": [
+        "Hồ sơ, công văn được lưu trữ có hệ thống",
+        "Lịch họp và kế hoạch sự kiện nội bộ",
+        "Bảng theo dõi văn phòng phẩm, chi phí"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Nhân viên hành chính",
+        "Admin Staff",
+        "Administrative Staff"
+      ],
+      "experience_note": "Nhiều vị trí mở cho người mới tốt nghiệp; một số tin yêu cầu tiếng Anh hoặc kinh nghiệm hành chính – nhân sự. Yêu cầu tùy JD.",
+      "related_role_ids": [
+        "HR_004",
+        "HR_010",
+        "OPS_013"
+      ],
+      "search_aliases": [
+        "Admin",
+        "Admin Staff",
+        "Administrative",
+        "hành chính",
+        "hành chính văn phòng",
+        "hành chính nhân sự",
+        "nhân viên văn phòng",
+        "GA"
+      ],
+      "role_slug": "office-administration",
+      "industry_id": "OPS",
+      "function_id": "ops_process",
+      "role_order": 4,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp công khai; phạm vi công việc khác nhau theo quy mô công ty (có nơi gộp với nhân sự). Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Nhân viên hành chính là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/nhan-vien-hanh-chinh-la-gi"
+        },
+        {
+          "org": "CareerViet",
+          "title": "Việc làm nhân viên văn phòng",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp và danh sách việc làm",
+          "url": "https://careerviet.vn/viec-lam/nh%C3%A2n-vi%C3%AAn-v%C4%83n-ph%C3%B2ng-k-vi.html"
+        }
+      ]
+    },
+    {
       "role_id": "OPS_004",
       "role_name": "E-commerce Operations",
       "role_name_vi": "Vận hành thương mại điện tử",
@@ -4418,6 +4659,84 @@ const careerData = {
           "market": "Việt Nam",
           "type": "JD doanh nghiệp",
           "url": "https://vn.linkedin.com/jobs/view/category-executive-at-nestl%C3%A9-4432365776"
+        }
+      ]
+    },
+    {
+      "role_id": "OPS_017",
+      "role_name": "Livestream Commerce Operations",
+      "role_name_vi": "Vận hành livestream bán hàng",
+      "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
+      "function": "Thương mại điện tử & Ngành hàng",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Lên lịch, chuẩn bị và điều phối các phiên livestream bán hàng trên sàn thương mại điện tử, theo dõi số liệu và báo cáo kết quả.",
+      "daily_tasks": [
+        "Lên lịch livestream và phân công host, trợ live",
+        "Chuẩn bị sản phẩm, kịch bản, khuyến mãi và thiết bị cho phiên live",
+        "Cài đặt phiên live, ghim sản phẩm, xử lý sự cố trong lúc live",
+        "Theo dõi đơn hàng, lượt xem, tỷ lệ chuyển đổi sau mỗi phiên",
+        "Làm báo cáo tuần/tháng và đề xuất điều chỉnh"
+      ],
+      "required_skills": [
+        "Vận hành công cụ livestream trên sàn thương mại điện tử",
+        "Lập lịch và điều phối nhân sự phiên live",
+        "Theo dõi chỉ số bán hàng và chuyển đổi",
+        "Xử lý sự cố phát sinh nhanh",
+        "Viết kịch bản, nội dung khuyến mãi"
+      ],
+      "common_tools": [
+        "TikTok Shop / Shopee Live / Lazada (công cụ người bán)",
+        "Excel / Google Sheets",
+        "Phần mềm phát trực tiếp"
+      ],
+      "typical_outputs": [
+        "Lịch livestream tuần",
+        "Kịch bản và checklist phiên live",
+        "Báo cáo kết quả phiên live"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Nhân viên vận hành livestream",
+        "Nhân viên vận hành TikTok Shop",
+        "Trợ live"
+      ],
+      "experience_note": "Nhiều tin tham khảo yêu cầu khoảng 6 tháng đến 1 năm kinh nghiệm vận hành livestream hoặc TikTok Shop; vị trí trợ live thường mở cho người mới. Yêu cầu tùy JD.",
+      "related_role_ids": [
+        "OPS_004",
+        "MKT_010",
+        "MKT_002"
+      ],
+      "search_aliases": [
+        "Livestream",
+        "Live commerce",
+        "TikTok Shop",
+        "Shopee Live",
+        "trợ live",
+        "vận hành livestream",
+        "vận hành TikTok Shop"
+      ],
+      "role_slug": "livestream-operations",
+      "industry_id": "OPS",
+      "function_id": "ops_ecommerce",
+      "role_order": 3,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích); công cụ và chỉ số thay đổi theo từng sàn. Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Vận hành livestream là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/van-hanh-livestream-la-gi"
+        },
+        {
+          "org": "Coshe Group",
+          "title": "Nhân Viên Vận Hành Tiktokshop",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên JobsGO",
+          "url": "https://jobsgo.vn/viec-lam/nhan-vien-van-hanh-tiktokshop-28183119447.html"
         }
       ]
     },
@@ -4846,6 +5165,92 @@ const careerData = {
           "market": "Việt Nam",
           "type": "JD doanh nghiệp",
           "url": "https://jobs.smartrecruiters.com/expeditors/744000161209238"
+        }
+      ]
+    },
+    {
+      "role_id": "SC_007",
+      "role_name": "Customs Declaration",
+      "role_name_vi": "Khai báo hải quan",
+      "industry_group": "Chuỗi cung ứng & Logistics",
+      "function": "Xuất nhập khẩu & Giao nhận quốc tế",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Chuẩn bị chứng từ, khai tờ khai hải quan điện tử và theo dõi lô hàng xuất nhập khẩu đến khi thông quan.",
+      "daily_tasks": [
+        "Kiểm tra bộ chứng từ (hợp đồng, hoá đơn, packing list, vận đơn) trước khi khai",
+        "Khai tờ khai hải quan điện tử cho hàng xuất khẩu, nhập khẩu",
+        "Theo dõi phân luồng và tiến độ thông quan, bổ sung hồ sơ khi cơ quan hải quan yêu cầu",
+        "Trao đổi với khách hàng, hãng tàu và cơ quan hải quan về lô hàng",
+        "Lưu trữ hồ sơ và cập nhật trạng thái từng lô hàng"
+      ],
+      "required_skills": [
+        "Đọc và kiểm tra chứng từ xuất nhập khẩu",
+        "Khai báo hải quan điện tử",
+        "Tra cứu mã HS và quy định hải quan",
+        "Giao tiếp với khách hàng và cơ quan hải quan",
+        "Cẩn thận với số liệu và thời hạn"
+      ],
+      "common_tools": [
+        "Phần mềm khai báo hải quan (ECUS/VNACCS)",
+        "Excel",
+        "Email"
+      ],
+      "typical_outputs": [
+        "Tờ khai hải quan đã thông quan",
+        "Bộ chứng từ lô hàng đầy đủ",
+        "Bảng theo dõi tiến độ lô hàng"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Nhân viên khai báo hải quan",
+        "Customs Declaration Staff",
+        "Clearance Broker"
+      ],
+      "experience_note": "Các tin tham khảo thường yêu cầu Cao đẳng trở lên và 1–2 năm kinh nghiệm; một số nơi ưu tiên chứng chỉ đại lý hải quan. Yêu cầu cụ thể tùy JD.",
+      "related_role_ids": [
+        "SC_001",
+        "SC_002",
+        "SC_006"
+      ],
+      "search_aliases": [
+        "Customs Declaration",
+        "Customs Broker",
+        "Clearance",
+        "khai báo hải quan",
+        "thủ tục hải quan",
+        "chứng từ hải quan",
+        "ECUS",
+        "VNACCS"
+      ],
+      "role_slug": "customs-declaration",
+      "industry_id": "SC",
+      "function_id": "sc_trade",
+      "role_order": 3,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích); chưa đối chiếu JD đầy đủ. Mã HS, quy trình phân luồng theo quy định hải quan hiện hành.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Nhân viên khai báo hải quan là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/nhan-vien-khai-bao-hai-quan-la-gi"
+        },
+        {
+          "org": "JobsGO",
+          "title": "Nhân Viên Khai Báo Hải Quan (Customs Declaration)",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên JobsGO",
+          "url": "https://jobsgo.vn/viec-lam/nhan-vien-khai-bao-hai-quan-customs-declaration-28272618636.html"
+        },
+        {
+          "org": "CareerViet",
+          "title": "Nhân viên khai báo hải quan",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên CareerViet",
+          "url": "https://careerviet.vn/vi/tim-viec-lam/nhan-vien-khai-bao-hai-quan.35C82575.html"
         }
       ]
     },
@@ -5328,6 +5733,76 @@ const careerData = {
           "market": "TP.HCM",
           "type": "JD doanh nghiệp trên LinkedIn",
           "url": "https://vn.linkedin.com/jobs/view/product-analyst-at-momo-m-service-4348204190"
+        }
+      ]
+    },
+    {
+      "role_id": "DATA_011",
+      "role_name": "MIS Reporting",
+      "role_name_vi": "Báo cáo quản trị (MIS)",
+      "industry_group": "Dữ liệu & Phân tích nghiệp vụ",
+      "function": "Phân tích dữ liệu, BI & Sản phẩm",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Vận hành báo cáo quản trị định kỳ, kiểm tra và đối chiếu dữ liệu giữa các nguồn, tự động hoá báo cáo cho ban điều hành.",
+      "daily_tasks": [
+        "Chạy và kiểm tra các báo cáo quản trị định kỳ theo hạn hằng ngày, hằng tháng",
+        "Đối chiếu dữ liệu giữa các hệ thống nguồn và xử lý chênh lệch",
+        "Cập nhật dữ liệu đầu vào và chỉ số kinh doanh",
+        "Viết truy vấn, script tự động hoá báo cáo",
+        "Viết tài liệu vận hành và phối hợp kiểm thử khi thay đổi hệ thống"
+      ],
+      "required_skills": [
+        "SQL và truy vấn dữ liệu",
+        "Kiểm tra, đối chiếu dữ liệu",
+        "Excel nâng cao",
+        "Tự động hoá báo cáo (Python)",
+        "Hiểu chỉ số kinh doanh và báo cáo quản trị"
+      ],
+      "common_tools": [
+        "SQL",
+        "Excel",
+        "Python",
+        "Kho dữ liệu (ví dụ BigQuery, Oracle)"
+      ],
+      "typical_outputs": [
+        "Báo cáo quản trị định kỳ đúng hạn",
+        "Bảng đối chiếu dữ liệu",
+        "Script và tài liệu vận hành báo cáo"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Chuyên viên Dữ liệu & Hệ thống (MIS)",
+        "MIS Analyst"
+      ],
+      "experience_note": "Tin tham khảo (ngân hàng) yêu cầu 2–3 năm kinh nghiệm, tốt nghiệp CNTT, Khoa học dữ liệu, Toán tin; vị trí đầu vào thường là Data/Reporting Analyst. Tin tham khảo đã hết hạn nhận hồ sơ.",
+      "related_role_ids": [
+        "DATA_001",
+        "DATA_002",
+        "FIN_001"
+      ],
+      "search_aliases": [
+        "MIS",
+        "MIS Reporting",
+        "Reporting Analyst",
+        "báo cáo quản trị",
+        "báo cáo MIS",
+        "chuyên viên dữ liệu ngân hàng"
+      ],
+      "role_slug": "mis-reporting",
+      "industry_id": "DATA",
+      "function_id": "data_analysis",
+      "role_order": 4,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Dựa trên một JD ngân hàng đã hết hạn (BVBank, 08/2026), phần công việc mang tính kỹ thuật dữ liệu nhiều hơn báo cáo thuần; phạm vi MIS khác nhau giữa các tổ chức.",
+      "sources": [
+        {
+          "org": "Ngân hàng TMCP Bản Việt (BVBank)",
+          "title": "Chuyên viên Cao cấp / Chuyên viên Dữ liệu & Hệ thống",
+          "market": "TP.HCM",
+          "type": "Tin tuyển dụng trên Joboko (đã hết hạn)",
+          "url": "https://vn.joboko.com/viec-lam-chuyen-vien-cao-cap-chuyen-vien-du-lieu-he-thong-xvi6598365"
         }
       ]
     },

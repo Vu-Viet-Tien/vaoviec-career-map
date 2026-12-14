@@ -300,7 +300,7 @@ function renderTree() {
     <p class="search-summary" role="status">${normalize(query) ? "Tìm thấy " : ""}${matches.length} vị trí${what ? " " + what : ""} trong ${found.length} lĩnh vực.
       <button class="text-link reset" type="button">${playableOnly || savedOnly || normalize(skill) || extra ? "Bỏ bộ lọc" : "Xóa tìm kiếm"}</button></p>
     <div class="trees">${found.map(id => treeMarkup(id, matches.filter(role => role.industry_id === id))).join("")}</div>` :
-    (playableOnly ? '<p class="vv-empty" role="status"><strong>Không có nghề có thể trải nghiệm nào khớp từ khoá.</strong><span>Bỏ bộ lọc để tìm trong toàn bộ ${roles.length} nghề.</span><button class="text-link reset" type="button">Xem tất cả nghề</button></p>' : '') ||
+    (playableOnly ? `<p class="vv-empty" role="status"><strong>Không có nghề có thể trải nghiệm nào khớp từ khoá.</strong><span>Bỏ bộ lọc để tìm trong toàn bộ ${roles.length} nghề.</span><button class="text-link reset" type="button">Xem tất cả nghề</button></p>` : '') ||
     '<p class="vv-empty" role="status"><strong>Không tìm thấy vị trí phù hợp.</strong><span>Thử từ khoá ngắn hơn, ví dụ "tuyển dụng", "data" hoặc "marketing".</span><button class="text-link reset" type="button">Xóa tìm kiếm</button></p>';
   drawTreeLinks();
 }
@@ -754,8 +754,8 @@ function render() {
 
   selected = showMap ? roles.find(role => rolePath(role) === route) ?? null : null;
   renderSiteHeader({ active: showMap ? "explore" : page?.key ?? null, exploreUrl: careerMapPath });
-  document.title = page ? `${page.title} · VAOVIEC.` : selected ? `${selected.role_name} · Career Map · VAOVIEC.` : showMap ? "Career Map 82 nghề · VAOVIEC." : "VAOVIEC. · Khám phá nghề qua trải nghiệm";
-  setDescription(page?.desc ?? (selected ? `${selected.role_name} (${selected.role_name_vi}): công việc hằng ngày, kỹ năng, công cụ và lộ trình. ${selected.role_description ?? ""}`.slice(0, 160) : showMap ? "Bản đồ 82 nghề trong 6 lĩnh vực: Nhân sự, Marketing, Tài chính, Kinh doanh & Vận hành, Chuỗi cung ứng, Dữ liệu." : null));
+  document.title = page ? `${page.title} · VAOVIEC.` : selected ? `${selected.role_name} · Career Map · VAOVIEC.` : showMap ? `Career Map ${roles.length} nghề · VAOVIEC.` : "VAOVIEC. · Khám phá nghề qua trải nghiệm";
+  setDescription(page?.desc ?? (selected ? `${selected.role_name} (${selected.role_name_vi}): công việc hằng ngày, kỹ năng, công cụ và lộ trình. ${selected.role_description ?? ""}`.slice(0, 160) : showMap ? `Bản đồ ${roles.length} nghề trong 6 lĩnh vực: Nhân sự, Marketing, Tài chính, Kinh doanh & Vận hành, Chuỗi cung ứng, Dữ liệu.` : null));
   const moved = lastRoute !== route;
   lastRoute = route;
   if (page) {
