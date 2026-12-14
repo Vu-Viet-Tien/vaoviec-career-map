@@ -705,8 +705,8 @@ const careerData = {
       "role_name_vi": "Nhân sự tổng hợp",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Vận hành nhân sự & Quan hệ lao động",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_027",
       "role_description": "Phụ trách nhiều quy trình nhân sự, từ tuyển dụng và hội nhập đến hồ sơ lao động và dữ liệu lương.",
       "daily_tasks": [
         "Điều phối tuyển dụng và tiếp nhận nhân viên",
@@ -3703,8 +3703,8 @@ const careerData = {
       "role_name_vi": "Hỗ trợ hành chính kinh doanh",
       "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
       "function": "Phát triển & Hỗ trợ kinh doanh",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_028",
       "role_description": "Xử lý hồ sơ bán hàng, đơn hàng và báo cáo để dữ liệu giữa kinh doanh và kế toán được cập nhật đúng.",
       "daily_tasks": [
         "Tiếp nhận đơn và rà soát dữ liệu khách hàng",
