@@ -45,7 +45,9 @@ const caseX = (() => {
     MISSION_027: [["Nguyên nhân có số liệu, kiểm chứng bằng dữ liệu", PICK], ["Email đề xuất hợp tác, rõ việc, bảo mật thông tin", WRITE], ["Giải pháp đúng nguyên nhân và chỉ số theo dõi đúng", PLAN], ["Ý kiến cho chị Hạnh", ADVISE]],
     MISSION_028: [["Phát hiện đúng vấn đề của từng đơn, có số liệu", PICK], ["Email tình trạng đơn rõ ràng, có hạn, đúng phân quyền", WRITE], ["Xử lý đúng quy định và chỉ số chất lượng", PLAN], ["Ý kiến cho chị Lan", ADVISE]],
     MISSION_029: [["Thông điệp đúng nhu cầu khách, có bằng chứng", PICK], ["Brief rõ khách, thông điệp, điều không nói, bảo mật", WRITE], ["Hoạt động chứng minh thông điệp và chỉ số đo bán hàng", PLAN], ["Ý kiến cho anh Minh", ADVISE]],
-    MISSION_030: [["Nhận định cân doanh thu, biên và tồn kho, có số liệu", PICK], ["Email nhà cung cấp có căn cứ hợp đồng, giữ bí mật thương mại", WRITE], ["Kế hoạch vừa chỗ kho và chỉ số sức khoẻ ngành hàng", PLAN], ["Ý kiến cho chị Vân", ADVISE]]
+    MISSION_030: [["Nhận định cân doanh thu, biên và tồn kho, có số liệu", PICK], ["Email nhà cung cấp có căn cứ hợp đồng, giữ bí mật thương mại", WRITE], ["Kế hoạch vừa chỗ kho và chỉ số sức khoẻ ngành hàng", PLAN], ["Ý kiến cho chị Vân", ADVISE]],
+    MISSION_031: [["Phát hiện đúng khoản sai, trùng, rủi ro, có số liệu", PICK], ["Email xác minh đúng kênh, rõ việc, bảo mật", WRITE], ["Xử lý đúng quy định và chỉ số chất lượng thanh toán", PLAN], ["Ý kiến cho chị Thu", ADVISE]],
+    MISSION_032: [["Nhận định theo khán giả và kết quả thật, có số liệu", PICK], ["Email mời hợp tác đúng đầu mối, minh bạch, bảo mật", WRITE], ["Kế hoạch trong ngân sách, đúng quy định, đo bằng đơn hàng", PLAN], ["Ý kiến cho chị Trang", ADVISE]]
   };
   function criteria(id) {
     const list = CRITERIA[id];

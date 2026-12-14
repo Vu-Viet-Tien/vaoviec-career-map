@@ -1463,8 +1463,8 @@ const careerData = {
       "role_name_vi": "Marketing qua người có ảnh hưởng",
       "industry_group": "Marketing & Truyền thông",
       "function": "Mạng xã hội & Creator",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_032",
       "role_description": "Chọn creator phù hợp, điều phối hợp tác và theo dõi hiệu quả nội dung theo mục tiêu chiến dịch.",
       "daily_tasks": [
         "Tìm và đánh giá KOL/KOC theo brief",
@@ -3144,8 +3144,8 @@ const careerData = {
       "role_name_vi": "Kế toán phải trả",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Kế toán doanh nghiệp",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_031",
       "role_description": "Kiểm tra chứng từ mua hàng và theo dõi nghĩa vụ thanh toán nhà cung cấp.",
       "daily_tasks": [
         "Đối chiếu hóa đơn với PO",

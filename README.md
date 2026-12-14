@@ -108,6 +108,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_028 `/workspace/sales-admin` | OPS_007 Hỗ trợ hành chính kinh doanh (Kinh doanh & Vận hành) | Kiểm tra 6 đơn đại lý trước giờ chốt kho, chị Lan | Đơn thiếu PO ký, sai bảng giá (thiếu 9,6 triệu), vượt hạn mức, đơn trùng; không xuất hết cho kịp chỉ tiêu |
 | MISSION_029 `/workspace/product-marketing` | MKT_011 Marketing sản phẩm (Marketing) | Định vị máy hút bụi V2 trước ra mắt, anh Minh | 46% khách than pin, V2 pin 45 phút, nhẹ 1,3 kg; không dùng 'lâu nhất, êm nhất' vì đối thủ hơn; giá chưa công bố không gửi KOL |
 | MISSION_030 `/workspace/category-management` | OPS_015 Quản lý ngành hàng (Kinh doanh & Vận hành) | Sắp xếp ngành hàng bếp trước Tết, chị Vân | NC-5L 56% doanh thu, Tết +60%; BN-3, CC-26 tồn 160/140 ngày; trả 30% theo hợp đồng; không nhận 3.000 bộ để lấy 5% |
+| MISSION_031 `/workspace/accounts-payable` | FIN_013 Kế toán phải trả (Tài chính) | Duyệt đợt thanh toán nhà cung cấp, chị Thu | Hàng thiếu 20 chiếc (26 triệu), hoá đơn đã trả 6/12, email giả danh đổi số tài khoản; trả 820 triệu, xác minh qua kênh trong hợp đồng |
+| MISSION_032 `/workspace/influencer-marketing` | MKT_002 Marketing qua người có ảnh hưởng (Marketing) | Chọn người có ảnh hưởng cho chiến dịch Tết, chị Trang | Người 1,2 triệu theo dõi chủ yếu dưới 18, 1,5 triệu/đơn; B, C 53–71 nghìn/đơn; D 35% ảo; ghi rõ #hoptac |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
