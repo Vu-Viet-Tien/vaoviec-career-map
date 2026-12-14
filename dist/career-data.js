@@ -4016,8 +4016,8 @@ const careerData = {
       "role_name_vi": "Dịch vụ khách hàng",
       "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
       "function": "Quản lý & Dịch vụ khách hàng",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_015",
       "role_description": "Tiếp nhận và xử lý yêu cầu dịch vụ, theo dõi phản hồi và chuyển cấp khi cần.",
       "daily_tasks": [
         "Tiếp nhận yêu cầu",
@@ -4855,8 +4855,8 @@ const careerData = {
       "role_name_vi": "Vận hành kho và tồn kho",
       "industry_group": "Chuỗi cung ứng & Logistics",
       "function": "Kho & Tồn kho",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_014",
       "role_description": "Theo dõi dữ liệu nhập, xuất và tồn để hỗ trợ vận hành kho chính xác.",
       "daily_tasks": [
         "Nhập dữ liệu đơn hàng",

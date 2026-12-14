@@ -28,7 +28,9 @@ const caseX = (() => {
     MISSION_010: [['Phát hiện đúng lỗi nghiêm trọng, có số liệu', PICK], ['Tin nhắn báo cáo rõ ràng, an toàn dữ liệu', WRITE], ['Việc sửa và chỉ số đúng rủi ro', PLAN], ['Khuyến nghị cho chị Ngọc', ADVISE]],
     MISSION_011: [['Điểm rủi ro đúng và có số liệu', PICK], ['Tờ trình rõ ràng, độc lập, bảo mật', WRITE], ['Điều kiện và chỉ số giám sát đúng rủi ro', PLAN], ['Ý kiến cho anh Tuấn', ADVISE]],
     MISSION_012: [['Yêu cầu cốt lõi đúng và có căn cứ', PICK], ['User story và tiêu chí nghiệm thu kiểm thử được', 'Người khác đọc là kiểm thử được, gồm cả trường hợp bị từ chối.'], ['Phạm vi bản đầu và chỉ số đúng vấn đề', PLAN], ['Đề xuất cho chị Phương', ADVISE]],
-    MISSION_013: [["Phát hiện đúng sai lệch, có số liệu đối chiếu", PICK], ["Email đề nghị sửa đúng bên, rõ số cần sửa, giữ bảo mật", WRITE], ["Việc cần làm hợp lệ và chỉ số đúng rủi ro", PLAN], ["Ý kiến cho chị Mai", ADVISE]]
+    MISSION_013: [["Phát hiện đúng sai lệch, có số liệu đối chiếu", PICK], ["Email đề nghị sửa đúng bên, rõ số cần sửa, giữ bảo mật", WRITE], ["Việc cần làm hợp lệ và chỉ số đúng rủi ro", PLAN], ["Ý kiến cho chị Mai", ADVISE]],
+    MISSION_014: [["Tìm đúng nguyên nhân chênh lệch, có chứng từ", PICK], ["Báo cáo kiểm kê rõ ràng, trung thực, bảo vệ dữ liệu cá nhân", WRITE], ["Việc xử lý đúng quy trình và chỉ số đúng độ chính xác tồn", PLAN], ["Ý kiến cho anh Quang", ADVISE]],
+    MISSION_015: [["Ưu tiên đúng vấn đề, có số liệu và nguyên nhân gốc", PICK], ["Trả lời khách đúng sự thật, trong quyền hạn, bảo vệ dữ liệu", WRITE], ["Việc xử lý gốc và chỉ số đo khách được giải quyết thật", PLAN], ["Ý kiến cho chị Ngân", ADVISE]]
   };
   function criteria(id) {
     const list = CRITERIA[id];
