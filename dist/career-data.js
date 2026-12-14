@@ -136,7 +136,7 @@ const careerData = {
       "function_id": "mkt_creative",
       "function": "Sáng tạo nội dung quảng cáo",
       "function_order": 7,
-      "role_count": 2
+      "role_count": 3
     },
     {
       "industry_id": "MKT",
@@ -163,7 +163,7 @@ const careerData = {
       "function_id": "fin_invest",
       "function": "Đầu tư & Thị trường vốn",
       "function_order": 2,
-      "role_count": 3
+      "role_count": 4
     },
     {
       "industry_id": "FIN",
@@ -226,7 +226,7 @@ const careerData = {
       "function_id": "ops_sales",
       "function": "Phát triển & Hỗ trợ kinh doanh",
       "function_order": 1,
-      "role_count": 5
+      "role_count": 6
     },
     {
       "industry_id": "OPS",
@@ -262,7 +262,7 @@ const careerData = {
       "function_id": "sc_transport",
       "function": "Điều phối vận tải & Logistics",
       "function_order": 1,
-      "role_count": 1
+      "role_count": 2
     },
     {
       "industry_id": "SC",
@@ -316,7 +316,7 @@ const careerData = {
       "function_id": "data_systems",
       "function": "Phân tích nghiệp vụ & Hệ thống",
       "function_order": 1,
-      "role_count": 2
+      "role_count": 3
     },
     {
       "industry_id": "DATA",
@@ -2602,6 +2602,93 @@ const careerData = {
       ]
     },
     {
+      "role_id": "MKT_020",
+      "role_name": "Marketing Graphic Design",
+      "role_name_vi": "Thiết kế đồ hoạ marketing",
+      "industry_group": "Marketing & Truyền thông",
+      "function": "Sáng tạo nội dung quảng cáo",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Thiết kế hình ảnh, ấn phẩm cho chiến dịch marketing trên kênh số và ấn phẩm in, giữ nhận diện thương hiệu thống nhất.",
+      "daily_tasks": [
+        "Tiếp nhận và làm rõ yêu cầu thiết kế từ đội marketing, nội dung",
+        "Thiết kế banner, bài đăng mạng xã hội, ấn phẩm quảng cáo",
+        "Chỉnh sửa theo phản hồi và chuẩn bị file đúng kích thước từng kênh",
+        "Quản lý, lưu trữ thư viện hình ảnh của thương hiệu",
+        "Cập nhật xu hướng thiết kế"
+      ],
+      "required_skills": [
+        "Thiết kế hình ảnh quảng cáo theo nhận diện thương hiệu",
+        "Sử dụng phần mềm thiết kế",
+        "Hiểu bố cục, màu sắc, chữ trong thiết kế thương hiệu",
+        "Tiếp nhận phản hồi và phối hợp với marketing",
+        "Quản lý thời gian khi nhiều yêu cầu cùng lúc"
+      ],
+      "common_tools": [
+        "Adobe Photoshop",
+        "Adobe Illustrator",
+        "Figma",
+        "Canva"
+      ],
+      "typical_outputs": [
+        "Bộ hình ảnh cho chiến dịch",
+        "Ấn phẩm in (poster, tờ rơi, POSM)",
+        "Portfolio thiết kế"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Graphic Designer",
+        "Designer Marketing",
+        "Nhân viên thiết kế đồ hoạ"
+      ],
+      "experience_note": "Hầu hết tin tuyển dụng yêu cầu portfolio; cấp nhân viên thường 1–3 năm kinh nghiệm, vẫn có vị trí thực tập cho sinh viên thiết kế, mỹ thuật, truyền thông đa phương tiện.",
+      "related_role_ids": [
+        "MKT_019",
+        "MKT_014",
+        "MKT_004",
+        "MKT_010"
+      ],
+      "search_aliases": [
+        "Graphic Designer",
+        "Designer",
+        "thiết kế",
+        "thiết kế đồ hoạ",
+        "đồ họa",
+        "Photoshop",
+        "Illustrator"
+      ],
+      "role_slug": "marketing-graphic-design",
+      "industry_id": "MKT",
+      "function_id": "mkt_creative",
+      "role_order": 3,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích). Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "Cake",
+          "title": "Graphic Design là gì? Công việc của nghề thiết kế đồ hoạ",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.cake.me/resources/resume/nghe-graphic-design"
+        },
+        {
+          "org": "TopCV",
+          "title": "Mức lương ngành thiết kế đồ hoạ",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/muc-luong-nganh-thiet-ke-do-hoa"
+        },
+        {
+          "org": "VietnamWorks",
+          "title": "Graphic Designer",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên VietnamWorks",
+          "url": "https://vietnamworks.com/graphic-designer--1864308-jv"
+        }
+      ]
+    },
+    {
       "role_id": "MKT_015",
       "role_name": "Public Relations",
       "role_name_vi": "Quan hệ công chúng",
@@ -3067,6 +3154,90 @@ const careerData = {
           "market": "Việt Nam",
           "type": "Trang tuyển dụng doanh nghiệp",
           "url": "https://maples.vc/en/career-detail/investment-analyst.html"
+        }
+      ]
+    },
+    {
+      "role_id": "FIN_022",
+      "role_name": "Securities Brokerage",
+      "role_name_vi": "Môi giới chứng khoán",
+      "industry_group": "Tài chính, Kế toán & Ngân hàng",
+      "function": "Đầu tư & Thị trường vốn",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Làm trung gian mua bán chứng khoán cho khách hàng: mở tài khoản, cung cấp thông tin thị trường, đặt lệnh và chăm sóc danh mục khách hàng.",
+      "daily_tasks": [
+        "Tìm kiếm khách hàng và hướng dẫn mở tài khoản chứng khoán",
+        "Theo dõi thị trường, tin doanh nghiệp và báo cáo phân tích của công ty",
+        "Cung cấp thông tin, khuyến nghị và hỗ trợ khách hàng đặt lệnh",
+        "Chăm sóc khách hàng hiện có, giải đáp về tài khoản và giao dịch",
+        "Theo dõi chỉ tiêu mở tài khoản và giá trị giao dịch"
+      ],
+      "required_skills": [
+        "Hiểu thị trường chứng khoán và sản phẩm đầu tư",
+        "Tìm kiếm và chăm sóc khách hàng",
+        "Đọc báo cáo tài chính và tin doanh nghiệp cơ bản",
+        "Giao tiếp và thuyết phục",
+        "Tuân thủ quy định pháp luật về chứng khoán"
+      ],
+      "common_tools": [
+        "Phần mềm giao dịch của công ty chứng khoán",
+        "Excel",
+        "Nguồn dữ liệu thị trường"
+      ],
+      "typical_outputs": [
+        "Tài khoản khách hàng mới",
+        "Bản tin, nhận định gửi khách hàng",
+        "Báo cáo danh sách và giao dịch khách hàng"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Chuyên viên môi giới chứng khoán",
+        "Sales chứng khoán",
+        "Chuyên viên tư vấn đầu tư (Broker)"
+      ],
+      "experience_note": "Môi giới phải có chứng chỉ hành nghề chứng khoán do Ủy ban Chứng khoán Nhà nước cấp; một số công ty tuyển người mới và hỗ trợ học chứng chỉ. Thường yêu cầu tốt nghiệp Tài chính, Kinh tế, Ngân hàng. Thu nhập phụ thuộc hoa hồng và biến động thị trường.",
+      "related_role_ids": [
+        "FIN_004",
+        "FIN_005",
+        "FIN_018"
+      ],
+      "search_aliases": [
+        "Broker",
+        "môi giới chứng khoán",
+        "sales chứng khoán",
+        "tư vấn đầu tư",
+        "chứng khoán",
+        "securities"
+      ],
+      "role_slug": "securities-brokerage",
+      "industry_id": "FIN",
+      "function_id": "fin_invest",
+      "role_order": 4,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích). Quy định về chứng chỉ hành nghề có thể thay đổi; cần đối chiếu văn bản của Ủy ban Chứng khoán Nhà nước.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Sales chứng khoán",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/sales-chung-khoan"
+        },
+        {
+          "org": "CareerLink",
+          "title": "Sales chứng khoán",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.careerlink.vn/cam-nang-viec-lam/tu-van-nghe-nghiep/sales-chung-khoan"
+        },
+        {
+          "org": "FPT Securities",
+          "title": "Chuyên Viên Môi Giới Chứng Khoán",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên JobsGO",
+          "url": "https://jobsgo.vn/viec-lam/chuyen-vien-moi-gioi-chung-khoan-27837696845.html"
         }
       ]
     },
@@ -4455,6 +4626,90 @@ const careerData = {
       ]
     },
     {
+      "role_id": "OPS_020",
+      "role_name": "Telesales",
+      "role_name_vi": "Bán hàng qua điện thoại",
+      "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
+      "function": "Phát triển & Hỗ trợ kinh doanh",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Liên hệ khách hàng tiềm năng qua điện thoại và kênh từ xa để giới thiệu sản phẩm, tư vấn, đặt lịch hẹn hoặc chốt đơn.",
+      "daily_tasks": [
+        "Gọi điện cho danh sách khách hàng tiềm năng theo kịch bản",
+        "Tìm hiểu nhu cầu và tư vấn sản phẩm phù hợp",
+        "Đặt lịch hẹn hoặc chốt đơn, chuyển thông tin cho bộ phận liên quan",
+        "Ghi chép kết quả cuộc gọi vào hệ thống",
+        "Theo dõi chỉ số cuộc gọi và tỷ lệ chuyển đổi"
+      ],
+      "required_skills": [
+        "Giao tiếp qua điện thoại và lắng nghe nhu cầu",
+        "Tư vấn và thuyết phục bán hàng",
+        "Xử lý từ chối và khách hàng khó",
+        "Ghi chép dữ liệu khách hàng vào CRM",
+        "Kiên trì với chỉ tiêu bán hàng"
+      ],
+      "common_tools": [
+        "Tổng đài / softphone",
+        "CRM",
+        "Excel / Google Sheets"
+      ],
+      "typical_outputs": [
+        "Danh sách khách hàng đã liên hệ và phân loại",
+        "Lịch hẹn hoặc đơn hàng",
+        "Báo cáo cuộc gọi theo ngày"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Nhân viên Telesales",
+        "Telesale",
+        "Tư vấn viên qua điện thoại"
+      ],
+      "experience_note": "Nhiều vị trí nhận người chưa có kinh nghiệm và đào tạo kịch bản; nhiệm vụ cụ thể khác nhau theo ngành (bất động sản, ngân hàng, giáo dục...).",
+      "related_role_ids": [
+        "OPS_016",
+        "OPS_012",
+        "MKT_007"
+      ],
+      "search_aliases": [
+        "Telesales",
+        "Telesale",
+        "bán hàng qua điện thoại",
+        "tư vấn qua điện thoại",
+        "inside sales",
+        "sales"
+      ],
+      "role_slug": "telesales",
+      "industry_id": "OPS",
+      "function_id": "ops_sales",
+      "role_order": 6,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp công khai; chưa đối chiếu JD cụ thể theo ngành.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Việc làm Telesale là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/viec-lam-telesale-la-gi"
+        },
+        {
+          "org": "MISA AMIS",
+          "title": "Mô tả công việc Telesales",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://amis.misa.vn/90328/mo-ta-cong-viec-telesales/"
+        },
+        {
+          "org": "JobsGO",
+          "title": "Telesale là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://jobsgo.vn/blog/telesale-la-gi/"
+        }
+      ]
+    },
+    {
       "role_id": "OPS_006",
       "role_name": "Key Account Management",
       "role_name_vi": "Quản lý khách hàng trọng điểm",
@@ -5220,6 +5475,92 @@ const careerData = {
           "market": "TP.HCM",
           "type": "JD doanh nghiệp trên JobOKO",
           "url": "https://vn.joboko.com/viec-lam-logistics-coordinator-dieu-phoi-van-hanh-logistics-xvi6827715"
+        }
+      ]
+    },
+    {
+      "role_id": "SC_009",
+      "role_name": "Last-mile Delivery Operations",
+      "role_name_vi": "Vận hành bưu cục & giao hàng chặng cuối",
+      "industry_group": "Chuỗi cung ứng & Logistics",
+      "function": "Điều phối vận tải & Logistics",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Vận hành bưu cục: tiếp nhận, phân loại và điều phối đơn hàng đến tay khách, kiểm soát tiền thu hộ và xử lý đơn giao thất bại.",
+      "daily_tasks": [
+        "Tiếp nhận, kiểm tra và phân loại hàng tại bưu cục",
+        "Chia tuyến và phân đơn cho nhân viên giao hàng",
+        "Kiểm soát tiền thu hộ (COD), đối chiếu và nộp về công ty",
+        "Xử lý đơn giao thất bại, hàng hoàn và phản hồi khách hàng",
+        "Theo dõi chỉ số đúng hạn và chi phí trên mỗi đơn"
+      ],
+      "required_skills": [
+        "Điều phối đơn hàng và tuyến giao",
+        "Đối chiếu tiền thu hộ và số liệu",
+        "Xử lý tình huống, chăm sóc khách hàng",
+        "Quản lý nhân viên theo ca",
+        "Theo dõi chỉ số vận hành"
+      ],
+      "common_tools": [
+        "Ứng dụng quản lý vận đơn của hãng",
+        "Máy quét mã vạch",
+        "Excel / Google Sheets"
+      ],
+      "typical_outputs": [
+        "Bảng phân tuyến và phân đơn theo ca",
+        "Bảng đối chiếu COD",
+        "Báo cáo đơn giao thất bại, hàng hoàn"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Nhân viên bưu cục",
+        "Nhân viên xử lý tại bưu cục",
+        "Chuyên viên vận hành chặng cuối"
+      ],
+      "experience_note": "Nhiều tin tuyển nhân viên bưu cục yêu cầu Cao đẳng/Đại học, làm theo ca và không yêu cầu kinh nghiệm; vị trí chuyên viên vận hành chặng cuối chịu trách nhiệm chi phí và chất lượng của cả bưu cục.",
+      "related_role_ids": [
+        "OPS_005",
+        "SC_003",
+        "OPS_004",
+        "OPS_012"
+      ],
+      "search_aliases": [
+        "Last mile",
+        "chặng cuối",
+        "bưu cục",
+        "giao hàng",
+        "COD",
+        "vận hành bưu cục",
+        "logistics"
+      ],
+      "role_slug": "last-mile-operations",
+      "industry_id": "SC",
+      "function_id": "sc_transport",
+      "role_order": 2,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích); quy trình khác nhau giữa các hãng giao nhận. Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Nhân viên bưu cục là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/nhan-vien-buu-cuc-la-gi"
+        },
+        {
+          "org": "CareerLink",
+          "title": "Chuyên viên logistics chặng cuối (Last mile)",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.careerlink.vn/cam-nang-viec-lam/dinh-huong-nghe-nghiep/chuyen-vien-logistics-chang-cuoi-last-mile"
+        },
+        {
+          "org": "GHTK",
+          "title": "Nhân Viên Bưu Cục",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên JobsGO",
+          "url": "https://jobsgo.vn/viec-lam/nhan-vien-buu-cuc-27984350045.html"
         }
       ]
     },
@@ -6012,6 +6353,93 @@ const careerData = {
           "market": "TP.HCM",
           "type": "Trang tuyển dụng doanh nghiệp",
           "url": "https://career.homecredit.vn/en/job/senior-uw-system-analyst/"
+        }
+      ]
+    },
+    {
+      "role_id": "DATA_012",
+      "role_name": "Software Testing (QA)",
+      "role_name_vi": "Kiểm thử phần mềm",
+      "industry_group": "Dữ liệu & Phân tích nghiệp vụ",
+      "function": "Phân tích nghiệp vụ & Hệ thống",
+      "simulation_status": "not_available",
+      "mission_id": null,
+      "role_description": "Kiểm tra chức năng, giao diện của ứng dụng, website theo tài liệu yêu cầu; viết test case, ghi nhận và theo dõi lỗi đến khi được sửa.",
+      "daily_tasks": [
+        "Đọc tài liệu đặc tả, phân tích yêu cầu cần kiểm thử",
+        "Viết test case, test checklist",
+        "Thực hiện kiểm thử chức năng, giao diện trên nhiều thiết bị",
+        "Ghi nhận lỗi, mô tả cách tái hiện và theo dõi đến khi đóng",
+        "Kiểm thử lại sau khi sửa và báo cáo kết quả"
+      ],
+      "required_skills": [
+        "Phân tích yêu cầu và tài liệu đặc tả",
+        "Viết test case và kịch bản kiểm thử",
+        "Ghi nhận lỗi và viết báo cáo lỗi rõ ràng",
+        "Hiểu quy trình phát triển phần mềm",
+        "Cẩn thận, tư duy tìm lỗi"
+      ],
+      "common_tools": [
+        "Jira",
+        "Excel / Google Sheets",
+        "Công cụ trình duyệt dành cho nhà phát triển",
+        "Postman"
+      ],
+      "typical_outputs": [
+        "Bộ test case",
+        "Báo cáo lỗi",
+        "Báo cáo kết quả kiểm thử"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Manual Tester",
+        "Software Tester",
+        "QA Engineer"
+      ],
+      "experience_note": "Nhiều công ty tuyển fresher (sinh viên năm cuối hoặc mới tốt nghiệp) và đào tạo; kiến thức nền gồm test case, test scenario, vòng đời lỗi, các mức và loại kiểm thử. Manual tester không yêu cầu lập trình sâu.",
+      "related_role_ids": [
+        "DATA_005",
+        "OPS_001",
+        "OPS_011",
+        "DATA_010"
+      ],
+      "search_aliases": [
+        "Tester",
+        "QA",
+        "QC",
+        "Manual Tester",
+        "kiểm thử",
+        "kiểm thử phần mềm",
+        "test case"
+      ],
+      "role_slug": "software-testing",
+      "industry_id": "DATA",
+      "function_id": "data_systems",
+      "role_order": 3,
+      "content_basis": "employer_listing",
+      "publication_status": "framework_or_listing_review",
+      "review_note": "Nhiệm vụ tổng hợp từ bài hướng nghiệp và tin tuyển dụng công khai (đọc qua đoạn trích). Chưa đối chiếu JD đầy đủ.",
+      "sources": [
+        {
+          "org": "TopCV",
+          "title": "Tester là gì",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://www.topcv.vn/tester-la-gi"
+        },
+        {
+          "org": "ITviec",
+          "title": "Tester là gì? Những kỹ năng quan trọng mà một Tester giỏi cần có",
+          "market": "Việt Nam",
+          "type": "Bài hướng nghiệp",
+          "url": "https://itviec.com/blog/tester-la-gi/"
+        },
+        {
+          "org": "Huvisoft",
+          "title": "Software Tester",
+          "market": "Việt Nam",
+          "type": "Tin tuyển dụng trên JobsGO",
+          "url": "https://jobsgo.vn/viec-lam/software-tester-28044613647.html"
         }
       ]
     },

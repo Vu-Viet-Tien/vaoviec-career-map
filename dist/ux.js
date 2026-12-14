@@ -90,7 +90,7 @@
 
   // Ghim truy cập nhanh.
   const DEFAULT_QUICK = [
-    { type: "page", id: "career-map", title: "Bản đồ nghề nghiệp", sub: "94 nghề, 6 lĩnh vực", url: "/#/career-map", ic: "compass" },
+    { type: "page", id: "career-map", title: "Bản đồ nghề nghiệp", sub: "99 nghề, 6 lĩnh vực", url: "/#/career-map", ic: "compass" },
     { type: "page", id: "playable", title: "Nghề có thể trải nghiệm", sub: "Lọc nghề đã có mô phỏng", url: "/#/career-map?playable", ic: "play" },
     { type: "page", id: "workspace", title: "Workspace", sub: "Mô phỏng đang làm và đã nộp", url: "/#/workspace", ic: "laptop" },
     { type: "page", id: "luyen-tap", title: "Luyện tập", sub: "Hôm nay nên làm gì, bài ngắn, giao tiếp, phỏng vấn", url: "/#/luyen-tap", ic: "play" },
@@ -206,7 +206,7 @@
   function scanNotifications() {
     let added = false;
     const first = !readLS(K.notifs);
-    added = notifs.add({ id: "welcome", cat: "system", at: first ? now() : 0, title: "Chào mừng đến VAOVIEC.", body: "Khám phá 94 nghề, thử 15 phút một mô phỏng công việc và lưu kết quả vào hồ sơ trải nghiệm.", url: "/#/career-map" }) || added;
+    added = notifs.add({ id: "welcome", cat: "system", at: first ? now() : 0, title: "Chào mừng đến VAOVIEC.", body: "Khám phá 99 nghề, thử 15 phút một mô phỏng công việc và lưu kết quả vào hồ sơ trải nghiệm.", url: "/#/career-map" }) || added;
     for (const a of ANNOUNCEMENTS) added = notifs.add(a) || added;
     // Kết quả AI: chỉ quét Workspace của trang hiện tại (trang nhiệm vụ) hoặc mọi Workspace (trang chính).
     const pc = pageCase();
@@ -815,7 +815,7 @@
   // ---------- Hướng dẫn người mới ----------
   const TOUR_KEY = "vaoviec-tour-done";
   const TOUR = [
-    { sel: '.site-header-nav a[href*="career-map"]', title: "Khám phá nghề", body: "Bản đồ 94 nghề trong 6 lĩnh vực. Mỗi nghề có việc hằng ngày, kỹ năng, công cụ và nguồn tham khảo. Nghề có ▶ là đã có mô phỏng để thử." },
+    { sel: '.site-header-nav a[href*="career-map"]', title: "Khám phá nghề", body: "Bản đồ 99 nghề trong 6 lĩnh vực. Mỗi nghề có việc hằng ngày, kỹ năng, công cụ và nguồn tham khảo. Nghề có ▶ là đã có mô phỏng để thử." },
     { sel: '.site-header-nav a[href*="workspace"]', title: "Workspace", body: "Nơi bạn làm mô phỏng 15–20 phút: đọc dữ liệu, ra quyết định, nộp bài và nhận nhận xét từ AI theo 4 tiêu chí." },
     { sel: '.site-header-nav a[href*="ho-so"]', title: "Hồ sơ trải nghiệm", body: "Lưu mọi bài đã làm, phiên bản và nhận xét. Thêm ảnh, giới thiệu, kỹ năng, CV và chọn bài nổi bật để chia sẻ." },
     { sel: '[data-vv="search"]', title: "Tìm nhanh mọi thứ", body: "Bấm đây hoặc nhấn Ctrl + K để tìm nghề, nhiệm vụ, bài làm. Ghim những mục hay dùng vào Truy cập nhanh." },
