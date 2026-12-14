@@ -3012,8 +3012,8 @@ const careerData = {
       "role_name_vi": "Kế toán tổng hợp",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Kế toán doanh nghiệp",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_020",
       "role_description": "Tổng hợp nghiệp vụ kế toán, đối chiếu số liệu và hỗ trợ lập báo cáo, khóa sổ đúng kỳ.",
       "daily_tasks": [
         "Kiểm tra và ghi nhận giao dịch kế toán",
@@ -5204,8 +5204,8 @@ const careerData = {
       "role_name_vi": "Phân tích và báo cáo BI",
       "industry_group": "Dữ liệu & Phân tích nghiệp vụ",
       "function": "Phân tích dữ liệu, BI & Sản phẩm",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_019",
       "role_description": "Biến chỉ số kinh doanh thành dashboard và báo cáo có thể theo dõi lặp lại với số liệu nhất quán.",
       "daily_tasks": [
         "Làm rõ nhu cầu báo cáo và định nghĩa KPI",

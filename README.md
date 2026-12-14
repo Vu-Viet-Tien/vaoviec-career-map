@@ -96,6 +96,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_016 `/workspace/social-media` | MKT_010 Truyền thông mạng xã hội (Marketing) | Nội dung bán nồi chiên dịp Tết, chị Trang | Minigame tiếp cận cao nhưng click 0,2%; review khách click 2,1%; câu hỏi máy rửa bát 31 lần; không ghi 'rẻ hơn 50%' |
 | MISSION_017 `/workspace/compensation-benefits` | HR_002 Lương thưởng và phúc lợi (Nhân sự) | Rà bảng lương CSKH tháng 12, chị Hạnh | Người nghỉ việc, người mới vào được tính đủ công, làm thêm ngày thường tính 300% (dư ~10,5 triệu); thưởng miệng chưa có quyết định |
 | MISSION_018 `/workspace/logistics-coordination` | OPS_005 Điều phối logistics (Kinh doanh & Vận hành) | 1.200 đơn miền Trung trước Tết, anh Phong | Bên cước rẻ nhất tổng chi phí cao nhất (~42k/đơn), giao 4–6 ngày có thể trễ; 360 đơn dễ vỡ; lời hứa miệng của sale |
+| MISSION_019 `/workspace/bi-analyst` | DATA_002 Phân tích và báo cáo BI (Dữ liệu) | Kiểm tra số doanh thu tuần 50 trước họp, chị Linh | Dashboard báo +18% do đơn Hủy bởi khách (~140 triệu) và dữ liệu nạp trùng (~80 triệu); số đúng ~+7% khớp Kế toán |
+| MISSION_020 `/workspace/general-accountant` | FIN_010 Kế toán tổng hợp (Tài chính) | Đối chiếu TGNH trước khoá sổ tháng 11, chị Thu | Chênh 85 triệu: khoản thu chưa ghi, nhập sai, phí, lãi và UNC lệch thời điểm; không ghi thu nhập khác cho khớp |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
