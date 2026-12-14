@@ -3768,8 +3768,8 @@ const careerData = {
       "role_name_vi": "Vận hành bán hàng",
       "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
       "function": "Phát triển & Hỗ trợ kinh doanh",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_038",
       "role_description": "Duy trì dữ liệu, nhịp báo cáo và quy trình hỗ trợ đội bán hàng hoạt động hiệu quả.",
       "daily_tasks": [
         "Cập nhật cơ hội kinh doanh",
@@ -4560,8 +4560,8 @@ const careerData = {
       "role_name_vi": "Hoạch định cung ứng",
       "industry_group": "Chuỗi cung ứng & Logistics",
       "function": "Hoạch định nhu cầu & Cung ứng",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_037",
       "role_description": "Chuyển nhu cầu thành kế hoạch cung ứng phù hợp năng lực, tồn kho và thời hạn.",
       "daily_tasks": [
         "Rà soát nhu cầu",

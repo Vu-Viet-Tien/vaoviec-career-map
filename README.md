@@ -114,6 +114,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_034 `/workspace/crm-marketing` | MKT_007 Marketing quan hệ khách hàng (Marketing) | Kéo khách quay lại trước Tết, chị Quyên | Nhóm sắp rời 14.000 đã đồng ý, thử nghiệm 6,5% so với 2,0%; mã 30% cho tất cả ≈ 1,53 tỷ; không gửi người đã huỷ; giữ nhóm đối chứng |
 | MISSION_035 `/workspace/data-quality` | DATA_009 Phân tích chất lượng dữ liệu (Dữ liệu) | Kiểm tra dữ liệu sản phẩm trước đồng bộ giá Tết, chị Linh | 46 sản phẩm giá thấp hơn giá vốn, 1.150 thiếu khối lượng (bù ~85 triệu), 312 trùng; chủ dữ liệu sửa, không xoá tự động, không tắt quy tắc |
 | MISSION_036 `/workspace/internal-communications` | HR_011 Truyền thông nội bộ (Nhân sự) | Thông báo ca kho Tết giữa tin đồn, chị Hạnh | 58% nghe tin cắt thưởng, 72% không dùng email; trưởng ca trước, Zalo nhóm ca, bảng tin; ca đêm tự nguyện, không viết 'bắt buộc' |
+| MISSION_037 `/workspace/supply-planning` | SC_004 Hoạch định cung ứng (Chuỗi cung ứng) | Kế hoạch cung ứng NC-5L mùa Tết, anh Phong | Cần thêm 4.500 máy, giao 8/1 và 16/1, đặt trước 18/12; không đặt 15.000 (dư ~10.500 sau Tết), hàng không chỉ dự phòng |
+| MISSION_038 `/workspace/sales-operations` | OPS_014 Vận hành bán hàng (Kinh doanh & Vận hành) | Làm sạch pipeline, dự báo quý 1, anh Dũng | Pipeline 18 tỷ nhưng kỳ vọng 6,65 tỷ; 42 cơ hội quá 60 ngày; 4 tỷ sai giai đoạn; hoa hồng tính cả đơn huỷ |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
