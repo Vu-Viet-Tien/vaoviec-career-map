@@ -130,6 +130,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_050 `/workspace/cost-accounting` | FIN_016 Kế toán chi phí (Tài chính) | Giá thành ghế G2 trước quyết định ngừng, chị Thu | Khấu hao cộng trùng 600 triệu; G2 dùng 80% giờ máy; tính lại G2 lãi 55.000đ; ngừng mất ~820 triệu/quý |
 | MISSION_051 `/workspace/market-research` | MKT_009 Nghiên cứu thị trường (Marketing) | Khảo sát trước khi ra mắt sữa hạt, chị Quyên | Mẫu fanpage healthy (78% so với 15%), câu hỏi gợi ý; 72% ý định so với 3,1% mua thật, mua lại 19%; bán thử 8 tuần trước khi đặt 3 tỷ |
 | MISSION_052 `/workspace/data-engineer` | DATA_003 Kỹ sư dữ liệu (Dữ liệu) | Báo cáo buổi sáng trễ và sai, anh Hưng | Nạp lại 40 triệu dòng mỗi đêm (3 giờ 10 phút); cột đổi tên làm doanh thu thấp 38%; nạp tăng dần + kiểm tra chất lượng thay vì máy gấp 4 |
+| MISSION_053 `/workspace/material-planning` | SC_005 Kế hoạch vật tư sản xuất (Chuỗi cung ứng) | Vật tư cho đơn 6.000 ghế, anh Phong | Hệ thống báo 18.000 ốc vít nhưng chỉ 9.000 dùng được, thiếu 9.000; vải thiếu 1.400 m²; gỗ đủ, mút dư; không đặt dư 30% (~1,6 tỷ) |
+| MISSION_054 `/workspace/project-coordination` | OPS_013 Điều phối dự án (Kinh doanh & Vận hành) | Khai trương cửa hàng chậm 2 tuần, chị Vân | PCCC chậm 12 ngày trên đường găng do bản vẽ chưa chuyển; 14 việc không người phụ trách; tăng ca 180 triệu vượt dự phòng |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

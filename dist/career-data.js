@@ -4211,8 +4211,8 @@ const careerData = {
       "role_name_vi": "Điều phối dự án",
       "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
       "function": "Vận hành & Điều phối dự án",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_054",
       "role_description": "Theo dõi kế hoạch, tài liệu và phối hợp các bên để hỗ trợ bàn giao dự án.",
       "daily_tasks": [
         "Cập nhật tiến độ",
@@ -4620,8 +4620,8 @@ const careerData = {
       "role_name_vi": "Hoạch định sản xuất và vật tư",
       "industry_group": "Chuỗi cung ứng & Logistics",
       "function": "Hoạch định nhu cầu & Cung ứng",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_053",
       "role_description": "Lập kế hoạch sản xuất và nhu cầu vật tư theo năng lực nhà máy và đơn hàng.",
       "daily_tasks": [
         "Theo dõi kế hoạch nhu cầu",
