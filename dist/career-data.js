@@ -5413,8 +5413,8 @@ const careerData = {
       "role_name_vi": "Quản trị dữ liệu",
       "industry_group": "Dữ liệu & Phân tích nghiệp vụ",
       "function": "Kỹ thuật & Quản trị dữ liệu",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_071",
       "role_description": "Thiết lập quy tắc, định nghĩa và trách nhiệm để dữ liệu được hiểu, kiểm soát và sử dụng nhất quán.",
       "daily_tasks": [
         "Xây dựng quy tắc quản trị và chất lượng dữ liệu",
@@ -5603,8 +5603,8 @@ const careerData = {
       "role_name_vi": "Tư vấn nghiệp vụ ERP",
       "industry_group": "Dữ liệu & Phân tích nghiệp vụ",
       "function": "Hệ thống doanh nghiệp & Vận hành sản phẩm",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_072",
       "role_description": "Chuyển yêu cầu quy trình kinh doanh thành cấu hình và giải pháp nghiệp vụ ERP.",
       "daily_tasks": [
         "Thu thập yêu cầu quy trình",

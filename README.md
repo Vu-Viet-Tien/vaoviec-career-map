@@ -148,6 +148,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_068 `/workspace/external-audit` | FIN_014 Kiểm toán độc lập (Tài chính) | Phải thu và doanh thu cuối năm NOVA Home, anh Minh | 5,4 tỷ doanh thu ghi sớm vượt trọng yếu 3 tỷ; 3 khách lệch 2,6 tỷ; 9 khách không trả lời; không bỏ qua vì khách cần vay |
 | MISSION_069 `/workspace/business-operations` | OPS_003 Vận hành doanh nghiệp (Vận hành) | Đơn giao trễ tăng gấp đôi, anh Khôi | Bình Dương 31% so với 4–5%; máy quét mới làm năng suất 42 xuống 28 đơn/giờ; shipper đúng giờ 97%; không thuê 20 shipper, không phạt trưởng kho |
 | MISSION_070 `/workspace/it-project-coordinator` | OPS_011 Điều phối dự án CNTT (Vận hành) | App bán hàng cho 120 cửa hàng, chị Vân | Thanh toán trễ 8 ngày trên đường găng, lùi 4/2; đào tạo chưa có lịch; 2/5 lập trình viên nghỉ tuần kiểm thử; chạy thử 10 cửa hàng; không báo xanh, không bỏ kiểm thử |
+| MISSION_071 `/workspace/data-governance` | DATA_007 Quản trị dữ liệu (Dữ liệu & Công nghệ) | Ba phòng, ba con số doanh thu, chị Linh | 412/438/455 tỷ do 3 định nghĩa; chênh 26 tỷ hàng trả, 17 tỷ đơn huỷ và VAT; 18% bản ghi trùng; 41 người xuất dữ liệu khách, chỉ 9 cần; không dùng số lớn nhất |
+| MISSION_072 `/workspace/erp-consulting` | DATA_008 Tư vấn nghiệp vụ ERP (Dữ liệu & Công nghệ) | 37 yêu cầu tuỳ chỉnh của NOVA Home, anh Tùng | 22 cấu hình chuẩn, 9 đổi quy trình, 6 tuỳ chỉnh ~72 ngày công (so với ~444); 473 mã sai đơn vị tính; không làm đủ 37, không chuyển dữ liệu bẩn |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
