@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'flowchart',
     slug: 'media-planning',
     storageKey: 'vaoviec-workspace-mission-066-v1',
     caseName: 'NOVA Media · Phân bổ 500 triệu quảng cáo mùa khói bụi cho NOVA Air',

@@ -1,0 +1,91 @@
+/* Media planning: nền trắng tím nhạt, nhiều màu kênh, sticker, lưới tuần. */
+.sk-flowchart{--fc-ink:#1e1b3a;--fc-mute:#67638a;--fc-line:#e7e4f5;--fc-acc:#7c3aed;--fc-soft:#f8f6ff}
+.sk-flowchart #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-flowchart .fc{border-radius:20px;background:linear-gradient(180deg,#f3efff,#fff 260px);border:1px solid var(--fc-line);color:var(--fc-ink);overflow:hidden}
+.sk-flowchart .fc-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:16px 20px}
+.sk-flowchart .fc-top>div:nth-child(2){flex:1 1 260px}.sk-flowchart .fc-top small{display:block;font:800 10px system-ui,sans-serif;letter-spacing:.14em;color:var(--fc-acc)}.sk-flowchart .fc-top b{font-size:19px}
+.sk-flowchart .fc-logo{display:flex;gap:3px;align-items:flex-end;height:32px}.sk-flowchart .fc-logo i{width:9px;border-radius:3px;background:var(--fc-acc)}.sk-flowchart .fc-logo i:nth-child(1){height:14px;background:#0ea5e9}.sk-flowchart .fc-logo i:nth-child(2){height:24px;background:#f97316}.sk-flowchart .fc-logo i:nth-child(3){height:32px}
+.sk-flowchart .fc-due{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--fc-line);font-size:13px;font-weight:700}
+.sk-flowchart .fc-nav{display:flex;gap:6px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
+.sk-flowchart .fc-step{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:8px 14px 8px 8px;border:1px solid var(--fc-line);border-radius:999px;background:#fff;color:var(--fc-mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sk-flowchart .fc-dot{display:inline-grid;place-items:center;flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:2px solid var(--c);color:#fff;font-size:11px}
+.sk-flowchart .fc-step.ok .fc-dot,.sk-flowchart .seen .fc-dot,.sk-flowchart .fc-kpi.on .fc-dot{background:var(--c)}
+.sk-flowchart .fc-step.on{background:var(--fc-ink);color:#fff;border-color:var(--fc-ink)}
+.sk-flowchart .fc-step:focus-visible{outline:2px solid var(--fc-acc);outline-offset:2px}
+.sk-flowchart .fc-stage{padding:4px 20px 24px}
+.sk-flowchart .fc-card{margin:0;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--fc-line);box-shadow:0 8px 22px #7c3aed12;min-width:0;min-inline-size:0}
+.sk-flowchart .fc-card h2{margin:0 0 8px;font-size:21px}.sk-flowchart .fc-card p{line-height:1.6}
+.sk-flowchart .fc-kick{margin:0 0 6px;font:800 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--fc-acc)}
+.sk-flowchart .fc-h{display:grid;gap:2px;margin-bottom:14px}.sk-flowchart .fc-h b{font-size:17px}.sk-flowchart .fc-h small{color:var(--fc-mute)}
+.sk-flowchart .fc-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border:0;border-radius:999px;background:var(--fc-acc);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 16px #7c3aed40}
+.sk-flowchart .fc-btn:hover{background:#6d28d9}.sk-flowchart .fc-btn:focus-visible{outline:3px solid #ddd6fe;outline-offset:2px}
+.sk-flowchart .kt-ghost{background:#fff;color:var(--fc-acc);box-shadow:inset 0 0 0 2px var(--fc-acc)}
+.sk-flowchart .fc-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-flowchart .fc-extras{margin-top:16px}
+.sk-flowchart .fc-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}
+.sk-flowchart .fc-funnel{display:grid;justify-items:center;gap:6px}
+.sk-flowchart .fc-funnel span{width:var(--w);padding:10px;border-radius:10px;background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--c);text-align:center;font-weight:800;font-size:13px;filter:saturate(1.2) brightness(.85)}
+
+/* Dữ liệu */
+.sk-flowchart .fc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sk-flowchart .fc-chip{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border:1px solid var(--fc-line);border-radius:999px;background:#fff;color:var(--fc-ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.sk-flowchart .fc-chip.here{border-color:var(--fc-acc);box-shadow:0 0 0 3px #7c3aed22}.sk-flowchart .fc-chip:focus-visible{outline:2px solid var(--fc-acc)}
+.sk-flowchart .fc-cpo{position:relative;display:grid;gap:14px;padding:26px 0 6px}
+.sk-flowchart .fc-r{display:grid;grid-template-columns:180px minmax(0,1fr);gap:10px;align-items:center}
+.sk-flowchart .fc-r>span{font-size:13.5px;line-height:1.3}
+.sk-flowchart .fc-r>div{display:flex;align-items:center;gap:8px}
+.sk-flowchart .fc-r i{display:block;height:26px;border-radius:0 8px 8px 0;background:var(--c);min-width:4px}
+.sk-flowchart .fc-r i.over{background:repeating-linear-gradient(45deg,var(--c) 0 8px,color-mix(in srgb,var(--c) 60%,#fff) 8px 16px)}
+.sk-flowchart .fc-r b{font-size:13px;white-space:nowrap}
+.sk-flowchart .fc-tgt{position:absolute;top:0;bottom:0;border-left:2px dashed #e11d48;z-index:1}
+.sk-flowchart .fc-tgt em{position:absolute;top:0;left:6px;font-style:normal;font-size:11.5px;font-weight:800;color:#e11d48;white-space:nowrap}
+.sk-flowchart .fc-raw{margin-top:14px;font-size:13px}.sk-flowchart .fc-raw summary{cursor:pointer;color:var(--fc-acc);font-weight:700}
+.sk-flowchart .fc-card .kt-facts li{padding:10px 12px;border-radius:12px;background:var(--fc-soft);line-height:1.55}
+.sk-flowchart .fc-card .kt-quotes li{padding:12px;border:1px solid var(--fc-line);border-radius:12px}
+.sk-flowchart .fc-card .kt-table th{background:var(--fc-soft);font-size:12px}.sk-flowchart .fc-card .kt-table td{border-bottom:1px solid var(--fc-line)}
+.sk-flowchart .fc-empty{display:grid;justify-items:center;padding:36px;color:var(--fc-mute)}.sk-flowchart .fc-empty span{font-size:36px}
+
+/* Sticker */
+.sk-flowchart .fc-stickers.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.sk-flowchart .fc-sticker{border-radius:16px;background:#fff;border:1px solid var(--fc-line);box-shadow:0 3px 0 var(--fc-line)}
+.sk-flowchart .fc-sticker>label{display:grid;gap:4px;padding:16px 14px 14px;position:relative}
+.sk-flowchart .fc-pin{position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 2px 3px #0003;transform:translateX(-50%)}
+.sk-flowchart .fc-sticker b{font-size:14px;line-height:1.35}.sk-flowchart .fc-sticker small{color:var(--fc-mute);font-size:12px}
+.sk-flowchart .fc-sticker.on{background:#fdfbff;border-color:#c4b5fd;box-shadow:0 3px 0 #c4b5fd;transform:rotate(-1deg)}
+.sk-flowchart .fc-sticker textarea{padding:8px;border:1px solid #ddd6fe;border-radius:10px}
+
+/* Email */
+.sk-flowchart .fc-mail.eb-form{display:grid;gap:10px}
+.sk-flowchart .fc-mail :is(input,select,textarea){padding:9px 12px;border:1px solid var(--fc-line);border-radius:12px;background:#fdfcff;font:inherit;font-size:14px}
+.sk-flowchart .fc-mail :is(input,select,textarea):focus{outline:2px solid #ddd6fe;border-color:var(--fc-acc)}
+.sk-flowchart .fc-mail .kt-to legend,.sk-flowchart .fc-mail .kt-line>span{min-width:66px;font-size:13px;color:var(--fc-mute)}
+.sk-flowchart .fc-mail .kt-tools button{padding:4px 10px;border:1px solid var(--fc-line);border-radius:999px;background:#fff;font-size:12px}
+.sk-flowchart .fc-mail .kt-body{min-height:250px;line-height:1.6}
+.sk-flowchart .fc-side{position:sticky;top:12px;display:grid;gap:10px}
+.sk-flowchart .fc-bar{height:8px;border-radius:4px;background:var(--fc-soft);overflow:hidden}.sk-flowchart .fc-bar span{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,var(--fc-acc))}
+
+/* Flowchart */
+.sk-flowchart .fc-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-flowchart .fc-plan legend{float:left;width:100%;margin-bottom:12px;font-weight:800;font-size:16px}.sk-flowchart .fc-plan legend small{color:var(--fc-acc)}
+.sk-flowchart .fc-grid{display:grid;border:1px solid var(--fc-line);border-radius:12px;overflow:hidden}
+.sk-flowchart .fc-gh,.sk-flowchart .fc-line{display:grid!important;grid-template-columns:minmax(0,2.4fr) repeat(4,minmax(42px,.5fr))}
+.sk-flowchart .fc-gh span{padding:8px;background:var(--fc-soft);font-size:11.5px;font-weight:800;color:var(--fc-mute);text-align:center}.sk-flowchart .fc-gh span:first-child{text-align:left}
+.sk-flowchart .fc-line{border-top:1px solid var(--fc-line);font-size:13.5px;line-height:1.4}
+.sk-flowchart .fc-name{padding:10px}
+.sk-flowchart .fc-cell{display:grid;place-items:center;border-left:1px dashed var(--fc-line);padding:6px}
+.sk-flowchart .fc-cell i{display:block;width:100%;height:18px;border-radius:5px;background:var(--c);transition:opacity .25s}
+.sk-flowchart .fc-line:hover{background:var(--fc-soft)}.sk-flowchart .fc-line.on{background:#faf7ff;font-weight:700}
+.sk-flowchart .fc-kpis{display:grid;gap:8px;margin-bottom:12px}
+.sk-flowchart .fc-kpi{display:flex!important;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--fc-line);border-radius:12px;background:#fff;font-size:14px}
+.sk-flowchart .fc-kpi.on{border-color:#c4b5fd;background:#faf7ff;font-weight:700}
+.sk-flowchart .fc-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-flowchart .fc-plan .kt-target input{padding:9px 12px;border:1px solid var(--fc-line);border-radius:12px}
+
+/* Trình */
+.sk-flowchart .fc-report.eb-handoff{display:grid;gap:12px}
+.sk-flowchart .fc-q{margin:0;padding:12px 14px;border-radius:12px;background:var(--fc-soft)}
+.sk-flowchart .fc-alert{padding:12px 14px;border-radius:12px;background:#fff1f2;box-shadow:inset 4px 0 #e11d48;font-size:14px}.sk-flowchart .fc-alert p{margin:4px 0 0}
+.sk-flowchart .fc-report textarea{padding:10px;border:1px solid var(--fc-line);border-radius:12px}
+.sk-flowchart .fc-blk{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 8%,#fff);border-left:4px solid var(--c)}.sk-flowchart .fc-blk small{font-weight:800;font-size:11px;color:var(--c);text-transform:uppercase}.sk-flowchart .fc-blk p{margin:3px 0 0;font-size:13.5px;line-height:1.45}
+
+@media (max-width:900px){.sk-flowchart .fc-two,.sk-flowchart .fc-plan.eb-plan{grid-template-columns:minmax(0,1fr)}.sk-flowchart .fc-side{position:static}}
+@media (max-width:560px){.sk-flowchart #app{padding:8px}.sk-flowchart .fc-stage{padding:4px 10px 16px}.sk-flowchart .fc-card{padding:14px}.sk-flowchart .fc-mail .kt-line,.sk-flowchart .fc-mail .kt-to{flex-wrap:wrap}.sk-flowchart .fc-r{grid-template-columns:minmax(0,1fr)}.sk-flowchart .fc-tgt{display:none}.sk-flowchart .fc-gh,.sk-flowchart .fc-line{grid-template-columns:minmax(0,2fr) repeat(4,minmax(26px,.4fr))}}

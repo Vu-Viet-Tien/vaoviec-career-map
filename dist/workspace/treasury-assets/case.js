@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'ladder',
     slug: 'junior-treasury-analyst',
     storageKey: 'vaoviec-workspace-mission-067-v1',
     caseName: 'NOVA Commerce · Dòng tiền thiếu hụt mùa Tết',
