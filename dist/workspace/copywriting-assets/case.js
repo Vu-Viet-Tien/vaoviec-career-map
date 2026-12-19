@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'landing',
     slug: 'copywriting',
     storageKey: 'vaoviec-workspace-mission-057-v1',
     caseName: 'NOVA Commerce · Viết lại trang sản phẩm máy lọc không khí NOVA Air',

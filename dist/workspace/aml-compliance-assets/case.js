@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'casefile',
     slug: 'aml-financial-crime-compliance',
     storageKey: 'vaoviec-workspace-mission-056-v1',
     caseName: 'NOVA Bank · Cảnh báo giao dịch bất thường của một công ty thương mại',

@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'workpaper',
     slug: 'internal-auditor',
     storageKey: 'vaoviec-workspace-mission-046-v1',
     caseName: 'NOVA Commerce · Kiểm toán quy trình mua hàng và chọn nhà cung cấp',

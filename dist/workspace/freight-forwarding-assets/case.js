@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'tracking',
     slug: 'freight-forwarding-customer-service',
     storageKey: 'vaoviec-workspace-mission-049-v1',
     caseName: 'NOVA Logistics · Lô hàng xuất khẩu của khách bị rớt tàu sát ngày giao',
