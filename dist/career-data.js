@@ -771,8 +771,8 @@ const careerData = {
       "role_name_vi": "Quan hệ lao động",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Vận hành nhân sự & Quan hệ lao động",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_055",
       "role_description": "Hỗ trợ thực thi chính sách lao động, giải đáp vấn đề của nhân viên và điều phối hồ sơ phát sinh.",
       "daily_tasks": [
         "Tiếp nhận thắc mắc về nội quy và chính sách nhân sự",
@@ -3569,8 +3569,8 @@ const careerData = {
       "role_name_vi": "Phòng chống rửa tiền và tuân thủ tài chính",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Tuân thủ & Phòng chống tội phạm tài chính",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_056",
       "role_description": "Rà soát thông tin và dấu hiệu bất thường để hỗ trợ tuân thủ, phòng chống tội phạm tài chính.",
       "daily_tasks": [
         "Rà soát hồ sơ KYC",

@@ -69,7 +69,9 @@ const caseX = (() => {
     MISSION_051: [["Nhận định về mẫu, câu hỏi, hành vi thật, có số liệu", PICK], ["Email nêu mức tin cậy, đề xuất và mốc quyết định", WRITE], ["Nghiên cứu tiếp đo hành vi thật, chỉ số quyết định", PLAN], ["Ý kiến cho chị Quyên", ADVISE]],
     MISSION_052: [["Nhận định về bước chậm, nguyên nhân số sai, có số liệu", PICK], ["Email người dùng dễ hiểu, có mốc thời gian, bảo mật", WRITE], ["Cải tiến sửa nguyên nhân gốc, chỉ số đúng giờ và đúng số", PLAN], ["Ý kiến cho anh Hưng", ADVISE]],
     MISSION_053: [["Nhận định về vật tư thiếu, đủ, dư, có số liệu", PICK], ["Email Mua hàng rõ vật tư, số lượng, ngày cần", WRITE], ["Kế hoạch đặt đúng vật tư, sửa dữ liệu tồn, chỉ số", PLAN], ["Ý kiến cho anh Phong", ADVISE]],
-    MISSION_054: [["Nhận định về đường găng, nguyên nhân, trách nhiệm, có số liệu", PICK], ["Email nhóm dự án rõ việc, người, hạn, mốc quyết định", WRITE], ["Phương án nhắm đường găng, trong dự phòng, chỉ số tiến độ", PLAN], ["Ý kiến cho chị Vân", ADVISE]]
+    MISSION_054: [["Nhận định về đường găng, nguyên nhân, trách nhiệm, có số liệu", PICK], ["Email nhóm dự án rõ việc, người, hạn, mốc quyết định", WRITE], ["Phương án nhắm đường găng, trong dự phòng, chỉ số tiến độ", PLAN], ["Ý kiến cho chị Vân", ADVISE]],
+    MISSION_055: [["Nhận định về sai phạm đã xác minh, có số liệu", PICK], ["Email Giám đốc kho rõ việc, đúng quy định, bảo vệ người kiến nghị", WRITE], ["Hành động sửa sai, đối thoại, chỉ số tuân thủ", PLAN], ["Ý kiến cho chị Hạnh", ADVISE]],
+    MISSION_056: [["Dấu hiệu bất thường có số liệu, đối chiếu hồ sơ", PICK], ["Email đề xuất đúng kênh, dùng ngôn ngữ dấu hiệu, giữ bí mật", WRITE], ["Xử lý đúng quy trình, chỉ số chất lượng rà soát", PLAN], ["Ý kiến cho chị Diệp", ADVISE]]
   };
   function criteria(id) {
     const list = CRITERIA[id];

@@ -132,6 +132,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_052 `/workspace/data-engineer` | DATA_003 Kỹ sư dữ liệu (Dữ liệu) | Báo cáo buổi sáng trễ và sai, anh Hưng | Nạp lại 40 triệu dòng mỗi đêm (3 giờ 10 phút); cột đổi tên làm doanh thu thấp 38%; nạp tăng dần + kiểm tra chất lượng thay vì máy gấp 4 |
 | MISSION_053 `/workspace/material-planning` | SC_005 Kế hoạch vật tư sản xuất (Chuỗi cung ứng) | Vật tư cho đơn 6.000 ghế, anh Phong | Hệ thống báo 18.000 ốc vít nhưng chỉ 9.000 dùng được, thiếu 9.000; vải thiếu 1.400 m²; gỗ đủ, mút dư; không đặt dư 30% (~1,6 tỷ) |
 | MISSION_054 `/workspace/project-coordination` | OPS_013 Điều phối dự án (Kinh doanh & Vận hành) | Khai trương cửa hàng chậm 2 tuần, chị Vân | PCCC chậm 12 ngày trên đường găng do bản vẽ chưa chuyển; 14 việc không người phụ trách; tăng ca 180 triệu vượt dự phòng |
+| MISSION_055 `/workspace/employee-relations` | HR_008 Quan hệ lao động (Nhân sự) | Kiến nghị tăng ca ở kho Bình Dương, chị Hạnh | 62 người vượt 40 giờ/tháng, 88 người trả thiếu ~214 triệu; đối thoại trong 5 ngày; không tìm người cầm đầu, không tăng lương đều |
+| MISSION_056 `/workspace/aml-compliance` | FIN_019 Phòng chống rửa tiền (Tài chính) | Cảnh báo giao dịch Hưng Long, chị Diệp | 43 lần nộp dưới ngưỡng, 38 lần chuyển ra nước ngoài trong 24 giờ, dòng tiền gấp 4 khai báo; không đóng cảnh báo, không báo khách |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
