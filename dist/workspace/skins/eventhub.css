@@ -1,0 +1,105 @@
+/* Sự kiện: nền sáng pastel, đèn sân khấu, vé có răng cưa, thẻ đeo. */
+.sk-eventhub{--eh-ink:#24163a;--eh-mute:#6b5f80;--eh-line:#eadff7;--eh-pink:#ec4899;--eh-violet:#8b5cf6}
+.sk-eventhub #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-eventhub .eh{border-radius:22px;background:linear-gradient(160deg,#fff5fb,#f5f0ff 45%,#ecfeff);border:1px solid var(--eh-line);color:var(--eh-ink);overflow:hidden;box-shadow:0 14px 34px #8b5cf61f}
+.sk-eventhub .eh-top{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:26px 22px 14px}
+.sk-eventhub .eh-lights{position:absolute;inset:8px 20px auto;display:flex;justify-content:space-between}
+.sk-eventhub .eh-lights i{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 10px #fbbf24;animation:eh-tw 1.6s infinite alternate}
+.sk-eventhub .eh-lights i:nth-child(3n){background:#f472b6;box-shadow:0 0 10px #f472b6;animation-delay:.4s}.sk-eventhub .eh-lights i:nth-child(3n+1){background:#a78bfa;box-shadow:0 0 10px #a78bfa;animation-delay:.8s}
+@keyframes eh-tw{to{opacity:.35}}
+.sk-eventhub .eh-title{flex:1 1 300px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.sk-eventhub .eh-title b{font-size:19px}
+.sk-eventhub .eh-badge{padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,var(--eh-pink),var(--eh-violet));color:#fff;font:800 11px system-ui,sans-serif;letter-spacing:.12em}
+.sk-eventhub .eh-due{display:grid;padding:6px 14px;border-radius:14px;background:#fff;border:2px dashed #f9a8d4;text-align:center}.sk-eventhub .eh-due small{font-size:10px;color:var(--eh-mute);text-transform:uppercase}.sk-eventhub .eh-due b{color:var(--eh-pink)}
+.sk-eventhub .eh-nav{display:flex;gap:8px;padding:4px 18px 14px;overflow-x:auto;scrollbar-width:none}
+.sk-eventhub .eh-step{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:8px 14px 8px 8px;border:1px solid var(--eh-line);border-radius:999px;background:#fff;color:var(--eh-mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sk-eventhub .eh-n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--h) 18%,#fff);color:var(--h);font-size:12px}
+.sk-eventhub .eh-step.on{background:var(--eh-ink);color:#fff;border-color:var(--eh-ink)}.sk-eventhub .eh-step.on .eh-n{background:#fff}
+.sk-eventhub .eh-step.ok .eh-n{background:var(--h);color:#fff}
+.sk-eventhub .eh-step:focus-visible{outline:3px solid #f9a8d4;outline-offset:2px}
+.sk-eventhub .eh-stage{padding:6px 22px 24px}
+.sk-eventhub .eh-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--eh-pink),var(--eh-violet));color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 18px #ec489940}
+.sk-eventhub .eh-btn:hover{filter:brightness(1.06)}.sk-eventhub .eh-btn:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
+.sk-eventhub .kt-ghost{background:#fff;color:var(--eh-violet);box-shadow:inset 0 0 0 2px var(--eh-violet)}
+.sk-eventhub .eh-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-eventhub .eh-extras{margin-top:16px}
+.sk-eventhub .eh-kick{margin:0 0 6px;font:800 11px system-ui,sans-serif;letter-spacing:.14em;color:var(--eh-violet)}
+.sk-eventhub .eh-panel{margin:0;padding:18px;border-radius:20px;background:#fffffff2;border:1px solid var(--eh-line);box-shadow:0 8px 20px #8b5cf614;min-inline-size:0}
+.sk-eventhub .eh-panel legend{float:left;width:100%;margin-bottom:12px;font-weight:800;font-size:16px}.sk-eventhub .eh-panel legend small{color:var(--eh-pink)}
+.sk-eventhub .eh-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px}.sk-eventhub .eh-head h2{margin:0;font-size:22px}.sk-eventhub .eh-head p{margin:0;flex:1 1 300px;color:var(--eh-mute)}
+.sk-eventhub .eh-count{font-size:22px;color:#f59e0b;letter-spacing:2px}
+
+/* Thư giao việc */
+.sk-eventhub .eh-invite{display:grid;grid-template-columns:minmax(0,1fr) 230px;border-radius:22px;background:#fff;box-shadow:0 10px 26px #8b5cf61f;overflow:hidden}
+.sk-eventhub .eh-inv-l{padding:24px 26px}.sk-eventhub .eh-inv-l h2{margin:0 0 10px;font-size:24px}.sk-eventhub .eh-inv-l p{line-height:1.6}
+.sk-eventhub .eh-inv-r{display:grid;align-content:center;justify-items:center;gap:4px;padding:20px;background:linear-gradient(160deg,#fce7f3,#ede9fe);border-left:3px dashed #f9a8d4;text-align:center}
+.sk-eventhub .eh-inv-r>span{font-size:44px}.sk-eventhub .eh-inv-r small{color:var(--eh-mute)}
+.sk-eventhub .eh-stub{margin-top:12px;padding:8px 16px;border-radius:12px;background:#fff}.sk-eventhub .eh-stub b{display:block;color:var(--eh-pink)}
+
+/* Vé nguồn */
+.sk-eventhub .eh-tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:16px}
+.sk-eventhub .eh-ticket{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:12px 0 12px 14px;border:0;border-radius:14px;background:#fff;color:var(--eh-ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 12px #8b5cf61a;-webkit-mask:radial-gradient(circle 9px at calc(100% - 58px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 58px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at calc(100% - 58px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 58px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.sk-eventhub .eh-ticket:hover{transform:translateY(-2px)}.sk-eventhub .eh-ticket.here{background:linear-gradient(90deg,#fdf2f8,#f5f3ff)}
+.sk-eventhub .eh-ticket:focus-visible{outline:3px solid var(--eh-violet)}
+.sk-eventhub .eh-tk-ic{font-size:24px}.sk-eventhub .eh-tk-t b{display:block;font-size:13.5px;line-height:1.3}.sk-eventhub .eh-tk-t small{color:var(--eh-mute);font-size:11.5px}
+.sk-eventhub .eh-tk-stub{align-self:stretch;display:grid;place-items:center;width:58px;border-left:2px dashed #e9d5ff;color:var(--eh-violet);font:800 12px system-ui,sans-serif}
+.sk-eventhub .eh-ticket.seen .eh-tk-stub{color:#10b981;font-size:18px}
+.sk-eventhub .eh-stage-card{border-radius:20px;background:#fff;border:1px solid var(--eh-line);overflow:hidden;box-shadow:0 8px 20px #8b5cf614}
+.sk-eventhub .eh-stage-card header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(90deg,color-mix(in srgb,var(--h) 16%,#fff),#fff);border-bottom:3px solid var(--h)}
+.sk-eventhub .eh-stage-card header>span{font-size:28px}.sk-eventhub .eh-stage-card header b{display:block;font-size:17px}.sk-eventhub .eh-stage-card header small{color:var(--eh-mute)}
+.sk-eventhub .eh-body{padding:16px 18px}
+.sk-eventhub .eh-body .kt-table th{background:#faf5ff;color:var(--eh-mute);font-size:12px;text-transform:uppercase}.sk-eventhub .eh-body .kt-table td{border-bottom:1px solid #f3e8ff}
+.sk-eventhub .eh-body .kt-facts li{padding:10px 14px;border-radius:12px;background:#fdf4ff;line-height:1.55}
+.sk-eventhub .eh-body .kt-quotes li{padding:12px;border-radius:12px;border:1px dashed #d8b4fe}
+.sk-eventhub .eh-empty{display:grid;justify-items:center;padding:34px;color:var(--eh-mute)}.sk-eventhub .eh-empty span{font-size:42px}
+
+/* Thẻ phát hiện */
+.sk-eventhub .eh-cards.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.sk-eventhub .eh-card{border-radius:18px;background:#fff;border:1px solid var(--eh-line);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.sk-eventhub .eh-card>label{display:flex}
+.sk-eventhub .eh-stripe{flex:0 0 8px;background:var(--h)}
+.sk-eventhub .eh-ct{display:grid;gap:3px;padding:12px 14px}.sk-eventhub .eh-ct b{font-size:14.5px;line-height:1.35}.sk-eventhub .eh-ct small{color:var(--eh-mute);font-size:12px}.sk-eventhub .eh-ct em{font-style:normal;font-size:12px;font-weight:800;color:#d97706}
+.sk-eventhub .eh-card.on{transform:translateY(-2px);box-shadow:0 10px 22px #f59e0b33;border-color:#fcd34d}
+.sk-eventhub .eh-card textarea{padding:8px;border:1px solid #fcd34d;border-radius:10px;background:#fffbeb}
+
+/* Brief */
+.sk-eventhub .eh-split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:18px;align-items:start}
+.sk-eventhub .eh-brief.eb-form{display:grid;gap:10px;padding:20px;border-radius:20px;background:#fff;border:1px solid var(--eh-line);box-shadow:0 8px 20px #8b5cf614}
+.sk-eventhub .eh-bh{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--eh-line)}.sk-eventhub .eh-bh>span{font-size:28px}.sk-eventhub .eh-bh small{display:block;color:var(--eh-mute)}
+.sk-eventhub .eh-brief :is(input,select,textarea){padding:10px 12px;border:1px solid var(--eh-line);border-radius:12px;background:#fcfaff;font:inherit;font-size:14px}
+.sk-eventhub .eh-brief :is(input,select,textarea):focus{outline:2px solid #c4b5fd;border-color:var(--eh-violet)}
+.sk-eventhub .eh-brief .kt-to legend,.sk-eventhub .eh-brief .kt-line>span{min-width:72px;font-size:13px;color:var(--eh-mute)}
+.sk-eventhub .eh-brief .kt-tools button{padding:4px 10px;border:1px solid var(--eh-line);border-radius:999px;background:#fff;font-size:12px}
+.sk-eventhub .eh-brief .kt-body{min-height:250px;line-height:1.6}
+.sk-eventhub .eh-phone{position:sticky;top:12px;display:grid;gap:10px;padding:18px 14px;border-radius:34px;background:#fff;border:8px solid #24163a;box-shadow:0 14px 30px #24163a33}
+.sk-eventhub .eh-notch{justify-self:center;width:90px;height:8px;border-radius:999px;background:#24163a;margin-top:-8px}
+.sk-eventhub .eh-bar{height:8px;border-radius:4px;background:#f3e8ff;overflow:hidden}.sk-eventhub .eh-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--eh-pink),var(--eh-violet))}
+
+/* Ngân sách & thẻ đeo */
+.sk-eventhub .eh-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-eventhub .eh-alloc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.sk-eventhub .eh-donut{width:150px;height:150px}.sk-eventhub .eh-donut circle{fill:none;stroke-width:6}.sk-eventhub .eh-donut .bg{stroke:#f3e8ff}.sk-eventhub .eh-donut .seg{stroke-linecap:round;transition:stroke-dasharray .4s}
+.sk-eventhub .eh-donut text{font:800 7px system-ui,sans-serif;fill:var(--eh-ink);text-anchor:middle}.sk-eventhub .eh-donut text.s{font-size:3.6px;font-weight:600;fill:var(--eh-mute)}
+.sk-eventhub .eh-opts{display:grid;gap:8px}
+.sk-eventhub .eh-opt{display:flex!important;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--eh-line);border-radius:14px;background:#fff;font-size:14px;line-height:1.4}
+.sk-eventhub .eh-sw{flex:0 0 24px;display:grid;place-items:center;height:24px;border-radius:8px;border:2px solid var(--h);color:#fff;font-weight:900;font-size:13px}
+.sk-eventhub .eh-opt.on{background:color-mix(in srgb,#fff 88%,var(--eh-violet));border-color:#c4b5fd}.sk-eventhub .eh-opt.on .eh-sw{background:var(--h)}
+.sk-eventhub .eh-lanyards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:12px}
+.sk-eventhub .eh-lan{display:grid!important;justify-items:center;gap:6px;padding:0 10px 12px;border:1px solid var(--eh-line);border-radius:14px;background:#fff;text-align:center;font-size:13px;line-height:1.35}
+.sk-eventhub .eh-strap{width:18px;height:22px;background:repeating-linear-gradient(180deg,var(--h) 0 6px,color-mix(in srgb,var(--h) 60%,#fff) 6px 12px);border-radius:0 0 4px 4px}
+.sk-eventhub .eh-tag{padding:2px 8px;border-radius:6px;background:#f3f4f6;font:800 10px system-ui,sans-serif;letter-spacing:.08em;color:var(--eh-mute)}
+.sk-eventhub .eh-lan.on{border-color:#a7f3d0;background:#ecfdf5;font-weight:700}.sk-eventhub .eh-lan.on .eh-tag{background:#10b981;color:#fff}
+.sk-eventhub .eh-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-eventhub .eh-plan .kt-target input{padding:9px 12px;border:1px solid var(--eh-line);border-radius:12px}
+
+/* Bàn giao */
+.sk-eventhub .eh-ros ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sk-eventhub .eh-ros li{display:grid;grid-template-columns:44px 1fr;gap:10px}
+.sk-eventhub .eh-ros time{display:grid;place-items:center;height:44px;border-radius:14px;background:linear-gradient(160deg,#fce7f3,#ede9fe);font-weight:900;color:var(--eh-violet)}
+.sk-eventhub .eh-ros p{margin:2px 0 0;color:var(--eh-mute);line-height:1.5}
+.sk-eventhub .eh-chat.eb-handoff{display:grid;gap:12px}
+.sk-eventhub .eh-msg{padding:12px 14px;border-radius:18px 18px 18px 4px;background:#f5f3ff;font-size:14px}.sk-eventhub .eh-msg b{font-size:12px;color:var(--eh-violet)}.sk-eventhub .eh-msg p{margin:4px 0 0;line-height:1.55}
+.sk-eventhub .eh-msg.hot{background:#fff7ed;box-shadow:inset 4px 0 #f59e0b}.sk-eventhub .eh-msg.hot b{color:#b45309}
+.sk-eventhub .eh-chat textarea{padding:10px;border:1px solid var(--eh-line);border-radius:14px;background:#fcfaff}
+
+@media (max-width:900px){.sk-eventhub .eh-split,.sk-eventhub .eh-plan.eb-plan,.sk-eventhub .eh-invite{grid-template-columns:minmax(0,1fr)}.sk-eventhub .eh-phone{position:static}.sk-eventhub .eh-inv-r{border-left:0;border-top:3px dashed #f9a8d4}}
+@media (max-width:560px){.sk-eventhub #app{padding:8px}.sk-eventhub .eh-stage{padding:4px 10px 16px}.sk-eventhub .eh-alloc{grid-template-columns:minmax(0,1fr);justify-items:center}.sk-eventhub .eh-brief .kt-line,.sk-eventhub .eh-brief .kt-to{flex-wrap:wrap}.sk-eventhub .eh-inv-l{padding:18px}}
+@media (prefers-reduced-motion:reduce){.sk-eventhub .eh-lights i{animation:none}}

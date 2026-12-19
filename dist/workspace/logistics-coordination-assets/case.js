@@ -11,6 +11,7 @@ const CASE = {
   deadline: '16:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'dispatch',
     slug: 'logistics-coordinator',
     storageKey: 'vaoviec-workspace-mission-018-v1',
     caseName: 'NOVA Commerce · Chọn nhà vận chuyển cho 1.200 đơn đi miền Trung trước Tết',

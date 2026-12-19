@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'eventhub',
     slug: 'event-brand-activation',
     storageKey: 'vaoviec-workspace-mission-077-v1',
     caseName: 'NOVA Foods · Kế hoạch dùng thử sản phẩm mùa Tết 400 triệu',
