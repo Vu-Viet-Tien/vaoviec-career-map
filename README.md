@@ -126,6 +126,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_046 `/workspace/internal-audit` | FIN_012 Kiểm toán nội bộ (Tài chính) | Kiểm toán quy trình mua hàng, chị Diệp | 18/60 đơn 1 báo giá (2,1 tỷ), 9 nhóm tách đơn, nhà cung cấp X; giữ phát hiện, không ghi gian lận khi chưa xác minh |
 | MISSION_047 `/workspace/performance-management` | HR_009 Quản lý hiệu suất và nhân tài (Nhân sự) | Rà đánh giá cuối năm trước khi chốt thưởng, chị Hạnh | Kho 71% Xuất sắc (82% mục tiêu) so với CSKH 9% (104%); vượt ngân sách ~1,1 tỷ; họp hiệu chỉnh theo bằng chứng |
 | MISSION_048 `/workspace/growth-marketing` | MKT_005 Growth Marketing (Marketing) | Tăng người mua lần đầu trên app, anh Minh | 68% người thêm giỏ bỏ ở bước đăng ký; web A/B 24% → 33%; quảng cáo ~417.000đ/người mua; A/B thay vì gấp đôi quảng cáo |
+| MISSION_049 `/workspace/freight-forwarding` | SC_002 Dịch vụ khách hàng giao nhận (Chuỗi cung ứng) | Lô hàng xuất khẩu rớt tàu, chị Hương | Lỗi mã HS của NOVA; tàu 22/3 trễ 6 ngày (phạt ~54 triệu); tàu 18/3 kịp hạn, thêm 28 triệu NOVA chịu; không đổ cho hãng tàu |
+| MISSION_050 `/workspace/cost-accounting` | FIN_016 Kế toán chi phí (Tài chính) | Giá thành ghế G2 trước quyết định ngừng, chị Thu | Khấu hao cộng trùng 600 triệu; G2 dùng 80% giờ máy; tính lại G2 lãi 55.000đ; ngừng mất ~820 triệu/quý |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

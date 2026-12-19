@@ -3259,8 +3259,8 @@ const careerData = {
       "role_name_vi": "Kế toán chi phí và giá thành",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Kế toán doanh nghiệp",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_050",
       "role_description": "Theo dõi chi phí, định giá tồn kho và phân tích chênh lệch trong bối cảnh sản xuất.",
       "daily_tasks": [
         "Đối chiếu dữ liệu chi phí",
@@ -4796,8 +4796,8 @@ const careerData = {
       "role_name_vi": "Dịch vụ khách hàng giao nhận quốc tế",
       "industry_group": "Chuỗi cung ứng & Logistics",
       "function": "Xuất nhập khẩu & Giao nhận quốc tế",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_049",
       "role_description": "Điều phối thông tin với khách hàng, hãng vận chuyển và đại lý trong quá trình giao nhận quốc tế.",
       "daily_tasks": [
         "Tiếp nhận yêu cầu lô hàng",
