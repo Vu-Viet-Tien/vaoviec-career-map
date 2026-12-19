@@ -2013,8 +2013,8 @@ const careerData = {
       "role_name_vi": "Tiếp thị thương mại",
       "industry_group": "Marketing & Truyền thông",
       "function": "Tiếp thị tại kênh phân phối",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_065",
       "role_description": "Triển khai chương trình tại kênh phân phối và điểm bán để hỗ trợ trưng bày, chuyển đổi và doanh số.",
       "daily_tasks": [
         "Lập kế hoạch chương trình khuyến mãi và vật phẩm tại điểm bán",
@@ -2139,8 +2139,8 @@ const careerData = {
       "role_name_vi": "Hoạch định truyền thông",
       "industry_group": "Marketing & Truyền thông",
       "function": "Agency & Hoạch định truyền thông",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_066",
       "role_description": "Lập kế hoạch phân bổ kênh và ngân sách truyền thông theo mục tiêu chiến dịch.",
       "daily_tasks": [
         "Phân tích brief/đối tượng",

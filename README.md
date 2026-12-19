@@ -142,6 +142,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_062 `/workspace/product-operations` | DATA_010 Vận hành sản phẩm (Dữ liệu & Công nghệ) | Tổng hợp 1.240 phản hồi cho họp ưu tiên quý, anh Khoa | 38% trùng; đồng bộ chậm 23% doanh thu, hoá đơn 41%; 11 tuần năng lực; không xếp theo bình chọn, không làm hết yêu cầu khách lớn |
 | MISSION_063 `/workspace/hris` | HR_007 Hệ thống thông tin nhân sự (Nhân sự) | Kiểm tra dữ liệu trước khi chạy HRIS, chị Hạnh | 681 hồ sơ so với 620: 38 người đã nghỉ, 23 hồ sơ trùng; 112 thiếu quản lý; 15 trưởng bộ phận xem được lương; không chạy trước sửa sau |
 | MISSION_064 `/workspace/people-analytics` | HR_014 Phân tích dữ liệu nhân sự (Nhân sự) | Vì sao nghỉ việc nhiều, chị Hạnh | Kho 36% so với cửa hàng 11%; 71% nghỉ trong 90 ngày đầu; lịch ca 58%, lương 19%; không tăng 10% cả công ty, không lọc ứng viên theo con cái |
+| MISSION_065 `/workspace/trade-marketing` | MKT_008 Tiếp thị thương mại (Marketing) | Chương trình trưng bày Tết tại tạp hoá, chị Trang | 744/1.200 đạt chuẩn; đạt chuẩn +18%, không đạt +3%; 228 triệu trả cho cửa hàng không đạt; trả theo ảnh; không nhân đôi, không trả trước 100% |
+| MISSION_066 `/workspace/media-planning` | MKT_013 Hoạch định truyền thông (Marketing) | Phân bổ 500 triệu cho NOVA Air, chị Mai | Tìm kiếm ~192.000đ/đơn, trần ~250 triệu; 71% đơn xem video rồi tìm kiếm; bỏ banner 2,5 triệu/đơn và KOL lớn; không dùng dữ liệu khách hàng khác |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
