@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'dag',
     slug: 'data-engineer',
     storageKey: 'vaoviec-workspace-mission-052-v1',
     caseName: 'NOVA Commerce · Báo cáo doanh thu buổi sáng liên tục trễ và sai số',

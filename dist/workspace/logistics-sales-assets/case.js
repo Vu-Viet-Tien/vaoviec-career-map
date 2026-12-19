@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'ratecard',
     slug: 'logistics-sales',
     storageKey: 'vaoviec-workspace-mission-059-v1',
     caseName: 'NOVA Logistics · Chào giá vận chuyển nội địa cho chuỗi mỹ phẩm Hoa Sen',

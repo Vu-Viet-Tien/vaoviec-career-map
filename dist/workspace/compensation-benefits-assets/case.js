@@ -11,6 +11,7 @@ const CASE = {
   deadline: '14:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'payroll',
     slug: 'c-b-specialist',
     storageKey: 'vaoviec-workspace-mission-017-v1',
     caseName: 'NOVA Commerce · Kiểm tra bảng lương tháng 12 trước khi chuyển khoản',
