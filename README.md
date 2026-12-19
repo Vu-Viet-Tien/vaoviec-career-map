@@ -120,6 +120,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_040 `/workspace/internal-control` | FIN_017 Kiểm soát nội bộ (Tài chính) | Rà quy trình hoàn tiền, anh Khải | 37 phiếu tự duyệt, 210 phiếu hoàn khi chưa nhận hàng (320 triệu), 64 phiếu sai tài khoản; tách quyền, kiểm tra tự động, không bắt KTT duyệt hết |
 | MISSION_041 `/workspace/key-account` | OPS_006 Quản lý khách hàng trọng điểm (Kinh doanh & Vận hành) | Đàm phán hợp đồng với chuỗi Sao Việt, anh Dũng | Đồng ý 8% + phí trưng bày làm lợi nhuận gộp 1,08 → ~0,4 tỷ; 40 cửa hàng = 75% doanh thu; thưởng 3% có điều kiện; công nợ quá hạn 1,1 tỷ |
 | MISSION_042 `/workspace/data-scientist` | DATA_006 Khoa học dữ liệu (Dữ liệu) | Đưa mô hình đơn bị bom vào dùng, anh Hưng | Bản AUC 0,99 rò rỉ dữ liệu; accuracy 94% bằng mốc; trả trước lỗ ~141 triệu, gọi xác nhận lợi ~31 triệu/tháng; không chặn theo tỉnh |
+| MISSION_043 `/workspace/brand-marketing` | MKT_004 Marketing thương hiệu (Marketing) | Kế hoạch thương hiệu NOVA năm tới, chị Hằng | Biết 62% nhưng cân nhắc 18%; 41% sợ nhanh hỏng dù bảo hành 3 năm; 70% cửa hàng sai nhận diện; không ca sĩ 2 tỷ, không đổi logo |
+| MISSION_044 `/workspace/credit-risk` | FIN_008 Phân tích rủi ro tín dụng (Tài chính) | Thẩm định khoản vay 5 tỷ An Phát, chị Mai | Hệ số trả nợ 0,72; khách Mỹ 62%; phải thu 6 → 15 tỷ; nhà xưởng đã thế chấp; duyệt 3 tỷ có điều kiện |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

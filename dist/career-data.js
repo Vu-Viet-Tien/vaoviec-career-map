@@ -1816,8 +1816,8 @@ const careerData = {
       "role_name_vi": "Marketing thương hiệu",
       "industry_group": "Marketing & Truyền thông",
       "function": "Thương hiệu, Sản phẩm & Nghiên cứu",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_043",
       "role_description": "Triển khai chiến dịch và giữ hình ảnh, thông điệp thương hiệu nhất quán trên các điểm tiếp xúc.",
       "daily_tasks": [
         "Triển khai hoạt động theo kế hoạch thương hiệu",
@@ -2873,8 +2873,8 @@ const careerData = {
       "role_name_vi": "Phân tích rủi ro tín dụng",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Quản trị rủi ro",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_044",
       "role_description": "Theo dõi rủi ro ở cấp danh mục tín dụng và phân tích dữ liệu để đề xuất điều chỉnh chính sách hoặc kiểm soát.",
       "daily_tasks": [
         "Truy vấn dữ liệu giao dịch để theo dõi chỉ số rủi ro",

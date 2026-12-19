@@ -57,7 +57,9 @@ const caseX = (() => {
     MISSION_039: [["Nhận định về vấn đề gốc, năng suất, nhu cầu người, có số liệu", PICK], ["Email trưởng bộ phận rõ đề xuất, bảo mật thông tin cá nhân", WRITE], ["Kế hoạch sửa nguyên nhân và chỉ số người ở lại", PLAN], ["Ý kiến cho chị Hạnh", ADVISE]],
     MISSION_040: [["Phát hiện đúng điểm yếu kiểm soát, có số liệu", PICK], ["Email chủ quy trình rõ việc, bảo mật nghi vấn", WRITE], ["Kiểm soát theo rủi ro và chỉ số cân bằng", PLAN], ["Ý kiến cho anh Khải", ADVISE]],
     MISSION_041: [["Nhận định về lợi nhuận, cửa hàng, công nợ, có số liệu", PICK], ["Email khách hàng rõ đề xuất, hợp tác, bảo mật", WRITE], ["Kế hoạch hợp tác cùng có lợi và chỉ số tiền thật", PLAN], ["Ý kiến cho anh Dũng", ADVISE]],
-    MISSION_042: [["Đánh giá mô hình đúng cách, có số liệu", PICK], ["Email Vận hành rõ thử nghiệm, bảo vệ dữ liệu khách", WRITE], ["Triển khai có đối chứng, công bằng, chỉ số lợi ích thật", PLAN], ["Ý kiến cho anh Hưng", ADVISE]]
+    MISSION_042: [["Đánh giá mô hình đúng cách, có số liệu", PICK], ["Email Vận hành rõ thử nghiệm, bảo vệ dữ liệu khách", WRITE], ["Triển khai có đối chứng, công bằng, chỉ số lợi ích thật", PLAN], ["Ý kiến cho anh Hưng", ADVISE]],
+    MISSION_043: [["Nhận định về phễu, rào cản, nhất quán, có số liệu", PICK], ["Email triển khai rõ việc, đúng người, bảo vệ dữ liệu", WRITE], ["Hoạt động trả lời rào cản trong ngân sách, chỉ số thương hiệu", PLAN], ["Ý kiến cho chị Hằng", ADVISE]],
+    MISSION_044: [["Nhận định rủi ro dựa trên dòng tiền, có số liệu", PICK], ["Email kết luận rõ, có điều kiện, bảo mật thông tin", WRITE], ["Điều kiện giảm đúng rủi ro và chỉ số giám sát sớm", PLAN], ["Ý kiến cho chị Mai", ADVISE]]
   };
   function criteria(id) {
     const list = CRITERIA[id];
