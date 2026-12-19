@@ -146,6 +146,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_066 `/workspace/media-planning` | MKT_013 Hoạch định truyền thông (Marketing) | Phân bổ 500 triệu cho NOVA Air, chị Mai | Tìm kiếm ~192.000đ/đơn, trần ~250 triệu; 71% đơn xem video rồi tìm kiếm; bỏ banner 2,5 triệu/đơn và KOL lớn; không dùng dữ liệu khách hàng khác |
 | MISSION_067 `/workspace/treasury` | FIN_002 Ngân quỹ doanh nghiệp (Tài chính) | Dòng tiền thiếu hụt mùa Tết, chị Vân | Thấp nhất −9,5 tỷ tuần 5, cần 12,5 tỷ trong 3 tuần; hạn mức ~47 triệu lãi; khoản 4 tỷ quá hạn; không rút sổ tiết kiệm, không trả chậm nhà cung cấp |
 | MISSION_068 `/workspace/external-audit` | FIN_014 Kiểm toán độc lập (Tài chính) | Phải thu và doanh thu cuối năm NOVA Home, anh Minh | 5,4 tỷ doanh thu ghi sớm vượt trọng yếu 3 tỷ; 3 khách lệch 2,6 tỷ; 9 khách không trả lời; không bỏ qua vì khách cần vay |
+| MISSION_069 `/workspace/business-operations` | OPS_003 Vận hành doanh nghiệp (Vận hành) | Đơn giao trễ tăng gấp đôi, anh Khôi | Bình Dương 31% so với 4–5%; máy quét mới làm năng suất 42 xuống 28 đơn/giờ; shipper đúng giờ 97%; không thuê 20 shipper, không phạt trưởng kho |
+| MISSION_070 `/workspace/it-project-coordinator` | OPS_011 Điều phối dự án CNTT (Vận hành) | App bán hàng cho 120 cửa hàng, chị Vân | Thanh toán trễ 8 ngày trên đường găng, lùi 4/2; đào tạo chưa có lịch; 2/5 lập trình viên nghỉ tuần kiểm thử; chạy thử 10 cửa hàng; không báo xanh, không bỏ kiểm thử |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

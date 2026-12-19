@@ -4074,8 +4074,8 @@ const careerData = {
       "role_name_vi": "Vận hành doanh nghiệp",
       "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
       "function": "Vận hành & Điều phối dự án",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_069",
       "role_description": "Theo dõi chất lượng vận hành, chuẩn hóa cách phối hợp và xử lý điểm nghẽn trong quy trình dịch vụ.",
       "daily_tasks": [
         "Rà soát điểm nghẽn trong quá trình triển khai và bàn giao",
@@ -4143,8 +4143,8 @@ const careerData = {
       "role_name_vi": "Điều phối dự án CNTT",
       "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
       "function": "Vận hành & Điều phối dự án",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_070",
       "role_description": "Theo dõi tiến độ, tổ chức trao đổi và hỗ trợ đội dự án CNTT kiểm soát các đầu việc đến lúc bàn giao.",
       "daily_tasks": [
         "Cập nhật lịch, mốc tiến độ và trạng thái đầu việc",
