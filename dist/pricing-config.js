@@ -6,7 +6,7 @@ const PRICING = {
   draft: true,
   plans: [
     { id: "free", name: "Miễn phí", price: 0, period: "", aiPerWeek: 15,
-      features: ["40 mô phỏng công việc, chấm 4 tiêu chí", "Career Map 82 nghề, Hợp nghề", "Test năng lực, hướng dẫn, CV mẫu", "15 lượt AI mỗi tuần (chấm bài, luyện hội thoại, góp ý CV)"] },
+      features: ["42 mô phỏng công việc, chấm 4 tiêu chí", "Career Map 82 nghề, Hợp nghề", "Test năng lực, hướng dẫn, CV mẫu", "15 lượt AI mỗi tuần (chấm bài, luyện hội thoại, góp ý CV)"] },
     { id: "plus", name: "Plus", price: 49000, period: "tháng", aiPerWeek: 80, highlight: true,
       features: ["Mọi thứ trong gói Miễn phí", "80 lượt AI mỗi tuần", "Case phỏng vấn và thảo luận nhóm không giới hạn bộ đề", "Ưu tiên xếp lịch gặp mentor"] },
     { id: "nhom", name: "Trường / CLB", price: null, period: "", aiPerWeek: null,

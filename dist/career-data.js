@@ -3884,8 +3884,8 @@ const careerData = {
       "role_name_vi": "Quản lý khách hàng trọng điểm",
       "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
       "function": "Quản lý & Dịch vụ khách hàng",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_041",
       "role_description": "Phụ trách nhóm khách hàng trọng điểm, đàm phán kế hoạch hợp tác và theo dõi kết quả kinh doanh.",
       "daily_tasks": [
         "Duy trì liên hệ với đầu mối của khách hàng hoặc chuỗi bán lẻ",
@@ -5538,8 +5538,8 @@ const careerData = {
       "role_name_vi": "Khoa học dữ liệu",
       "industry_group": "Dữ liệu & Phân tích nghiệp vụ",
       "function": "Khoa học dữ liệu",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_042",
       "role_description": "Xây dựng và đánh giá mô hình học máy để giải quyết bài toán dự báo, phân loại hoặc tự động hóa.",
       "daily_tasks": [
         "Làm rõ bài toán và thước đo chất lượng mô hình",

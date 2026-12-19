@@ -118,6 +118,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_038 `/workspace/sales-operations` | OPS_014 Vận hành bán hàng (Kinh doanh & Vận hành) | Làm sạch pipeline, dự báo quý 1, anh Dũng | Pipeline 18 tỷ nhưng kỳ vọng 6,65 tỷ; 42 cơ hội quá 60 ngày; 4 tỷ sai giai đoạn; hoa hồng tính cả đơn huỷ |
 | MISSION_039 `/workspace/hr-business-partner` | HR_006 Đối tác nhân sự (Nhân sự) | Kế hoạch nhân sự CSKH năm tới, chị Hạnh | Nghỉ việc 42% (60% trong 6 tháng đầu), người mới làm 30 yêu cầu/ngày, tự tra cứu đơn giảm nhu cầu sau quý 2; 12 thời vụ thay vì 30 cố định |
 | MISSION_040 `/workspace/internal-control` | FIN_017 Kiểm soát nội bộ (Tài chính) | Rà quy trình hoàn tiền, anh Khải | 37 phiếu tự duyệt, 210 phiếu hoàn khi chưa nhận hàng (320 triệu), 64 phiếu sai tài khoản; tách quyền, kiểm tra tự động, không bắt KTT duyệt hết |
+| MISSION_041 `/workspace/key-account` | OPS_006 Quản lý khách hàng trọng điểm (Kinh doanh & Vận hành) | Đàm phán hợp đồng với chuỗi Sao Việt, anh Dũng | Đồng ý 8% + phí trưng bày làm lợi nhuận gộp 1,08 → ~0,4 tỷ; 40 cửa hàng = 75% doanh thu; thưởng 3% có điều kiện; công nợ quá hạn 1,1 tỷ |
+| MISSION_042 `/workspace/data-scientist` | DATA_006 Khoa học dữ liệu (Dữ liệu) | Đưa mô hình đơn bị bom vào dùng, anh Hưng | Bản AUC 0,99 rò rỉ dữ liệu; accuracy 94% bằng mốc; trả trước lỗ ~141 triệu, gọi xác nhận lợi ~31 triệu/tháng; không chặn theo tỉnh |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
