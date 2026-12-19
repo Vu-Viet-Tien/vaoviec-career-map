@@ -11,6 +11,7 @@ const CASE = {
   deadline: '15:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'serp',
     slug: 'seo-specialist',
     storageKey: 'vaoviec-workspace-mission-022-v1',
     caseName: 'NOVA Commerce · Lượt truy cập tự nhiên giảm 31% sau khi đổi giao diện website',

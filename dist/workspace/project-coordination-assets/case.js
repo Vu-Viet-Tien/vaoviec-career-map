@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'gantt',
     slug: 'project-coordination',
     storageKey: 'vaoviec-workspace-mission-054-v1',
     caseName: 'NOVA Commerce · Dự án khai trương cửa hàng mới đang chậm 2 tuần',

@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'shelf',
     slug: 'trade-marketing-executive',
     storageKey: 'vaoviec-workspace-mission-065-v1',
     caseName: 'NOVA Foods · Chương trình trưng bày Tết tại tạp hoá',
