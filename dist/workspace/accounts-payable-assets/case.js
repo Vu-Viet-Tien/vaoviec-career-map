@@ -11,6 +11,15 @@ const CASE = {
   deadline: '15:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    desk: {
+      domain: 'novacommerce.example', color: '#1d4f91', appIcon: 'sheet',
+      app: { name: 'NOVA ERP · Kế toán', host: 'erp.novacommerce.example/ap', dataPath: 'documents', flagPath: 'payment-run', flagTab: 'ERP · Rà soát đợt chi', section: 'Chứng từ đợt chi', search: 'Tìm hoá đơn, nhà cung cấp…' },
+      flag: { title: 'Rà soát đợt thanh toán thứ Sáu', prefix: 'TT', colItem: 'Khoản / ý kiến', colMeta: 'Đối chiếu', colAction: 'Cần xử lý', noteLabel: 'Ghi chú đối chiếu (số tiền, số chứng từ)' },
+      mails: [
+        ['Ngân hàng NOVA Bank (giả lập)', 'Thông báo tự động', 'Sao kê tài khoản tuần 50', '07:30', ['Sao kê tài khoản thanh toán tuần 50 đã sẵn sàng trên cổng ngân hàng doanh nghiệp.', 'Đây là thư tự động, vui lòng không trả lời.']],
+        ['Phòng Hành chính', 'NOVA Commerce', 'Nhắc nộp chứng từ tạm ứng trước 25/12', 'Hôm qua', ['Chào các phòng,', 'Các khoản tạm ứng công tác tháng 12 cần nộp chứng từ quyết toán trước 25/12.']]
+      ]
+    },
     slug: 'accounts-payable-accounting',
     storageKey: 'vaoviec-workspace-mission-031-v1',
     caseName: 'NOVA Commerce · Duyệt đợt thanh toán nhà cung cấp cuối tuần',

@@ -260,22 +260,7 @@ function tableEditor() {
 function postView() {
   const p = s.post, W = UI.write;
   const quotes = CASE.sources.find(x => x.id === W.quoteSource)?.quotes ?? [];
-  const quote = quotes.find(q => q.id === p.quote);
-  const ch = CASE.postChannels.find(c => c[0] === p.channel);
-  const preview = W.preview === 'email'
-    ? `<div class="eb-social eb-email">
-        <dl><dt>Từ</dt><dd>${esc(W.sender)}</dd><dt>Đến</dt><dd>${ch ? esc(ch[1]) : '<span class="ph">Chọn người nhận</span>'}</dd><dt>Tiêu đề</dt><dd><strong>${p.title ? esc(p.title) : '<span class="ph">Tiêu đề email</span>'}</strong></dd></dl>
-        <p>${p.body ? previewBody(p.body) : '<span class="ph">Nội dung email sẽ hiện ở đây…</span>'}</p><div class="cx-tslot">${tablePreview()}</div>
-        ${quote ? `<div class="eb-attach">📎 ${esc(quote.name)}<small>${esc(quote.role)}</small></div>` : ''}
-        <footer><span>↩ Trả lời</span><span>↪ Chuyển tiếp</span></footer>
-      </div>`
-    : `<div class="eb-social">
-        <header><span class="eb-avatar n">N</span><div><strong>${esc(W.sender)}</strong><small>${ch ? esc(ch[1]) : 'Chọn kênh'} · Vừa xong</small></div></header>
-        <h3>${p.title ? esc(p.title) : '<span class="ph">Tiêu đề bài đăng</span>'}</h3>
-        <p>${p.body ? previewBody(p.body) : '<span class="ph">Nội dung sẽ hiện ở đây…</span>'}</p><div class="cx-tslot">${tablePreview()}</div>
-        ${quote ? `<blockquote>“${esc(quote.text)}”<cite>— ${esc(quote.name)}, ${esc(quote.role)}</cite></blockquote>` : ''}
-        <footer><span>👍 Thích</span><span>💬 Bình luận</span><span>↗ Chia sẻ</span></footer>
-      </div>`;
+  const preview = postPreview();
   return `<div class="eb-head">${quickDataBtn()}<h2>${esc(UI.tabs.post)}</h2><p>${esc(W.lead)}</p></div>
     ${errorBox('post')}
     <div class="eb-post">
@@ -291,6 +276,26 @@ function postView() {
       <div class="eb-preview" aria-label="Xem trước">${preview}</div>
     </div>
     <div class="eb-actions"><button class="primary" data-do="next" data-id="plan">Sang ${esc(UI.tabs.plan)} →</button></div>`;
+}
+// Bản xem trước thư / bài đăng, dùng cho cả khung 6 bước và chế độ bàn làm việc.
+function postPreview() {
+  const p = s.post, W = UI.write;
+  const quote = (CASE.sources.find(x => x.id === W.quoteSource)?.quotes ?? []).find(q => q.id === p.quote);
+  const ch = CASE.postChannels.find(c => c[0] === p.channel);
+  return W.preview === 'email'
+    ? `<div class="eb-social eb-email">
+        <dl><dt>Từ</dt><dd>${esc(W.sender)}</dd><dt>Đến</dt><dd>${ch ? esc(ch[1]) : '<span class="ph">Chọn người nhận</span>'}</dd><dt>Tiêu đề</dt><dd><strong>${p.title ? esc(p.title) : '<span class="ph">Tiêu đề email</span>'}</strong></dd></dl>
+        <p>${p.body ? previewBody(p.body) : '<span class="ph">Nội dung email sẽ hiện ở đây…</span>'}</p><div class="cx-tslot">${tablePreview()}</div>
+        ${quote ? `<div class="eb-attach">📎 ${esc(quote.name)}<small>${esc(quote.role)}</small></div>` : ''}
+        <footer><span>↩ Trả lời</span><span>↪ Chuyển tiếp</span></footer>
+      </div>`
+    : `<div class="eb-social">
+        <header><span class="eb-avatar n">N</span><div><strong>${esc(W.sender)}</strong><small>${ch ? esc(ch[1]) : 'Chọn kênh'} · Vừa xong</small></div></header>
+        <h3>${p.title ? esc(p.title) : '<span class="ph">Tiêu đề bài đăng</span>'}</h3>
+        <p>${p.body ? previewBody(p.body) : '<span class="ph">Nội dung sẽ hiện ở đây…</span>'}</p><div class="cx-tslot">${tablePreview()}</div>
+        ${quote ? `<blockquote>“${esc(quote.text)}”<cite>— ${esc(quote.name)}, ${esc(quote.role)}</cite></blockquote>` : ''}
+        <footer><span>👍 Thích</span><span>💬 Bình luận</span><span>↗ Chia sẻ</span></footer>
+      </div>`;
 }
 function planView() {
   const pl = s.plan, P = UI.plan;
@@ -312,6 +317,8 @@ function maybeEvent() {
   if (!EV || s.event?.shownAt) return;
   s.event = { id: EV.id, shownAt: Date.now(), answer: '' };
   save();
+  // Chế độ bàn làm việc: tin mới hiện ngay trong Chat (và có bản trong Mail), không bật hộp thoại.
+  if (DESK) { window.vvToast?.(`${EV.from} vừa nhắn thêm: ${EV.subject}`, 'info'); return; }
   open('event');
 }
 function eventMail() {
@@ -628,13 +635,251 @@ window.caseTools = Object.assign(window.caseTools ?? {}, {
   dataHtml: () => CASE.sources.filter(src => src.id !== UI.write.quoteSource).map(src => `<section class="ct-src"><h3>${esc(src.title)}</h3><p class="ct-meta">${esc(src.meta)}</p>${sourceBody(src)}</section>`).join('')
 });
 
+// ---------- Chế độ bàn làm việc (desk) ----------
+// Bật khi case.js khai báo CASE.ui.desk. Cùng state, cùng ràng buộc data-bind và cùng bài nộp với khung 6 bước,
+// chỉ đổi cách trình bày: bàn làm việc → laptop → các ứng dụng như thật (Mail, ứng dụng nghiệp vụ, Planner, Chat).
+const DESK = UI.desk ?? null;
+if (DESK) {
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/workspace/desk.css'; document.head.append(l);
+  document.body.classList.add('dk-page');
+}
+const DK_ICON = {
+  mail: '<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',
+  app: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+  board: '<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  back: '<path d="M15 5 8 12l7 7"/>',
+  sheet: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',
+  doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+  clip: '<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/>',
+  chart: '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+  send: '<path d="m3 11 18-8-8 18-2-8z"/>',
+  pin: '<path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/>',
+  search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>'
+};
+const dkIcon = name => `<svg class="dk-ic" viewBox="0 0 24 24" aria-hidden="true">${DK_ICON[name] ?? DK_ICON.app}</svg>`;
+const dkInitial = name => esc((String(name).replace(/\([^)]*\)/g, '').trim().split(/\s+/).pop()?.[0] ?? 'N').toUpperCase());
+const dkClock = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
+// Ứng dụng trên laptop, mỗi ứng dụng ứng với một bước của nhiệm vụ.
+function dkApps() {
+  const a = DESK.app, social = UI.write.preview !== 'email';
+  return [
+    ['brief', 'mail', 'NOVA Mail', `mail.${DESK.domain}/inbox`],
+    ['data', DESK.appIcon ?? 'app', a.name, `${a.host}/${a.dataPath ?? 'reports'}`],
+    ['evp', 'flag', a.flagTab ?? `${a.name} · Rà soát`, `${a.host}/${a.flagPath ?? 'review'}`],
+    ['post', 'edit', social ? (DESK.composer ?? 'NOVA Social Studio') : 'NOVA Mail · Thư mới', social ? `studio.${DESK.domain}/compose` : `mail.${DESK.domain}/compose`],
+    ['plan', 'board', 'NOVA Planner', `planner.${DESK.domain}/board`],
+    ['handoff', 'chat', `Chat · ${CASE.managerShort}`, `chat.${DESK.domain}/${(CASE.managerShort.split(' ').pop() ?? 'team').toLowerCase()}`]
+  ];
+}
+function dkStepIndex() { const n = nextStep(); return n ? TABS.findIndex(([id]) => id === n[0]) : TABS.length - 1; }
+
+function deskScene() {
+  const n = nextStep(), i = dkStepIndex();
+  const cta = s.submission
+    ? `<p class="dk-eyebrow">Đã gửi bàn giao</p><strong>Bài của bạn đã gửi cho ${esc(CASE.managerShort)}</strong><span>Xem nhận xét, sửa và nộp lại nếu cần.</span>`
+    : `<p class="dk-eyebrow">Bước ${i + 1}/${TABS.length}</p><strong>${esc(n ? n[1] : `Gửi bàn giao cho ${CASE.managerShort}`)}</strong><i class="dk-progress" style="--p:${Math.round(TABS.filter(([id]) => done[id]()).length / TABS.length * 100)}%"></i>`;
+  const unread = !s.read.mailSeen;
+  return `<section class="dk-scene" aria-label="Bàn làm việc tại ${esc(CASE.company)}">
+    <svg class="dk-art" viewBox="0 0 2048 731" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Bàn làm việc">
+      <image href="/workspace/talent-acquisition-assets/office-pov.png" width="2048" height="731" preserveAspectRatio="none" aria-hidden="true"/>
+      <g class="dk-target" role="button" tabindex="0" data-do="laptop" aria-label="Mở laptop">
+        <path d="M806 398V120Q806 101 824 101H1258Q1276 101 1276 121L1278 398 1331 489Q1338 505 1320 507H771Q753 507 757 492Z"/>
+        <text class="dk-label" x="1041" y="88">Laptop</text>
+      </g>
+      <g class="dk-target" role="button" tabindex="0" data-do="assistant" aria-label="Sổ tay gợi ý">
+        <path d="M372 437 652 430 620 531 347 531Z"/>
+        <text class="dk-label" x="500" y="415">Sổ tay gợi ý</text>
+      </g>
+      <g aria-hidden="true"><text class="dk-clock" x="562" y="374">${dkClock.format(new Date())}</text></g>
+    </svg>
+    ${unread ? `<div class="dk-notify"><button type="button" data-do="laptop" data-id="brief">${dkIcon('mail')}<span><small>${esc(CASE.brief.from)} · Email mới</small><b>${esc(CASE.brief.subject)}</b></span></button></div>` : ''}
+    <div class="dk-cta${s.submission ? ' done' : ''}"><span class="dk-cta-icon">${dkIcon(s.submission ? 'chat' : 'app')}</span><div class="dk-cta-copy">${cta}</div>
+      ${s.submission ? `<button class="primary" data-do="feedback">Xem kết quả →</button><button class="dk-ghost" data-do="laptop">Mở laptop</button>` : `<button class="primary" data-do="laptop">Mở laptop →</button>`}</div>
+    <p class="dk-hint">Hạn gửi: <b>${esc(CASE.deadline)}</b> · Bấm vào laptop để bắt đầu làm việc.</p>
+  </section>`;
+}
+
+function dkChrome(body) {
+  const apps = dkApps(), cur = apps.find(([id]) => id === s.tab) ?? apps[0];
+  return `<div class="dk-laptop" style="--dk-app:${esc(DESK.color ?? '#123a7a')}">
+    <header class="dk-browser">
+      <div class="dk-tabs" role="tablist" aria-label="Ứng dụng trên laptop">${apps.map(([id, ic, name], i) => `<button type="button" role="tab" class="dk-tab" data-do="tab" data-id="${id}" aria-selected="${s.tab === id}"><span class="dk-step ${done[id]() ? 'ok' : ''}">${done[id]() ? '✓' : i + 1}</span>${dkIcon(ic)}<span class="dk-tab-name">${esc(name)}</span></button>`).join('')}</div>
+      <div class="dk-address"><button type="button" class="dk-iconbtn" data-do="desk" title="Về bàn làm việc">${dkIcon('back')}<span class="sr-only">Về bàn làm việc</span></button><div class="dk-url">${dkIcon('lock')}<span>${esc(cur[3])}</span></div>${quickDataBtn()}<button type="button" class="dk-desk" data-do="desk">Về bàn làm việc</button></div>
+    </header>
+    <div class="dk-screen" data-app="${s.tab}">${body}</div>
+  </div>`;
+}
+
+// 1 · Hộp thư
+function dkMails() {
+  const list = [{ id: 'brief', from: CASE.brief.from, role: CASE.manager, subject: CASE.brief.subject, at: '08:45', body: CASE.brief.body, star: true }];
+  if (EV && s.event?.shownAt) list.unshift({ id: 'event', from: EV.from, role: CASE.manager, subject: EV.subject, at: EV.at, body: EV.body, star: true });
+  for (const [i, m] of (DESK.mails ?? []).entries()) list.push({ id: 'x' + i, from: m[0], role: m[1], subject: m[2], at: m[3], body: m[4] });
+  return list;
+}
+function mailView() {
+  const mails = dkMails(), sel = mails.find(m => m.id === (s.mailSel ?? 'brief')) ?? mails[0];
+  return `<div class="dk-mail">
+    <aside class="dk-folders"><button type="button" class="dk-compose" data-do="tab" data-id="post">${dkIcon('edit')} Thư mới</button>
+      <ul><li class="on">Hộp thư đến <b>${mails.filter(m => !(s.mailRead ?? {})[m.id]).length || ''}</b></li><li>Có gắn sao</li><li>Đã gửi</li><li>Thư nháp</li></ul></aside>
+    <ul class="dk-mlist" aria-label="Danh sách thư">${mails.map(m => `<li><button type="button" data-do="mail" data-id="${m.id}" class="${m.id === sel.id ? 'on' : ''} ${(s.mailRead ?? {})[m.id] ? '' : 'unread'}"><span class="dk-av">${dkInitial(m.from)}</span><span class="dk-mmeta"><b>${esc(m.from)}</b><span>${esc(m.subject)}</span><small>${esc(m.body[1] ?? m.body[0] ?? '')}</small></span><time>${esc(m.at)}</time></button></li>`).join('')}</ul>
+    <article class="dk-read eb-mail" aria-live="polite"><h2>${esc(sel.subject)}</h2>
+      <header><span class="dk-av lg">${dkInitial(sel.from)}</span><div><strong>${esc(sel.from)}</strong><small>${esc(sel.role)} · gửi tới Bạn</small></div><time>${esc(sel.at)}</time></header>
+      <div class="dk-mbody">${sel.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      ${sel.id === 'brief' ? `<div class="dk-mactions"><button class="primary" data-do="tab" data-id="data">Mở ${esc(DESK.app.name)} →</button><button type="button" class="dk-ghost" data-do="tab" data-id="post">↩ Trả lời sau</button></div>${caseX.handoff(CASE.id)}${caseX.criteria(CASE.id)}` : ''}
+      ${sel.id === 'event' ? `<div class="dk-mactions"><button class="primary" data-do="tab" data-id="handoff">Trả lời trong Chat →</button></div>` : ''}
+    </article>
+  </div>`;
+}
+
+// 2 · Ứng dụng nghiệp vụ: mỗi nguồn dữ liệu là một báo cáo / chứng từ / tệp
+const COLS = 'ABCDEFGH';
+function srcIcon(src) { return src.rows ? 'sheet' : src.quotes ? 'clip' : src.items ? 'chart' : 'doc'; }
+function appSource(src) {
+  if (src.rows) {
+    const head = src.head ?? ['Kênh', 'Số liệu', 'Ghi chú'], w = Math.max(head.length, ...src.rows.map(r => r.length));
+    return `<div class="dk-sheet"><div class="dk-fx"><b>fx</b><span>${esc(src.meta)}</span></div><div class="dk-grid-wrap"><table class="dk-grid"><thead><tr><th></th>${Array.from({ length: w }, (_, i) => `<th>${COLS[i]}</th>`).join('')}</tr></thead><tbody>
+      <tr class="h"><th>1</th>${head.map(h => `<td>${esc(h)}</td>`).join('')}</tr>
+      ${src.rows.map((r, i) => `<tr><th>${i + 2}</th>${r.map(c => `<td class="${/^[−\-+]?[\d.,]+\s*(%|đ|triệu|tỷ)?$/.test(String(c).trim()) ? 'num' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>${src.note ? `<p class="dk-sheetnote">${esc(src.note)}</p>` : ''}</div>`;
+  }
+  if (src.quotes) return `<div class="dk-files">${src.quotes.map(q => `<div class="dk-file"><span class="dk-fileic">${dkIcon('doc')}</span><div><strong>${esc(q.name)}</strong><small>${esc(q.role)}</small><p>${esc(q.text)}</p></div>${q.consent ? `<span class="tag ok">${esc(src.tags?.[0] ?? 'Được phép gửi')}</span>` : `<span class="tag warn">${esc(src.tags?.[1] ?? 'Không gửi ra ngoài')}</span>`}</div>`).join('')}${src.note ? `<p class="dk-sheetnote">${esc(src.note)}</p>` : ''}</div>`;
+  return `<div class="dk-page-doc">${sourceBody(src)}</div>`;
+}
+function dataAppView() {
+  const sel = CASE.sources.find(x => x.id === s.srcSel) ?? null;
+  return `<div class="dk-app">
+    ${dkAppBar()}
+    <div class="dk-app-body">
+      <nav class="dk-side" aria-label="Báo cáo và chứng từ"><p>${esc(DESK.app.section ?? 'Báo cáo & chứng từ')} <b>${readCount()}/${CASE.sources.length}</b></p>
+        ${CASE.sources.map(x => `<button type="button" data-do="src" data-id="${x.id}" data-source="${x.id}" class="${sel?.id === x.id ? 'on' : ''}">${dkIcon(srcIcon(x))}<span><b>${esc(x.title)}</b><small>${esc(x.meta)}</small></span>${s.read[x.id] ? '<i class="dk-seen" aria-label="Đã xem">✓</i>' : '<i class="dk-new" aria-label="Chưa xem"></i>'}</button>`).join('')}</nav>
+      <section class="dk-main">${errorBox('data')}${sel
+        ? `<header class="dk-doc-head">${dkIcon(srcIcon(sel))}<div><h2>${esc(sel.title)}</h2><small>${esc(sel.meta)}</small></div></header>${appSource(sel)}`
+        : `<div class="dk-empty">${dkIcon('search')}<h2>${esc(UI.tabs.data)}</h2><p>${esc(UI.dataLead)}</p><button class="primary" data-do="src" data-id="${CASE.sources[0].id}">Mở mục đầu tiên</button></div>`}
+        <div class="dk-foot"><span>Đã xem ${readCount()}/${CASE.sources.length} mục</span><button class="primary" data-do="next" data-id="evp">Sang ${esc(UI.tabs.evp)} →</button></div>
+      </section>
+    </div>
+  </div>`;
+}
+function dkAppBar() {
+  return `<div class="dk-appbar"><span class="dk-logo">${dkIcon(DESK.appIcon ?? 'app')}</span><b>${esc(DESK.app.name)}</b><span class="dk-search">${dkIcon('search')}<span>${esc(DESK.app.search ?? 'Tìm kiếm…')}</span></span><span class="dk-me" title="Bạn">B</span></div>`;
+}
+
+// 3 · Rà soát: gắn cờ đúng các mục cần xử lý, ghi căn cứ như ghi chú trên phiếu
+function flagView() {
+  const n = chosen().length, F = DESK.flag ?? {};
+  return `<div class="dk-app">${dkAppBar()}
+    <section class="dk-main dk-flagmain">
+      <header class="dk-doc-head">${dkIcon('flag')}<div><h2>${esc(F.title ?? UI.tabs.evp)}</h2><small>${esc(UI.pick.lead)}</small></div><span class="dk-counter ${n === PICK ? 'ok' : ''}">Đã gắn cờ ${n}/${PICK}</span></header>
+      ${errorBox('evp')}
+      <div class="dk-queue eb-pillars" role="list">
+        <div class="dk-qhead" aria-hidden="true"><span>Mã</span><span>${esc(F.colItem ?? 'Mục')}</span><span>${esc(F.colMeta ?? 'Ghi nhận')}</span><span>${esc(F.colAction ?? 'Gắn cờ')}</span></div>
+        ${CASE.pillars.map((p, i) => {
+          const st = s.pillars[p.id] ?? {}, off = !st.on && n >= PICK, len = (st.evidence ?? '').trim().length;
+          return `<div class="dk-qrow ${st.on ? 'on' : ''}" role="listitem">
+            <span class="dk-qid">${esc(F.prefix ?? 'MỤC')}-${String(i + 1).padStart(2, '0')}</span>
+            <span class="dk-qtext">${esc(p.label)}</span>
+            <span class="dk-qmeta">${esc(p.meta ?? '')}</span>
+            <label class="dk-flag"><input type="checkbox" data-bind="pillar" data-id="${p.id}" ${st.on ? 'checked' : ''} ${off ? 'disabled' : ''}><span>${dkIcon('flag')}${st.on ? 'Đã gắn' : 'Gắn cờ'}</span></label>
+            ${st.on ? `<div class="dk-note"><label for="ev-${p.id}">${esc(F.noteLabel ?? 'Ghi chú căn cứ (có số liệu)')}</label><textarea id="ev-${p.id}" data-bind="evidence" data-id="${p.id}" rows="2" placeholder="${esc(UI.pick.placeholder)}">${esc(st.evidence ?? '')}</textarea><small class="${len >= MIN_EVIDENCE ? 'ok' : ''}">${len >= MIN_EVIDENCE ? '✓ Đủ căn cứ' : `Tối thiểu ${MIN_EVIDENCE} ký tự · đang có ${len}`}</small></div>` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="dk-foot"><span>${n < PICK ? `Gắn cờ thêm ${PICK - n} mục` : 'Đã đủ mục, kiểm tra ghi chú rồi sang bước sau'}</span><button class="primary" data-do="next" data-id="post">Sang ${esc(UI.tabs.post)} →</button></div>
+    </section>
+  </div>`;
+}
+
+// 4 · Soạn thư / bài đăng
+function composeView() {
+  const p = s.post, W = UI.write, social = W.preview !== 'email';
+  const quotes = CASE.sources.find(x => x.id === W.quoteSource)?.quotes ?? [];
+  const quote = quotes.find(q => q.id === p.quote);
+  const toField = `<fieldset class="dk-to"><legend>${social ? 'Đăng lên' : 'Đến'}</legend><select data-bind="post-channel" aria-label="${esc(W.channelLegend)}"><option value="">${esc(W.channelLegend)}…</option>${CASE.postChannels.map(([id, label]) => `<option value="${id}" ${p.channel === id ? 'selected' : ''}>${esc(label)}</option>`).join('')}</select></fieldset>`;
+  const editor = `<div class="dk-compose-win eb-form">
+      <div class="dk-cw-head"><b>${social ? 'Tạo bài viết' : 'Thư mới'}</b><span>${esc(W.sender)}</span></div>
+      ${toField}
+      <label class="dk-subject"><span>${social ? 'Tiêu đề' : 'Tiêu đề'}</span><input data-bind="post-title" maxlength="120" value="${esc(p.title)}" placeholder="${esc(W.titlePlaceholder)}"></label>
+      <div class="dk-toolbar cx-tools" role="toolbar" aria-label="Định dạng"><button type="button" data-do="fmt" data-id="bold"><b>B</b></button><button type="button" data-do="fmt" data-id="ul">• Danh sách</button><button type="button" data-do="fmt" data-id="ol">1. Đánh số</button>
+        <label class="dk-attach">${dkIcon('clip')}<select data-bind="post-quote" aria-label="${esc(W.quoteLabel)}"><option value="">${social ? 'Trích đánh giá…' : 'Đính kèm tệp…'}</option>${quotes.map(q => `<option value="${q.id}" ${p.quote === q.id ? 'selected' : ''}>${esc(q.name)}</option>`).join('')}</select></label></div>
+      <textarea class="dk-body" data-bind="post-body" rows="11" maxlength="2000" aria-label="${esc(W.bodyLabel)}" placeholder="${esc(W.bodyPlaceholder)}">${esc(p.body)}</textarea>
+      ${quote ? `<div class="dk-chip">${dkIcon(social ? 'chat' : 'doc')}<span><b>${esc(quote.name)}</b><small>${esc(quote.role)}</small></span><button type="button" data-do="unquote" aria-label="Bỏ tệp đính kèm">×</button></div>` : ''}
+      ${tableEditor()}
+      <div class="dk-cw-foot"><small class="eb-count ${p.body.trim().length >= MIN_POST ? 'ok' : ''}">${p.body.trim().length}/${MIN_POST} ký tự tối thiểu</small><button class="primary" data-do="next" data-id="plan">${dkIcon('send')} ${social ? 'Lên lịch & sang Planner' : 'Lưu thư & sang Planner'}</button></div>
+    </div>`;
+  return `<div class="dk-composer ${social ? 'social' : 'mail'}">${errorBox('post')}<div class="dk-compose-grid">${editor}<aside class="dk-preview" aria-label="Xem trước">${social ? `<div class="dk-phone"><div class="dk-phone-bar">9:41</div>${postPreview()}</div>` : postPreview()}</aside></div></div>`;
+}
+
+// 5 · Planner: kéo việc vào kế hoạch, ghim chỉ số lên bảng theo dõi
+function plannerView() {
+  const pl = s.plan, P = UI.plan;
+  const card = ([id, label]) => { const on = pl.channels.includes(id); return `<label class="dk-card ${on ? 'on' : ''}"><input type="checkbox" data-bind="plan-channel" value="${id}" ${on ? 'checked' : ''} ${!on && pl.channels.length >= MAX_CH ? 'disabled' : ''}><span>${esc(label)}</span><em>${on ? '✓ Trong kế hoạch' : '+ Đưa vào kế hoạch'}</em></label>`; };
+  return `<div class="dk-planner"><div class="dk-appbar" style="--dk-app:#3c4a63"><span class="dk-logo">${dkIcon('board')}</span><b>NOVA Planner · ${esc(UI.tabs.plan)}</b><span class="dk-search">${dkIcon('search')}<span>Tìm việc, chỉ số…</span></span><span class="dk-me" title="Bạn">B</span></div>${errorBox('plan')}
+    <div class="eb-plan">
+      <fieldset class="dk-board"><legend>${esc(P.channelLegend)} <small>${pl.channels.length}/${MAX_CH}</small></legend>
+        <div class="dk-cols"><div class="dk-col"><h3>Đề xuất <b>${CASE.planChannels.length - pl.channels.length}</b></h3>${CASE.planChannels.filter(([id]) => !pl.channels.includes(id)).map(card).join('')}</div>
+        <div class="dk-col plan"><h3>Kế hoạch tuần này <b>${pl.channels.length}</b></h3>${pl.channels.map(id => card(CASE.planChannels.find(c => c[0] === id))).join('') || '<p class="dk-dropzone">Chọn việc ở cột bên trái để đưa vào kế hoạch</p>'}</div></div>
+      </fieldset>
+      <fieldset class="dk-dash"><legend>${esc(P.kpiLegend)} <small>Ghim ${pl.kpis.length}/${KPI_N}</small></legend>
+        <div class="dk-widgets">${CASE.kpis.map(([id, label], i) => { const on = pl.kpis.includes(id); return `<label class="dk-widget ${on ? 'on' : ''}"><input type="checkbox" data-bind="plan-kpi" value="${id}" ${on ? 'checked' : ''} ${!on && pl.kpis.length >= KPI_N ? 'disabled' : ''}><span class="dk-wtitle">${esc(label)}</span><svg viewBox="0 0 100 30" aria-hidden="true"><polyline points="${[0, 1, 2, 3, 4, 5].map(x => `${x * 20},${22 - ((x * 7 + i * 5) % 14)}`).join(' ')}"/></svg><em>${dkIcon('pin')}${on ? 'Đã ghim' : 'Ghim lên bảng'}</em></label>`; }).join('')}</div>
+        <label class="dk-target">${esc(P.targetLabel)}<input data-bind="plan-target" maxlength="160" value="${esc(pl.target)}" placeholder="${esc(P.targetPlaceholder)}"></label>
+      </fieldset>
+    </div>
+    <div class="dk-foot"><span>Kế hoạch ${pl.channels.length}/${MAX_CH} việc · ${pl.kpis.length}/${KPI_N} chỉ số</span><button class="primary" data-do="next" data-id="handoff">Sang Chat với ${esc(CASE.managerShort)} →</button></div>
+  </div>`;
+}
+
+// 6 · Chat bàn giao
+function chatView() {
+  const missing = TABS.slice(2, 5).filter(([id]) => !done[id]());
+  const nEv = (s.event?.answer ?? '').trim().length;
+  const me = (html, at = '') => `<div class="dk-msg me"><div class="dk-bubble">${html}</div>${at ? `<time>${at}</time>` : ''}</div>`;
+  const boss = (html, at) => `<div class="dk-msg"><span class="dk-av">${dkInitial(CASE.managerShort)}</span><div><b>${esc(CASE.managerShort[0].toUpperCase() + CASE.managerShort.slice(1))}</b> <time>${esc(at)}</time><div class="dk-bubble">${html}</div></div></div>`;
+  return `<div class="dk-chat">
+    <aside class="dk-chatlist"><p>Trò chuyện</p><button type="button" class="on"><span class="dk-av">${dkInitial(CASE.managerShort)}</span><span><b>${esc(CASE.manager)}</b><small>Đang hoạt động</small></span></button><button type="button" disabled><span class="dk-av g">N</span><span><b>Nhóm ${esc(UI.topic)}</b><small>3 thành viên</small></span></button></aside>
+    <form class="dk-thread eb-handoff" data-form="handoff" novalidate>
+      <header><span class="dk-av">${dkInitial(CASE.managerShort)}</span><div><b>${esc(CASE.manager)}</b><small>${esc(CASE.handoff.subject)}</small></div></header>
+      <div class="dk-msgs">
+        ${boss(`Chị đã gửi email yêu cầu lúc sáng. Làm xong em nhắn chị kết quả ở đây nhé.`, '08:46')}
+        ${me(`<div class="dk-sumcard"><b>Tóm tắt công việc</b><ul>
+          <li><strong>${esc(UI.pick.summary)}:</strong> ${chosen().map(p => esc(p.label)).join(' · ') || '<em>chưa có</em>'}</li>
+          <li><strong>${esc(UI.write.summary)}:</strong> ${s.post.title ? esc(s.post.title) : '<em>chưa có</em>'}</li>
+          <li><strong>${esc(UI.plan.summaryChannels)}:</strong> ${s.plan.channels.map(id => esc(CASE.planChannels.find(c => c[0] === id)[1])).join('; ') || '<em>chưa chọn</em>'}</li>
+          <li><strong>${esc(UI.plan.summaryKpis)}:</strong> ${s.plan.kpis.map(id => esc(CASE.kpis.find(c => c[0] === id)[1])).join('; ') || '<em>chưa chọn</em>'}</li></ul></div>`)}
+        ${missing.length ? `<div class="eb-warning">Còn thiếu: ${missing.map(([id, label]) => `<button type="button" class="link" data-do="tab" data-id="${id}">${esc(label)}</button>`).join(', ')}.</div>` : ''}
+        ${boss(esc(CASE.handoff.question), '13:30')}
+        ${EV && s.event?.shownAt ? `${boss(`<b>${esc(EV.subject)}</b><br>${EV.body.map(esc).join('<br>')}`, EV.at)}
+          <div class="dk-reply eb-event"><label for="eb-ev">${esc(EV.prompt)} <span aria-hidden="true">*</span></label>
+            <textarea id="eb-ev" data-bind="event-answer" rows="3" maxlength="1000" aria-describedby="eb-ev-hint">${esc(s.event.answer ?? '')}</textarea>
+            <small id="eb-ev-hint" class="${nEv >= EV_MIN ? 'ok' : ''}">${esc(EV.hint)} · ${nEv}/${EV_MIN} ký tự tối thiểu</small>
+            ${errors.event ? `<p class="eb-error" role="alert">${esc(errors.event)}</p>` : ''}</div>` : ''}
+      </div>
+      <div class="dk-composebar"><label for="eb-rec">Khuyến nghị của em gửi ${esc(CASE.managerShort)} <span aria-hidden="true">*</span></label>
+        <textarea id="eb-rec" data-bind="recommendation" rows="3" maxlength="1200" aria-describedby="eb-rec-hint" placeholder="Nhập tin nhắn…">${esc(s.recommendation)}</textarea>
+        <small id="eb-rec-hint">${esc(CASE.handoff.hint)}</small>
+        ${errors.handoff ? `<p class="eb-error" role="alert">${esc(errors.handoff)}</p>` : ''}
+        <button type="submit" class="primary">${dkIcon('send')} ${s.submission ? 'Gửi phiên bản mới' : `Gửi cho ${esc(CASE.managerShort)}`}</button></div>
+    </form>
+  </div>`;
+}
+function deskRender() {
+  if (s.atDesk !== false) return deskScene();
+  const views = { brief: mailView, data: dataAppView, evp: flagView, post: composeView, plan: plannerView, handoff: chatView };
+  return dkChrome(views[s.tab]());
+}
+
 // ---------- Render ----------
 function render() {
   stagesBar();
   const views = { brief: briefView, data: dataView, evp: evpView, post: postView, plan: planView, handoff: handoffView };
   const focus = document.activeElement?.dataset?.bind ? { bind: document.activeElement.dataset.bind, id: document.activeElement.dataset.id, start: document.activeElement.selectionStart } : null;
-  app.innerHTML = `<div class="eb-app">${sidebar()}<section class="eb-main" aria-live="polite">${views[s.tab]()}</section></div>${taskBar()}`;
+  app.innerHTML = DESK ? deskRender() : `<div class="eb-app">${sidebar()}<section class="eb-main" aria-live="polite">${views[s.tab]()}</section></div>${taskBar()}`;
   applyMarks();
+  if (DESK && s.atDesk === false && s.tab === 'handoff') { const m = app.querySelector('.dk-msgs'); if (m) m.scrollTop = m.scrollHeight; }
   window.caseTools?.refresh?.();
   if (focus) {
     const el = app.querySelector(`[data-bind="${focus.bind}"]${focus.id ? `[data-id="${focus.id}"]` : ''}`);
@@ -652,13 +897,18 @@ function renderModal() {
 function open(o) { overlay = o; renderModal(); }
 
 // ---------- Sự kiện ----------
-function goTab(id) { s.tab = id; if (id === 'brief') s.read.brief = true; errors = {}; marks = {}; overlay = ''; renderModal(); save(); render(); scrollTo({ top: 0, behavior: 'smooth' }); caseX.pace.step(PACE_STEP[id] ?? 0); if (id === 'handoff') { maybeEvent(); if (s.event?.shownAt) render(); } }
+function goTab(id) { s.tab = id; if (DESK) s.atDesk = false; if (id === 'brief') s.read.brief = true; errors = {}; marks = {}; overlay = ''; renderModal(); save(); render(); scrollTo({ top: 0, behavior: 'smooth' }); caseX.pace.step(PACE_STEP[id] ?? 0); if (id === 'handoff') { maybeEvent(); if (s.event?.shownAt) render(); } }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-do]');
   if (!el) return;
   const { do: action, id } = el.dataset;
   switch (action) {
     case 'tab': goTab(id); return;
+    case 'laptop': s.atDesk = false; s.read.mailSeen = true; if (id) { s.tab = id; s.mailSel = id; (s.mailRead ??= {})[id] = true; } save(); render(); scrollTo({ top: 0 }); return;
+    case 'desk': s.atDesk = true; save(); render(); scrollTo({ top: 0 }); return;
+    case 'mail': s.mailSel = id; (s.mailRead ??= {})[id] = true; if (id === 'brief') s.read.brief = true; save(); render(); return;
+    case 'src': s.srcSel = id; s.read[id] = true; save(); render(); app.querySelector('.dk-main')?.scrollTo({ top: 0 }); return;
+    case 'unquote': s.post.quote = ''; save(); render(); return;
     case 'next': {
       // Bấm "Sang bước sau": bước hiện tại chưa đủ thì giữ nguyên, tô đỏ ô thiếu và nói rõ thiếu gì.
       const list = issues(s.tab);
@@ -768,6 +1018,11 @@ document.addEventListener('submit', async e => {
   track(inAttempt ? 'mission_resubmitted' : 'mission_submitted', { version: sub.version, attempt_version: inAttempt + 1 });
   viewVersion = null; open('feedback');
   aiReview(sub);
+});
+// Vùng bấm trên ảnh bàn làm việc (role="button") dùng được bằng bàn phím.
+document.addEventListener('keydown', e => {
+  const el = e.target.closest?.('[role="button"][data-do]');
+  if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); el.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 });
 addEventListener('hashchange', () => { if (location.hash === '#profile' && s.introSeen) open('portfolio'); });
 

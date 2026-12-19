@@ -11,6 +11,15 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    desk: {
+      domain: 'novacommerce.example', color: '#6b2fb3', appIcon: 'chart', composer: 'Studio · Tạo bài viết',
+      app: { name: 'NOVA Social Studio', host: 'studio.novacommerce.example', dataPath: 'insights', flagPath: 'planning', flagTab: 'Studio · Nhận định', section: 'Báo cáo kênh & bình luận', search: 'Tìm bài viết, bình luận…' },
+      flag: { title: 'Nhận định cho chiến dịch Tết', prefix: 'NĐ', colItem: 'Nhận định', colMeta: 'Số liệu', colAction: 'Chọn', noteLabel: 'Căn cứ số liệu' },
+      mails: [
+        ['Nhóm Thiết kế', 'NOVA Commerce', 'Bộ khung ảnh Tết đã lên thư mục chung', '08:10', ['Chào team Social,', 'Bộ khung ảnh và sticker Tết đã có trong thư mục chung, dùng được cho mọi kênh từ tuần sau.']],
+        ['Phòng Pháp chế', 'NOVA Commerce', 'Nhắc quy định ghi nhãn nội dung hợp tác', 'Hôm qua', ['Mọi bài hợp tác có trả phí cần ghi rõ là quảng cáo/hợp tác. Xem lại hướng dẫn trước khi đăng.']]
+      ]
+    },
     slug: 'social-media-executive',
     storageKey: 'vaoviec-workspace-mission-016-v1',
     caseName: 'NOVA Commerce · Lên nội dung mạng xã hội bán nồi chiên dịp Tết',

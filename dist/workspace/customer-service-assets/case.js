@@ -11,6 +11,15 @@ const CASE = {
   deadline: '15:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    desk: {
+      domain: 'novacommerce.example', color: '#0f6b5c', appIcon: 'chat',
+      app: { name: 'NOVA Helpdesk', host: 'helpdesk.novacommerce.example', dataPath: 'queues', flagPath: 'issues', flagTab: 'Helpdesk · Báo cáo vấn đề', section: 'Hàng đợi & tài liệu', search: 'Tìm ticket, mã đơn…' },
+      flag: { title: 'Báo cáo vấn đề ưu tiên', prefix: 'VĐ', colItem: 'Vấn đề', colMeta: 'Ghi nhận', colAction: 'Ưu tiên', noteLabel: 'Ghi chú căn cứ (số ticket, mã đơn, chính sách)' },
+      mails: [
+        ['Phòng Hành chính', 'NOVA Commerce', 'Giao ban tuần dời sang 9:30', '08:02', ['Chào cả nhà,', 'Giao ban tuần này dời sang 9:30 thứ Hai tại phòng họp tầng 3. Mọi người sắp xếp giúp nhé.']],
+        ['Bộ phận IT', 'NOVA Commerce', 'Bảo trì tổng đài 22:00 tối nay', 'Hôm qua', ['Tổng đài tạm ngừng 30 phút từ 22:00 để nâng cấp. Ticket trên Helpdesk vẫn nhận bình thường.']]
+      ]
+    },
     slug: 'customer-service',
     storageKey: 'vaoviec-workspace-mission-015-v1',
     caseName: 'NOVA Commerce · Xử lý hàng đợi khiếu nại sau đợt sale 12/12',
