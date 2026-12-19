@@ -31,3 +31,17 @@ Kết luận: chưa có nguồn công khai nào cho số **theo từng nghề v�
 
 - Không thay đổi `market-data.js`: các nghề vẫn hiện "Đang cập nhật".
 - Thêm `docs/market-data-template.csv` (82 nghề) để nhóm điền.
+
+## Cập nhật lần rà thứ hai (19/12/2026)
+
+Đã tìm thêm, chưa có nguồn nào cho bảng số theo từng vị trí và cấp bậc tải được trực tiếp:
+
+| Nguồn | Có gì | Dùng được không |
+|---|---|---|
+| Navigos Group (VietnamWorks), Báo cáo Lương và Thị trường Lao động 2026 (Talent Guide 2026) | Khảo sát hơn 250 doanh nghiệp và hơn 1.600 người lao động; có nhóm dưới 2 năm kinh nghiệm theo ngành (theo bài báo tóm tắt) | **Nguồn chính nên ưu tiên.** Nhóm cần tải bản gốc từ trang Navigos/VietnamWorks rồi ghép vị trí gần nhất cho 82 nghề. Bài báo tóm tắt: https://vneconomy.vn/muc-luong-tren-100-trieu-dongthang-xuat-hien-ngay-cang-nhieu.htm |
+| TopCV, công cụ tra cứu mức lương | Tra theo vị trí: https://www.topcv.vn/cong-cu-tra-cuu-muc-luong | Có thể dùng làm nguồn thứ hai để đối chiếu; cần ghi ngày tra và vị trí đã tra |
+| TopCV, báo cáo Xu hướng tuyển dụng 2026 | Theo tóm tắt: Kinh doanh/Bán hàng chiếm 47,5% nhu cầu tuyển dụng | Chỉ ở mức nhóm ngành, chưa đủ cho từng nghề; dùng để kiểm tra chéo cột demand |
+| JobsGO, báo cáo thị trường lao động 2025–2026 | https://jobsgo.vn/blog/bao-cao-thi-truong-lao-dong-nam-2025-2026/ | Nhận định chung (nhóm Junior 1–3 năm được tìm nhiều), không có bảng theo nghề |
+| CareerLink, bài lương từng nghề (ví dụ Data Analyst) | https://www.careerlink.vn/cam-nang-luong/muc-luong-data-analyst/ | Bài viết tham khảo, không nêu phương pháp → không dùng làm nguồn chính |
+
+Kết luận giữ nguyên: `dist/market-data.js` chưa điền số. Việc tiếp theo cho nhóm: tải Talent Guide 2026 bản gốc, điền `docs/market-data-template.csv` theo cách ở trên, ghi `source`, `sourceUrl`, `updated` cho từng dòng.
