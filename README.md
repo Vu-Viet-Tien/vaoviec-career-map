@@ -138,6 +138,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_058 `/workspace/demand-planning` | OPS_008 Dự báo nhu cầu (Kinh doanh & Vận hành) | Dự báo nồi chiên cho Tết, anh Phong | Hết hàng 12/42 ngày, nhu cầu ~12.000; tách khuyến mãi; 13.500 (12.000–15.000); không 9.000 + 10%, không 20.000 |
 | MISSION_059 `/workspace/logistics-sales` | SC_006 Kinh doanh logistics (Chuỗi cung ứng) | Báo giá vận chuyển cho chuỗi mỹ phẩm, anh Dũng | Vỡ 4,2%, mất ~95 triệu/tháng; giảm ~70 triệu so với chênh giá 36 triệu; giá 27.000đ có lãi; không giảm 15% dưới chi phí |
 | MISSION_060 `/workspace/system-analyst` | DATA_005 Phân tích hệ thống (Dữ liệu & Công nghệ) | Yêu cầu hoàn tiền tự động, chị Lan | Thẻ 52%, ví 18%, COD 30% cần luồng khác nhau; mốc 24 giờ; 37 lần hoàn trùng; không làm theo câu gốc, không hứa tức thì |
+| MISSION_061 `/workspace/hr-operations` | HR_010 Vận hành nhân sự (Nhân sự) | Đối soát bảng lương tháng 12, chị Hạnh | 4 người đã nghỉ vẫn có lương, 27 người tăng lương chưa nhập, 6 người mới thiếu; sửa kịp hạn; không chi bản nháp rồi trừ sau |
+| MISSION_062 `/workspace/product-operations` | DATA_010 Vận hành sản phẩm (Dữ liệu & Công nghệ) | Tổng hợp 1.240 phản hồi cho họp ưu tiên quý, anh Khoa | 38% trùng; đồng bộ chậm 23% doanh thu, hoá đơn 41%; 11 tuần năng lực; không xếp theo bình chọn, không làm hết yêu cầu khách lớn |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

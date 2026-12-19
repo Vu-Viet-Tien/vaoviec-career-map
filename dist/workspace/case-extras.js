@@ -75,7 +75,9 @@ const caseX = (() => {
     MISSION_057: [["Thông điệp trả lời điều khách quan tâm, có bằng chứng", PICK], ["Nội dung rõ lợi ích, đúng giọng, không tuyên bố sai", WRITE], ["Thử nghiệm và duyệt trước khi đăng, chỉ số hành vi", PLAN], ["Ý kiến cho chị Trang", ADVISE]],
     MISSION_058: [["Nhận định về dữ liệu, khuyến mãi, sai số, có số liệu", PICK], ["Email S&OP rõ con số, giả định, hạn chốt", WRITE], ["Kế hoạch đặt hàng xử lý cả thiếu và dư, chỉ số dự báo", PLAN], ["Ý kiến cho anh Phong", ADVISE]],
     MISSION_059: [["Nhận định về vấn đề khách, lợi ích, giá có lãi, có số liệu", PICK], ["Email báo giá rõ đề xuất, lợi ích bằng số, bảo mật", WRITE], ["Đề xuất có lãi, có cam kết, chỉ số khách quan tâm", PLAN], ["Ý kiến cho anh Dũng", ADVISE]],
-    MISSION_060: [["Phát hiện về yêu cầu và giới hạn hệ thống, có số liệu", PICK], ["Email chốt phạm vi rõ quyết định, có phương án", WRITE], ["Đặc tả kiểm thử được, chỉ số nghiệm thu", PLAN], ["Ý kiến cho chị Lan", ADVISE]]
+    MISSION_060: [["Phát hiện về yêu cầu và giới hạn hệ thống, có số liệu", PICK], ["Email chốt phạm vi rõ quyết định, có phương án", WRITE], ["Đặc tả kiểm thử được, chỉ số nghiệm thu", PLAN], ["Ý kiến cho chị Lan", ADVISE]],
+    MISSION_061: [["Lỗi bảng lương có số người, số tiền", PICK], ["Email Kế toán trưởng rõ việc, hạn, bảo mật", WRITE], ["Sửa kịp hạn và sửa gốc lỗi, chỉ số", PLAN], ["Ý kiến cho chị Hạnh", ADVISE]],
+    MISSION_062: [["Nhận định từ phản hồi đã làm sạch, gắn tác động, có số liệu", PICK], ["Email họp ưu tiên rõ đề xuất, số liệu, điều chưa chắc", WRITE], ["Quy trình phản hồi bớt thiên lệch, chỉ số quy trình", PLAN], ["Ý kiến cho anh Khoa", ADVISE]]
   };
   function criteria(id) {
     const list = CRITERIA[id];

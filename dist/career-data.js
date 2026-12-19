@@ -835,8 +835,8 @@ const careerData = {
       "role_name_vi": "Vận hành nhân sự",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Vận hành nhân sự & Quan hệ lao động",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_061",
       "role_description": "Vận hành hồ sơ, các mốc nhân sự và yêu cầu dịch vụ nội bộ.",
       "daily_tasks": [
         "Cập nhật hồ sơ nhân viên",
@@ -5660,8 +5660,8 @@ const careerData = {
       "role_name_vi": "Vận hành sản phẩm số",
       "industry_group": "Dữ liệu & Phân tích nghiệp vụ",
       "function": "Hệ thống doanh nghiệp & Vận hành sản phẩm",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_062",
       "role_description": "Vận hành quy trình, dữ liệu và phối hợp các đội để sản phẩm số hoạt động hiệu quả.",
       "daily_tasks": [
         "Chuẩn hóa SOP",
