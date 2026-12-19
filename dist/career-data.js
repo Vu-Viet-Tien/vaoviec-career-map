@@ -1094,8 +1094,8 @@ const careerData = {
       "role_name_vi": "Trải nghiệm và gắn kết nhân viên",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Truyền thông & Trải nghiệm nhân viên",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_073",
       "role_description": "Cải thiện các điểm tiếp xúc trong vòng đời nhân viên và tổ chức hoạt động gắn kết.",
       "daily_tasks": [
         "Hỗ trợ onboarding/offboarding",
@@ -1151,8 +1151,8 @@ const careerData = {
       "role_name_vi": "Phát triển tổ chức",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Phát triển tổ chức & Phân tích nhân sự",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_074",
       "role_description": "Hỗ trợ cải thiện cấu trúc, cách làm việc và văn hóa để tổ chức thực hiện mục tiêu.",
       "daily_tasks": [
         "Thu thập dữ liệu tổ chức",
