@@ -2607,8 +2607,8 @@ const careerData = {
       "role_name_vi": "Ngân hàng đầu tư",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Đầu tư & Thị trường vốn",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_082",
       "role_description": "Hỗ trợ giao dịch huy động vốn và mua bán sáp nhập qua phân tích tài chính, tài liệu giao dịch và thẩm định.",
       "daily_tasks": [
         "Lập mô hình tài chính và định giá theo kịch bản",
@@ -2673,8 +2673,8 @@ const careerData = {
       "role_name_vi": "Phân tích đầu tư",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Đầu tư & Thị trường vốn",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_081",
       "role_description": "Nghiên cứu doanh nghiệp và thị trường, lập mô hình định giá và hỗ trợ chuẩn bị hồ sơ ra quyết định đầu tư.",
       "daily_tasks": [
         "Nghiên cứu ngành và sàng lọc doanh nghiệp",
