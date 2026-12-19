@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'deal',
     slug: 'key-account-executive',
     storageKey: 'vaoviec-workspace-mission-041-v1',
     caseName: 'NOVA Commerce · Đàm phán hợp đồng năm mới với chuỗi điện máy Sao Việt',

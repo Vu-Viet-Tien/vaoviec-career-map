@@ -11,6 +11,7 @@ const CASE = {
   deadline: '15:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'notebook',
     slug: 'data-analyst',
     storageKey: 'vaoviec-workspace-mission-005-v1',
     caseName: 'NOVA Commerce · Doanh thu tuần 45 giảm 18%',

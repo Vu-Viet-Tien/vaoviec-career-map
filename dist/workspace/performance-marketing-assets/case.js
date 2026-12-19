@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'adsmanager',
     slug: 'performance-marketing-executive',
     storageKey: 'vaoviec-workspace-mission-009-v1',
     caseName: 'NOVA Commerce · Phân bổ 300 triệu quảng cáo tháng 12',
