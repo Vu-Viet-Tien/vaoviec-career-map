@@ -76,5 +76,7 @@ const SKILL_MAP = {
   MISSION_071: { C1: "Quản trị dữ liệu", C2: "Viết email công việc rõ ràng", C3: "Đối chiếu số liệu", C4: "Bảo vệ dữ liệu cá nhân" },
   MISSION_072: { C1: "Tư vấn và cấu hình ERP", C2: "Viết email cho khách hàng", C3: "Phân tích yêu cầu nghiệp vụ", C4: "Quản lý phạm vi dự án" },
   MISSION_073: { C1: "Đo lường và cải thiện trải nghiệm nhân viên", C2: "Viết email công việc rõ ràng", C3: "Phân tích khảo sát", C4: "Bảo vệ ẩn danh" },
-  MISSION_074: { C1: "Thiết kế tổ chức", C2: "Viết email công việc rõ ràng", C3: "Phân tích quy trình ra quyết định", C4: "Quản lý thay đổi" }
+  MISSION_074: { C1: "Thiết kế tổ chức", C2: "Viết email công việc rõ ràng", C3: "Phân tích quy trình ra quyết định", C4: "Quản lý thay đổi" },
+  MISSION_075: { C1: "Quản lý đối tác tiếp thị liên kết", C2: "Viết email công việc rõ ràng", C3: "Phát hiện gian lận từ số liệu", C4: "Áp dụng điều khoản hợp đồng" },
+  MISSION_076: { C1: "Quản lý khách hàng agency", C2: "Viết email cho khách hàng", C3: "Quản lý phạm vi và ngân sách", C4: "Thương lượng giữ quan hệ" }
 };

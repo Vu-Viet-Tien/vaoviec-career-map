@@ -1540,8 +1540,8 @@ const careerData = {
       "role_name_vi": "Tiếp thị liên kết",
       "industry_group": "Marketing & Truyền thông",
       "function": "Mạng xã hội & Creator",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_075",
       "role_description": "Vận hành mạng lưới đối tác tiếp thị liên kết và theo dõi hiệu quả chuyển đổi.",
       "daily_tasks": [
         "Tìm và hỗ trợ đối tác",
@@ -2082,8 +2082,8 @@ const careerData = {
       "role_name_vi": "Điều phối khách hàng tại agency",
       "industry_group": "Marketing & Truyền thông",
       "function": "Agency & Hoạch định truyền thông",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_076",
       "role_description": "Kết nối khách hàng với đội agency để triển khai chiến dịch đúng brief và tiến độ.",
       "daily_tasks": [
         "Làm rõ brief",

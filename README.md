@@ -152,6 +152,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_072 `/workspace/erp-consulting` | DATA_008 Tư vấn nghiệp vụ ERP (Dữ liệu & Công nghệ) | 37 yêu cầu tuỳ chỉnh của NOVA Home, anh Tùng | 22 cấu hình chuẩn, 9 đổi quy trình, 6 tuỳ chỉnh ~72 ngày công (so với ~444); 473 mã sai đơn vị tính; không làm đủ 37, không chuyển dữ liệu bẩn |
 | MISSION_073 `/workspace/employee-experience` | HR_012 Trải nghiệm và gắn kết nhân viên (Nhân sự) | Khảo sát gắn kết và team building 800 triệu, chị Hạnh | Cửa hàng 54% so với văn phòng 78%; 'được ghi nhận' 41%; lịch ca 38%; team building năm ngoái chỉ +1 điểm; không gửi ý kiến gốc |
 | MISSION_074 `/workspace/organizational-development` | HR_013 Phát triển tổ chức (Nhân sự) | Phòng Kinh doanh online duyệt báo giá chậm, chị Hạnh | 4 cấp duyệt, 3,5 ngày; 22% báo giá bị huỷ; 82% giảm ≤5%; trao quyền duyệt, bỏ cấp trưởng ca không cắt người; không thêm cấp phó |
+| MISSION_075 `/workspace/affiliate-marketing` | MKT_017 Tiếp thị liên kết (Marketing) | Hoa hồng affiliate tháng 3, chị Trang | Trang mã 62% đơn, 12% khách mới; blogger 74% khách mới; đối tác X huỷ 38%, tạm giữ ~31 triệu theo điều khoản; không tăng 12% cho tất cả |
+| MISSION_076 `/workspace/agency-account` | MKT_012 Điều phối khách hàng tại agency (Marketing) | NOVA Foods sửa lần 4, anh Việt | 840/600 giờ, 4/2 vòng sửa; 6 video ~90 triệu ngoài phạm vi; 2 lựa chọn, 1 người duyệt, chốt 20/12; không làm tặng, không giấu làm thêm giờ |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
