@@ -1,0 +1,34 @@
+/* Nền chung cho các skin: gỡ bố cục mặc định của engine trên các vỏ dùng chung, ẩn ô tick gốc, tô lỗi. */
+.kt-pillars.eb-pillars,.kt-plan.eb-plan,.kt-form.eb-form{display:block;gap:0}
+.kt-form.eb-form label,.kt-plan.eb-plan label{font-weight:inherit;font-size:inherit}
+.kt-form .kt-line,.kt-plan .kt-line{display:flex;align-items:center;gap:10px}
+.kt-line>span{flex:0 0 auto;font-weight:700}
+.kt-line>input,.kt-line>select{flex:1;min-width:0}
+.kt-form fieldset,.kt-plan fieldset{min-inline-size:0;margin:0}
+.kt-to{display:flex;align-items:center;gap:10px;padding:0;border:0}
+.kt-to legend{float:left;font-weight:700;margin-right:10px}
+.kt-to select{flex:1;min-width:0}
+.kt-pick,.kt-opt{position:relative}
+.kt-pick>label,.kt-opt{position:relative;display:block;cursor:pointer}
+.kt-pick>label>input,.kt-opt>input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.kt-pick>label:has(input:focus-visible),.kt-opt:has(input:focus-visible){outline:2px solid #3b82f6;outline-offset:2px}
+.kt-pick>label:has(input:disabled),.kt-opt:has(input:disabled){opacity:.45;cursor:not-allowed}
+.kt-ev{display:grid;gap:4px;padding:0 12px 10px}
+.kt-ev textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;font-size:13px}
+.kt-ev small,.kt-len,.kt-field small{font-size:12px;opacity:.85}
+.kt-ev small.ok,.kt-len.ok,.kt-field small.ok{color:#16a34a;opacity:1;font-weight:700}
+.kt-field{display:grid;gap:6px}
+.kt-field label{font-weight:700;font-size:14px}
+.kt-field textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;font-size:14px}
+.kt-submit{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.kt-tools{display:flex;flex-wrap:wrap;gap:4px}
+.kt-tablewrap{overflow-x:auto}
+.kt-table{border-collapse:collapse;width:100%;font-size:13.5px}
+.kt-table th,.kt-table td{padding:7px 10px;text-align:left;vertical-align:top}
+.kt-facts,.kt-quotes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kt-quotes li small{display:block;opacity:.75}.kt-quotes li p{margin:4px 0}
+.kt-quotes em{font-style:normal;font-size:12px;font-weight:700}.kt-quotes em.ok{color:#16a34a}.kt-quotes em.no{color:#dc2626}
+.sk-page #app .is-invalid{outline:2px solid #e5484d;outline-offset:3px}
+.sk-page #app .eb-error,.sk-page #app .eb-warning{margin-bottom:12px}
+.sk-page #app :is(input,select,textarea,button,label){transition:none}
+.kt-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

@@ -11,6 +11,7 @@ const CASE = {
   deadline: '16:30 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'docdesk',
     slug: 'import-export-documentation',
     storageKey: 'vaoviec-workspace-mission-013-v1',
     caseName: 'NOVA Commerce · Kiểm tra bộ chứng từ lô hàng nhập trước khi tàu cập cảng',

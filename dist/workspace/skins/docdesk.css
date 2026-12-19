@@ -1,0 +1,120 @@
+/* Chứng từ XNK: bàn gỗ, giấy tờ in màu, con dấu, cờ đỏ. */
+.sk-docdesk{--dd-wood:#6b4a2e;--dd-paper:#fffdf6;--dd-ink:#1d2430;--dd-mute:#5d6470;--dd-red:#c0262d;--dd-navy:#1f4e8c}
+.sk-docdesk #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-docdesk .dd{border-radius:16px;overflow:hidden;background:radial-gradient(circle at 15% 0%,#fffaf0,transparent 55%),repeating-linear-gradient(92deg,#efe3cc 0 22px,#f2e7d2 22px 46px,#ecdfc6 46px 76px);box-shadow:0 14px 34px #6b4a2e26;border:1px solid #e4d5b9;color:var(--dd-ink)}
+.sk-docdesk .dd-voyage{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 18px;background:linear-gradient(90deg,#e6f0fb,#f4f8fd);color:#0f2742;border-bottom:1px solid #d3e1f2}
+.sk-docdesk .dd-port small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#5b7ba3}.sk-docdesk .dd-port b{font-size:15px}
+.sk-docdesk .dd-sea{position:relative;flex:1 1 200px;height:40px}
+.sk-docdesk .dd-sea svg{position:absolute;inset:0;width:100%;height:100%}.sk-docdesk .dd-sea path{fill:none;stroke:#7aa7d8;stroke-width:3;stroke-dasharray:8 6}
+.sk-docdesk .dd-ship{position:absolute;top:2px;left:var(--p);font-size:24px;transition:left 1s ease;translate:-50% 0}
+.sk-docdesk .dd-chips{display:flex;gap:6px;flex-wrap:wrap}
+.sk-docdesk .dd-chips span{padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #d3e1f2;font-size:12px;font-weight:700}.sk-docdesk .dd-chips .warn{background:#f5b301;color:#2a1d00}
+.sk-docdesk .dd-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#ffffff80;border-bottom:1px solid #e4d5b9;scrollbar-width:none}
+.sk-docdesk .dd-tab{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:8px 14px;border:0;border-radius:6px 6px 0 0;background:#efe5d2;color:#5a4325;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #0003}
+.sk-docdesk .dd-tab.on{background:var(--dd-paper);color:var(--dd-ink);transform:translateY(-2px)}
+.sk-docdesk .dd-tab:focus-visible{outline:2px solid #f5b301;outline-offset:2px}
+.sk-docdesk .dd-no{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#3a2a18;color:#fff;font-size:11px}
+.sk-docdesk .dd-tab.ok .dd-no{background:#1f6b4e}
+.sk-docdesk .dd-stage{padding:18px}
+.sk-docdesk .dd-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:0;border-radius:8px;background:var(--dd-navy);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #0f2742}
+.sk-docdesk .dd-btn:hover{filter:brightness(1.1)}.sk-docdesk .dd-btn:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
+.sk-docdesk .kt-ghost{background:#fff;color:var(--dd-navy);box-shadow:inset 0 0 0 2px var(--dd-navy)}
+.sk-docdesk .dd-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-docdesk .dd-extras{margin-top:16px;padding:14px;border-radius:12px;background:var(--dd-paper)}
+.sk-docdesk .dd-h{margin:0 0 10px;color:#3a2a18;font-size:20px}
+
+/* Phiếu giao việc / tờ trình */
+.sk-docdesk .dd-memo{max-width:820px;margin:0 auto;padding:26px 30px;background:var(--dd-paper);box-shadow:0 10px 24px #6b4a2e2e;position:relative}
+.sk-docdesk .dd-memo-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-bottom:10px;margin-bottom:12px;border-bottom:3px double var(--dd-ink)}
+.sk-docdesk .dd-memo-head b{font-size:18px;letter-spacing:.12em}.sk-docdesk .dd-memo-head span{color:var(--dd-mute);font-size:13px}
+.sk-docdesk .dd-memo dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin:0 0 12px;font-size:14px}
+.sk-docdesk .dd-memo dt{color:var(--dd-mute);font-weight:700}.sk-docdesk .dd-memo dd{margin:0}
+.sk-docdesk .dd-memo p{line-height:1.6}
+.sk-docdesk .dd-sign{margin:16px 0;text-align:right;color:var(--dd-mute)}.sk-docdesk .dd-sign span{font:italic 22px "Segoe Script","Brush Script MT",cursive;color:var(--dd-navy)}
+.sk-docdesk .dd-note{margin:10px 0;padding:10px 14px;border-left:4px solid var(--dd-navy);background:#eef3fa;font-size:14px}
+.sk-docdesk .dd-note.urgent{border-color:var(--dd-red);background:#fdecec}.sk-docdesk .dd-note p{margin:4px 0}
+.sk-docdesk .dd-sub{display:grid;gap:12px}
+.sk-docdesk .dd-sub textarea{padding:10px;border:1px solid #d8d0bd;border-radius:6px;background:#fff}
+
+/* Bàn soi */
+.sk-docdesk .dd-desk{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+.sk-docdesk .dd-pile{display:grid;gap:10px}
+.sk-docdesk .dd-hint{margin:0;color:#6b4a2e;font-weight:700;font-size:13px}
+.sk-docdesk .dd-doc{position:relative;display:flex;gap:12px;align-items:center;padding:12px;border:0;border-radius:3px;background:var(--dd-paper);color:var(--dd-ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 3px 8px #6b4a2e33;transform:rotate(-1deg);transition:transform .15s}
+.sk-docdesk .dd-doc:nth-child(odd){transform:rotate(1deg)}
+.sk-docdesk .dd-doc:hover,.sk-docdesk .dd-doc.here{transform:translateX(6px) rotate(0)}
+.sk-docdesk .dd-doc.here{box-shadow:0 0 0 3px #f5b301,0 6px 14px #6b4a2e33}
+.sk-docdesk .dd-doc:focus-visible{outline:3px solid #f5b301}
+.sk-docdesk .dd-doc b{display:block;font-size:13.5px;line-height:1.3}.sk-docdesk .dd-doc small{color:var(--dd-mute);font-size:11.5px}
+.sk-docdesk .dd-doc.seen::after{content:"✓";position:absolute;top:6px;right:8px;color:#1f6b4e;font-weight:900}
+.sk-docdesk .dd-mini{display:grid;gap:3px;flex:0 0 34px;padding:6px 5px;border-top:6px solid var(--t);background:#f1ece0}
+.sk-docdesk .dd-mini i{height:3px;background:#c9c0ad}
+.sk-docdesk .dd-lens{min-width:0}
+.sk-docdesk .dd-sheet{position:relative;background:var(--dd-paper);box-shadow:0 12px 30px #6b4a2e33;animation:dd-drop .35s ease}
+@keyframes dd-drop{from{transform:translateY(-12px) rotate(-1deg);opacity:0}}
+.sk-docdesk .dd-band{padding:14px 20px;background:var(--t);color:#fff}.sk-docdesk .dd-band b{display:block;font-size:17px}.sk-docdesk .dd-band small{opacity:.85}
+.sk-docdesk .dd-paper-body{padding:16px 20px 26px;font-size:14px}
+.sk-docdesk .dd-paper-body .kt-table th{background:#f1ece0;border-bottom:2px solid var(--dd-ink);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.sk-docdesk .dd-paper-body .kt-table td{border-bottom:1px dotted #b9b2a1;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.sk-docdesk .dd-paper-body .kt-facts li{padding:8px 0 8px 22px;border-bottom:1px dotted #b9b2a1;line-height:1.55;position:relative}
+.sk-docdesk .dd-paper-body .kt-facts li::before{content:"§";position:absolute;left:2px;color:var(--dd-red);font-weight:900}
+.sk-docdesk .dd-paper-body .kt-quotes li{padding:10px;border:1px dashed #b9b2a1}
+.sk-docdesk .dd-stamp{position:absolute;right:22px;bottom:14px;padding:4px 12px;border:3px double var(--dd-red);border-radius:6px;color:var(--dd-red);font:900 15px ui-monospace,Consolas,monospace;transform:rotate(-12deg);opacity:.8}
+.sk-docdesk .dd-empty{display:grid;place-items:center;min-height:320px;border:3px dashed #d2bf9c;border-radius:14px;color:#8a6a45;background:#fffaf0;text-align:center}.sk-docdesk .dd-empty span{font-size:46px}
+
+/* Cờ sai lệch */
+.sk-docdesk .dd-flagboard{padding:20px;background:var(--dd-paper);box-shadow:0 10px 24px #6b4a2e2e}
+.sk-docdesk .dd-flagboard header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:12px}
+.sk-docdesk .dd-flagboard h2{margin:0;font-size:20px}.sk-docdesk .dd-flagboard header p{margin:0;flex:1 1 300px;color:var(--dd-mute)}
+.sk-docdesk .dd-count{padding:4px 12px;border-radius:999px;background:var(--dd-red);color:#fff;font-weight:800;font-size:13px}
+.sk-docdesk .dd-flags.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.sk-docdesk .dd-flag{border:1px solid #ddd3bd;border-radius:8px;background:#fff;transition:box-shadow .15s}
+.sk-docdesk .dd-flag>label{display:flex;gap:10px;padding:12px}
+.sk-docdesk .dd-flag.on{border-color:var(--dd-red);box-shadow:inset 5px 0 var(--dd-red)}
+.sk-docdesk .dd-pin{font-size:20px;line-height:1}.sk-docdesk .dd-ftext b{display:block;font-size:14px;line-height:1.35}.sk-docdesk .dd-ftext small{color:var(--dd-mute);font-size:12px}
+.sk-docdesk .dd-flag textarea{padding:8px;border:1px solid #e4b4b6;border-radius:6px;background:#fff8f8}
+
+/* Thư */
+.sk-docdesk .dd-letter-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
+.sk-docdesk .dd-letter.eb-form{position:relative;display:grid;gap:10px;padding:30px 32px 24px;background:var(--dd-paper);box-shadow:0 12px 30px #6b4a2e33}
+.sk-docdesk .dd-airmail{position:absolute;inset:0 0 auto;height:8px;background:repeating-linear-gradient(135deg,#c0262d 0 14px,#fff 14px 22px,#1f4e8c 22px 36px,#fff 36px 44px)}
+.sk-docdesk .dd-lh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;padding-bottom:10px;border-bottom:1px solid #d8d0bd}.sk-docdesk .dd-lh b{color:var(--dd-navy);letter-spacing:.08em}.sk-docdesk .dd-lh span{color:var(--dd-mute);font-size:12px}
+.sk-docdesk .dd-letter :is(input,select){padding:7px 4px;border:0;border-bottom:1px dotted #8b8270;border-radius:0;background:transparent}
+.sk-docdesk .dd-letter .kt-to legend,.sk-docdesk .dd-letter .kt-line>span{min-width:76px;font-size:13px;color:var(--dd-mute)}
+.sk-docdesk .dd-letter .kt-tools button{padding:4px 9px;border:1px solid #d8d0bd;border-radius:5px;background:#fff;font-size:12px}
+.sk-docdesk .dd-letter textarea.dd-lined{min-height:300px;padding:2px 4px;border:0;border-radius:0;background:repeating-linear-gradient(transparent 0 27px,#d9e2ef 27px 28px);line-height:28px;font:15px/28px Georgia,"Times New Roman",serif}
+.sk-docdesk .dd-letter :is(input,select,textarea):focus{outline:none;box-shadow:0 2px 0 var(--dd-navy)}
+.sk-docdesk .dd-sigline{display:grid;justify-items:end;color:var(--dd-mute)}.sk-docdesk .dd-sigline b{color:var(--dd-ink)}
+.sk-docdesk .dd-env{position:sticky;top:12px;display:grid;gap:10px;color:#6b4a2e;font-size:13px}.sk-docdesk .dd-env>p{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.sk-docdesk .dd-envelope{position:relative;display:grid;gap:2px;padding:44px 16px 18px;border-radius:4px;background:#efe2c6;color:var(--dd-ink);box-shadow:0 8px 16px #6b4a2e2e;background-image:linear-gradient(160deg,transparent 48%,#d9c7a3 49%,transparent 51%),linear-gradient(20deg,transparent 48%,#d9c7a3 49%,transparent 51%)}
+.sk-docdesk .dd-postmark{position:absolute;top:8px;right:10px;padding:6px;border:2px solid #8c1f2e;border-radius:50%;color:#8c1f2e;font:800 9px ui-monospace,monospace;transform:rotate(12deg)}
+.sk-docdesk .dd-meter{height:8px;border-radius:4px;background:#e4d5b9;overflow:hidden}.sk-docdesk .dd-meter span{display:block;height:100%;background:#f5b301}
+
+/* Lịch & dấu duyệt */
+.sk-docdesk .dd-cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-bottom:16px}
+.sk-docdesk .dd-cal div{padding:8px 6px;border-radius:6px;background:var(--dd-paper);font-size:12px;min-height:58px}
+.sk-docdesk .dd-cal b{display:block}.sk-docdesk .dd-cal small{color:var(--dd-mute);font-size:10.5px;line-height:1.2;display:block}
+.sk-docdesk .dd-cal .ship{background:#dbe8f8;box-shadow:inset 0 -4px var(--dd-navy)}.sk-docdesk .dd-cal .free{background:#fff1c7;box-shadow:inset 0 -4px #f5b301}.sk-docdesk .dd-cal .late{background:#fbe0e0}.sk-docdesk .dd-cal .late small{color:var(--dd-red)}
+.sk-docdesk .dd-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.sk-docdesk .dd-plan fieldset{padding:16px;border:0;background:var(--dd-paper);box-shadow:0 10px 24px #6b4a2e2e;display:grid;gap:10px}
+.sk-docdesk .dd-plan legend{float:left;width:100%;margin-bottom:6px;font-weight:800}.sk-docdesk .dd-plan legend small{color:var(--dd-red)}
+.sk-docdesk .dd-act{display:flex!important;gap:12px;align-items:center;padding:10px 12px;border:1px solid #ddd3bd;border-radius:8px;background:#fff;font-size:14px;line-height:1.4}
+.sk-docdesk .dd-seal{flex:0 0 auto;display:grid;place-items:center;width:58px;height:58px;border:3px solid #b9b2a1;border-radius:50%;color:#b9b2a1;font:900 11px ui-monospace,monospace;transform:rotate(-12deg)}
+.sk-docdesk .dd-act.on{border-color:#1f6b4e;background:#f0faf4}.sk-docdesk .dd-act.on .dd-seal{border-color:#1f6b4e;color:#1f6b4e;background:#e2f4e9}
+.sk-docdesk .dd-kpi{display:flex!important;gap:10px;align-items:flex-start;padding:8px 2px;border-bottom:1px dotted #b9b2a1;font-size:14px}
+.sk-docdesk .dd-box{flex:0 0 22px;display:grid;place-items:center;height:22px;border:2px solid var(--dd-ink);border-radius:3px;color:var(--dd-red);font-weight:900}
+.sk-docdesk .dd-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-docdesk .dd-plan .kt-target input{padding:8px;border:1px solid #d8d0bd;border-radius:6px}
+
+
+@media (max-width:900px){
+  .sk-docdesk .dd-desk,.sk-docdesk .dd-letter-wrap,.sk-docdesk .dd-plan.eb-plan{grid-template-columns:minmax(0,1fr)}
+  .sk-docdesk .dd-env{position:static}.sk-docdesk .dd-cal{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .sk-docdesk #app{padding:8px}.sk-docdesk .dd-stage{padding:12px 10px}
+  .sk-docdesk .dd-memo,.sk-docdesk .dd-letter.eb-form{padding:20px 14px}
+  .sk-docdesk .dd-memo dl{grid-template-columns:minmax(0,1fr)}
+  .sk-docdesk .dd-letter .kt-line,.sk-docdesk .dd-letter .kt-to{flex-wrap:wrap}
+  .sk-docdesk .dd-paper-body{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){.sk-docdesk .dd-sheet{animation:none}.sk-docdesk .dd-ship{transition:none}}
