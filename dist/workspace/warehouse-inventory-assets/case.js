@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'warehouse',
     slug: 'warehouse-inventory-operations',
     storageKey: 'vaoviec-workspace-mission-014-v1',
     caseName: 'NOVA Commerce · Đối chiếu kiểm kê cuối tháng ở kho Bắc Ninh',

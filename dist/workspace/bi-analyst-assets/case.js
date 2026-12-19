@@ -11,6 +11,7 @@ const CASE = {
   deadline: '11:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'datalab',
     slug: 'business-intelligence-analyst',
     storageKey: 'vaoviec-workspace-mission-019-v1',
     caseName: 'NOVA Commerce · Kiểm tra con số “doanh thu tăng 18%” trên dashboard',

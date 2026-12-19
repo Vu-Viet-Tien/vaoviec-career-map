@@ -11,6 +11,7 @@ const CASE = {
   deadline: '12:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'warroom',
     slug: 'public-relations',
     storageKey: 'vaoviec-workspace-mission-026-v1',
     caseName: 'NOVA Commerce · Bài báo “nồi chiên NOVA bốc khói” lan trên mạng',

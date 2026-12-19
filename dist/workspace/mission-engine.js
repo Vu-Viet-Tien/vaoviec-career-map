@@ -318,7 +318,7 @@ function maybeEvent() {
   s.event = { id: EV.id, shownAt: Date.now(), answer: '' };
   save();
   // Chế độ bàn làm việc: tin mới hiện ngay trong Chat (và có bản trong Mail), không bật hộp thoại.
-  if (DESK) { window.vvToast?.(`${EV.from} vừa nhắn thêm: ${EV.subject}`, 'info'); return; }
+  if (DESK || SKIN) { window.vvToast?.(`${EV.from} vừa nhắn thêm: ${EV.subject}`, 'info'); return; }
   open('event');
 }
 function eventMail() {
@@ -872,13 +872,26 @@ function deskRender() {
   return dkChrome(views[s.tab]());
 }
 
+// ---------- Giao diện riêng theo nghề (skin) ----------
+// Case khai báo CASE.ui.skin = 'tên'; trang nạp /workspace/skins/<tên>.js trước engine, file đó đăng ký window.VVSkins[tên].
+// Skin chỉ vẽ lại màn hình: vẫn dùng data-bind / data-do và các lớp kiểm tra lỗi của engine nên state, bài nộp và AI chấm không đổi.
+const SKIN = UI.skin ? window.VVSkins?.[UI.skin] ?? null : null;
+const M = SKIN ? {
+  get s() { return s; }, CASE, UI, TABS, PICK, MAX_CH, KPI_N, MIN_EVIDENCE, MIN_POST, MIN_REC, EV, EV_MIN, esc,
+  done, chosen, readCount, nextStep, errorBox, sourceBody, postPreview, tableEditor, quickDataBtn, eventMail,
+  get errors() { return errors; }, save, render: () => render(), toast: (m, t) => window.vvToast?.(m, t ?? 'info'),
+  handoffExtras: () => caseX.handoff(CASE.id) + caseX.criteria(CASE.id)
+} : null;
+if (SKIN) { document.body.classList.add('sk-page', `sk-${UI.skin}`); if (SKIN.css) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = SKIN.css; document.head.append(l); } }
+
 // ---------- Render ----------
 function render() {
   stagesBar();
   const views = { brief: briefView, data: dataView, evp: evpView, post: postView, plan: planView, handoff: handoffView };
   const focus = document.activeElement?.dataset?.bind ? { bind: document.activeElement.dataset.bind, id: document.activeElement.dataset.id, start: document.activeElement.selectionStart } : null;
-  app.innerHTML = DESK ? deskRender() : `<div class="eb-app">${sidebar()}<section class="eb-main" aria-live="polite">${views[s.tab]()}</section></div>${taskBar()}`;
+  app.innerHTML = SKIN ? SKIN.render(M) : DESK ? deskRender() : `<div class="eb-app">${sidebar()}<section class="eb-main" aria-live="polite">${views[s.tab]()}</section></div>${taskBar()}`;
   applyMarks();
+  SKIN?.after?.(M, app);
   if (DESK && s.atDesk === false && s.tab === 'handoff') { const m = app.querySelector('.dk-msgs'); if (m) m.scrollTop = m.scrollHeight; }
   window.caseTools?.refresh?.();
   if (focus) {
@@ -902,6 +915,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-do]');
   if (!el) return;
   const { do: action, id } = el.dataset;
+  if (SKIN?.onAction?.(action, id, el, M)) return;
   switch (action) {
     case 'tab': goTab(id); return;
     case 'laptop': s.atDesk = false; s.read.mailSeen = true; if (id) { s.tab = id; s.mailSel = id; (s.mailRead ??= {})[id] = true; } save(); render(); scrollTo({ top: 0 }); return;

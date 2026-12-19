@@ -1,0 +1,176 @@
+/* Giao diện PR: phòng điều phối khủng hoảng, nền tối, điểm nhấn đỏ cảnh báo. */
+.sk-warroom{--wr-bg:#0f1218;--wr-panel:#171c25;--wr-line:#2a3140;--wr-ink:#e9edf4;--wr-mute:#9aa5b8;--wr-red:#ff4d4f;--wr-amber:#ffb020;--wr-blue:#4ea1ff;--wr-ok:#3ecf8e}
+.sk-warroom #app{max-width:1360px;margin:0 auto;padding:14px 16px 28px}
+.sk-warroom .wr{border-radius:16px;background:var(--wr-bg);color:var(--wr-ink);overflow:hidden;box-shadow:0 18px 50px #0f121866}
+.sk-warroom .wr-ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.sk-warroom .wr-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 18px;background:linear-gradient(90deg,#2a0d10,#171c25 45%);border-bottom:1px solid var(--wr-line)}
+.sk-warroom .wr-live{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;background:var(--wr-red);color:#fff;font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.1em}
+.sk-warroom .wr-live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:wr-blink 1s infinite}
+@keyframes wr-blink{50%{opacity:.2}}
+.sk-warroom .wr-title{font-size:15px;flex:1 1 220px}
+.sk-warroom .wr-ticker{display:flex;gap:16px;flex-wrap:wrap}
+.sk-warroom .wr-ticker span{display:grid;line-height:1.1}.sk-warroom .wr-ticker small{font-size:10px;color:var(--wr-mute);text-transform:uppercase;letter-spacing:.06em}.sk-warroom .wr-ticker strong{font:800 18px ui-monospace,Consolas,monospace}
+.sk-warroom .wr-ticker span:nth-child(2) strong{color:var(--wr-red)}
+.sk-warroom .wr-clock{display:grid;justify-items:end;padding:4px 12px;border:1px solid var(--wr-line);border-radius:10px;background:#0b0e13}
+.sk-warroom .wr-clock small{font-size:10px;color:var(--wr-mute);text-transform:uppercase}
+.sk-warroom .wr-clock strong{font:800 22px ui-monospace,Consolas,monospace;color:var(--wr-amber);letter-spacing:.04em}
+.sk-warroom .wr-clock strong.late{color:var(--wr-red);animation:wr-blink 1.2s infinite}
+.sk-warroom .wr-body-grid{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:620px}
+.sk-warroom .wr-nav{display:flex;flex-direction:column;gap:4px;padding:14px 10px;background:var(--wr-panel);border-right:1px solid var(--wr-line)}
+.sk-warroom .wr-nav button{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:var(--wr-mute);font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
+.sk-warroom .wr-nav button:hover{background:#ffffff0d;color:var(--wr-ink)}
+.sk-warroom .wr-nav button.on{background:#ff4d4f1f;color:#fff;box-shadow:inset 3px 0 var(--wr-red)}
+.sk-warroom .wr-nav button:focus-visible{outline:2px solid var(--wr-blue);outline-offset:-2px}
+.sk-warroom .wr-done{margin-left:auto;font-style:normal;color:var(--wr-ok);font-weight:800}
+.sk-warroom .wr-nav-foot{margin-top:auto;padding:12px;border-top:1px solid var(--wr-line);font-size:13px}.sk-warroom .wr-nav-foot small{display:block;color:var(--wr-mute)}
+.sk-warroom .wr-main{padding:20px 22px;min-width:0}
+.sk-warroom .wr-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px}
+.sk-warroom .wr-head h2{margin:0;font-size:22px}.sk-warroom .wr-head p{margin:0;color:var(--wr-mute)}
+.sk-warroom .wr-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border:0;border-radius:9px;background:var(--wr-red);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.sk-warroom .wr-btn:hover{filter:brightness(1.1)}.sk-warroom .wr-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sk-warroom .wr-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-warroom .wr-extras{margin-top:16px;color:var(--wr-ink)}
+.sk-warroom .wr .eb-error,.sk-warroom .wr .eb-warning{margin-bottom:12px}
+
+/* Chỉ đạo */
+.sk-warroom .wr-pinned{max-width:760px;padding:22px 24px;border-radius:14px;background:var(--wr-panel);border:1px solid var(--wr-line);box-shadow:inset 4px 0 var(--wr-amber)}
+.sk-warroom .wr-kicker{display:flex;align-items:center;gap:6px;margin:0 0 8px;color:var(--wr-amber);font:700 12px ui-monospace,Consolas,monospace}
+.sk-warroom .wr-pinned h2{margin:0 0 10px;font-size:22px}.sk-warroom .wr-pinned p{line-height:1.6}
+
+/* Bàn tin */
+.sk-warroom .wr-desk{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.sk-warroom .wr-card{border-radius:12px;background:var(--wr-panel);border:1px solid var(--wr-line);overflow:hidden}
+.sk-warroom .wr-card.open{grid-column:1/-1}
+.sk-warroom .wr-card.is-invalid{border-color:var(--wr-red)}
+.sk-warroom .wr-card-head{display:grid;grid-template-columns:auto auto 1fr;gap:6px 8px;align-items:center;width:100%;padding:14px 16px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sk-warroom .wr-card-head:hover{background:#ffffff08}.sk-warroom .wr-card-head:focus-visible{outline:2px solid var(--wr-blue);outline-offset:-2px}
+.sk-warroom .wr-card-head b{grid-column:1/-1;font-size:16px}.sk-warroom .wr-card-head small{grid-column:1/-1;color:var(--wr-mute)}
+.sk-warroom .wr-label{font:800 10px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--wr-blue)}
+.sk-warroom .wr-new{font:800 10px ui-monospace,Consolas,monospace;padding:2px 6px;border-radius:4px;background:var(--wr-amber);color:#1b1300;justify-self:start}
+.sk-warroom .wr-seen{font:800 10px ui-monospace,Consolas,monospace;padding:2px 6px;border-radius:4px;background:#3ecf8e26;color:var(--wr-ok);justify-self:start}
+.sk-warroom .wr-card-body{padding:0 16px 16px}
+.sk-warroom .wr-paper{max-width:760px;padding:18px 22px;border-radius:6px;background:#fbfaf7;color:#1c1f24;font-family:"Times New Roman",Times,serif}
+.sk-warroom .wr-mast{padding-bottom:8px;margin-bottom:10px;border-bottom:3px double #1c1f24;font:900 22px "Times New Roman",Times,serif;letter-spacing:.06em}.sk-warroom .wr-mast small{font:400 12px system-ui,sans-serif;color:#6b7280;letter-spacing:0}
+.sk-warroom .wr-paper h3{margin:0 0 12px;font-size:24px;line-height:1.25}
+.sk-warroom .wr-paper p{line-height:1.6;font-size:15px}
+.sk-warroom .wr-video{display:flex;align-items:center;gap:10px;height:150px;justify-content:center;border-radius:6px;background:repeating-linear-gradient(135deg,#2a2f38 0 12px,#313743 12px 24px);color:#fff;font:600 13px system-ui,sans-serif}
+.sk-warroom .wr-video .wr-ic{width:44px;height:44px;padding:10px;border-radius:50%;background:#ffffff26;fill:#fff;stroke:none}
+.sk-warroom .wr-metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sk-warroom .wr-metrics div{padding:12px 14px;border-radius:10px;background:#0b0e13;border:1px solid var(--wr-line)}
+.sk-warroom .wr-metrics small{display:block;color:var(--wr-mute);font-size:12px}.sk-warroom .wr-metrics strong{display:block;margin:4px 0;font:800 20px ui-monospace,Consolas,monospace}
+.sk-warroom .wr-metrics svg{width:100%;height:24px}.sk-warroom .wr-metrics polyline{fill:none;stroke:var(--wr-red);stroke-width:2}
+.sk-warroom .wr-folder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.sk-warroom .wr-folder li{padding:12px;border-radius:10px;background:#0b0e13;border:1px solid var(--wr-line);font-size:14px}
+.sk-warroom .wr-folder small{display:block;color:var(--wr-mute)}.sk-warroom .wr-folder p{line-height:1.5}
+.sk-warroom .wr-folder span{font-size:12px;font-weight:800}.sk-warroom .wr-folder .ok{color:var(--wr-ok)}.sk-warroom .wr-folder .no{color:var(--wr-red)}
+.sk-warroom .wr-dossier{margin:0;padding:0 0 0 20px;display:grid;gap:8px;line-height:1.6}
+.sk-warroom .wr-dossier li::marker{color:var(--wr-amber);font-weight:800}
+
+/* Bảng nhận định */
+.sk-warroom .wr-cork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.sk-warroom .wr-cork.is-invalid .key{outline:2px solid var(--wr-red)}
+.sk-warroom .wr-cork-col{padding:16px;border-radius:12px;background:#2a2118 radial-gradient(#ffffff0a 1px,transparent 1px) 0 0/10px 10px;min-width:0}
+.sk-warroom .wr-cork-col.key{background:#18231f radial-gradient(#ffffff0a 1px,transparent 1px) 0 0/10px 10px;border:1px dashed #3ecf8e88}
+.sk-warroom .wr-cork-col h3{display:flex;justify-content:space-between;margin:0 0 12px;font-size:15px}.sk-warroom .wr-cork-col h3 small{color:var(--wr-amber)}
+.sk-warroom .wr-drop{color:var(--wr-mute);text-align:center;padding:30px 10px}
+.sk-warroom .wr-note{margin-bottom:12px;border-radius:3px;background:#fff6b8;color:#2b2610;box-shadow:3px 4px 8px #0006;transform:rotate(-.8deg)}
+.sk-warroom .wr-note.t1{background:#ffd9e2;transform:rotate(.8deg)}.sk-warroom .wr-note.t2{background:#d6ecff;transform:rotate(-.4deg)}.sk-warroom .wr-note.t3{background:#e0f7d8;transform:rotate(.5deg)}
+.sk-warroom .wr-note.on{transform:none}
+.sk-warroom .wr-note label{position:relative;display:grid;gap:4px;padding:14px 14px 10px;cursor:pointer}
+.sk-warroom .wr-note input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.sk-warroom .wr-note label:has(input:focus-visible){outline:2px solid var(--wr-blue);outline-offset:2px}
+.sk-warroom .wr-note label:has(input:disabled){opacity:.55;cursor:not-allowed}
+.sk-warroom .wr-note b{font-size:15px;line-height:1.35}.sk-warroom .wr-note small{font-size:12px;color:#5b5435}
+.sk-warroom .wr-note em{font-style:normal;font-size:12px;font-weight:800;color:#a3361a}
+.sk-warroom .wr-note textarea{display:block;width:calc(100% - 24px);margin:0 12px 4px;padding:8px;border:1px solid #0002;border-radius:4px;background:#fffdf0;color:#1c1f24;font:inherit;font-size:13px;resize:vertical}
+.sk-warroom .wr-len{display:block;padding:0 12px 10px;font-size:12px;color:#5b5435}.sk-warroom .wr-len.ok{color:#1f7a4c;font-weight:700}
+
+/* Thư báo chí */
+.sk-warroom .wr-press{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.sk-warroom .wr-letter{display:grid;gap:12px;padding:26px 30px;border-radius:6px;background:#fff;color:#1c1f24;box-shadow:0 12px 30px #0008}
+.sk-warroom .wr-lh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-bottom:12px;border-bottom:2px solid #c8102e}
+.sk-warroom .wr-lh b{font-size:18px;letter-spacing:.08em;color:#c8102e}.sk-warroom .wr-lh span{color:#6b7280;font-size:13px}
+.sk-warroom .wr-letter fieldset{display:flex;align-items:center;gap:10px;margin:0;padding:0;border:0;min-inline-size:0}
+.sk-warroom .wr-letter legend{float:left;font-weight:800;font-size:14px;min-width:70px}
+.sk-warroom .wr-row{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}.sk-warroom .wr-row span{min-width:70px}
+.sk-warroom .wr-letter :is(input,.sk-warroom select){flex:1;min-width:0;padding:8px 4px;border:0;border-bottom:1px solid #d6d9de;border-radius:0;background:transparent;font:inherit;font-weight:500;color:inherit}
+.sk-warroom .wr-letter textarea.wr-body{width:100%;min-height:280px;padding:10px 4px;border:0;border-top:1px solid #eef0f3;border-radius:0;background:transparent;font:15px/1.7 "Times New Roman",Times,serif;color:inherit;resize:vertical}
+.sk-warroom .wr-letter :is(input,.sk-warroom select,.sk-warroom textarea):focus{outline:none;box-shadow:0 2px 0 #c8102e}
+.sk-warroom .wr-letter .is-invalid,.sk-warroom .wr-letter fieldset.is-invalid select{box-shadow:0 2px 0 #c8102e;background:#fff1f2}
+.sk-warroom .wr-tools{display:flex;flex-wrap:wrap;gap:4px}.sk-warroom .wr-tools button{border:1px solid #d6d9de;background:#fff;border-radius:6px;padding:4px 9px;font-size:13px;cursor:pointer;color:#1c1f24}
+.sk-warroom .wr-side{position:sticky;top:12px;display:grid;gap:10px;padding:16px;border-radius:12px;background:var(--wr-panel);border:1px solid var(--wr-line)}
+.sk-warroom .wr-side h3{margin:4px 0 0;font-size:14px;color:var(--wr-mute);text-transform:uppercase;letter-spacing:.06em}
+.sk-warroom .wr-side p{margin:0;font-size:13px;color:var(--wr-mute)}
+.sk-warroom .wr-meter{height:8px;border-radius:4px;background:#0b0e13;overflow:hidden}.sk-warroom .wr-meter span{display:block;width:var(--p);height:100%;background:linear-gradient(90deg,var(--wr-red),var(--wr-amber),var(--wr-ok))}
+.sk-warroom .wr-check{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px}
+.sk-warroom .wr-check li::before{content:"○ ";color:var(--wr-mute)}.sk-warroom .wr-check li.ok{color:var(--wr-ok)}.sk-warroom .wr-check li.ok::before{content:"● "}
+.sk-warroom .wr-mini{max-height:260px;overflow:auto;border-radius:8px;background:#fff;color:#1c1f24;font-size:12px;padding:8px;zoom:.85}
+
+/* Kế hoạch 24 giờ */
+.sk-warroom .wr-plan{display:grid;gap:16px}
+.sk-warroom .wr-plan fieldset{margin:0;padding:16px;border:1px solid var(--wr-line);border-radius:12px;background:var(--wr-panel);min-inline-size:0}
+.sk-warroom .wr-plan legend{padding:0 8px;font-weight:800}.sk-warroom .wr-plan legend small{color:var(--wr-amber)}
+.sk-warroom .wr-plan fieldset.is-invalid{border-color:var(--wr-red)}
+.sk-warroom .wr-slots{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative}
+.sk-warroom .wr-slots li{display:grid;gap:8px;align-content:start;padding:12px;border-radius:10px;background:#0b0e13;border-top:3px solid var(--wr-red);min-height:110px}
+.sk-warroom .wr-slots li:nth-child(2){border-color:var(--wr-amber)}.sk-warroom .wr-slots li:nth-child(3){border-color:var(--wr-blue)}
+.sk-warroom .wr-slot-t{font:800 13px ui-monospace,Consolas,monospace;color:var(--wr-mute)}
+.sk-warroom .wr-slot-empty{color:#5d677a;font-size:13px}
+.sk-warroom .wr-pool{display:flex;flex-wrap:wrap;gap:8px}
+.sk-warroom .wr-chip{position:relative;display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--wr-line);background:#202734;cursor:pointer;font-size:14px;line-height:1.4;max-width:100%}
+.sk-warroom .wr-chip.on{background:#ff4d4f1f;border-color:var(--wr-red)}
+.sk-warroom .wr-chip input,.sk-warroom .wr-screen input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.sk-warroom .wr-chip:has(input:focus-visible),.sk-warroom .wr-screen:has(input:focus-visible){outline:2px solid var(--wr-blue);outline-offset:2px}
+.sk-warroom .wr-chip:has(input:disabled),.sk-warroom .wr-screen:has(input:disabled){opacity:.45;cursor:not-allowed}
+.sk-warroom .wr-screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:12px}
+.sk-warroom .wr-screen{position:relative;display:grid;gap:6px;padding:12px;border-radius:10px;background:#0b0e13;border:1px solid var(--wr-line);cursor:pointer;font-size:14px}
+.sk-warroom .wr-screen svg{width:100%;height:30px}.sk-warroom .wr-screen polyline{fill:none;stroke:#3a4356;stroke-width:2}
+.sk-warroom .wr-screen em{font-style:normal;font:800 10px ui-monospace,Consolas,monospace;color:var(--wr-mute)}
+.sk-warroom .wr-screen.on{border-color:var(--wr-ok);box-shadow:0 0 0 1px var(--wr-ok),0 0 18px #3ecf8e33}
+.sk-warroom .wr-screen.on polyline{stroke:var(--wr-ok)}.sk-warroom .wr-screen.on em{color:var(--wr-ok)}
+.sk-warroom .wr-target input{flex:1;min-width:0;padding:9px 10px;border:1px solid var(--wr-line);border-radius:8px;background:#0b0e13;color:var(--wr-ink);font:inherit;font-weight:500}
+
+/* Kênh chat */
+.sk-warroom .wr-channel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:900px;height:min(760px,calc(100dvh - 160px));min-height:520px;margin:0;border-radius:12px;background:var(--wr-panel);border:1px solid var(--wr-line);overflow:hidden}
+.sk-warroom .wr-channel>header{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--wr-line)}.sk-warroom .wr-channel>header span{color:var(--wr-mute);font-size:13px}
+.sk-warroom .wr-msgs{overflow:auto;padding:14px 16px;display:grid;gap:14px;align-content:start}
+.sk-warroom .wr-msg{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px}
+.sk-warroom .wr-av{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#3a4356;font-weight:800}
+.sk-warroom .wr-msg.me .wr-av{background:var(--wr-blue);color:#06121f}.sk-warroom .wr-msg.hot .wr-av{background:var(--wr-red)}
+.sk-warroom .wr-msg time{font-size:12px;color:var(--wr-mute)}.sk-warroom .wr-msg p{margin:4px 0;line-height:1.55}
+.sk-warroom .wr-sum{margin-top:6px;padding:10px 12px;border-left:3px solid var(--wr-blue);border-radius:4px;background:#0b0e13;font-size:14px}.sk-warroom .wr-sum ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.sk-warroom .wr-breaking{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:#ff4d4f26;color:#ffd6d6;font-weight:700;font-size:14px}
+.sk-warroom .wr-breaking span{padding:2px 8px;border-radius:4px;background:var(--wr-red);color:#fff;font:800 11px ui-monospace,Consolas,monospace;animation:wr-blink 1.2s infinite}
+.sk-warroom .wr-field{display:grid;gap:6px}.sk-warroom .wr-field label{font-weight:800;font-size:13px}
+.sk-warroom .wr-field textarea{width:100%;padding:10px;border:1px solid var(--wr-line);border-radius:8px;background:#0b0e13;color:var(--wr-ink);font:inherit;font-size:14px;resize:vertical}
+.sk-warroom .wr-field textarea:focus{outline:2px solid var(--wr-blue);outline-offset:0}
+.sk-warroom .wr-field small{color:var(--wr-mute);font-size:12px}.sk-warroom .wr-field small.ok{color:var(--wr-ok)}
+.sk-warroom .eb-event.wr-field{padding:12px;border-radius:10px;border:1px solid #ff4d4f66;background:#ff4d4f0d}
+.sk-warroom .wr-compose{padding:12px 16px;border-top:1px solid var(--wr-line);background:#131820}
+.sk-warroom .wr-compose .wr-btn{justify-self:end}
+
+@media (max-width:980px){
+  .sk-warroom .wr-body-grid{grid-template-columns:minmax(0,1fr)}
+  .sk-warroom .wr-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--wr-line);scrollbar-width:none}
+  .sk-warroom .wr-nav button{flex:0 0 auto}.sk-warroom .wr-nav-foot{display:none}
+  .sk-warroom .wr-press{grid-template-columns:minmax(0,1fr)}.sk-warroom .wr-side{position:static}
+}
+@media (max-width:640px){
+  .sk-warroom #app{padding:8px}
+  .sk-warroom .wr-main{padding:14px 12px}
+  .sk-warroom .wr-top{padding:10px 12px}.sk-warroom .wr-ticker{display:none}
+  .sk-warroom .wr-nav button span{display:none}.sk-warroom .wr-nav button.on span{display:inline}
+  .sk-warroom .wr-cork,.sk-warroom .wr-slots{grid-template-columns:minmax(0,1fr)}
+  .sk-warroom .wr-letter{padding:18px 14px}.sk-warroom .wr-row,.sk-warroom .wr-letter fieldset{flex-wrap:wrap}
+  .sk-warroom .wr-desk{grid-template-columns:minmax(0,1fr)}
+  .sk-warroom .wr-paper{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){.sk-warroom .wr-live i,.sk-warroom .wr-clock strong.late,.sk-warroom .wr-breaking span{animation:none}}
+.sk-warroom .wr-plan.eb-plan{grid-template-columns:minmax(0,1fr);align-items:stretch}
+.sk-warroom .wr-cork.eb-pillars{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:640px){.sk-warroom .wr-cork.eb-pillars{grid-template-columns:minmax(0,1fr)}}
+.sk-warroom .wr-channel.eb-handoff{display:grid;grid-template-columns:minmax(0,1fr)}
+.sk-warroom .wr button,.sk-warroom .wr label{transition:none}
+.sk-warroom #app :is(input,.sk-warroom select,.sk-warroom textarea,.sk-warroom button,.sk-warroom label){transition:none}
+.sk-warroom .wr-ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--wr-line)}.sk-warroom .wr-compose{display:grid;gap:6px}.sk-warroom .wr-compose .wr-btn{justify-self:end}
+@media (max-width:640px){.sk-warroom .wr-channel{height:auto;min-height:0}.sk-warroom .wr-msgs{max-height:60vh}}
