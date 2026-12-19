@@ -642,8 +642,8 @@ const careerData = {
       "role_name_vi": "Quản lý nhân tài và hiệu suất",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Đào tạo & Phát triển nhân tài",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_047",
       "role_description": "Thiết kế cách đặt mục tiêu, đánh giá và hỗ trợ phát triển nhân viên theo nhu cầu của tổ chức.",
       "daily_tasks": [
         "Soạn hướng dẫn triển khai quy trình đánh giá hiệu suất",
@@ -1675,8 +1675,8 @@ const careerData = {
       "role_name_vi": "Marketing tăng trưởng",
       "industry_group": "Marketing & Truyền thông",
       "function": "Tăng trưởng & Hiệu suất",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_048",
       "role_description": "Tìm điểm nghẽn trong hành trình sử dụng sản phẩm và thử cách cải thiện chuyển đổi hoặc giữ chân người dùng.",
       "daily_tasks": [
         "Phân tích dữ liệu theo chặng và nhóm người dùng",

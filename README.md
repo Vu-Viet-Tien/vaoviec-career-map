@@ -124,6 +124,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_044 `/workspace/credit-risk` | FIN_008 Phân tích rủi ro tín dụng (Tài chính) | Thẩm định khoản vay 5 tỷ An Phát, chị Mai | Hệ số trả nợ 0,72; khách Mỹ 62%; phải thu 6 → 15 tỷ; nhà xưởng đã thế chấp; duyệt 3 tỷ có điều kiện |
 | MISSION_045 `/workspace/customer-success` | OPS_010 Thành công khách hàng (Kinh doanh & Vận hành) | Giữ chân chuỗi nhà thuốc Minh Tâm, chị Uyên | 13/25 nhà thuốc dùng hằng ngày, 16 chưa đào tạo; thuốc hết hạn 1,1% so với 3,4%; đào tạo thay vì giảm 30% |
 | MISSION_046 `/workspace/internal-audit` | FIN_012 Kiểm toán nội bộ (Tài chính) | Kiểm toán quy trình mua hàng, chị Diệp | 18/60 đơn 1 báo giá (2,1 tỷ), 9 nhóm tách đơn, nhà cung cấp X; giữ phát hiện, không ghi gian lận khi chưa xác minh |
+| MISSION_047 `/workspace/performance-management` | HR_009 Quản lý hiệu suất và nhân tài (Nhân sự) | Rà đánh giá cuối năm trước khi chốt thưởng, chị Hạnh | Kho 71% Xuất sắc (82% mục tiêu) so với CSKH 9% (104%); vượt ngân sách ~1,1 tỷ; họp hiệu chỉnh theo bằng chứng |
+| MISSION_048 `/workspace/growth-marketing` | MKT_005 Growth Marketing (Marketing) | Tăng người mua lần đầu trên app, anh Minh | 68% người thêm giỏ bỏ ở bước đăng ký; web A/B 24% → 33%; quảng cáo ~417.000đ/người mua; A/B thay vì gấp đôi quảng cáo |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
