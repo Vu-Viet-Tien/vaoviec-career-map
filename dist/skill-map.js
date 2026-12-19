@@ -80,5 +80,7 @@ const SKILL_MAP = {
   MISSION_075: { C1: "Quản lý đối tác tiếp thị liên kết", C2: "Viết email công việc rõ ràng", C3: "Phát hiện gian lận từ số liệu", C4: "Áp dụng điều khoản hợp đồng" },
   MISSION_076: { C1: "Quản lý khách hàng agency", C2: "Viết email cho khách hàng", C3: "Quản lý phạm vi và ngân sách", C4: "Thương lượng giữ quan hệ" },
   MISSION_077: { C1: "Tổ chức sự kiện và dùng thử sản phẩm", C2: "Viết brief cho đối tác", C3: "Đánh giá hiệu quả hoạt động", C4: "An toàn và dữ liệu cá nhân" },
-  MISSION_078: { C1: "Tư vấn sản phẩm ngân hàng cá nhân", C2: "Viết email cho khách hàng", C3: "Đánh giá nhu cầu và khẩu vị rủi ro", C4: "Đạo đức nghề nghiệp" }
+  MISSION_078: { C1: "Tư vấn sản phẩm ngân hàng cá nhân", C2: "Viết email cho khách hàng", C3: "Đánh giá nhu cầu và khẩu vị rủi ro", C4: "Đạo đức nghề nghiệp" },
+  MISSION_079: { C1: "Tín dụng doanh nghiệp", C2: "Viết email cho khách hàng", C3: "Phân tích hồ sơ tài chính", C4: "Cấu trúc khoản vay" },
+  MISSION_080: { C1: "Đo lường rủi ro thị trường", C2: "Viết email công việc rõ ràng", C3: "Kiểm định mô hình", C4: "Giữ nguyên tắc quản trị rủi ro" }
 };

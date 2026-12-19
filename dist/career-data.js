@@ -2803,8 +2803,8 @@ const careerData = {
       "role_name_vi": "Quan hệ khách hàng doanh nghiệp",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Ngân hàng doanh nghiệp",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_079",
       "role_description": "Quản lý quan hệ và tư vấn giải pháp ngân hàng cho doanh nghiệp, đồng thời theo dõi danh mục và rủi ro sau cấp tín dụng.",
       "daily_tasks": [
         "Tìm hiểu hoạt động và nhu cầu tài chính của doanh nghiệp",
@@ -2941,8 +2941,8 @@ const careerData = {
       "role_name_vi": "Phân tích rủi ro thị trường",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Quản trị rủi ro",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_080",
       "role_description": "Đo mức độ danh mục chịu tác động từ biến động lãi suất, tỷ giá hoặc giá thị trường và theo dõi giới hạn rủi ro.",
       "daily_tasks": [
         "Theo dõi mức phơi nhiễm và biến động các yếu tố thị trường",
