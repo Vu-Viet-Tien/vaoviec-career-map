@@ -81,7 +81,9 @@ const caseX = (() => {
     MISSION_063: [["Vấn đề dữ liệu, phân quyền có số liệu", PICK], ["Email Quản lý dự án rõ việc, hạn, bảo mật", WRITE], ["Sửa kịp hạn, chặn lỗi lặp lại, chỉ số", PLAN], ["Ý kiến cho chị Hạnh", ADVISE]],
     MISSION_064: [["Phát hiện có số liệu và nguyên nhân", PICK], ["Email Giám đốc Vận hành rõ kết luận, đúng quy định dữ liệu", WRITE], ["Đề xuất nhắm đúng nguyên nhân, chỉ số", PLAN], ["Ý kiến cho chị Hạnh", ADVISE]],
     MISSION_065: [["Phát hiện có số liệu về trưng bày và chi phí", PICK], ["Email Giám đốc Kinh doanh rõ việc duyệt, hạn", WRITE], ["Kế hoạch trả theo kết quả, trong ngân sách, chỉ số", PLAN], ["Ý kiến cho chị Trang", ADVISE]],
-    MISSION_066: [["Phát hiện có chi phí mỗi đơn và giới hạn kênh", PICK], ["Email khách hàng rõ việc duyệt, lý do, bảo mật", WRITE], ["Phân bổ đúng ngân sách, chỉ số đo đơn hàng", PLAN], ["Ý kiến cho chị Mai", ADVISE]]
+    MISSION_066: [["Phát hiện có chi phí mỗi đơn và giới hạn kênh", PICK], ["Email khách hàng rõ việc duyệt, lý do, bảo mật", WRITE], ["Phân bổ đúng ngân sách, chỉ số đo đơn hàng", PLAN], ["Ý kiến cho chị Mai", ADVISE]],
+    MISSION_067: [["Thiếu hụt có số tiền, thời gian, rủi ro", PICK], ["Email Tổng giám đốc rõ việc ký, hạn, so sánh", WRITE], ["Phương án rẻ nhất, có dự phòng, chỉ số", PLAN], ["Ý kiến cho chị Vân", ADVISE]],
+    MISSION_068: [["Phát hiện có số liệu, chứng từ, so với trọng yếu", PICK], ["Email khách hàng rõ việc, hạn, không lộ hồ sơ nội bộ", WRITE], ["Thủ tục đủ bằng chứng, chỉ số", PLAN], ["Ý kiến cho anh Minh", ADVISE]]
   };
   function criteria(id) {
     const list = CRITERIA[id];

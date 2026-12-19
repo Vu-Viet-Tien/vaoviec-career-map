@@ -2480,8 +2480,8 @@ const careerData = {
       "role_name_vi": "Ngân quỹ doanh nghiệp",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Tài chính doanh nghiệp",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_067",
       "role_description": "Theo dõi tiền, giao dịch ngân hàng và dòng tiền ngắn hạn của doanh nghiệp; phối hợp xử lý thanh toán, ngoại tệ và nhu cầu thanh khoản theo phân quyền.",
       "daily_tasks": [
         "Tổng hợp tình trạng tài khoản ngân hàng theo tuần",
@@ -3381,8 +3381,8 @@ const careerData = {
       "role_name_vi": "Kiểm toán độc lập",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Kiểm toán & Kiểm soát nội bộ",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_068",
       "role_description": "Thực hiện thủ tục kiểm toán để hỗ trợ đánh giá báo cáo tài chính của khách hàng.",
       "daily_tasks": [
         "Tìm hiểu hoạt động khách hàng",

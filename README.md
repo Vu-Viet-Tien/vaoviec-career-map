@@ -144,6 +144,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_064 `/workspace/people-analytics` | HR_014 Phân tích dữ liệu nhân sự (Nhân sự) | Vì sao nghỉ việc nhiều, chị Hạnh | Kho 36% so với cửa hàng 11%; 71% nghỉ trong 90 ngày đầu; lịch ca 58%, lương 19%; không tăng 10% cả công ty, không lọc ứng viên theo con cái |
 | MISSION_065 `/workspace/trade-marketing` | MKT_008 Tiếp thị thương mại (Marketing) | Chương trình trưng bày Tết tại tạp hoá, chị Trang | 744/1.200 đạt chuẩn; đạt chuẩn +18%, không đạt +3%; 228 triệu trả cho cửa hàng không đạt; trả theo ảnh; không nhân đôi, không trả trước 100% |
 | MISSION_066 `/workspace/media-planning` | MKT_013 Hoạch định truyền thông (Marketing) | Phân bổ 500 triệu cho NOVA Air, chị Mai | Tìm kiếm ~192.000đ/đơn, trần ~250 triệu; 71% đơn xem video rồi tìm kiếm; bỏ banner 2,5 triệu/đơn và KOL lớn; không dùng dữ liệu khách hàng khác |
+| MISSION_067 `/workspace/treasury` | FIN_002 Ngân quỹ doanh nghiệp (Tài chính) | Dòng tiền thiếu hụt mùa Tết, chị Vân | Thấp nhất −9,5 tỷ tuần 5, cần 12,5 tỷ trong 3 tuần; hạn mức ~47 triệu lãi; khoản 4 tỷ quá hạn; không rút sổ tiết kiệm, không trả chậm nhà cung cấp |
+| MISSION_068 `/workspace/external-audit` | FIN_014 Kiểm toán độc lập (Tài chính) | Phải thu và doanh thu cuối năm NOVA Home, anh Minh | 5,4 tỷ doanh thu ghi sớm vượt trọng yếu 3 tỷ; 3 khách lệch 2,6 tỷ; 9 khách không trả lời; không bỏ qua vì khách cần vay |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
