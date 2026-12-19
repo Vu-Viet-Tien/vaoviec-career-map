@@ -140,6 +140,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_060 `/workspace/system-analyst` | DATA_005 Phân tích hệ thống (Dữ liệu & Công nghệ) | Yêu cầu hoàn tiền tự động, chị Lan | Thẻ 52%, ví 18%, COD 30% cần luồng khác nhau; mốc 24 giờ; 37 lần hoàn trùng; không làm theo câu gốc, không hứa tức thì |
 | MISSION_061 `/workspace/hr-operations` | HR_010 Vận hành nhân sự (Nhân sự) | Đối soát bảng lương tháng 12, chị Hạnh | 4 người đã nghỉ vẫn có lương, 27 người tăng lương chưa nhập, 6 người mới thiếu; sửa kịp hạn; không chi bản nháp rồi trừ sau |
 | MISSION_062 `/workspace/product-operations` | DATA_010 Vận hành sản phẩm (Dữ liệu & Công nghệ) | Tổng hợp 1.240 phản hồi cho họp ưu tiên quý, anh Khoa | 38% trùng; đồng bộ chậm 23% doanh thu, hoá đơn 41%; 11 tuần năng lực; không xếp theo bình chọn, không làm hết yêu cầu khách lớn |
+| MISSION_063 `/workspace/hris` | HR_007 Hệ thống thông tin nhân sự (Nhân sự) | Kiểm tra dữ liệu trước khi chạy HRIS, chị Hạnh | 681 hồ sơ so với 620: 38 người đã nghỉ, 23 hồ sơ trùng; 112 thiếu quản lý; 15 trưởng bộ phận xem được lương; không chạy trước sửa sau |
+| MISSION_064 `/workspace/people-analytics` | HR_014 Phân tích dữ liệu nhân sự (Nhân sự) | Vì sao nghỉ việc nhiều, chị Hạnh | Kho 36% so với cửa hàng 11%; 71% nghỉ trong 90 ngày đầu; lịch ca 58%, lương 19%; không tăng 10% cả công ty, không lọc ứng viên theo con cái |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

@@ -77,7 +77,9 @@ const caseX = (() => {
     MISSION_059: [["Nhận định về vấn đề khách, lợi ích, giá có lãi, có số liệu", PICK], ["Email báo giá rõ đề xuất, lợi ích bằng số, bảo mật", WRITE], ["Đề xuất có lãi, có cam kết, chỉ số khách quan tâm", PLAN], ["Ý kiến cho anh Dũng", ADVISE]],
     MISSION_060: [["Phát hiện về yêu cầu và giới hạn hệ thống, có số liệu", PICK], ["Email chốt phạm vi rõ quyết định, có phương án", WRITE], ["Đặc tả kiểm thử được, chỉ số nghiệm thu", PLAN], ["Ý kiến cho chị Lan", ADVISE]],
     MISSION_061: [["Lỗi bảng lương có số người, số tiền", PICK], ["Email Kế toán trưởng rõ việc, hạn, bảo mật", WRITE], ["Sửa kịp hạn và sửa gốc lỗi, chỉ số", PLAN], ["Ý kiến cho chị Hạnh", ADVISE]],
-    MISSION_062: [["Nhận định từ phản hồi đã làm sạch, gắn tác động, có số liệu", PICK], ["Email họp ưu tiên rõ đề xuất, số liệu, điều chưa chắc", WRITE], ["Quy trình phản hồi bớt thiên lệch, chỉ số quy trình", PLAN], ["Ý kiến cho anh Khoa", ADVISE]]
+    MISSION_062: [["Nhận định từ phản hồi đã làm sạch, gắn tác động, có số liệu", PICK], ["Email họp ưu tiên rõ đề xuất, số liệu, điều chưa chắc", WRITE], ["Quy trình phản hồi bớt thiên lệch, chỉ số quy trình", PLAN], ["Ý kiến cho anh Khoa", ADVISE]],
+    MISSION_063: [["Vấn đề dữ liệu, phân quyền có số liệu", PICK], ["Email Quản lý dự án rõ việc, hạn, bảo mật", WRITE], ["Sửa kịp hạn, chặn lỗi lặp lại, chỉ số", PLAN], ["Ý kiến cho chị Hạnh", ADVISE]],
+    MISSION_064: [["Phát hiện có số liệu và nguyên nhân", PICK], ["Email Giám đốc Vận hành rõ kết luận, đúng quy định dữ liệu", WRITE], ["Đề xuất nhắm đúng nguyên nhân, chỉ số", PLAN], ["Ý kiến cho chị Hạnh", ADVISE]]
   };
   function criteria(id) {
     const list = CRITERIA[id];

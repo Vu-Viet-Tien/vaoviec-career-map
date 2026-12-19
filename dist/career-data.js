@@ -967,8 +967,8 @@ const careerData = {
       "role_name_vi": "Hệ thống thông tin nhân sự",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Hệ thống thông tin nhân sự",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_063",
       "role_description": "Vận hành hệ thống nhân sự, hỗ trợ người dùng và kiểm tra dữ liệu trước khi các quy trình HR chạy tiếp.",
       "daily_tasks": [
         "Tiếp nhận và phân loại yêu cầu hỗ trợ hệ thống nhân sự",
@@ -1208,8 +1208,8 @@ const careerData = {
       "role_name_vi": "Phân tích dữ liệu nhân sự",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Phát triển tổ chức & Phân tích nhân sự",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_064",
       "role_description": "Sử dụng dữ liệu nhân sự và kinh doanh để hỗ trợ quyết định về con người.",
       "daily_tasks": [
         "Chuẩn hóa dữ liệu nhân sự",
