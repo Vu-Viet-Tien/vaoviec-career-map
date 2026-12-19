@@ -2341,8 +2341,8 @@ const careerData = {
       "role_name_vi": "Sự kiện và kích hoạt thương hiệu",
       "industry_group": "Marketing & Truyền thông",
       "function": "Quan hệ công chúng & Sự kiện",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_077",
       "role_description": "Lập kế hoạch và phối hợp các hạng mục để triển khai sự kiện hoặc hoạt động thương hiệu.",
       "daily_tasks": [
         "Làm rõ mục tiêu và phạm vi",
@@ -3512,8 +3512,8 @@ const careerData = {
       "role_name_vi": "Quan hệ khách hàng cá nhân",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Ngân hàng bán lẻ",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_078",
       "role_description": "Phát triển khách hàng cá nhân, tư vấn sản phẩm và phối hợp hoàn thiện hồ sơ ngân hàng.",
       "daily_tasks": [
         "Tìm khách hàng",

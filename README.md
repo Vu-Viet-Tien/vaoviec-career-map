@@ -154,6 +154,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_074 `/workspace/organizational-development` | HR_013 Phát triển tổ chức (Nhân sự) | Phòng Kinh doanh online duyệt báo giá chậm, chị Hạnh | 4 cấp duyệt, 3,5 ngày; 22% báo giá bị huỷ; 82% giảm ≤5%; trao quyền duyệt, bỏ cấp trưởng ca không cắt người; không thêm cấp phó |
 | MISSION_075 `/workspace/affiliate-marketing` | MKT_017 Tiếp thị liên kết (Marketing) | Hoa hồng affiliate tháng 3, chị Trang | Trang mã 62% đơn, 12% khách mới; blogger 74% khách mới; đối tác X huỷ 38%, tạm giữ ~31 triệu theo điều khoản; không tăng 12% cho tất cả |
 | MISSION_076 `/workspace/agency-account` | MKT_012 Điều phối khách hàng tại agency (Marketing) | NOVA Foods sửa lần 4, anh Việt | 840/600 giờ, 4/2 vòng sửa; 6 video ~90 triệu ngoài phạm vi; 2 lựa chọn, 1 người duyệt, chốt 20/12; không làm tặng, không giấu làm thêm giờ |
+| MISSION_077 `/workspace/event-activation` | MKT_016 Sự kiện và kích hoạt thương hiệu (Marketing) | Dùng thử sản phẩm mùa Tết 400 triệu, chị Trang | Trường ~187.500đ/đơn, siêu thị ~167.000đ, lễ hội ~1,67 triệu; sự cố 2 người ngất; 4.200 số không có đồng ý; không dồn cho lễ hội, không nhắn tin khi chưa đồng ý |
+| MISSION_078 `/workspace/retail-banking` | FIN_018 Quan hệ khách hàng cá nhân (Tài chính) | Khoản tiết kiệm 1,2 tỷ của khách nghỉ hưu, anh Hoàng | Cần ~240 triệu trong 6 tháng; khẩu vị thấp; bảo hiểm liên kết phí huỷ 5 năm; chia linh hoạt và kỳ hạn; không bán theo chỉ tiêu, không hứa 7% |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

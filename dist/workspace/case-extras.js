@@ -91,7 +91,9 @@ const caseX = (() => {
     MISSION_073: [["Phát hiện có số liệu và nguyên nhân", PICK], ["Email Giám đốc Vận hành rõ việc, hạn, giữ ẩn danh", WRITE], ["Hành động nhắm đúng nguyên nhân, chỉ số", PLAN], ["Ý kiến cho chị Hạnh", ADVISE]],
     MISSION_074: [["Phát hiện có số liệu về cơ cấu", PICK], ["Email Tổng giám đốc rõ đề xuất, quyết định, hạn", WRITE], ["Thiết kế lại quyền duyệt, chuyển đổi, chỉ số", PLAN], ["Ý kiến cho chị Hạnh", ADVISE]],
     MISSION_075: [["Phát hiện có số liệu về giá trị và gian lận", PICK], ["Email Kế toán trưởng rõ việc, số tiền, căn cứ", WRITE], ["Điều chỉnh theo giá trị thật, chỉ số", PLAN], ["Ý kiến cho chị Trang", ADVISE]],
-    MISSION_076: [["Phát hiện có số liệu so với hợp đồng", PICK], ["Email khách hàng rõ việc, lựa chọn, mốc lịch", WRITE], ["Hướng xử lý giữ phạm vi và lịch, chỉ số", PLAN], ["Ý kiến cho anh Việt", ADVISE]]
+    MISSION_076: [["Phát hiện có số liệu so với hợp đồng", PICK], ["Email khách hàng rõ việc, lựa chọn, mốc lịch", WRITE], ["Hướng xử lý giữ phạm vi và lịch, chỉ số", PLAN], ["Ý kiến cho anh Việt", ADVISE]],
+    MISSION_077: [["Phát hiện có chi phí mỗi đơn, an toàn, dữ liệu", PICK], ["Email đơn vị tổ chức rõ việc, hạn, an toàn", WRITE], ["Phân bổ theo hiệu quả, an toàn, chỉ số", PLAN], ["Ý kiến cho chị Trang", ADVISE]],
+    MISSION_078: [["Phát hiện có số liệu về nhu cầu và rủi ro", PICK], ["Email khách hàng rõ việc, lựa chọn, phí và rủi ro", WRITE], ["Phương án phù hợp nhu cầu, chỉ số", PLAN], ["Ý kiến cho anh Hoàng", ADVISE]]
   };
   function criteria(id) {
     const list = CRITERIA[id];
