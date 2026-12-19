@@ -2197,8 +2197,8 @@ const careerData = {
       "role_name_vi": "Sáng tạo lời quảng cáo",
       "industry_group": "Marketing & Truyền thông",
       "function": "Sáng tạo nội dung quảng cáo",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_057",
       "role_description": "Viết ý tưởng, thông điệp và nội dung quảng cáo theo brief.",
       "daily_tasks": [
         "Làm rõ mục tiêu truyền thông",
@@ -4496,8 +4496,8 @@ const careerData = {
       "role_name_vi": "Hoạch định nhu cầu",
       "industry_group": "Chuỗi cung ứng & Logistics",
       "function": "Hoạch định nhu cầu & Cung ứng",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_058",
       "role_description": "Dự báo nhu cầu bán hàng theo danh mục và phối hợp với cung ứng để điều chỉnh kế hoạch.",
       "daily_tasks": [
         "Cập nhật dự báo nhu cầu theo kỳ và theo nhóm sản phẩm",

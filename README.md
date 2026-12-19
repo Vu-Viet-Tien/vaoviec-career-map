@@ -134,6 +134,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_054 `/workspace/project-coordination` | OPS_013 Điều phối dự án (Kinh doanh & Vận hành) | Khai trương cửa hàng chậm 2 tuần, chị Vân | PCCC chậm 12 ngày trên đường găng do bản vẽ chưa chuyển; 14 việc không người phụ trách; tăng ca 180 triệu vượt dự phòng |
 | MISSION_055 `/workspace/employee-relations` | HR_008 Quan hệ lao động (Nhân sự) | Kiến nghị tăng ca ở kho Bình Dương, chị Hạnh | 62 người vượt 40 giờ/tháng, 88 người trả thiếu ~214 triệu; đối thoại trong 5 ngày; không tìm người cầm đầu, không tăng lương đều |
 | MISSION_056 `/workspace/aml-compliance` | FIN_019 Phòng chống rửa tiền (Tài chính) | Cảnh báo giao dịch Hưng Long, chị Diệp | 43 lần nộp dưới ngưỡng, 38 lần chuyển ra nước ngoài trong 24 giờ, dòng tiền gấp 4 khai báo; không đóng cảnh báo, không báo khách |
+| MISSION_057 `/workspace/copywriting` | MKT_014 Copywriting (Marketing) | Viết lại trang máy lọc không khí, chị Trang | 31% khách hỏi độ ồn, máy 24 dB; 99,5% PM2.5; ~20.000đ điện/tháng; không ghi "diệt 100% virus, số 1" |
+| MISSION_058 `/workspace/demand-planning` | OPS_008 Dự báo nhu cầu (Kinh doanh & Vận hành) | Dự báo nồi chiên cho Tết, anh Phong | Hết hàng 12/42 ngày, nhu cầu ~12.000; tách khuyến mãi; 13.500 (12.000–15.000); không 9.000 + 10%, không 20.000 |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

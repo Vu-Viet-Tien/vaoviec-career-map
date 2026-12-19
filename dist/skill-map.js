@@ -58,5 +58,7 @@ const SKILL_MAP = {
   MISSION_053: { C1: "Lập kế hoạch vật tư", C2: "Viết email công việc rõ ràng", C3: "Kiểm tra dữ liệu, phát hiện lỗi", C4: "Đề xuất cho người quản lý" },
   MISSION_054: { C1: "Lập kế hoạch và theo dõi dự án", C2: "Viết email công việc rõ ràng", C3: "Phối hợp nhiều bộ phận", C4: "Đề xuất cho người quản lý" },
   MISSION_055: { C1: "Xử lý khiếu nại và đối thoại", C2: "Viết email công việc rõ ràng", C3: "Áp dụng luật lao động và nội quy", C4: "Đề xuất cho người quản lý" },
-  MISSION_056: { C1: "Phân tích giao dịch, phát hiện bất thường", C2: "Viết email công việc rõ ràng", C3: "Tuân thủ quy định và quy trình", C4: "Đề xuất cho người quản lý" }
+  MISSION_056: { C1: "Phân tích giao dịch, phát hiện bất thường", C2: "Viết email công việc rõ ràng", C3: "Tuân thủ quy định và quy trình", C4: "Đề xuất cho người quản lý" },
+  MISSION_057: { C1: "Viết nội dung thuyết phục có căn cứ", C2: "Hiểu khách hàng qua dữ liệu", C3: "Tuân thủ quy định quảng cáo", C4: "Đề xuất cho người quản lý" },
+  MISSION_058: { C1: "Dự báo và phân tích số liệu bán hàng", C2: "Viết email công việc rõ ràng", C3: "Phối hợp nhiều bộ phận", C4: "Đề xuất cho người quản lý" }
 };
