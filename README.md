@@ -128,6 +128,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_048 `/workspace/growth-marketing` | MKT_005 Growth Marketing (Marketing) | Tăng người mua lần đầu trên app, anh Minh | 68% người thêm giỏ bỏ ở bước đăng ký; web A/B 24% → 33%; quảng cáo ~417.000đ/người mua; A/B thay vì gấp đôi quảng cáo |
 | MISSION_049 `/workspace/freight-forwarding` | SC_002 Dịch vụ khách hàng giao nhận (Chuỗi cung ứng) | Lô hàng xuất khẩu rớt tàu, chị Hương | Lỗi mã HS của NOVA; tàu 22/3 trễ 6 ngày (phạt ~54 triệu); tàu 18/3 kịp hạn, thêm 28 triệu NOVA chịu; không đổ cho hãng tàu |
 | MISSION_050 `/workspace/cost-accounting` | FIN_016 Kế toán chi phí (Tài chính) | Giá thành ghế G2 trước quyết định ngừng, chị Thu | Khấu hao cộng trùng 600 triệu; G2 dùng 80% giờ máy; tính lại G2 lãi 55.000đ; ngừng mất ~820 triệu/quý |
+| MISSION_051 `/workspace/market-research` | MKT_009 Nghiên cứu thị trường (Marketing) | Khảo sát trước khi ra mắt sữa hạt, chị Quyên | Mẫu fanpage healthy (78% so với 15%), câu hỏi gợi ý; 72% ý định so với 3,1% mua thật, mua lại 19%; bán thử 8 tuần trước khi đặt 3 tỷ |
+| MISSION_052 `/workspace/data-engineer` | DATA_003 Kỹ sư dữ liệu (Dữ liệu) | Báo cáo buổi sáng trễ và sai, anh Hưng | Nạp lại 40 triệu dòng mỗi đêm (3 giờ 10 phút); cột đổi tên làm doanh thu thấp 38%; nạp tăng dần + kiểm tra chất lượng thay vì máy gấp 4 |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

@@ -1949,8 +1949,8 @@ const careerData = {
       "role_name_vi": "Nghiên cứu thị trường",
       "industry_group": "Marketing & Truyền thông",
       "function": "Thương hiệu, Sản phẩm & Nghiên cứu",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_051",
       "role_description": "Tổ chức nghiên cứu thị trường và chuyển kết quả khảo sát thành thông tin giúp khách hàng ra quyết định.",
       "daily_tasks": [
         "Làm rõ mục tiêu nghiên cứu và hỗ trợ thiết kế bảng hỏi",
@@ -5337,8 +5337,8 @@ const careerData = {
       "role_name_vi": "Kỹ thuật dữ liệu",
       "industry_group": "Dữ liệu & Phân tích nghiệp vụ",
       "function": "Kỹ thuật & Quản trị dữ liệu",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_052",
       "role_description": "Xây dựng các luồng thu thập, biến đổi và lưu trữ dữ liệu để các nhóm phân tích có nguồn sử dụng ổn định.",
       "daily_tasks": [
         "Tích hợp dữ liệu từ các hệ thống nguồn",
