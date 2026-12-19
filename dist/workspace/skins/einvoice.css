@@ -1,0 +1,95 @@
+/* Kế toán thuế: hoá đơn điện tử, trắng + đỏ son + xanh than, viền răng cưa. */
+.sk-einvoice{--ei-ink:#22252b;--ei-mute:#61656f;--ei-line:#e6e3e0;--ei-acc:#b91c1c;--ei-navy:#1e3a5f;--ei-soft:#faf8f6}
+.sk-einvoice #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-einvoice .ei{border-radius:14px;background:var(--ei-soft);border:1px solid var(--ei-line);color:var(--ei-ink);overflow:hidden}
+.sk-einvoice .ei-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--ei-line)}
+.sk-einvoice .ei-top>div{flex:1 1 260px}.sk-einvoice .ei-top small{display:block;font:800 10px system-ui,sans-serif;letter-spacing:.14em;color:var(--ei-acc)}.sk-einvoice .ei-top b{font-size:19px}
+.sk-einvoice .ei-ic{font-size:28px}.sk-einvoice .ei-form{padding:6px 12px;border:1px dashed var(--ei-acc);border-radius:6px;font:700 12px ui-monospace,monospace;color:var(--ei-acc)}
+.sk-einvoice .ei-due{padding:6px 12px;border-radius:8px;background:#eef2f7;color:var(--ei-navy);font-weight:700;font-size:13px}
+.sk-einvoice .ei-nav{display:flex;gap:6px;padding:12px 16px;overflow-x:auto;scrollbar-width:none}
+.sk-einvoice .ei-step{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:8px 14px 8px 8px;border:1px solid var(--ei-line);border-radius:8px;background:#fff;color:var(--ei-mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sk-einvoice .ei-step span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fdecec;color:var(--ei-acc);font-size:12px}
+.sk-einvoice .ei-step.ok span{background:var(--ei-acc);color:#fff}.sk-einvoice .ei-step.on{border-color:var(--ei-acc);color:var(--ei-ink);box-shadow:0 4px 12px #b91c1c1a}
+.sk-einvoice .ei-step:focus-visible{outline:2px solid var(--ei-acc);outline-offset:2px}
+.sk-einvoice .ei-stage{padding:4px 20px 24px}
+.sk-einvoice .ei-card{margin:0;padding:18px 20px;border-radius:12px;background:#fff;border:1px solid var(--ei-line);box-shadow:0 6px 16px #22252b0d;min-width:0;min-inline-size:0}
+.sk-einvoice .ei-card h2{margin:0 0 8px;font-size:21px}.sk-einvoice .ei-card p{line-height:1.6}
+.sk-einvoice .ei-kick{margin:0 0 6px;font:800 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--ei-acc);text-transform:uppercase}
+.sk-einvoice .ei-h{display:grid;gap:2px;margin-bottom:14px}.sk-einvoice .ei-h b{font-size:17px}.sk-einvoice .ei-h small{color:var(--ei-mute)}
+.sk-einvoice .ei-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border:0;border-radius:8px;background:var(--ei-navy);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 14px #1e3a5f33}
+.sk-einvoice .ei-btn:hover{background:#142a46}.sk-einvoice .ei-btn:focus-visible{outline:3px solid #fecaca;outline-offset:2px}
+.sk-einvoice .kt-ghost{background:#fff;color:var(--ei-navy);box-shadow:inset 0 0 0 2px var(--ei-navy)}
+.sk-einvoice .ei-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-einvoice .ei-extras{margin-top:16px}
+.sk-einvoice .ei-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}
+.sk-einvoice .ei-rule{display:grid;gap:8px}.sk-einvoice .ei-rule div{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--ei-soft);font-size:14px;font-weight:600}
+.sk-einvoice .ei-rule b{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:var(--ei-acc);color:#fff;font-size:12px}
+
+/* Hồ sơ */
+.sk-einvoice .ei-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.sk-einvoice .ei-src{padding:8px 14px;border:1px solid var(--ei-line);border-radius:8px;background:#fff;color:var(--ei-ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.sk-einvoice .ei-src i{font-style:normal;color:#15803d}.sk-einvoice .ei-src.here{background:var(--ei-navy);border-color:var(--ei-navy);color:#fff}.sk-einvoice .ei-src.here i{color:#86efac}
+.sk-einvoice .ei-src:focus-visible{outline:2px solid var(--ei-acc);outline-offset:2px}
+.sk-einvoice .ei-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.sk-einvoice .ei-inv{position:relative;padding:14px 14px 18px;background:#fff;border:1px solid var(--ei-line);border-top:4px solid var(--ei-navy);border-bottom:2px dashed #cfc9c2;border-radius:2px 2px 0 0;overflow:hidden}
+.sk-einvoice .ei-inv header small{font:800 9px ui-monospace,monospace;letter-spacing:.14em;color:var(--ei-mute)}.sk-einvoice .ei-inv header b{display:block;font:800 18px ui-monospace,monospace}
+.sk-einvoice .ei-ven{margin:2px 0 8px;font-weight:700}
+.sk-einvoice .ei-inv dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:12.5px}.sk-einvoice .ei-inv dt{color:var(--ei-mute)}.sk-einvoice .ei-inv dd{margin:0;font:700 12.5px ui-monospace,monospace;text-align:right}
+.sk-einvoice .ei-flag{margin:10px 0 0;padding:8px 10px;border-radius:6px;background:var(--ei-soft);font-size:12.5px;line-height:1.45}
+.sk-einvoice .ei-inv.warn{border-top-color:var(--ei-acc)}.sk-einvoice .ei-inv.warn .ei-flag{background:#fdecec;color:#991b1b;font-weight:700}
+.sk-einvoice .ei-stamp{position:absolute;right:10px;top:12px;padding:3px 8px;border:2px solid var(--ei-acc);border-radius:4px;color:var(--ei-acc);font:900 10px system-ui;letter-spacing:.08em;transform:rotate(8deg);opacity:.8}
+.sk-einvoice .ei-stamp.ok{border-color:#15803d;color:#15803d}
+.sk-einvoice .ei-cal{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-bottom:16px;padding:14px;border-radius:12px;background:var(--ei-soft)}
+.sk-einvoice .ei-day{display:grid;justify-items:center;padding:8px 14px;border-radius:10px;background:#fff;border:1px solid var(--ei-line)}.sk-einvoice .ei-day small{font-size:11px;color:var(--ei-mute)}.sk-einvoice .ei-day b{font:800 20px ui-monospace,monospace}
+.sk-einvoice .ei-day.end{border-color:var(--ei-acc)}.sk-einvoice .ei-day.end b{color:var(--ei-acc)}
+.sk-einvoice .ei-run{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}.sk-einvoice .ei-run i{width:22px;height:8px;border-radius:4px;background:#cbd5e1}.sk-einvoice .ei-run i.end{background:var(--ei-acc)}
+.sk-einvoice .ei-run span{flex-basis:100%;text-align:center;font-weight:800;font-size:13px}
+.sk-einvoice .ei-fall{display:grid;gap:6px;margin-bottom:16px;padding:14px;border-radius:12px;background:var(--ei-soft)}.sk-einvoice .ei-fall>p{margin:0 0 4px;font-size:12px;font-weight:800;color:var(--ei-mute)}
+.sk-einvoice .ei-fr{display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;font-size:13px}
+.sk-einvoice .ei-fr div{height:16px}.sk-einvoice .ei-fr i{display:block;height:100%;border-radius:3px}
+.sk-einvoice .ei-fr .b{background:#94a3b8}.sk-einvoice .ei-fr .c{background:var(--ei-acc)}.sk-einvoice .ei-fr .f{background:#15803d}
+.sk-einvoice .ei-fr b{font:800 13px ui-monospace,monospace;text-align:right}.sk-einvoice .ei-fr.fin{padding-top:6px;border-top:1px dashed var(--ei-line)}
+.sk-einvoice .ei-card .kt-facts li{padding:10px 12px;border-left:3px solid var(--ei-acc);background:var(--ei-soft);line-height:1.55}
+.sk-einvoice .ei-card .kt-quotes li{padding:12px;border:1px solid var(--ei-line);border-radius:10px}
+.sk-einvoice .ei-card .kt-table th{background:var(--ei-soft);font-size:12px}.sk-einvoice .ei-card .kt-table td{border-bottom:1px solid var(--ei-line)}
+.sk-einvoice .ei-empty{display:grid;justify-items:center;padding:36px;color:var(--ei-mute)}.sk-einvoice .ei-empty span{font-size:36px}
+
+/* Vấn đề */
+.sk-einvoice .ei-issues.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.sk-einvoice .ei-iss{border:1px solid var(--ei-line);border-radius:10px;background:#fff}
+.sk-einvoice .ei-iss>label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
+.sk-einvoice .ei-mark{flex:0 0 28px;display:grid;place-items:center;height:28px;border-radius:6px;background:var(--ei-soft);font-weight:900;color:var(--ei-mute)}
+.sk-einvoice .ei-iss b{display:block;font-size:14px;line-height:1.35}.sk-einvoice .ei-iss small{color:var(--ei-mute);font-size:12px}
+.sk-einvoice .ei-iss.on{border-color:#fca5a5;background:#fffafa}.sk-einvoice .ei-iss.on .ei-mark{background:var(--ei-acc);color:#fff}
+.sk-einvoice .ei-iss textarea{padding:8px;border:1px solid #fecaca;border-radius:8px}
+
+/* Email */
+.sk-einvoice .ei-mail.eb-form{display:grid;gap:10px}
+.sk-einvoice .ei-mail :is(input,select,textarea){padding:9px 12px;border:1px solid var(--ei-line);border-radius:8px;background:#fffefd;font:inherit;font-size:14px}
+.sk-einvoice .ei-mail :is(input,select,textarea):focus{outline:2px solid #fecaca;border-color:var(--ei-acc)}
+.sk-einvoice .ei-mail .kt-to legend,.sk-einvoice .ei-mail .kt-line>span{min-width:66px;font-size:13px;color:var(--ei-mute)}
+.sk-einvoice .ei-mail .kt-tools button{padding:4px 10px;border:1px solid var(--ei-line);border-radius:6px;background:#fff;font-size:12px}
+.sk-einvoice .ei-mail .kt-body{min-height:250px;line-height:1.6}
+.sk-einvoice .ei-side{position:sticky;top:12px;display:grid;gap:10px}
+.sk-einvoice .ei-bar{height:6px;border-radius:3px;background:var(--ei-soft);overflow:hidden}.sk-einvoice .ei-bar span{display:block;height:100%;background:var(--ei-navy)}
+
+/* Việc */
+.sk-einvoice .ei-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-einvoice .ei-plan legend{float:left;width:100%;margin-bottom:12px;font-weight:800;font-size:16px}.sk-einvoice .ei-plan legend small{color:var(--ei-acc)}
+.sk-einvoice .ei-list{display:grid;gap:8px;margin-bottom:12px}
+.sk-einvoice .ei-do,.sk-einvoice .ei-k{display:flex!important;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--ei-line);border-radius:10px;background:#fff;font-size:14px;line-height:1.45}
+.sk-einvoice .ei-box{flex:0 0 20px;display:grid;place-items:center;height:20px;border:2px solid #cbd5e1;border-radius:4px;color:#fff;font-size:12px;font-weight:900}
+.sk-einvoice .ei-do.on{border-color:var(--ei-navy);background:#f4f7fb;font-weight:600}.sk-einvoice .ei-do.on .ei-box{background:var(--ei-navy);border-color:var(--ei-navy)}
+.sk-einvoice .ei-dot{color:#cbd5e1}.sk-einvoice .ei-k.on{border-color:#fca5a5;background:#fffafa;font-weight:600}.sk-einvoice .ei-k.on .ei-dot{color:var(--ei-acc)}
+.sk-einvoice .ei-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-einvoice .ei-plan .kt-target input{padding:9px 12px;border:1px solid var(--ei-line);border-radius:8px}
+
+/* Trình */
+.sk-einvoice .ei-file.eb-handoff{display:grid;gap:12px}
+.sk-einvoice .ei-q{margin:0;padding:12px 14px;border-radius:8px;background:var(--ei-soft)}
+.sk-einvoice .ei-alert{padding:12px 14px;border-radius:8px;background:#fffbeb;box-shadow:inset 4px 0 #d97706;font-size:14px}.sk-einvoice .ei-alert p{margin:4px 0 0}
+.sk-einvoice .ei-file textarea{padding:10px;border:1px solid var(--ei-line);border-radius:8px}
+.sk-einvoice .ei-sheet>div{padding:8px 0;border-bottom:1px dashed var(--ei-line)}.sk-einvoice .ei-sheet small{font-size:11px;font-weight:800;color:var(--ei-mute);text-transform:uppercase}.sk-einvoice .ei-sheet p{margin:3px 0 0;font-size:13.5px;line-height:1.45}
+.sk-einvoice .ei-sign{margin:6px 0 0;font-size:12px;color:var(--ei-mute);font-style:italic}
+
+@media (max-width:900px){.sk-einvoice .ei-two,.sk-einvoice .ei-plan.eb-plan{grid-template-columns:minmax(0,1fr)}.sk-einvoice .ei-side{position:static}}
+@media (max-width:560px){.sk-einvoice #app{padding:8px}.sk-einvoice .ei-stage{padding:4px 10px 16px}.sk-einvoice .ei-card{padding:14px}.sk-einvoice .ei-mail .kt-line,.sk-einvoice .ei-mail .kt-to{flex-wrap:wrap}.sk-einvoice .ei-form{display:none}.sk-einvoice .ei-cal{grid-template-columns:1fr 1fr}.sk-einvoice .ei-run{grid-column:1/-1;order:3}.sk-einvoice .ei-fr{grid-template-columns:90px 1fr 50px}}

@@ -11,6 +11,7 @@ const CASE = {
   deadline: '18:00 hôm nay (10/12)',
   duration: '15–20 phút',
   ui: {
+    skin: 'flashsale',
     slug: 'e-commerce-operations-intern',
     storageKey: 'vaoviec-workspace-mission-010-v1',
     caseName: 'NOVA Commerce · Kiểm tra gian hàng trước flash sale 12/12',

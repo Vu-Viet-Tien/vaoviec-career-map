@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'einvoice',
     slug: 'tax-accounting',
     storageKey: 'vaoviec-workspace-mission-033-v1',
     caseName: 'NOVA Commerce · Rà soát hoá đơn trước khi lập tờ khai thuế GTGT tháng 11',
