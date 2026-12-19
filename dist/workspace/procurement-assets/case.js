@@ -11,6 +11,7 @@ const CASE = {
   deadline: '16:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'tender',
     slug: 'procurement-executive',
     storageKey: 'vaoviec-workspace-mission-008-v1',
     caseName: 'NOVA Commerce · Chọn nhà cung cấp nồi chiên cho mùa Tết',

@@ -11,6 +11,7 @@ const CASE = {
   deadline: '08:00 sáng mai',
   duration: '15–20 phút',
   ui: {
+    skin: 'research',
     slug: 'equity-research-analyst',
     storageKey: 'vaoviec-workspace-mission-007-v1',
     caseName: 'Chứng khoán An Phát · Cập nhật KQKD quý 3 cổ phiếu GDV',
