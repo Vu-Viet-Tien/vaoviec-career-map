@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'workpaper',
     slug: 'external-audit',
     storageKey: 'vaoviec-workspace-mission-068-v1',
     caseName: 'NOVA Audit · Kiểm toán phải thu và doanh thu cuối năm của NOVA Home',

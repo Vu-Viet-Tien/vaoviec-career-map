@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'dealroom',
     slug: 'investment-banking-analyst',
     storageKey: 'vaoviec-workspace-mission-082-v1',
     caseName: 'NOVA Securities · Định giá thương vụ bán 40% cổ phần Dược Bình An',

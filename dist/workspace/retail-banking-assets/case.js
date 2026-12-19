@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'branch',
     slug: 'retail-banking-relationship-management',
     storageKey: 'vaoviec-workspace-mission-078-v1',
     caseName: 'NOVA Bank · Khoản tiết kiệm 1,2 tỷ đáo hạn của khách hàng đã nghỉ hưu',

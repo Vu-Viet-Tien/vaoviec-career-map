@@ -1,0 +1,94 @@
+/* Ngân hàng đầu tư: nền kem, xanh hải quân + vàng đồng, slide 16:9, chữ có chân cho tiêu đề. */
+.sk-dealroom{--dr-ink:#14213d;--dr-mute:#5c6782;--dr-line:#e4e1d6;--dr-navy:#1b2f5b;--dr-gold:#b8892e;--dr-cream:#faf8f2}
+.sk-dealroom #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-dealroom .dr{border-radius:16px;background:var(--dr-cream);border:1px solid var(--dr-line);color:var(--dr-ink);overflow:hidden}
+.sk-dealroom .dr-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px;padding:16px 22px;background:#fff;border-bottom:3px solid var(--dr-gold)}
+.sk-dealroom .dr-top b{display:block;font:700 21px "Times New Roman",serif}
+.sk-dealroom .dr-conf{font:800 10px system-ui,sans-serif;letter-spacing:.16em;color:#b42318}
+.sk-dealroom .dr-meta{display:flex;gap:16px;font-size:13px;color:var(--dr-mute)}.sk-dealroom .dr-meta b{color:var(--dr-navy)}
+.sk-dealroom .dr-nav{display:flex;gap:2px;padding:0 18px;background:#fff;border-bottom:1px solid var(--dr-line);overflow-x:auto;scrollbar-width:none}
+.sk-dealroom .dr-step{display:grid;flex:0 0 auto;padding:10px 14px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--dr-mute);font:inherit;font-size:13.5px;font-weight:700;text-align:left;cursor:pointer}
+.sk-dealroom .dr-step small{font-size:10px;letter-spacing:.1em;color:var(--dr-gold)}
+.sk-dealroom .dr-step.on{color:var(--dr-navy);border-bottom-color:var(--dr-navy)}
+.sk-dealroom .dr-step:focus-visible{outline:2px solid var(--dr-gold);outline-offset:-2px}
+.sk-dealroom .dr-stage{padding:20px 22px 24px}
+.sk-dealroom .dr-slide{position:relative;margin:0;padding:22px 26px;background:#fff;border:1px solid var(--dr-line);box-shadow:0 10px 26px #14213d14;min-width:0;min-inline-size:0}
+.sk-dealroom .dr-slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--dr-navy),var(--dr-gold))}
+.sk-dealroom .dr-kick{margin:0 0 6px;font:800 11px system-ui,sans-serif;letter-spacing:.14em;color:var(--dr-gold)}
+.sk-dealroom .dr-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border:0;border-radius:4px;background:var(--dr-navy);color:#fff;font:inherit;font-weight:700;letter-spacing:.02em;cursor:pointer;box-shadow:inset 0 -3px var(--dr-gold)}
+.sk-dealroom .dr-btn:hover{background:#243d74}.sk-dealroom .dr-btn:focus-visible{outline:3px solid var(--dr-gold);outline-offset:2px}
+.sk-dealroom .kt-ghost{background:#fff;color:var(--dr-navy);box-shadow:inset 0 0 0 2px var(--dr-navy)}
+.sk-dealroom .dr-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-dealroom .dr-extras{margin-top:16px}
+.sk-dealroom .dr-cover{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;min-height:300px}
+.sk-dealroom .dr-cover h2{margin:0 0 10px;font:700 30px/1.2 "Times New Roman",serif;color:var(--dr-navy)}.sk-dealroom .dr-cover p{line-height:1.6}
+.sk-dealroom .dr-cv-r{position:relative;border-radius:4px;background:linear-gradient(160deg,var(--dr-navy),#2d4a85);overflow:hidden}
+.sk-dealroom .dr-cv-r span{position:absolute;border-radius:50%;border:2px solid #b8892e66}
+.sk-dealroom .dr-cv-r span:nth-child(1){width:220px;height:220px;right:-80px;top:-60px}.sk-dealroom .dr-cv-r span:nth-child(2){width:160px;height:160px;right:-40px;bottom:-50px;border-color:#ffffff33}.sk-dealroom .dr-cv-r span:nth-child(3){width:80px;height:80px;left:24px;bottom:30px;background:#b8892e55;border:0}
+
+/* Pitchbook */
+.sk-dealroom .dr-deck{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+.sk-dealroom .dr-thumbs{display:grid;gap:10px}.sk-dealroom .dr-thumbs>p{margin:4px 0 0;font-size:12px;color:var(--dr-mute)}
+.sk-dealroom .dr-thumb{display:block;padding:0;border:2px solid transparent;border-radius:4px;background:none;cursor:pointer;text-align:left;font:inherit}
+.sk-dealroom .dr-tn{display:grid;gap:6px;aspect-ratio:16/9;padding:10px;background:#fff;border:1px solid var(--dr-line);box-shadow:0 3px 8px #14213d14;font-size:12px;color:var(--dr-ink);overflow:hidden}
+.sk-dealroom .dr-tn i{font:700 11px "Times New Roman",serif;font-style:normal;color:var(--dr-gold)}.sk-dealroom .dr-tn b{line-height:1.3}
+.sk-dealroom .dr-thumb.here{border-color:var(--dr-navy)}.sk-dealroom .dr-thumb.seen .dr-tn i::after{content:" ✓";color:#15803d}
+.sk-dealroom .dr-thumb:focus-visible{outline:2px solid var(--dr-gold)}
+.sk-dealroom .dr-sh{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--dr-line)}
+.sk-dealroom .dr-sh>span{flex:0 0 auto;font:700 26px "Times New Roman",serif;color:var(--dr-gold)}.sk-dealroom .dr-sh>div{flex:1}
+.sk-dealroom .dr-sh b{display:block;font:700 19px "Times New Roman",serif;color:var(--dr-navy)}.sk-dealroom .dr-sh small{color:var(--dr-mute)}
+.sk-dealroom .dr-n{font-style:normal;padding:4px 12px;border:2px solid var(--dr-gold);border-radius:3px;font-weight:800;color:var(--dr-gold)}
+.sk-dealroom .dr-slide>footer{margin-top:18px;padding-top:8px;border-top:1px solid var(--dr-line);font-size:11px;color:var(--dr-mute);text-align:right}
+.sk-dealroom .dr-slide .kt-table th{background:var(--dr-navy);color:#fff;font-size:12px}.sk-dealroom .dr-slide .kt-table td{border-bottom:1px solid var(--dr-line)}.sk-dealroom .dr-slide .kt-table tr:nth-child(even) td{background:#fbfaf6}
+.sk-dealroom .dr-slide .kt-facts li{padding:8px 0 8px 22px;position:relative;line-height:1.6;border-bottom:1px solid #f1eee6}.sk-dealroom .dr-slide .kt-facts li::before{content:"■";position:absolute;left:0;color:var(--dr-gold);font-size:11px;top:12px}
+.sk-dealroom .dr-slide .kt-quotes li{padding:12px;border:1px solid var(--dr-line)}
+.sk-dealroom .dr-empty{display:grid;place-items:center;aspect-ratio:16/9;color:var(--dr-mute)}
+.sk-dealroom .dr-ff{margin:16px 0 0;padding:12px;background:#fbfaf6;border:1px solid var(--dr-line)}
+.sk-dealroom .dr-ff figcaption{font-size:12px;font-weight:700;color:var(--dr-mute)}
+.sk-dealroom .dr-ff svg{width:100%;height:auto;display:block}
+.sk-dealroom .dr-ff .g{stroke:#e8e4d8}.sk-dealroom .dr-ff .ax{font:11px system-ui;fill:var(--dr-mute);text-anchor:middle}
+.sk-dealroom .dr-ff .band{fill:#1b2f5b26;stroke:var(--dr-navy);stroke-width:1.5}.sk-dealroom .dr-ff .tick{stroke:var(--dr-navy);stroke-width:2}
+.sk-dealroom .dr-ff .lb{font:700 11px system-ui;fill:var(--dr-navy);text-anchor:middle}
+.sk-dealroom .dr-ff .ask{stroke:#b42318;stroke-width:2;stroke-dasharray:5 4}.sk-dealroom .dr-ff .askt{font:700 11px system-ui;fill:#b42318;text-anchor:end}
+
+/* Phát hiện */
+.sk-dealroom .dr-finds.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 16px}
+.sk-dealroom .dr-find{border-bottom:1px solid var(--dr-line)}
+.sk-dealroom .dr-find>label{display:flex;gap:12px;padding:10px 4px}
+.sk-dealroom .dr-bul{color:var(--dr-gold);font-size:16px}.sk-dealroom .dr-find b{display:block;font-size:14.5px;line-height:1.35}.sk-dealroom .dr-find small{color:var(--dr-mute);font-size:12px}
+.sk-dealroom .dr-find.on{background:#fdf8ec}.sk-dealroom .dr-find.on b{color:var(--dr-navy)}
+.sk-dealroom .dr-find textarea{padding:8px;border:1px solid #e9d8b0;border-radius:3px;background:#fff}
+
+/* Email */
+.sk-dealroom .dr-two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:18px;align-items:start}
+.sk-dealroom .dr-mail.eb-form{display:grid;gap:10px}
+.sk-dealroom .dr-mail :is(input,select,textarea){padding:9px 11px;border:1px solid var(--dr-line);border-radius:3px;background:#fdfcf9;font:inherit;font-size:14px}
+.sk-dealroom .dr-mail :is(input,select,textarea):focus{outline:2px solid #e9d8b0;border-color:var(--dr-gold)}
+.sk-dealroom .dr-mail .kt-to legend,.sk-dealroom .dr-mail .kt-line>span{min-width:66px;font-size:13px;color:var(--dr-mute)}
+.sk-dealroom .dr-mail .kt-tools button{padding:4px 10px;border:1px solid var(--dr-line);border-radius:3px;background:#fff;font-size:12px}
+.sk-dealroom .dr-mail .kt-body{min-height:250px;line-height:1.6}
+.sk-dealroom .dr-side{position:sticky;top:12px;display:grid;gap:10px}
+.sk-dealroom .dr-bar{height:6px;background:#efe9da}.sk-dealroom .dr-bar span{display:block;height:100%;background:var(--dr-gold)}
+.sk-dealroom .dr-sum{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.5}.sk-dealroom .dr-sum li::marker{color:var(--dr-gold)}
+
+/* Lộ trình */
+.sk-dealroom .dr-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-dealroom .dr-plan legend{float:left;width:100%;margin-bottom:12px;font:700 18px "Times New Roman",serif;color:var(--dr-navy)}.sk-dealroom .dr-plan legend small{font:700 13px system-ui;color:var(--dr-gold)}
+.sk-dealroom .dr-road{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--dr-line);display:grid;gap:10px}
+.sk-dealroom .dr-ms{display:flex!important;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--dr-line);background:#fff;font-size:14px;line-height:1.45}
+.sk-dealroom .dr-dot{margin-left:-29px;width:22px;text-align:center;background:var(--dr-cream);color:var(--dr-gold);font-size:16px;line-height:1.2}
+.sk-dealroom .dr-ms.on{border-color:var(--dr-navy);background:#f3f5fb}.sk-dealroom .dr-ms.on .dr-dot{color:var(--dr-navy)}
+.sk-dealroom .dr-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.sk-dealroom .dr-tile{display:grid!important;gap:6px;padding:12px;border:1px solid var(--dr-line);background:#fff;font-size:13.5px;line-height:1.4}
+.sk-dealroom .dr-tk{font:800 10px system-ui;letter-spacing:.12em;color:var(--dr-mute)}
+.sk-dealroom .dr-tile.on{background:var(--dr-navy);color:#fff;border-color:var(--dr-navy)}.sk-dealroom .dr-tile.on .dr-tk{color:#f0d79c}
+.sk-dealroom .dr-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-dealroom .dr-plan .kt-target input{padding:9px 11px;border:1px solid var(--dr-line);border-radius:3px}
+
+/* Memo */
+.sk-dealroom .dr-memo.eb-handoff{display:grid;gap:12px}
+.sk-dealroom .dr-memo blockquote{margin:0;padding:12px 16px;border-left:3px solid var(--dr-gold);background:#fdf8ec;font:italic 15px/1.6 "Times New Roman",serif}
+.sk-dealroom .dr-alert{padding:12px 14px;background:#fef3f2;box-shadow:inset 4px 0 #b42318;font-size:14px}.sk-dealroom .dr-alert b{color:#b42318}.sk-dealroom .dr-alert p{margin:4px 0 0}
+.sk-dealroom .dr-memo textarea{padding:10px;border:1px solid var(--dr-line);border-radius:3px;background:#fdfcf9}
+
+@media (max-width:900px){.sk-dealroom .dr-deck,.sk-dealroom .dr-two,.sk-dealroom .dr-plan.eb-plan,.sk-dealroom .dr-cover{grid-template-columns:minmax(0,1fr)}.sk-dealroom .dr-side{position:static}.sk-dealroom .dr-thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.sk-dealroom .dr-cv-r{display:none}}
+@media (max-width:560px){.sk-dealroom #app{padding:8px}.sk-dealroom .dr-stage{padding:12px 10px}.sk-dealroom .dr-slide{padding:16px 14px}.sk-dealroom .dr-thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-dealroom .dr-mail .kt-line,.sk-dealroom .dr-mail .kt-to{flex-wrap:wrap}.sk-dealroom .dr-cover h2{font-size:24px}}
