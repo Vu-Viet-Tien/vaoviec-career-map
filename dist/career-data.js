@@ -4913,8 +4913,8 @@ const careerData = {
       "role_name_vi": "Kinh doanh dịch vụ logistics",
       "industry_group": "Chuỗi cung ứng & Logistics",
       "function": "Kinh doanh dịch vụ logistics",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_059",
       "role_description": "Phát triển khách hàng và đề xuất dịch vụ vận chuyển/giao nhận phù hợp nhu cầu.",
       "daily_tasks": [
         "Tìm khách hàng",
@@ -5054,8 +5054,8 @@ const careerData = {
       "role_name_vi": "Phân tích hệ thống",
       "industry_group": "Dữ liệu & Phân tích nghiệp vụ",
       "function": "Phân tích nghiệp vụ & Hệ thống",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_060",
       "role_description": "Làm rõ hệ thống cần hoạt động thế nào, mô tả luồng dữ liệu và tích hợp để đội kỹ thuật triển khai.",
       "daily_tasks": [
         "Làm rõ yêu cầu và luồng xử lý hệ thống",

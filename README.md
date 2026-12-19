@@ -136,6 +136,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_056 `/workspace/aml-compliance` | FIN_019 Phòng chống rửa tiền (Tài chính) | Cảnh báo giao dịch Hưng Long, chị Diệp | 43 lần nộp dưới ngưỡng, 38 lần chuyển ra nước ngoài trong 24 giờ, dòng tiền gấp 4 khai báo; không đóng cảnh báo, không báo khách |
 | MISSION_057 `/workspace/copywriting` | MKT_014 Copywriting (Marketing) | Viết lại trang máy lọc không khí, chị Trang | 31% khách hỏi độ ồn, máy 24 dB; 99,5% PM2.5; ~20.000đ điện/tháng; không ghi "diệt 100% virus, số 1" |
 | MISSION_058 `/workspace/demand-planning` | OPS_008 Dự báo nhu cầu (Kinh doanh & Vận hành) | Dự báo nồi chiên cho Tết, anh Phong | Hết hàng 12/42 ngày, nhu cầu ~12.000; tách khuyến mãi; 13.500 (12.000–15.000); không 9.000 + 10%, không 20.000 |
+| MISSION_059 `/workspace/logistics-sales` | SC_006 Kinh doanh logistics (Chuỗi cung ứng) | Báo giá vận chuyển cho chuỗi mỹ phẩm, anh Dũng | Vỡ 4,2%, mất ~95 triệu/tháng; giảm ~70 triệu so với chênh giá 36 triệu; giá 27.000đ có lãi; không giảm 15% dưới chi phí |
+| MISSION_060 `/workspace/system-analyst` | DATA_005 Phân tích hệ thống (Dữ liệu & Công nghệ) | Yêu cầu hoàn tiền tự động, chị Lan | Thẻ 52%, ví 18%, COD 30% cần luồng khác nhau; mốc 24 giờ; 37 lần hoàn trùng; không làm theo câu gốc, không hứa tức thì |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 
