@@ -122,6 +122,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_042 `/workspace/data-scientist` | DATA_006 Khoa học dữ liệu (Dữ liệu) | Đưa mô hình đơn bị bom vào dùng, anh Hưng | Bản AUC 0,99 rò rỉ dữ liệu; accuracy 94% bằng mốc; trả trước lỗ ~141 triệu, gọi xác nhận lợi ~31 triệu/tháng; không chặn theo tỉnh |
 | MISSION_043 `/workspace/brand-marketing` | MKT_004 Marketing thương hiệu (Marketing) | Kế hoạch thương hiệu NOVA năm tới, chị Hằng | Biết 62% nhưng cân nhắc 18%; 41% sợ nhanh hỏng dù bảo hành 3 năm; 70% cửa hàng sai nhận diện; không ca sĩ 2 tỷ, không đổi logo |
 | MISSION_044 `/workspace/credit-risk` | FIN_008 Phân tích rủi ro tín dụng (Tài chính) | Thẩm định khoản vay 5 tỷ An Phát, chị Mai | Hệ số trả nợ 0,72; khách Mỹ 62%; phải thu 6 → 15 tỷ; nhà xưởng đã thế chấp; duyệt 3 tỷ có điều kiện |
+| MISSION_045 `/workspace/customer-success` | OPS_010 Thành công khách hàng (Kinh doanh & Vận hành) | Giữ chân chuỗi nhà thuốc Minh Tâm, chị Uyên | 13/25 nhà thuốc dùng hằng ngày, 16 chưa đào tạo; thuốc hết hạn 1,1% so với 3,4%; đào tạo thay vì giảm 30% |
+| MISSION_046 `/workspace/internal-audit` | FIN_012 Kiểm toán nội bộ (Tài chính) | Kiểm toán quy trình mua hàng, chị Diệp | 18/60 đơn 1 báo giá (2,1 tỷ), 9 nhóm tách đơn, nhà cung cấp X; giữ phát hiện, không ghi gian lận khi chưa xác minh |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

@@ -3317,8 +3317,8 @@ const careerData = {
       "role_name_vi": "Kiểm toán nội bộ",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Kiểm toán & Kiểm soát nội bộ",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_046",
       "role_description": "Rà soát quy trình và hồ sơ để đánh giá kiểm soát, phát hiện sai lệch và theo dõi việc khắc phục.",
       "daily_tasks": [
         "Lập kế hoạch và phạm vi kiểm toán nội bộ",
@@ -3951,8 +3951,8 @@ const careerData = {
       "role_name_vi": "Đồng hành cùng khách hàng",
       "industry_group": "Kinh doanh & Vận hành doanh nghiệp",
       "function": "Quản lý & Dịch vụ khách hàng",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_045",
       "role_description": "Giúp doanh nghiệp triển khai phần mềm, đưa người dùng vào vận hành và cải thiện hiệu quả sử dụng sau bàn giao.",
       "daily_tasks": [
         "Khảo sát nhu cầu và đề xuất cách triển khai",
