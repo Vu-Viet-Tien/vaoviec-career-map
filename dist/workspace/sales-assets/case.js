@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'pipeline',
     slug: 'sales',
     storageKey: 'vaoviec-workspace-mission-025-v1',
     caseName: 'NOVA Commerce · Đề xuất 300 phần quà Tết cho khách doanh nghiệp',

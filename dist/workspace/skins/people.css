@@ -1,0 +1,87 @@
+/* HRBP: pastel ấm, bo tròn mềm, hình người, lộ trình quý. */
+.sk-people{--pp-ink:#2a2140;--pp-mute:#6d6585;--pp-line:#ece6f6;--pp-acc:#8b5cf6;--pp-pink:#ec4899;--pp-soft:#fbf8ff}
+.sk-people #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-people .pp{border-radius:24px;background:linear-gradient(160deg,#fff7fb,#f7f4ff 50%,#f0fbf6);border:1px solid var(--pp-line);color:var(--pp-ink);overflow:hidden}
+.sk-people .pp-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:18px 22px 10px}
+.sk-people .pp-top>div:nth-child(2){flex:1 1 260px}.sk-people .pp-top small{display:block;font:800 10px system-ui,sans-serif;letter-spacing:.14em;color:var(--pp-acc)}.sk-people .pp-top b{font-size:19px}
+.sk-people .pp-team{display:flex}.sk-people .pp-team i{width:34px;height:34px;margin-right:-10px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 50% 38%,#fff 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#fff 0 42%,transparent 43%),var(--c)}
+.sk-people .pp-due{padding:6px 12px;border-radius:999px;background:#fff;font-weight:700;font-size:13px;box-shadow:0 2px 8px #8b5cf61a}
+.sk-people .pp-nav{display:flex;gap:8px;padding:6px 18px 14px;overflow-x:auto;scrollbar-width:none}
+.sk-people .pp-step{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:8px 16px 8px 8px;border:0;border-radius:999px;background:#fff;color:var(--pp-mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #2a21400d}
+.sk-people .pp-dot{display:inline-grid;place-items:center;flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--pp-line);color:#fff;font-size:11px}
+.sk-people .pp-step.ok .pp-dot,.sk-people .seen .pp-dot{background:#34d399}.sk-people .pp-step.on{background:var(--pp-acc);color:#fff}.sk-people .pp-step.on .pp-dot{background:#fff;color:var(--pp-acc)}
+.sk-people .pp-step:focus-visible{outline:3px solid #ddd6fe;outline-offset:2px}
+.sk-people .pp-stage{padding:4px 22px 26px}
+.sk-people .pp-card{margin:0;padding:20px 22px;border-radius:22px;background:#fff;border:1px solid var(--pp-line);box-shadow:0 10px 24px #8b5cf612;min-width:0;min-inline-size:0}
+.sk-people .pp-card h2{margin:0 0 8px;font-size:22px}.sk-people .pp-card p{line-height:1.65}
+.sk-people .pp-kick{margin:0 0 6px;font:800 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--pp-pink)}
+.sk-people .pp-h{display:grid;gap:2px;margin-bottom:14px}.sk-people .pp-h b{font-size:17px}.sk-people .pp-h small{color:var(--pp-mute)}
+.sk-people .pp-btn{display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--pp-pink),var(--pp-acc));color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 18px #8b5cf640}
+.sk-people .pp-btn:hover{filter:brightness(1.05)}.sk-people .pp-btn:focus-visible{outline:3px solid #ddd6fe;outline-offset:2px}
+.sk-people .kt-ghost{background:#fff;color:var(--pp-acc);box-shadow:inset 0 0 0 2px var(--pp-acc)}
+.sk-people .pp-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-people .pp-extras{margin-top:16px}
+.sk-people .pp-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}
+.sk-people .pp-lens{display:grid;gap:10px}.sk-people .pp-lens div{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:12px;border-radius:16px;background:var(--pp-soft)}
+.sk-people .pp-lens span{grid-row:span 2;font-size:24px}.sk-people .pp-lens small{color:var(--pp-mute);font-size:12.5px}
+
+/* Dữ liệu */
+.sk-people .pp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sk-people .pp-src{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border:0;border-radius:999px;background:#fff;color:var(--pp-ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px #2a21400d}
+.sk-people .pp-src.here{box-shadow:0 0 0 2px var(--pp-acc)}.sk-people .pp-src:focus-visible{outline:3px solid #ddd6fe}
+.sk-people .pp-calls{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.sk-people .pp-call{padding:14px 16px;border-radius:18px;background:var(--pp-soft)}
+.sk-people .pp-call>b{display:block;font-size:26px;color:var(--pp-acc);line-height:1.1}
+.sk-people .pp-call p{margin:6px 0 0;font-size:13.5px;line-height:1.5}
+.sk-people .pp-dolls{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-bottom:8px}
+.sk-people .pp-dolls i{height:22px;background:radial-gradient(circle at 50% 22%,#d8d2e6 0 20%,transparent 21%),radial-gradient(ellipse at 50% 100%,#d8d2e6 0 45%,transparent 46%)}
+.sk-people .pp-dolls i.on{background:radial-gradient(circle at 50% 22%,var(--pp-pink) 0 20%,transparent 21%),radial-gradient(ellipse at 50% 100%,var(--pp-pink) 0 45%,transparent 46%)}
+.sk-people .pp-card .kt-facts li{padding:10px 14px;border-radius:14px;background:var(--pp-soft);line-height:1.55}
+.sk-people .pp-card .kt-quotes li{padding:12px;border:1px solid var(--pp-line);border-radius:14px}
+.sk-people .pp-card .kt-table th{background:var(--pp-soft);font-size:12px}.sk-people .pp-card .kt-table td{border-bottom:1px solid var(--pp-line)}
+.sk-people .pp-empty{display:grid;justify-items:center;padding:36px;color:var(--pp-mute)}.sk-people .pp-empty span{font-size:36px}
+
+/* Nhận định */
+.sk-people .pp-cards.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.sk-people .pp-insight{border:1px solid var(--pp-line);border-radius:18px;background:#fff}
+.sk-people .pp-insight>label{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.sk-people .pp-ava{flex:0 0 36px;display:grid;place-items:center;height:36px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#fff 0 20%,transparent 21%),radial-gradient(ellipse at 50% 100%,#fff 0 40%,transparent 41%),var(--c);color:var(--pp-ink);font-weight:900}
+.sk-people .pp-insight.on .pp-ava{background:var(--c);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}
+.sk-people .pp-insight b{display:block;font-size:14px;line-height:1.35}.sk-people .pp-insight small{color:var(--pp-mute);font-size:12px}
+.sk-people .pp-insight.on{border-color:#ddd6fe;background:var(--pp-soft)}
+.sk-people .pp-insight textarea{padding:8px;border:1px solid #ddd6fe;border-radius:12px}
+
+/* Email */
+.sk-people .pp-mail.eb-form{display:grid;gap:10px}
+.sk-people .pp-mail :is(input,select,textarea){padding:10px 14px;border:1px solid var(--pp-line);border-radius:14px;background:var(--pp-soft);font:inherit;font-size:14px}
+.sk-people .pp-mail :is(input,select,textarea):focus{outline:2px solid #ddd6fe;border-color:var(--pp-acc);background:#fff}
+.sk-people .pp-mail .kt-to legend,.sk-people .pp-mail .kt-line>span{min-width:66px;font-size:13px;color:var(--pp-mute)}
+.sk-people .pp-mail .kt-tools button{padding:4px 10px;border:1px solid var(--pp-line);border-radius:999px;background:#fff;font-size:12px}
+.sk-people .pp-mail .kt-body{min-height:250px;line-height:1.6}
+.sk-people .pp-side{position:sticky;top:12px;display:grid;gap:10px}
+.sk-people .pp-bar{height:8px;border-radius:4px;background:var(--pp-line);overflow:hidden}.sk-people .pp-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--pp-pink),var(--pp-acc))}
+
+/* Lộ trình */
+.sk-people .pp-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-people .pp-plan legend{float:left;width:100%;margin-bottom:12px;font-weight:800;font-size:16px}.sk-people .pp-plan legend small{color:var(--pp-pink)}
+.sk-people .pp-road{display:grid;gap:8px}
+.sk-people .pp-q{display:grid;grid-template-columns:repeat(4,1fr);margin-left:45%;font-size:11px;font-weight:800;color:var(--pp-mute);text-align:center}
+.sk-people .pp-lane{display:grid!important;grid-template-columns:45% 1fr;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--pp-line);border-radius:14px;background:#fff;font-size:13.5px;line-height:1.4}
+.sk-people .pp-span{position:relative;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--pp-soft) 0 calc(25% - 2px),#fff calc(25% - 2px) 25%)}
+.sk-people .pp-span::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--s) * 25%);width:calc(var(--w) * 25%);border-radius:8px;background:#e9e3f5}
+.sk-people .pp-lane.on{border-color:#ddd6fe;background:var(--pp-soft);font-weight:700}.sk-people .pp-lane.on .pp-span::after{background:linear-gradient(90deg,var(--pp-pink),var(--pp-acc))}
+.sk-people .pp-pulses{display:grid;gap:8px;margin-bottom:12px}
+.sk-people .pp-pulse{display:flex!important;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--pp-line);border-radius:14px;background:#fff;font-size:14px}
+.sk-people .pp-pulse svg{flex:0 0 54px;height:18px}.sk-people .pp-pulse polyline{fill:none;stroke:#d8d2e6;stroke-width:2;stroke-linejoin:round}
+.sk-people .pp-pulse.on{border-color:#fbcfe8;background:#fff7fb;font-weight:700}.sk-people .pp-pulse.on polyline{stroke:var(--pp-pink)}
+.sk-people .pp-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-people .pp-plan .kt-target input{padding:9px 12px;border:1px solid var(--pp-line);border-radius:12px}
+
+/* Đề xuất */
+.sk-people .pp-prop.eb-handoff{display:grid;gap:12px}
+.sk-people .pp-qq{margin:0;padding:12px 14px;border-radius:14px;background:var(--pp-soft)}
+.sk-people .pp-alert{padding:12px 14px;border-radius:14px;background:#fff7ed;box-shadow:inset 4px 0 #fb923c;font-size:14px}.sk-people .pp-alert p{margin:4px 0 0}
+.sk-people .pp-prop textarea{padding:10px;border:1px solid var(--pp-line);border-radius:14px}
+.sk-people .pp-blk{padding:10px 14px;border-radius:14px}.sk-people .pp-blk small{font-weight:800;font-size:11px;text-transform:uppercase;color:var(--pp-mute)}.sk-people .pp-blk p{margin:3px 0 0;font-size:13.5px;line-height:1.45}
+
+@media (max-width:900px){.sk-people .pp-two,.sk-people .pp-plan.eb-plan{grid-template-columns:minmax(0,1fr)}.sk-people .pp-side{position:static}}
+@media (max-width:560px){.sk-people #app{padding:8px}.sk-people .pp-stage{padding:4px 10px 16px}.sk-people .pp-card{padding:14px}.sk-people .pp-mail .kt-line,.sk-people .pp-mail .kt-to{flex-wrap:wrap}.sk-people .pp-lane{grid-template-columns:1fr}.sk-people .pp-q{display:none}}

@@ -11,6 +11,7 @@ const CASE = {
   deadline: '15:00 thứ Năm',
   duration: '15–20 phút',
   ui: {
+    skin: 'credit',
     slug: 'credit-analyst',
     storageKey: 'vaoviec-workspace-mission-011-v1',
     caseName: 'Ngân hàng An Tâm · Thẩm định khoản vay 5 tỷ của Bao Bì Xanh Việt',

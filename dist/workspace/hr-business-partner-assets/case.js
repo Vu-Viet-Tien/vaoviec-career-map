@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'people',
     slug: 'hr-business-partner',
     storageKey: 'vaoviec-workspace-mission-039-v1',
     caseName: 'NOVA Commerce · Kế hoạch nhân sự cho đội Chăm sóc khách hàng năm tới',
