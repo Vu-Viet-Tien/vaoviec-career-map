@@ -116,6 +116,8 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_036 `/workspace/internal-communications` | HR_011 Truyền thông nội bộ (Nhân sự) | Thông báo ca kho Tết giữa tin đồn, chị Hạnh | 58% nghe tin cắt thưởng, 72% không dùng email; trưởng ca trước, Zalo nhóm ca, bảng tin; ca đêm tự nguyện, không viết 'bắt buộc' |
 | MISSION_037 `/workspace/supply-planning` | SC_004 Hoạch định cung ứng (Chuỗi cung ứng) | Kế hoạch cung ứng NC-5L mùa Tết, anh Phong | Cần thêm 4.500 máy, giao 8/1 và 16/1, đặt trước 18/12; không đặt 15.000 (dư ~10.500 sau Tết), hàng không chỉ dự phòng |
 | MISSION_038 `/workspace/sales-operations` | OPS_014 Vận hành bán hàng (Kinh doanh & Vận hành) | Làm sạch pipeline, dự báo quý 1, anh Dũng | Pipeline 18 tỷ nhưng kỳ vọng 6,65 tỷ; 42 cơ hội quá 60 ngày; 4 tỷ sai giai đoạn; hoa hồng tính cả đơn huỷ |
+| MISSION_039 `/workspace/hr-business-partner` | HR_006 Đối tác nhân sự (Nhân sự) | Kế hoạch nhân sự CSKH năm tới, chị Hạnh | Nghỉ việc 42% (60% trong 6 tháng đầu), người mới làm 30 yêu cầu/ngày, tự tra cứu đơn giảm nhu cầu sau quý 2; 12 thời vụ thay vì 30 cố định |
+| MISSION_040 `/workspace/internal-control` | FIN_017 Kiểm soát nội bộ (Tài chính) | Rà quy trình hoàn tiền, anh Khải | 37 phiếu tự duyệt, 210 phiếu hoàn khi chưa nhận hàng (320 triệu), 64 phiếu sai tài khoản; tách quyền, kiểm tra tự động, không bắt KTT duyệt hết |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

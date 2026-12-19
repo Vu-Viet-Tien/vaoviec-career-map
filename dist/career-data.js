@@ -908,8 +908,8 @@ const careerData = {
       "role_name_vi": "Đối tác nhân sự",
       "industry_group": "Nhân sự & Phát triển tổ chức",
       "function": "Đối tác nhân sự",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_039",
       "role_description": "Làm việc với lãnh đạo đơn vị để chuyển mục tiêu kinh doanh thành kế hoạch nhân sự, tổ chức và phát triển đội ngũ.",
       "daily_tasks": [
         "Làm rõ nhu cầu nhân sự của đơn vị và lập kế hoạch nguồn lực",
@@ -3440,8 +3440,8 @@ const careerData = {
       "role_name_vi": "Kiểm soát nội bộ",
       "industry_group": "Tài chính, Kế toán & Ngân hàng",
       "function": "Kiểm toán & Kiểm soát nội bộ",
-      "simulation_status": "not_available",
-      "mission_id": null,
+      "simulation_status": "available",
+      "mission_id": "MISSION_040",
       "role_description": "Hỗ trợ thiết kế và theo dõi các kiểm soát trong quy trình nhằm hạn chế sai sót và rủi ro.",
       "daily_tasks": [
         "Lập bản đồ quy trình/rủi ro",
