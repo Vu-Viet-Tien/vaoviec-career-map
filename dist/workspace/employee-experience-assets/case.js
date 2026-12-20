@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'pulse',
     slug: 'employee-experience-engagement',
     storageKey: 'vaoviec-workspace-mission-073-v1',
     caseName: 'NOVA Commerce · Kết quả khảo sát gắn kết và đề xuất team building 800 triệu',

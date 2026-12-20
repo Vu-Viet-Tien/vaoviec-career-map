@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'spec',
     slug: 'system-analyst',
     storageKey: 'vaoviec-workspace-mission-060-v1',
     caseName: 'NOVA Software · Phân tích yêu cầu tính năng hoàn tiền tự động cho ứng dụng bán lẻ',

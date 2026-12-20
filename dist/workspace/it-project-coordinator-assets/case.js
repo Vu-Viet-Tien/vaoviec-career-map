@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'status',
     slug: 'it-project-coordinator',
     storageKey: 'vaoviec-workspace-mission-070-v1',
     caseName: 'NOVA Software · Dự án app bán hàng cho 120 cửa hàng có kịp ngày chạy?',
