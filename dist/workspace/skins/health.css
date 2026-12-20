@@ -41,7 +41,7 @@
 .sk-health .hl-ar p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:0}.sk-health .hl-ar p small{color:var(--hl-mute)}
 .sk-health .hl-m{display:grid;grid-template-columns:minmax(110px,180px) 1fr 120px;gap:10px;align-items:center;font-size:13px}
 .sk-health .hl-m div{height:12px;border-radius:6px;background:#e5efed;overflow:hidden}.sk-health .hl-m i{display:block;height:100%;border-radius:6px}
-.sk-health .hl-m i.hi{background:var(--hl-acc)}.sk-health .hl-m i.mid{background:#fbbf24}.sk-health .hl-m i.lo{background:var(--hl-pink)}
+.sk-health .hl-m i{background:var(--hl-acc)}
 .sk-health .hl-m b{font:700 12px ui-monospace,monospace;text-align:right}
 .sk-health .hl-voice{display:grid;gap:10px;margin-bottom:12px}
 .sk-health .hl-voice blockquote{position:relative;margin:0;max-width:600px;padding:14px 18px;border-radius:18px 18px 18px 4px;background:#ecfdf5;font-size:15px;line-height:1.55}

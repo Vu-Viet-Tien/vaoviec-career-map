@@ -8,7 +8,7 @@
     if (h.length < 3 || !src.rows.every(r => r.slice(1).every(c => n(c) != null))) return '';
     return `<div class="hl-adopt">${src.rows.map(r => { const base = n(r[1]) || 1;
       return `<div class="hl-ar ${/tổng/i.test(r[0]) ? 'tot' : ''}"><p><b>${M.esc(r[0])}</b><small>${M.esc(h[1])}: ${M.esc(r[1])}</small></p>${h.slice(2).map((x, j) => { const v = n(r[j + 2]), p = Math.round(v / base * 100);
-        return `<div class="hl-m"><span>${M.esc(x)}</span><div><i class="${p < 50 ? 'lo' : p < 80 ? 'mid' : 'hi'}" style="width:${p}%"></i></div><b>${M.esc(r[j + 2])}/${M.esc(r[1])} · ${p}%</b></div>`; }).join('')}</div>`; }).join('')}</div>`;
+        return `<div class="hl-m"><span>${M.esc(x)}</span><div><i style="width:${p}%"></i></div><b>${M.esc(r[j + 2])}/${M.esc(r[1])} · ${p}%</b></div>`; }).join('')}</div>`; }).join('')}</div>`;
   }
   function voice(M, src) {
     if (!src.facts) return '';
@@ -22,7 +22,7 @@
   function briefView(M) {
     const b = M.CASE.brief, { esc } = M;
     return `<div class="hl-two"><section class="hl-card"><p class="hl-kick">${esc(b.from)}</p><h2>${esc(b.subject)}</h2>${b.body.map(p => `<p>${esc(p)}</p>`).join('')}${K.next(M, 'data', 'Xem sức khoẻ tài khoản →', 'hl-btn')}</section>
-      <aside class="hl-card hl-life"><p class="hl-kick">VÒNG ĐỜI KHÁCH HÀNG</p><ol><li class="d">Ký hợp đồng</li><li class="d">Triển khai</li><li class="n">Sử dụng &amp; tạo giá trị</li><li>Gia hạn</li></ol><p>Khách gia hạn khi thấy giá trị, không chỉ khi được giảm giá.</p></aside></div><div class="hl-extras">${M.handoffExtras()}</div>`;
+      <aside class="hl-card hl-life"><p class="hl-kick">VÒNG ĐỜI KHÁCH HÀNG</p><ol><li class="d">Ký hợp đồng</li><li class="d">Triển khai</li><li class="n">Sử dụng &amp; tạo giá trị</li><li>Gia hạn</li></ol></aside></div><div class="hl-extras">${M.handoffExtras()}</div>`;
   }
   function dataView(M) {
     const { CASE, esc } = M, cur = K.current(M);

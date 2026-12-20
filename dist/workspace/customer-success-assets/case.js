@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'health',
     slug: 'customer-success-executive',
     storageKey: 'vaoviec-workspace-mission-045-v1',
     caseName: 'NOVA Software · Giữ chân khách hàng chuỗi nhà thuốc Minh Tâm sắp hết hợp đồng',

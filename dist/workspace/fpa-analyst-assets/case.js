@@ -11,6 +11,7 @@ const CASE = {
   deadline: '10:00 thứ Tư',
   duration: '15–20 phút',
   ui: {
+    skin: 'variance',
     slug: 'fp-a-analyst',
     storageKey: 'vaoviec-workspace-mission-006-v1',
     caseName: 'NOVA Commerce · Phân tích chênh lệch ngân sách tháng 10',

@@ -21,7 +21,7 @@
   function briefView(M) {
     const b = M.CASE.brief, { esc } = M;
     return `<div class="in-two"><section class="in-card"><p class="in-kick">${esc(b.from)}</p><h2>${esc(b.subject)}</h2>${b.body.map(p => `<p>${esc(p)}</p>`).join('')}${K.next(M, 'data', 'Mở dữ liệu nghiên cứu →', 'in-btn')}</section>
-      <aside class="in-card in-q3"><p class="in-kick">TRƯỚC KHI TIN MỘT CON SỐ</p><div><b>Ai</b> đã trả lời?</div><div><b>Hỏi</b> thế nào?</div><div><b>Làm</b> thật thì sao?</div></aside></div><div class="in-extras">${M.handoffExtras()}</div>`;
+      <aside class="in-card in-q3"><p class="in-kick">HỒ SƠ NGHIÊN CỨU</p><div><b>${M.CASE.sources.length}</b> nguồn dữ liệu</div><div><b>${M.PICK}</b> nhận định cần chọn</div><div><b>${esc(M.CASE.deadline)}</b> hạn gửi</div></aside></div><div class="in-extras">${M.handoffExtras()}</div>`;
   }
   function dataView(M) {
     const { CASE, esc } = M, cur = K.current(M);

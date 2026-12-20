@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'insight',
     slug: 'market-research-executive',
     storageKey: 'vaoviec-workspace-mission-051-v1',
     caseName: 'NOVA Commerce · Đánh giá khảo sát trước quyết định ra mắt dòng sữa hạt',
