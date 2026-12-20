@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'funnel',
     slug: 'growth-marketing-executive',
     storageKey: 'vaoviec-workspace-mission-048-v1',
     caseName: 'NOVA Commerce · Tăng số người mua lần đầu trên ứng dụng NOVA',

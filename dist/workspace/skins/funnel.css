@@ -1,0 +1,96 @@
+/* Growth Marketing: bảng điều khiển thử nghiệm — nền trắng xám, mực xanh rêu đậm, nhấn xanh chanh; thanh bên trái dạng menu sản phẩm. */
+.sk-funnel{--fn-ink:#1a2e05;--fn-mute:#5f6b55;--fn-line:#e3e8dc;--fn-acc:#84cc16;--fn-deep:#3f6212;--fn-soft:#f8faf5;--fn-pale:#ecfccb;--fn-gray:#cfd6c6}
+.sk-funnel #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-funnel .fn{display:grid;grid-template-columns:230px minmax(0,1fr);border-radius:16px;background:var(--fn-soft);border:1px solid var(--fn-line);color:var(--fn-ink);overflow:hidden}
+.sk-funnel .fn-rail{display:flex;flex-direction:column;gap:14px;padding:18px 12px;background:#fff;border-right:1px solid var(--fn-line)}
+.sk-funnel .fn-logo{display:flex;align-items:center;gap:8px;padding:0 8px}.sk-funnel .fn-logo span{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--fn-ink);color:var(--fn-acc);font-size:14px}.sk-funnel .fn-logo b{font-size:16px;letter-spacing:-.01em}
+.sk-funnel .fn-nav{display:flex;flex-direction:column;gap:2px}
+.sk-funnel .fn-step{display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:10px;background:none;color:var(--fn-mute);font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
+.sk-funnel .fn-ic{display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:7px;background:var(--fn-soft);font-size:12px}
+.sk-funnel .fn-step.ok .fn-ic{background:var(--fn-pale);color:var(--fn-deep);font-weight:900}
+.sk-funnel .fn-step.on{background:var(--fn-ink);color:#fff}.sk-funnel .fn-step.on .fn-ic{background:var(--fn-acc);color:var(--fn-ink)}
+.sk-funnel .fn-step:focus-visible{outline:2px solid var(--fn-deep);outline-offset:2px}
+.sk-funnel .fn-due{margin:auto 8px 0;padding:8px 10px;border-radius:10px;background:var(--fn-pale);color:var(--fn-deep);font-size:12.5px;font-weight:700}
+.sk-funnel .fn-main{min-width:0}
+.sk-funnel .fn-top{padding:16px 22px;border-bottom:1px solid var(--fn-line);background:#fff}.sk-funnel .fn-top small{display:block;font:800 10.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--fn-mute)}.sk-funnel .fn-top b{font-size:19px}
+.sk-funnel .fn-stage{padding:20px 22px 26px}
+.sk-funnel .fn-card{margin:0;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid var(--fn-line);min-width:0;min-inline-size:0}
+.sk-funnel .fn-card h2{margin:4px 0 8px;font-size:21px}.sk-funnel .fn-card p{line-height:1.6}
+.sk-funnel .fn-kick{margin:0 0 6px;font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--fn-deep)}
+.sk-funnel .fn-h{display:grid;gap:2px;margin-bottom:14px}.sk-funnel .fn-h b{font-size:17px}.sk-funnel .fn-h small{color:var(--fn-mute)}
+.sk-funnel .fn-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border:0;border-radius:10px;background:var(--fn-acc);color:var(--fn-ink);font:inherit;font-weight:800;cursor:pointer}
+.sk-funnel .fn-btn:hover{background:#a3e635}.sk-funnel .fn-btn:focus-visible{outline:3px solid var(--fn-deep);outline-offset:2px}
+.sk-funnel .kt-ghost{background:#fff;box-shadow:inset 0 0 0 2px var(--fn-deep)}
+.sk-funnel .fn-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-funnel .fn-extras{margin-top:16px}
+.sk-funnel .fn-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:18px;align-items:start}
+.sk-funnel .fn-hyp{display:grid;gap:4px;background:var(--fn-soft)}.sk-funnel .fn-hyp p{margin:0;font-size:14px;font-weight:600}.sk-funnel .fn-hyp i{display:inline-block;width:90px;border-bottom:2px dotted var(--fn-gray);color:transparent}
+
+/* Dữ liệu */
+.sk-funnel .fn-seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:14px;border-radius:12px;background:#fff;border:1px solid var(--fn-line)}
+.sk-funnel .fn-src{flex:1 1 auto;padding:8px 12px;border:0;border-radius:9px;background:none;color:var(--fn-mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sk-funnel .fn-src.seen{color:var(--fn-ink);background:var(--fn-soft)}.sk-funnel .fn-src.here{background:var(--fn-ink);color:#fff}
+.sk-funnel .fn-src:focus-visible{outline:2px solid var(--fn-deep);outline-offset:2px}
+.sk-funnel .fn-fun{margin:0 0 18px}.sk-funnel .fn-fun figcaption{margin-bottom:10px;font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--fn-mute);text-transform:uppercase}
+.sk-funnel .fn-tier{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:5px 0}
+.sk-funnel .fn-lab{display:flex;gap:8px;align-items:center}.sk-funnel .fn-lab span{flex:0 0 22px;display:grid;place-items:center;height:22px;border-radius:6px;background:var(--fn-soft);font:800 11px ui-monospace,Consolas,monospace}
+.sk-funnel .fn-lab p{margin:0;font-size:13.5px;font-weight:600;line-height:1.3}
+.sk-funnel .fn-wrap{display:flex;justify-content:center}
+.sk-funnel .fn-bar{display:flex;align-items:center;justify-content:center;min-width:64px;height:34px;border-radius:6px;background:linear-gradient(90deg,#bef264,var(--fn-acc));clip-path:polygon(0 0,100% 0,97% 100%,3% 100%)}
+.sk-funnel .fn-bar b{font:800 13px ui-monospace,Consolas,monospace;color:var(--fn-ink)}
+.sk-funnel .fn-rate{display:grid;justify-items:end}.sk-funnel .fn-rate small{font-size:10.5px;color:var(--fn-mute)}.sk-funnel .fn-rate b{font:800 14px ui-monospace,Consolas,monospace}
+.sk-funnel .fn-notes{display:grid;gap:10px}
+.sk-funnel .fn-n{padding:12px 14px;border:1px solid var(--fn-line);border-radius:12px;background:var(--fn-soft)}
+.sk-funnel .fn-n header{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.sk-funnel .fn-n header span{font:800 11px ui-monospace,Consolas,monospace;color:var(--fn-mute);margin-right:4px}
+.sk-funnel .fn-n code{padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--fn-gray);font:700 12px ui-monospace,Consolas,monospace;color:var(--fn-ink)}
+.sk-funnel .fn-n p{margin:8px 0 0;font-size:14px}
+.sk-funnel .fn-card .kt-table{font-variant-numeric:tabular-nums}.sk-funnel .fn-card .kt-table th{background:var(--fn-soft);font-size:12px}.sk-funnel .fn-card .kt-table td{border-bottom:1px solid var(--fn-line)}
+.sk-funnel .fn-card .kt-quotes li{padding:12px;border:1px solid var(--fn-line);border-radius:12px}
+.sk-funnel .fn-empty{display:grid;justify-items:center;padding:36px;color:var(--fn-mute)}.sk-funnel .fn-empty span{font-size:34px;color:var(--fn-acc)}
+
+/* Nhận định */
+.sk-funnel .fn-ins.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.sk-funnel .fn-p{border:1px solid var(--fn-line);border-radius:12px;background:#fff}
+.sk-funnel .fn-p>label{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.sk-funnel .fn-ck{flex:0 0 20px;display:grid;place-items:center;height:20px;border-radius:6px;border:2px solid var(--fn-gray);font-size:12px;font-weight:900}
+.sk-funnel .fn-p b{display:block;font-size:14.5px;line-height:1.35}.sk-funnel .fn-p small{color:var(--fn-mute);font-size:12px}
+.sk-funnel .fn-p.on{border-color:var(--fn-deep);background:var(--fn-soft)}.sk-funnel .fn-p.on .fn-ck{background:var(--fn-acc);border-color:var(--fn-acc)}
+.sk-funnel .fn-p textarea{padding:8px;border:1px solid var(--fn-gray);border-radius:8px}
+.sk-funnel .fn-p :focus-visible{outline:2px solid var(--fn-deep);outline-offset:2px}
+
+/* Đề xuất */
+.sk-funnel .fn-ed.eb-form{display:grid;gap:10px}
+.sk-funnel .fn-eh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-bottom:10px;border-bottom:1px solid var(--fn-line)}.sk-funnel .fn-eh small{color:var(--fn-mute)}
+.sk-funnel .fn-ed :is(input,select,textarea){padding:10px 12px;border:1px solid var(--fn-line);border-radius:10px;background:var(--fn-soft);font:inherit;font-size:14px}
+.sk-funnel .fn-ed :is(input,select,textarea):focus{outline:2px solid var(--fn-acc);border-color:var(--fn-deep);background:#fff}
+.sk-funnel .fn-ed .kt-to legend,.sk-funnel .fn-ed .kt-line>span{min-width:66px;font-size:13px;color:var(--fn-mute)}
+.sk-funnel .fn-ed .kt-tools button{padding:4px 10px;border:1px solid var(--fn-line);border-radius:8px;background:#fff;font-size:12px}
+.sk-funnel .fn-ed .kt-body{min-height:250px;line-height:1.6}
+.sk-funnel .fn-side{position:sticky;top:12px;display:grid;gap:10px}
+.sk-funnel .fn-prog{height:6px;border-radius:3px;background:var(--fn-line);overflow:hidden}.sk-funnel .fn-prog span{display:block;height:100%;background:var(--fn-acc)}
+
+/* Thử nghiệm */
+.sk-funnel .fn-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-funnel .fn-plan legend{float:left;width:100%;margin-bottom:12px;font-weight:800;font-size:16px}.sk-funnel .fn-plan legend small{font:700 12px ui-monospace,Consolas,monospace;color:var(--fn-deep)}
+.sk-funnel .fn-back,.sk-funnel .fn-ms{display:grid;gap:8px;margin-bottom:12px}
+.sk-funnel .fn-x{display:grid!important;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--fn-line);border-radius:12px;background:#fff;font-size:14px;line-height:1.45;cursor:pointer}
+.sk-funnel .fn-id{font:800 11px ui-monospace,Consolas,monospace;color:var(--fn-mute);padding-top:2px}
+.sk-funnel .fn-st{padding:2px 8px;border-radius:999px;background:var(--fn-soft);color:var(--fn-mute);font-size:11px;font-weight:800;white-space:nowrap}
+.sk-funnel .fn-x.on{border-color:var(--fn-deep);background:var(--fn-soft)}.sk-funnel .fn-x.on .fn-st{background:var(--fn-acc);color:var(--fn-ink)}
+.sk-funnel .fn-m{display:flex!important;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--fn-line);border-radius:12px;background:#fff;font-size:14px;cursor:pointer}
+.sk-funnel .fn-spark{display:flex;align-items:flex-end;gap:2px;flex:0 0 26px;height:18px}.sk-funnel .fn-spark i{flex:1;border-radius:1px;background:var(--fn-gray)}
+.sk-funnel .fn-spark i:nth-child(1){height:40%}.sk-funnel .fn-spark i:nth-child(2){height:65%}.sk-funnel .fn-spark i:nth-child(3){height:50%}.sk-funnel .fn-spark i:nth-child(4){height:90%}
+.sk-funnel .fn-m.on{border-color:var(--fn-deep)}.sk-funnel .fn-m.on .fn-spark i{background:var(--fn-deep)}
+.sk-funnel :is(.fn-x,.fn-m):focus-within{outline:2px solid var(--fn-deep);outline-offset:2px}
+.sk-funnel .fn-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-funnel .fn-plan .kt-target input{padding:9px 12px;border:1px solid var(--fn-line);border-radius:10px}
+
+/* Bàn giao */
+.sk-funnel .fn-final.eb-handoff{display:grid;gap:12px}
+.sk-funnel .fn-qq{margin:0;padding:12px 14px;border-radius:10px;background:var(--fn-soft);border:1px dashed var(--fn-gray)}
+.sk-funnel .fn-alert{padding:12px 14px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;font-size:14px}.sk-funnel .fn-alert p{margin:4px 0 0}
+.sk-funnel .fn-final textarea{padding:10px;border:1px solid var(--fn-line);border-radius:10px}
+.sk-funnel .fn-doc h3{margin:0;font-size:18px;line-height:1.3}
+.sk-funnel .fn-doc div{padding:10px 12px;border-radius:10px;background:var(--fn-soft)}.sk-funnel .fn-doc small{font:800 11px ui-monospace,Consolas,monospace;color:var(--fn-deep);text-transform:uppercase}.sk-funnel .fn-doc div p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
+
+@media (max-width:900px){.sk-funnel .fn,.sk-funnel .fn-two,.sk-funnel .fn-plan.eb-plan{grid-template-columns:minmax(0,1fr)}.sk-funnel .fn-rail{flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px;border-right:0;border-bottom:1px solid var(--fn-line)}.sk-funnel .fn-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;flex:1 1 100%}.sk-funnel .fn-step{flex:0 0 auto}.sk-funnel .fn-due{margin:0 0 0 auto}.sk-funnel .fn-side{position:static}}
+@media (max-width:560px){.sk-funnel #app{padding:8px}.sk-funnel .fn-stage{padding:12px 10px 16px}.sk-funnel .fn-card{padding:14px}.sk-funnel .fn-ed .kt-line,.sk-funnel .fn-ed .kt-to{flex-wrap:wrap}.sk-funnel .fn-tier{grid-template-columns:minmax(0,1fr) 72px}.sk-funnel .fn-lab{grid-column:1/-1}.sk-funnel .fn-x{grid-template-columns:minmax(0,1fr)}.sk-funnel .fn-st{justify-self:start}}

@@ -11,6 +11,7 @@ const CASE = {
   deadline: '16:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'bulletin',
     slug: 'internal-communications',
     storageKey: 'vaoviec-workspace-mission-036-v1',
     caseName: 'NOVA Commerce · Thông báo lịch ca kho mùa Tết giữa lúc có tin đồn',
