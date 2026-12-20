@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'mlrun',
     slug: 'data-scientist',
     storageKey: 'vaoviec-workspace-mission-042-v1',
     caseName: 'NOVA Commerce · Đưa mô hình dự đoán đơn bị "bom" vào sử dụng',
