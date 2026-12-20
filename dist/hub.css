@@ -181,6 +181,7 @@ body:has(.hub-page:not([hidden])) {
   border: 1px solid var(--vv-line-strong); background: var(--vv-surface); color: var(--vv-ink);
   font-size: 13.5px; font-weight: 650; box-shadow: var(--vv-shadow-sm);
 }
+.filter-chip[hidden] { display: none; } /* 20/12: mọi nghề đều đã có mô phỏng nên ẩn nút lọc này */
 .filter-chip svg { width: 12px; height: 12px; fill: #16a36a; }
 .filter-chip b { min-width: 22px; padding: 1px 7px; border-radius: 99px; background: #e3f7ec; color: #136c3f; font-size: 12px; }
 .filter-chip:hover { border-color: #16a36a; }

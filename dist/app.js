@@ -1636,7 +1636,7 @@ function openFilterPanel(open) {
 document.querySelector("#filter-toggle")?.addEventListener("click", () => {
   const open = document.querySelector("#filter-panel").hidden;
   openFilterPanel(open);
-  if (open) document.querySelector("#playable-filter")?.focus();
+  if (open) document.querySelector("#skill-filter")?.focus();
 });
 document.querySelector("#playable-filter")?.addEventListener("click", () => {
   playableOnly = !playableOnly;
