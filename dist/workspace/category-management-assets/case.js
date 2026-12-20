@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'assort',
     slug: 'category-management',
     storageKey: 'vaoviec-workspace-mission-030-v1',
     caseName: 'NOVA Commerce · Sắp xếp ngành hàng gia dụng bếp trước Tết',

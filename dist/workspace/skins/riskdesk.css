@@ -1,0 +1,109 @@
+/* Rủi ro tín dụng: bàn rủi ro — nền kem, mực nâu đen, nhấn hổ phách; tab thư mục và sổ đăng ký rủi ro. */
+.sk-riskdesk{--rd-ink:#231c12;--rd-mute:#6f6455;--rd-line:#e7dfd0;--rd-acc:#a16207;--rd-deep:#5b3a06;--rd-soft:#fbf8f1;--rd-sl:#94a3b8;--rd-tab:#f1ead9}
+.sk-riskdesk #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-riskdesk .rd{border-radius:14px;background:var(--rd-soft);border:1px solid var(--rd-line);color:var(--rd-ink);overflow:hidden}
+.sk-riskdesk .rd-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 20px;background:#fff;border-bottom:3px solid var(--rd-acc)}
+.sk-riskdesk .rd-mark{display:flex;align-items:flex-end;gap:3px;height:28px}.sk-riskdesk .rd-mark i{width:7px;border-radius:2px;background:var(--rd-acc)}.sk-riskdesk .rd-mark i:nth-child(1){height:10px;opacity:.4}.sk-riskdesk .rd-mark i:nth-child(2){height:18px;opacity:.7}.sk-riskdesk .rd-mark i:nth-child(3){height:28px}
+.sk-riskdesk .rd-app{flex:1 1 240px}.sk-riskdesk .rd-app small{display:block;font:800 10px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--rd-mute)}.sk-riskdesk .rd-app b{font:700 19px "Times New Roman",serif}
+.sk-riskdesk .rd-tag{padding:4px 10px;border:1px dashed var(--rd-acc);border-radius:999px;color:var(--rd-deep);font-size:11.5px;font-weight:700}
+.sk-riskdesk .rd-due{padding:6px 12px;border-radius:6px;background:var(--rd-ink);color:#fff;font-weight:700;font-size:13px}
+.sk-riskdesk .rd-nav{display:flex;gap:4px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}
+.sk-riskdesk .rd-step{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:8px 14px;border:1px solid var(--rd-line);border-radius:8px;background:#fff;color:var(--rd-mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sk-riskdesk .rd-step span{display:grid;place-items:center;width:20px;height:20px;border-radius:3px;background:var(--rd-tab);font-size:11.5px}
+.sk-riskdesk .rd-step.ok span{background:var(--rd-acc);color:#fff}.sk-riskdesk .rd-step.on{border-color:var(--rd-ink);color:var(--rd-ink);box-shadow:inset 0 -3px var(--rd-acc)}
+.sk-riskdesk .rd-step:focus-visible{outline:2px solid var(--rd-acc);outline-offset:2px}
+.sk-riskdesk .rd-stage{padding:16px 20px 24px}
+.sk-riskdesk .rd-card{margin:0;padding:18px 20px;border-radius:10px;background:#fff;border:1px solid var(--rd-line);box-shadow:0 4px 14px #231c120a;min-width:0;min-inline-size:0}
+.sk-riskdesk .rd-card h2{margin:0 0 8px;font:700 23px/1.3 "Times New Roman",serif}.sk-riskdesk .rd-card p{line-height:1.6}
+.sk-riskdesk .rd-kick{margin:0 0 6px;font:800 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--rd-acc)}
+.sk-riskdesk .rd-h{display:grid;gap:2px;margin-bottom:14px}.sk-riskdesk .rd-h b{font-size:17px}.sk-riskdesk .rd-h small{color:var(--rd-mute)}
+.sk-riskdesk .rd-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border:0;border-radius:6px;background:var(--rd-ink);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 14px #231c1226}
+.sk-riskdesk .rd-btn:hover{background:var(--rd-deep)}.sk-riskdesk .rd-btn:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
+.sk-riskdesk .kt-ghost{background:#fff;color:var(--rd-ink);box-shadow:inset 0 0 0 2px var(--rd-ink)}
+.sk-riskdesk .rd-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-riskdesk .rd-extras{margin-top:16px}
+.sk-riskdesk .rd-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}
+.sk-riskdesk .rd-chk{display:grid;gap:6px}.sk-riskdesk .rd-chk div{display:flex;gap:10px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--rd-line);font-size:14px}.sk-riskdesk .rd-chk span{color:var(--rd-acc);font-size:15px}
+
+/* Hồ sơ */
+.sk-riskdesk .rd-folders{display:flex;gap:4px;padding-left:10px;overflow-x:auto;scrollbar-width:thin}
+.sk-riskdesk .rd-src{flex:0 0 auto;position:relative;top:1px;padding:9px 16px;border:1px solid var(--rd-line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--rd-tab);color:var(--rd-mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.sk-riskdesk .rd-src i{font-style:normal;color:var(--rd-acc)}
+.sk-riskdesk .rd-src.here{background:#fff;color:var(--rd-ink);z-index:1;box-shadow:inset 0 3px var(--rd-acc)}
+.sk-riskdesk .rd-src:focus-visible{outline:2px solid var(--rd-acc);outline-offset:-2px}
+.sk-riskdesk .rd-sheet{border-top-left-radius:0}
+.sk-riskdesk .rd-pair{display:grid;gap:12px;margin-bottom:16px}
+.sk-riskdesk .rd-leg{margin:0;font-size:12px;color:var(--rd-mute)}.sk-riskdesk .rd-leg span{display:inline-block;width:12px;height:12px;margin:0 5px -2px 10px;border-radius:2px}.sk-riskdesk .rd-leg span:first-child{margin-left:0}
+.sk-riskdesk .rd-leg .a,.sk-riskdesk .rd-pr .a{background:#d7dde5}.sk-riskdesk .rd-leg .b,.sk-riskdesk .rd-pr .b{background:var(--rd-acc)}
+.sk-riskdesk .rd-pr{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:12px;align-items:center}
+.sk-riskdesk .rd-pr p{margin:0;font-size:13.5px;font-weight:600;line-height:1.35}
+.sk-riskdesk .rd-pr div{display:grid;gap:3px}
+.sk-riskdesk .rd-pr div span{display:flex;align-items:center;min-width:2px;height:22px;border-radius:0 4px 4px 0}
+.sk-riskdesk .rd-pr div b{padding-left:8px;font:700 12px ui-monospace,Consolas,monospace;white-space:nowrap;color:var(--rd-ink)}
+.sk-riskdesk .rd-pr div span{position:relative}.sk-riskdesk .rd-pr div b{position:absolute;left:100%;transform:none}
+.sk-riskdesk .rd-pair{padding-right:56px}
+.sk-riskdesk .rd-fig{margin:0 0 16px;padding:14px;border:1px solid var(--rd-line);border-radius:8px;background:var(--rd-soft)}
+.sk-riskdesk .rd-fig figcaption{display:grid;gap:2px;margin-bottom:12px}.sk-riskdesk .rd-fig figcaption small{color:var(--rd-mute);font-size:12px}
+.sk-riskdesk .rd-scn{position:relative;display:grid;gap:10px;padding:18px 0 4px}
+.sk-riskdesk .rd-sr{display:grid;gap:4px}.sk-riskdesk .rd-sr p{margin:0;font-size:13px;line-height:1.35}
+.sk-riskdesk .rd-tr{display:flex;align-items:center;gap:8px;height:22px}
+.sk-riskdesk .rd-tr i{height:100%;border-radius:0 4px 4px 0;background:linear-gradient(90deg,#e9d9b5,var(--rd-acc))}
+.sk-riskdesk .rd-tr b{font:700 13px ui-monospace,Consolas,monospace}
+.sk-riskdesk .rd-scn s{position:absolute;top:0;bottom:0;border-left:2px dashed var(--rd-ink);text-decoration:none}
+.sk-riskdesk .rd-scn s em{position:absolute;top:-2px;left:4px;font:700 11px ui-monospace,Consolas,monospace;font-style:normal;color:var(--rd-ink);background:var(--rd-soft);padding:0 3px}
+.sk-riskdesk .rd-share{display:flex;gap:16px;align-items:center;margin-bottom:16px;padding:14px;border:1px solid var(--rd-line);border-radius:8px;background:var(--rd-soft)}
+.sk-riskdesk .rd-share svg{flex:0 0 110px;width:110px}.sk-riskdesk .rd-share circle{fill:none;stroke:var(--rd-line);stroke-width:5}.sk-riskdesk .rd-share circle.v{stroke:var(--rd-acc)}
+.sk-riskdesk .rd-share text{font:800 8px system-ui,sans-serif;fill:var(--rd-ink)}.sk-riskdesk .rd-share p{margin:0;font-size:14px}
+.sk-riskdesk .rd-card .kt-table{font-variant-numeric:tabular-nums}.sk-riskdesk .rd-card .kt-table th{background:var(--rd-tab);font-size:12px}.sk-riskdesk .rd-card .kt-table td{border-bottom:1px solid var(--rd-line)}
+.sk-riskdesk .rd-card .kt-facts li{padding:10px 12px;border-left:3px solid var(--rd-acc);background:var(--rd-soft);line-height:1.55}
+.sk-riskdesk .rd-card .kt-quotes li{padding:12px;border:1px solid var(--rd-line);border-radius:8px}
+.sk-riskdesk .rd-empty{display:grid;justify-items:center;padding:36px;color:var(--rd-mute)}.sk-riskdesk .rd-empty span{font-size:36px}
+
+/* Sổ đăng ký rủi ro */
+.sk-riskdesk .rd-reg.eb-pillars{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--rd-line);border-radius:8px;overflow:hidden}
+.sk-riskdesk .rd-rk{border-bottom:1px solid var(--rd-line);background:#fff}.sk-riskdesk .rd-rk:last-child{border-bottom:0}
+.sk-riskdesk .rd-rk>label{display:flex;gap:14px;align-items:baseline;padding:12px 14px;cursor:pointer}
+.sk-riskdesk .rd-id{flex:0 0 46px;font:700 12px ui-monospace,Consolas,monospace;color:var(--rd-mute)}
+.sk-riskdesk .rd-rk b{font-size:14.5px;line-height:1.35}.sk-riskdesk .rd-rk small{display:block;color:var(--rd-mute);font-size:12px}
+.sk-riskdesk .rd-rk.on{background:#fdf6e3;box-shadow:inset 4px 0 var(--rd-acc)}.sk-riskdesk .rd-rk.on .rd-id{color:var(--rd-acc)}
+.sk-riskdesk .rd-rk textarea{margin:0 14px 12px 74px;width:calc(100% - 88px);padding:8px;border:1px solid #e4cf9c;border-radius:6px;font:inherit;font-size:13.5px}
+.sk-riskdesk .rd-rk :focus-visible{outline:2px solid var(--rd-acc);outline-offset:2px}
+
+/* Email */
+.sk-riskdesk .rd-mail.eb-form{display:grid;gap:10px}
+.sk-riskdesk .rd-mail :is(input,select,textarea){padding:9px 12px;border:1px solid var(--rd-line);border-radius:6px;background:#fffdf8;font:inherit;font-size:14px}
+.sk-riskdesk .rd-mail :is(input,select,textarea):focus{outline:2px solid #f2c94c;border-color:var(--rd-acc)}
+.sk-riskdesk .rd-mail .kt-to legend,.sk-riskdesk .rd-mail .kt-line>span{min-width:66px;font-size:13px;color:var(--rd-mute)}
+.sk-riskdesk .rd-mail .kt-tools button{padding:4px 10px;border:1px solid var(--rd-line);border-radius:6px;background:#fff;font-size:12px}
+.sk-riskdesk .rd-mail .kt-body{min-height:250px;line-height:1.6}
+.sk-riskdesk .rd-side{position:sticky;top:12px;display:grid;gap:10px}
+.sk-riskdesk .rd-bar{height:6px;border-radius:3px;background:var(--rd-tab);overflow:hidden}.sk-riskdesk .rd-bar span{display:block;height:100%;background:var(--rd-acc)}
+
+/* Bảng điều kiện */
+.sk-riskdesk .rd-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-riskdesk .rd-plan legend{float:left;width:100%;margin-bottom:12px;font-weight:800;font-size:16px}.sk-riskdesk .rd-plan legend small{color:var(--rd-acc)}
+.sk-riskdesk .rd-terms{background:#fffdf7}
+.sk-riskdesk .rd-ts{display:grid;border-top:2px solid var(--rd-ink)}
+.sk-riskdesk .rd-t{display:grid!important;grid-template-columns:28px 1fr 26px;gap:10px;align-items:baseline;padding:12px 4px;border-bottom:1px solid var(--rd-line);font:15px/1.55 "Times New Roman",serif;cursor:pointer}
+.sk-riskdesk .rd-tn{font-weight:700;color:var(--rd-mute)}
+.sk-riskdesk .rd-tk{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--rd-ink);border-radius:3px;font:900 13px system-ui}
+.sk-riskdesk .rd-t.on{background:#fdf6e3}.sk-riskdesk .rd-t.on .rd-tk{background:var(--rd-ink);color:#fff}
+.sk-riskdesk .rd-mon{display:grid;gap:8px;margin-bottom:12px}
+.sk-riskdesk .rd-m{display:flex!important;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--rd-line);border-radius:8px;background:#fff;font-size:14px;cursor:pointer}
+.sk-riskdesk .rd-spark{flex:0 0 30px;display:flex;align-items:flex-end;gap:2px;height:22px}.sk-riskdesk .rd-spark i{flex:1;background:var(--rd-line);border-radius:1px}
+.sk-riskdesk .rd-spark i:nth-child(1){height:40%}.sk-riskdesk .rd-spark i:nth-child(2){height:70%}.sk-riskdesk .rd-spark i:nth-child(3){height:55%}.sk-riskdesk .rd-spark i:nth-child(4){height:90%}
+.sk-riskdesk .rd-m.on{border-color:var(--rd-acc);background:#fdf6e3;font-weight:600}.sk-riskdesk .rd-m.on .rd-spark i{background:var(--rd-acc)}
+.sk-riskdesk :is(.rd-t,.rd-m):focus-within{outline:2px solid var(--rd-acc);outline-offset:2px}
+.sk-riskdesk .rd-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-riskdesk .rd-plan .kt-target input{padding:9px 12px;border:1px solid var(--rd-line);border-radius:6px}
+
+/* Tờ ý kiến */
+.sk-riskdesk .rd-final.eb-handoff{display:grid;gap:12px}
+.sk-riskdesk .rd-q{margin:0;padding:12px 14px;border-radius:8px;background:var(--rd-soft);border:1px solid var(--rd-line)}
+.sk-riskdesk .rd-alert{padding:12px 14px;border-radius:8px;background:#fff7e6;box-shadow:inset 4px 0 var(--rd-acc);font-size:14px}.sk-riskdesk .rd-alert p{margin:4px 0 0}
+.sk-riskdesk .rd-final textarea{padding:10px;border:1px solid var(--rd-line);border-radius:6px}
+.sk-riskdesk .rd-memo h3{margin:0;font:700 18px/1.35 "Times New Roman",serif}
+.sk-riskdesk .rd-memo section{padding-top:8px;border-top:1px solid var(--rd-line)}.sk-riskdesk .rd-memo section small{font-size:11px;font-weight:800;color:var(--rd-mute);text-transform:uppercase}
+.sk-riskdesk .rd-memo ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45}.sk-riskdesk .rd-memo p{margin:4px 0 0}
+
+@media (max-width:900px){.sk-riskdesk .rd-two,.sk-riskdesk .rd-plan.eb-plan{grid-template-columns:minmax(0,1fr)}.sk-riskdesk .rd-side{position:static}}
+@media (max-width:560px){.sk-riskdesk #app{padding:8px}.sk-riskdesk .rd-stage{padding:12px 10px 16px}.sk-riskdesk .rd-card{padding:14px}.sk-riskdesk .rd-mail .kt-line,.sk-riskdesk .rd-mail .kt-to{flex-wrap:wrap}.sk-riskdesk .rd-tag{display:none}.sk-riskdesk .rd-pr{grid-template-columns:minmax(0,1fr)}.sk-riskdesk .rd-pair{padding-right:0}.sk-riskdesk .rd-pair{padding-right:48px}.sk-riskdesk .rd-rk textarea{margin-left:14px;width:calc(100% - 28px)}.sk-riskdesk .rd-share{flex-direction:column;align-items:flex-start}}

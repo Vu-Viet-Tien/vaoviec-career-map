@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'riskdesk',
     slug: 'credit-risk-analyst',
     storageKey: 'vaoviec-workspace-mission-044-v1',
     caseName: 'NOVA Finance · Thẩm định khoản vay 5 tỷ của Công ty Gỗ An Phát',

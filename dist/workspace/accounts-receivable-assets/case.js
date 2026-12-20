@@ -11,6 +11,7 @@ const CASE = {
   deadline: '16:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'aging',
     slug: 'accounts-receivable-accountant',
     storageKey: 'vaoviec-workspace-mission-023-v1',
     caseName: 'NOVA Commerce · Rà công nợ đại lý trước mùa hàng Tết',
