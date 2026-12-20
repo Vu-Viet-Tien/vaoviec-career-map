@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'dialogue',
     slug: 'employee-relations-specialist',
     storageKey: 'vaoviec-workspace-mission-055-v1',
     caseName: 'NOVA Commerce · Kho Bình Dương: khiếu nại tăng ca và nguy cơ ngừng việc tập thể',

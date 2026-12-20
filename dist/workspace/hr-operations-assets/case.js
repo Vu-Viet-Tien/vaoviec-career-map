@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'payrun',
     slug: 'hr-operations',
     storageKey: 'vaoviec-workspace-mission-061-v1',
     caseName: 'NOVA Commerce · Đối soát bảng lương tháng 12 trước ngày chi',

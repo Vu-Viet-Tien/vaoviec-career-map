@@ -11,6 +11,7 @@ const CASE = {
   deadline: '16:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'exitlog',
     slug: 'hr-generalist',
     storageKey: 'vaoviec-workspace-mission-027-v1',
     caseName: 'NOVA Commerce · Nhân viên kho nghỉ việc nhiều gấp 3 lần công ty',
