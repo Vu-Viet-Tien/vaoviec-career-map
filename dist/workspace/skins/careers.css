@@ -1,0 +1,117 @@
+/* Employer Branding: bàn dựng trang tuyển dụng — nền kem hồng, mực xanh than, nhấn mâm xôi; thanh bước dạng tiến trình chấm tròn. */
+.sk-careers{--ca-ink:#1d2433;--ca-mute:#646b7a;--ca-line:#efe3e8;--ca-acc:#b8336a;--ca-deep:#8e2451;--ca-soft:#fffafb;--ca-pale:#fbe9f0;--ca-gray:#d9d2d6}
+.sk-careers #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-careers .ca{border-radius:22px;background:var(--ca-soft);border:1px solid var(--ca-line);color:var(--ca-ink);overflow:hidden}
+.sk-careers .ca-top{background:#fff}
+.sk-careers .ca-url{display:flex;align-items:center;gap:6px;padding:9px 18px;background:#f6f1f3;border-bottom:1px solid var(--ca-line)}
+.sk-careers .ca-url i{width:10px;height:10px;border-radius:50%;background:var(--ca-gray)}.sk-careers .ca-url i:first-child{background:#f0a3c0}
+.sk-careers .ca-url span{margin-left:10px;padding:3px 12px;border-radius:999px;background:#fff;font:600 12px ui-monospace,Consolas,monospace;color:var(--ca-mute)}
+.sk-careers .ca-hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 22px}
+.sk-careers .ca-hd>div{flex:1 1 240px}.sk-careers .ca-hd small{display:block;font:800 10.5px system-ui,sans-serif;letter-spacing:.14em;color:var(--ca-acc)}.sk-careers .ca-hd b{font-size:19px}
+.sk-careers .ca-due{padding:6px 14px;border-radius:999px;background:var(--ca-pale);color:var(--ca-deep);font-weight:700;font-size:13px}
+.sk-careers .ca-nav{display:flex;padding:6px 22px 16px;background:#fff;overflow-x:auto;scrollbar-width:none;counter-reset:s}
+.sk-careers .ca-step{position:relative;display:grid;justify-items:center;gap:6px;flex:1 0 110px;padding:4px 6px;border:0;background:none;color:var(--ca-mute);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.sk-careers .ca-step::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:2px;background:var(--ca-line);z-index:0}
+.sk-careers .ca-step:first-child::before{display:none}
+.sk-careers .ca-step.ok::before,.sk-careers .ca-step.on::before{background:var(--ca-acc)}
+.sk-careers .ca-dot{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--ca-gray);font-size:12px}
+.sk-careers .ca-step.ok .ca-dot{background:var(--ca-acc);border-color:var(--ca-acc);color:#fff}
+.sk-careers .ca-step.on{color:var(--ca-ink)}.sk-careers .ca-step.on .ca-dot{border-color:var(--ca-acc);box-shadow:0 0 0 4px var(--ca-pale)}
+.sk-careers .ca-lb{text-align:center;line-height:1.3}
+.sk-careers .ca-step:focus-visible{outline:2px solid var(--ca-acc);outline-offset:2px;border-radius:8px}
+.sk-careers .ca-stage{padding:20px 22px 26px}
+.sk-careers .ca-card{margin:0;padding:20px 22px;border-radius:18px;background:#fff;border:1px solid var(--ca-line);box-shadow:0 6px 18px #b8336a0d;min-width:0;min-inline-size:0}
+.sk-careers .ca-card h2{margin:10px 0 8px;font-size:21px}.sk-careers .ca-card p{line-height:1.6}
+.sk-careers .ca-kick{margin:0 0 8px;font:800 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--ca-acc)}
+.sk-careers .ca-h{display:grid;gap:2px;margin-bottom:14px}.sk-careers .ca-h b{font-size:17px}.sk-careers .ca-h small{color:var(--ca-mute)}
+.sk-careers .ca-btn{display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border:0;border-radius:12px;background:var(--ca-acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.sk-careers .ca-btn:hover{background:var(--ca-deep)}.sk-careers .ca-btn:focus-visible{outline:3px solid #f0a3c0;outline-offset:2px}
+.sk-careers .kt-ghost{background:#fff;color:var(--ca-acc);box-shadow:inset 0 0 0 2px var(--ca-acc)}
+.sk-careers .ca-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-careers .ca-extras{margin-top:16px}
+.sk-careers .ca-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}
+.sk-careers .ca-from{display:flex;align-items:center;gap:10px}.sk-careers .ca-from>span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ca-pale);color:var(--ca-acc);font-weight:800}
+.sk-careers .ca-from b{display:block}.sk-careers .ca-from small{color:var(--ca-mute)}
+.sk-careers .ca-wire{display:grid;gap:10px}
+.sk-careers .ca-hero{height:84px;border-radius:12px;background:linear-gradient(120deg,var(--ca-pale),#fff 70%);border:1px dashed var(--ca-gray)}
+.sk-careers .ca-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sk-careers .ca-row span{height:54px;border-radius:10px;border:1px dashed var(--ca-gray)}
+.sk-careers .ca-lines{display:grid;gap:6px}.sk-careers .ca-lines i{height:8px;border-radius:4px;background:var(--ca-line)}.sk-careers .ca-lines i:last-child{width:60%}
+.sk-careers .ca-mini{margin:0;font-size:12px;color:var(--ca-mute)}
+
+/* Dữ liệu */
+.sk-careers .ca-srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-bottom:14px}
+.sk-careers .ca-src{display:grid;gap:2px;padding:10px 12px;border:1.5px solid var(--ca-line);border-radius:12px;background:#fff;color:var(--ca-ink);font:inherit;text-align:left;cursor:pointer}
+.sk-careers .ca-src b{font-size:13.5px;line-height:1.3}.sk-careers .ca-src small{font-size:11.5px;color:var(--ca-mute);line-height:1.35}
+.sk-careers .ca-src.seen{border-color:#f0a3c0}
+.sk-careers .ca-src.here{border-color:var(--ca-acc);background:var(--ca-pale)}
+.sk-careers .ca-src:focus-visible{outline:2px solid var(--ca-acc);outline-offset:2px}
+.sk-careers .ca-votes{display:grid;gap:16px}
+.sk-careers .ca-vg h4{margin:0 0 10px;font-size:14px}
+.sk-careers .ca-v{display:grid;grid-template-columns:minmax(160px,340px) minmax(0,1fr) 76px;gap:12px;align-items:center;padding:6px 0}
+.sk-careers .ca-v p{margin:0;font-size:13.5px;line-height:1.35}
+.sk-careers .ca-bar{height:14px;border-radius:7px;background:var(--ca-soft);border:1px solid var(--ca-line)}.sk-careers .ca-bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#f0a3c0,var(--ca-acc))}
+.sk-careers .ca-v b{font:800 15px ui-monospace,Consolas,monospace;text-align:right}.sk-careers .ca-v b small{font:500 11px system-ui,sans-serif;color:var(--ca-mute)}
+.sk-careers .ca-posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sk-careers .ca-post{padding:14px;border-radius:14px;border:1px solid var(--ca-line);background:#f8f9fb}
+.sk-careers .ca-post header{display:flex;align-items:center;gap:8px;margin-bottom:6px}.sk-careers .ca-post header span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ca-gray);color:#fff;font-weight:800;font-size:12px}
+.sk-careers .ca-post p{margin:0;font-size:14px}
+.sk-careers .ca-chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sk-careers .ca-chc{padding:14px;border-radius:14px;border:1px solid var(--ca-line);border-top:4px solid var(--ca-acc)}
+.sk-careers .ca-chc b{font-size:14px}.sk-careers .ca-chc p{margin:6px 0 4px;font-weight:700;font-size:13.5px}.sk-careers .ca-chc small{color:var(--ca-mute);font-size:12.5px}
+.sk-careers .ca-facts{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.sk-careers .ca-facts li{position:relative;padding:9px 12px 9px 32px;border-radius:10px;background:var(--ca-soft);line-height:1.5}
+.sk-careers .ca-facts li::before{content:"";position:absolute;left:12px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--ca-acc)}
+.sk-careers .ca-not li::before{background:var(--ca-gray)}
+.sk-careers .ca-sub{margin:14px 0 6px;font-weight:800;font-size:13px}
+.sk-careers .ca-note{margin:12px 0 0;font-size:12.5px;color:var(--ca-mute)}
+.sk-careers .ca-card .kt-table th{background:var(--ca-soft);font-size:12px}.sk-careers .ca-card .kt-table td{border-bottom:1px solid var(--ca-line)}
+.sk-careers .ca-card .kt-quotes li{padding:14px;border-radius:14px;background:var(--ca-soft);border-left:4px solid #f0a3c0}
+.sk-careers .ca-empty{display:grid;justify-items:center;padding:36px;color:var(--ca-mute)}.sk-careers .ca-empty span{font-size:36px;color:#f0a3c0}
+
+/* EVP */
+.sk-careers .ca-vals.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.sk-careers .ca-p{border:1.5px solid var(--ca-line);border-radius:16px;background:#fff}
+.sk-careers .ca-p>label{display:flex;gap:12px;align-items:center;padding:16px}
+.sk-careers .ca-ic{flex:0 0 40px;display:grid;place-items:center;height:40px;border-radius:12px;font-weight:900}
+.sk-careers .ca-i0{background:#fbe9f0;color:#b8336a}.sk-careers .ca-i1{background:#e8eefb;color:#3b5bb5}.sk-careers .ca-i2{background:#fdf1e2;color:#b46a17}.sk-careers .ca-i3{background:#e9f6ef;color:#2f7a52}.sk-careers .ca-i4{background:#f0ecf8;color:#6a4ea8}
+.sk-careers .ca-p b{display:block;font-size:14.5px;line-height:1.35}.sk-careers .ca-p small{color:var(--ca-mute);font-size:12px}
+.sk-careers .ca-p.on{border-color:var(--ca-acc);box-shadow:0 8px 20px #b8336a1f}.sk-careers .ca-p.on .ca-ic{background:var(--ca-acc);color:#fff}
+.sk-careers .ca-p textarea{padding:8px;border:1px solid var(--ca-line);border-radius:10px}
+.sk-careers .ca-p :focus-visible{outline:2px solid var(--ca-acc);outline-offset:2px}
+
+/* Bài đăng */
+.sk-careers .ca-ed.eb-form{display:grid;gap:10px}
+.sk-careers .ca-eh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-bottom:10px;border-bottom:1px solid var(--ca-line)}.sk-careers .ca-eh small{color:var(--ca-mute)}
+.sk-careers .ca-ed :is(input,select,textarea){padding:10px 12px;border:1.5px solid var(--ca-line);border-radius:12px;background:#fff;font:inherit;font-size:14px}
+.sk-careers .ca-ed :is(input,select,textarea):focus{outline:2px solid #f0a3c0;border-color:var(--ca-acc)}
+.sk-careers .ca-ed .kt-to legend,.sk-careers .ca-ed .kt-line>span{min-width:66px;font-size:13px;color:var(--ca-mute)}
+.sk-careers .ca-ed .kt-tools button{padding:4px 10px;border:1px solid var(--ca-line);border-radius:8px;background:var(--ca-soft);font-size:12px}
+.sk-careers .ca-ed .kt-body{min-height:250px;line-height:1.6}
+.sk-careers .ca-side{position:sticky;top:12px;display:grid;gap:10px}
+.sk-careers .ca-prog{height:6px;border-radius:3px;background:var(--ca-pale);overflow:hidden}.sk-careers .ca-prog span{display:block;height:100%;background:var(--ca-acc)}
+
+/* Kênh & chỉ số */
+.sk-careers .ca-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-careers .ca-plan legend{float:left;width:100%;margin-bottom:12px;font-weight:800;font-size:16px}.sk-careers .ca-plan legend small{color:var(--ca-acc)}
+.sk-careers .ca-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+.sk-careers .ca-t{display:flex!important;flex-direction:column;gap:10px;padding:14px;border:1.5px solid var(--ca-line);border-radius:14px;background:#fff;font-size:14px;font-weight:600;line-height:1.4;cursor:pointer}
+.sk-careers .ca-tk{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--ca-pale);color:var(--ca-acc);font-weight:900}
+.sk-careers .ca-t.on{border-color:var(--ca-acc);background:var(--ca-soft)}.sk-careers .ca-t.on .ca-tk{background:var(--ca-acc);color:#fff}
+.sk-careers .ca-ks{display:grid;gap:8px;margin-bottom:12px}
+.sk-careers .ca-k{display:flex!important;gap:10px;align-items:center;padding:11px 14px;border:1.5px solid var(--ca-line);border-radius:12px;background:#fff;font-size:14px;cursor:pointer}
+.sk-careers .ca-rd{flex:0 0 16px;height:16px;border-radius:50%;border:2px solid var(--ca-gray)}
+.sk-careers .ca-k.on{border-color:var(--ca-acc)}.sk-careers .ca-k.on .ca-rd{border:5px solid var(--ca-acc)}
+.sk-careers :is(.ca-t,.ca-k):focus-within{outline:2px solid var(--ca-acc);outline-offset:2px}
+.sk-careers .ca-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-careers .ca-plan .kt-target input{padding:9px 12px;border:1.5px solid var(--ca-line);border-radius:12px}
+
+/* Bàn giao */
+.sk-careers .ca-final.eb-handoff{display:grid;gap:12px}
+.sk-careers .ca-qq{margin:0;padding:12px 14px;border-radius:12px;background:var(--ca-pale)}
+.sk-careers .ca-alert{padding:12px 14px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;font-size:14px}.sk-careers .ca-alert p{margin:4px 0 0}
+.sk-careers .ca-final textarea{padding:10px;border:1.5px solid var(--ca-line);border-radius:12px}
+.sk-careers .ca-sum h3{margin:0;font-size:18px;line-height:1.3}
+.sk-careers .ca-sum div{padding:10px 12px;border-radius:12px;background:var(--ca-soft)}.sk-careers .ca-sum small{font-size:11px;font-weight:800;color:var(--ca-acc);text-transform:uppercase}
+.sk-careers .ca-sum ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45}.sk-careers .ca-sum div p{margin:4px 0 0}
+
+@media (max-width:900px){.sk-careers .ca-two,.sk-careers .ca-plan.eb-plan{grid-template-columns:minmax(0,1fr)}.sk-careers .ca-side{position:static}}
+@media (max-width:560px){.sk-careers #app{padding:8px}.sk-careers .ca-stage{padding:12px 10px 16px}.sk-careers .ca-card{padding:14px}.sk-careers .ca-ed .kt-line,.sk-careers .ca-ed .kt-to{flex-wrap:wrap}.sk-careers .ca-v{grid-template-columns:minmax(0,1fr) 70px}.sk-careers .ca-v p{grid-column:1/-1}.sk-careers .ca-step{flex-basis:84px;font-size:11.5px}.sk-careers .ca-nav{padding:6px 10px 12px}.sk-careers .ca-url span{display:none}}

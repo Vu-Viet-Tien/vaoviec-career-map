@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 thứ Năm',
   duration: '15–20 phút',
   ui: {
+    skin: 'careers',
     slug: 'employer-branding-executive',
     storageKey: 'vaoviec-workspace-mission-002-v1',
     caseName: 'NOVA Commerce · Truyền thông tuyển CSKH',

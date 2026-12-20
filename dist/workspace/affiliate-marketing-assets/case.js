@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'payout',
     slug: 'affiliate-marketing',
     storageKey: 'vaoviec-workspace-mission-075-v1',
     caseName: 'NOVA Commerce · Hoa hồng tiếp thị liên kết tháng 3 trước ngày trả',

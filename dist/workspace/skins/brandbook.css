@@ -1,0 +1,104 @@
+/* Brand Marketing: sổ tay thương hiệu — trang trắng, mực đen, nhấn vàng mù tạt; mục lục chương dọc bên trái, chữ tiêu đề lớn. */
+.sk-brandbook{--bb-ink:#18181b;--bb-mute:#6b6760;--bb-line:#e7e3da;--bb-acc:#facc15;--bb-deep:#854d0e;--bb-soft:#fbfaf6;--bb-pale:#fef9e1;--bb-gray:#cfcac0}
+.sk-brandbook #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-brandbook .bb{border-radius:4px;background:var(--bb-soft);border:1px solid var(--bb-line);color:var(--bb-ink);overflow:hidden}
+.sk-brandbook .bb-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 24px;background:#fff;border-bottom:4px solid var(--bb-ink)}
+.sk-brandbook .bb-mark{display:grid;place-items:center;width:42px;height:42px;background:var(--bb-acc);color:var(--bb-ink);font:900 24px/1 system-ui,sans-serif;letter-spacing:-.04em}
+.sk-brandbook .bb-mark.sm{width:30px;height:30px;font-size:17px}
+.sk-brandbook .bb-app{flex:1 1 240px}.sk-brandbook .bb-app small{display:block;font:800 10.5px system-ui,sans-serif;letter-spacing:.18em;color:var(--bb-mute)}.sk-brandbook .bb-app b{font-size:20px;letter-spacing:-.02em}
+.sk-brandbook .bb-due{padding:6px 12px;border:2px solid var(--bb-ink);font-weight:800;font-size:13px}
+.sk-brandbook .bb-body{display:grid;grid-template-columns:220px minmax(0,1fr)}
+.sk-brandbook .bb-nav{display:flex;flex-direction:column;gap:2px;padding:18px 0;background:#fff;border-right:1px solid var(--bb-line)}
+.sk-brandbook .bb-step{display:flex;align-items:center;gap:10px;padding:10px 18px;border:0;background:none;color:var(--bb-mute);font:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer}
+.sk-brandbook .bb-ch{font:900 13px system-ui,sans-serif;min-width:22px;color:var(--bb-gray)}
+.sk-brandbook .bb-step.ok .bb-ch{color:var(--bb-deep)}
+.sk-brandbook .bb-step.on{background:var(--bb-acc);color:var(--bb-ink)}.sk-brandbook .bb-step.on .bb-ch{color:var(--bb-ink)}
+.sk-brandbook .bb-step:focus-visible{outline:2px solid var(--bb-ink);outline-offset:-3px}
+.sk-brandbook .bb-stage{padding:22px 24px 26px;min-width:0}
+.sk-brandbook .bb-page{margin:0;padding:24px 26px;background:#fff;border:1px solid var(--bb-line);min-width:0;min-inline-size:0}
+.sk-brandbook .bb-page h2{margin:4px 0 14px;font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.03em}
+.sk-brandbook .bb-page p{line-height:1.6}
+.sk-brandbook .bb-cols{columns:2 280px;column-gap:28px}.sk-brandbook .bb-cols p{margin:0 0 10px;break-inside:avoid}
+.sk-brandbook .bb-kick{margin:0;font:800 11px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--bb-deep)}
+.sk-brandbook .bb-h{margin-bottom:16px}.sk-brandbook .bb-h h3{margin:4px 0 0;font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.sk-brandbook .bb-sw{display:flex;gap:6px;margin:18px 0}.sk-brandbook .bb-sw span{width:46px;height:22px}
+.sk-brandbook .bb-sw span:nth-child(1){background:var(--bb-acc)}.sk-brandbook .bb-sw span:nth-child(2){background:var(--bb-ink)}.sk-brandbook .bb-sw span:nth-child(3){background:var(--bb-gray)}.sk-brandbook .bb-sw span:nth-child(4){background:var(--bb-pale)}
+.sk-brandbook .bb-btn{display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border:2px solid var(--bb-ink);border-radius:0;background:var(--bb-ink);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.sk-brandbook .bb-btn:hover{background:var(--bb-acc);color:var(--bb-ink)}.sk-brandbook .bb-btn:focus-visible{outline:3px solid var(--bb-acc);outline-offset:2px}
+.sk-brandbook .kt-ghost{background:#fff;color:var(--bb-ink)}
+.sk-brandbook .bb-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-brandbook .bb-extras{margin-top:16px}
+.sk-brandbook .bb-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:18px;align-items:start}
+
+/* Dữ liệu */
+.sk-brandbook .bb-tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:-1px}
+.sk-brandbook .bb-src{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--bb-line);border-bottom:0;margin-right:-1px;background:var(--bb-soft);color:var(--bb-mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sk-brandbook .bb-src small{display:grid;place-items:center;width:20px;height:20px;background:#fff;border:1px solid var(--bb-line);font-weight:900;font-size:11px}
+.sk-brandbook .bb-src.seen{color:var(--bb-ink)}.sk-brandbook .bb-src.seen small{background:var(--bb-pale)}
+.sk-brandbook .bb-src.here{background:#fff;color:var(--bb-ink);box-shadow:inset 0 3px var(--bb-acc)}.sk-brandbook .bb-src.here small{background:var(--bb-acc);border-color:var(--bb-acc)}
+.sk-brandbook .bb-src:focus-visible{outline:2px solid var(--bb-ink);outline-offset:-2px}
+.sk-brandbook .bb-db{margin:0 0 18px}
+.sk-brandbook .bb-db figcaption{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px;font-size:13px;font-weight:700}
+.sk-brandbook .bb-db figcaption span{display:flex;align-items:center;gap:6px}.sk-brandbook .bb-db figcaption i{width:12px;height:12px;border-radius:50%}
+.sk-brandbook .bb-c0{background:var(--bb-acc);box-shadow:0 0 0 2px var(--bb-ink)}.sk-brandbook .bb-c1{background:#78716c}.sk-brandbook .bb-c2{background:#d6d3d1}
+.sk-brandbook .bb-axis{display:flex;justify-content:space-between;margin-left:calc(min(220px,34%) + 12px);margin-right:120px;font:700 10.5px ui-monospace,Consolas,monospace;color:var(--bb-mute)}
+.sk-brandbook .bb-dr{display:grid;grid-template-columns:min(220px,34%) minmax(0,1fr) 108px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bb-line)}
+.sk-brandbook .bb-dr p{margin:0;font-size:13.5px;font-weight:700;line-height:1.35}
+.sk-brandbook .bb-track{position:relative;height:16px;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--bb-line) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),var(--bb-soft)}
+.sk-brandbook .bb-track b{position:absolute;top:7px;height:2px;background:var(--bb-gray)}
+.sk-brandbook .bb-track i{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%}
+.sk-brandbook .bb-vals{display:flex;gap:6px;justify-content:flex-end;font:800 12px ui-monospace,Consolas,monospace}
+.sk-brandbook .bb-vals span{padding:2px 5px;background:none!important;box-shadow:none!important}.sk-brandbook .bb-vals span.bb-c0{border-bottom:3px solid var(--bb-acc)}.sk-brandbook .bb-vals span.bb-c1{color:#57534e}
+.sk-brandbook .bb-figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.sk-brandbook .bb-fig{padding:16px;border-top:4px solid var(--bb-ink);background:var(--bb-soft)}
+.sk-brandbook .bb-fig b{display:block;font:900 30px/1.05 system-ui,sans-serif;letter-spacing:-.03em}.sk-brandbook .bb-fig p{margin:8px 0 0;font-size:13.5px}
+.sk-brandbook .bb-page .kt-table{font-variant-numeric:tabular-nums}.sk-brandbook .bb-page .kt-table th{border-bottom:2px solid var(--bb-ink);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.sk-brandbook .bb-page .kt-table td{border-bottom:1px solid var(--bb-line)}
+.sk-brandbook .bb-page .kt-quotes li{padding:12px;border-left:4px solid var(--bb-acc);background:var(--bb-soft)}
+.sk-brandbook .bb-empty{display:grid;justify-items:center;padding:36px;color:var(--bb-mute)}.sk-brandbook .bb-empty span{font:900 44px system-ui,sans-serif;color:var(--bb-gray)}
+
+/* Nhận định */
+.sk-brandbook .bb-picks.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.sk-brandbook .bb-p{border:1px solid var(--bb-line);background:#fff}
+.sk-brandbook .bb-p>label{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.sk-brandbook .bb-chip{flex:0 0 34px;display:grid;place-items:center;height:34px;font-weight:900;color:var(--bb-ink)}
+.sk-brandbook .bb-k0{background:var(--bb-pale)}.sk-brandbook .bb-k1{background:#f5f5f4}.sk-brandbook .bb-k2{background:#fef3c7}.sk-brandbook .bb-k3{background:#e7e5e4}
+.sk-brandbook .bb-p b{display:block;font-size:14.5px;line-height:1.35}.sk-brandbook .bb-p small{color:var(--bb-mute);font-size:12px}
+.sk-brandbook .bb-p.on{border-color:var(--bb-ink);box-shadow:4px 4px 0 var(--bb-acc)}.sk-brandbook .bb-p.on .bb-chip{background:var(--bb-acc)}
+.sk-brandbook .bb-p textarea{padding:8px;border:1px solid var(--bb-gray);background:#fff}
+.sk-brandbook .bb-p :focus-visible{outline:2px solid var(--bb-ink);outline-offset:2px}
+
+/* Email */
+.sk-brandbook .bb-mail.eb-form{display:grid;gap:10px}
+.sk-brandbook .bb-lh{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:2px solid var(--bb-ink)}.sk-brandbook .bb-lh b{display:block}.sk-brandbook .bb-lh small{color:var(--bb-mute)}
+.sk-brandbook .bb-mail :is(input,select,textarea){padding:10px 12px;border:1px solid var(--bb-line);border-radius:0;background:var(--bb-soft);font:inherit;font-size:14px}
+.sk-brandbook .bb-mail :is(input,select,textarea):focus{outline:2px solid var(--bb-acc);border-color:var(--bb-ink);background:#fff}
+.sk-brandbook .bb-mail .kt-to legend,.sk-brandbook .bb-mail .kt-line>span{min-width:66px;font-size:13px;color:var(--bb-mute)}
+.sk-brandbook .bb-mail .kt-tools button{padding:4px 10px;border:1px solid var(--bb-line);background:#fff;font-size:12px}
+.sk-brandbook .bb-mail .kt-body{min-height:250px;line-height:1.6}
+.sk-brandbook .bb-side{position:sticky;top:12px;display:grid;gap:10px}
+.sk-brandbook .bb-prog{height:6px;background:var(--bb-line)}.sk-brandbook .bb-prog span{display:block;height:100%;background:var(--bb-acc)}
+
+/* Hoạt động */
+.sk-brandbook .bb-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-brandbook .bb-plan legend{float:left;width:100%;margin-bottom:14px;font-weight:900;font-size:17px;letter-spacing:-.01em}.sk-brandbook .bb-plan legend small{font-size:12px;padding:2px 6px;background:var(--bb-acc)}
+.sk-brandbook .bb-acts,.sk-brandbook .bb-ks{display:grid;gap:8px;margin-bottom:12px}
+.sk-brandbook .bb-a{display:flex!important;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--bb-line);background:#fff;font-size:14px;line-height:1.45;cursor:pointer}
+.sk-brandbook .bb-num{font:900 22px/1 system-ui,sans-serif;color:var(--bb-gray);letter-spacing:-.03em}
+.sk-brandbook .bb-a.on{border-color:var(--bb-ink);background:var(--bb-pale)}.sk-brandbook .bb-a.on .bb-num{color:var(--bb-ink)}
+.sk-brandbook .bb-kp{display:flex!important;gap:10px;align-items:center;padding:11px 14px;border:1px solid var(--bb-line);background:#fff;font-size:14px;cursor:pointer}
+.sk-brandbook .bb-dot{flex:0 0 14px;height:14px;border:2px solid var(--bb-ink);border-radius:50%}
+.sk-brandbook .bb-kp.on{background:var(--bb-ink);color:#fff}.sk-brandbook .bb-kp.on .bb-dot{background:var(--bb-acc);border-color:var(--bb-acc)}
+.sk-brandbook :is(.bb-a,.bb-kp):focus-within{outline:2px solid var(--bb-ink);outline-offset:2px}
+.sk-brandbook .bb-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-brandbook .bb-plan .kt-target input{padding:9px 12px;border:1px solid var(--bb-line)}
+
+/* Bàn giao */
+.sk-brandbook .bb-final.eb-handoff{display:grid;gap:12px}
+.sk-brandbook .bb-qq{margin:0;padding:12px 14px;background:var(--bb-pale);font-weight:600}
+.sk-brandbook .bb-alert{padding:12px 14px;border:2px solid var(--bb-ink);background:#fff;font-size:14px}.sk-brandbook .bb-alert p{margin:4px 0 0}
+.sk-brandbook .bb-final textarea{padding:10px;border:1px solid var(--bb-line)}
+.sk-brandbook .bb-one{background:var(--bb-acc);border-color:var(--bb-acc)}.sk-brandbook .bb-one .bb-kick{color:var(--bb-ink)}
+.sk-brandbook .bb-one h3{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.sk-brandbook .bb-one div{padding:10px 0;border-top:2px solid var(--bb-ink)}.sk-brandbook .bb-one small{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.sk-brandbook .bb-one div p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
+
+@media (max-width:900px){.sk-brandbook .bb-body,.sk-brandbook .bb-two,.sk-brandbook .bb-plan.eb-plan{grid-template-columns:minmax(0,1fr)}.sk-brandbook .bb-nav{flex-direction:row;overflow-x:auto;padding:0;border-right:0;border-bottom:1px solid var(--bb-line);scrollbar-width:none}.sk-brandbook .bb-step{flex:0 0 auto}.sk-brandbook .bb-side{position:static}}
+@media (max-width:560px){.sk-brandbook #app{padding:8px}.sk-brandbook .bb-stage{padding:12px 10px 16px}.sk-brandbook .bb-page{padding:16px 14px}.sk-brandbook .bb-mail .kt-line,.sk-brandbook .bb-mail .kt-to{flex-wrap:wrap}.sk-brandbook .bb-dr{grid-template-columns:minmax(0,1fr) auto}.sk-brandbook .bb-dr p{grid-column:1/-1}.sk-brandbook .bb-axis{display:none}.sk-brandbook .bb-vals{justify-content:flex-start}}
