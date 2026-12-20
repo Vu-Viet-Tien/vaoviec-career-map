@@ -11,6 +11,7 @@ const CASE = {
   deadline: '16:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'course',
     slug: 'learning-development-specialist',
     storageKey: 'vaoviec-workspace-mission-021-v1',
     caseName: 'NOVA Commerce · Chọn chương trình đào tạo cho 40 nhân viên CSKH mới',

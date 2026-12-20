@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'cohort',
     slug: 'people-analytics',
     storageKey: 'vaoviec-workspace-mission-064-v1',
     caseName: 'NOVA Commerce · Vì sao nhân viên nghỉ việc nhiều?',

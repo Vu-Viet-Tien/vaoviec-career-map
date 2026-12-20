@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'orgchart',
     slug: 'organizational-development',
     storageKey: 'vaoviec-workspace-mission-074-v1',
     caseName: 'NOVA Commerce · Phòng Kinh doanh online duyệt báo giá quá chậm',
