@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'hrcore',
     slug: 'hris-specialist',
     storageKey: 'vaoviec-workspace-mission-063-v1',
     caseName: 'NOVA Commerce · Kiểm tra dữ liệu trước khi chạy hệ thống nhân sự mới',

@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'roadmap',
     slug: 'product-operations',
     storageKey: 'vaoviec-workspace-mission-062-v1',
     caseName: 'NOVA Software · Tổng hợp 1.240 phản hồi khách hàng để chọn ưu tiên quý',

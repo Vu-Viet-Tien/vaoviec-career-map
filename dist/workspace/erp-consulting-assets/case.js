@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'fitgap',
     slug: 'erp-functional-consulting',
     storageKey: 'vaoviec-workspace-mission-072-v1',
     caseName: 'NOVA Software · Khách hàng muốn 37 tuỳ chỉnh cho phân hệ mua hàng và kho',
