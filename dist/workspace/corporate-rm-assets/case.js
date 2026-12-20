@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'facility',
     slug: 'corporate-relationship-manager',
     storageKey: 'vaoviec-workspace-mission-079-v1',
     caseName: 'NOVA Bank · Doanh nghiệp gỗ xin tăng hạn mức từ 20 lên 35 tỷ',

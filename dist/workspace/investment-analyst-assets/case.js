@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'thesis',
     slug: 'investment-analyst',
     storageKey: 'vaoviec-workspace-mission-081-v1',
     caseName: 'NOVA Capital · Doanh nghiệp bán lẻ "tăng trưởng 30%" có đáng mua?',

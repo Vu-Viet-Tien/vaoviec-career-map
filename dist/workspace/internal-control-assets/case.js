@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'control',
     slug: 'internal-control',
     storageKey: 'vaoviec-workspace-mission-040-v1',
     caseName: 'NOVA Commerce · Rà soát kiểm soát trong quy trình hoàn tiền cho khách',

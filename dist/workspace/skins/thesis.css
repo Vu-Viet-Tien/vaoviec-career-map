@@ -1,0 +1,96 @@
+/* Investment Analyst: bản ghi luận điểm đầu tư (mô phỏng) — nền giấy trắng, mực đen nâu, nhấn đỏ rượu vang; trục giá chung, ô chỉ tiêu. */
+.sk-thesis{--th-ink:#1f1416;--th-mute:#6e5f62;--th-line:#ece3e4;--th-acc:#8c2f39;--th-deep:#6b222b;--th-soft:#fcfafa;--th-pale:#f6e7e9;--th-gray:#d5c9cb}
+.sk-thesis #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-thesis .th{border-radius:2px;background:var(--th-soft);border:1px solid var(--th-line);color:var(--th-ink);overflow:hidden}
+.sk-thesis .th-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 18px;padding:20px 26px 14px;background:#fff;border-bottom:1px solid var(--th-ink)}
+.sk-thesis .th-app{flex:1 1 260px}.sk-thesis .th-app small{display:block;font:700 10.5px system-ui,sans-serif;letter-spacing:.16em;color:var(--th-acc)}.sk-thesis .th-app b{font:700 26px/1.15 "Times New Roman",serif;letter-spacing:-.01em}
+.sk-thesis .th-due{font:italic 14px "Times New Roman",serif;color:var(--th-mute)}
+.sk-thesis .th-sim{margin:0;padding:7px 26px;background:var(--th-pale);color:var(--th-deep);font-size:12.5px;font-weight:600}
+.sk-thesis .th-nav{display:flex;gap:18px;padding:0 26px;background:#fff;border-bottom:1px solid var(--th-line);overflow-x:auto;scrollbar-width:none}
+.sk-thesis .th-step{display:flex;align-items:center;gap:6px;flex:0 0 auto;padding:12px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--th-mute);font:inherit;font-size:13.5px;cursor:pointer}
+.sk-thesis .th-n{font:700 13px "Times New Roman",serif;color:var(--th-acc)}
+.sk-thesis .th-step.ok .th-n{color:#2f7a52}
+.sk-thesis .th-step.on{color:var(--th-ink);font-weight:700;border-bottom-color:var(--th-acc)}
+.sk-thesis .th-step:focus-visible{outline:2px solid var(--th-acc);outline-offset:2px}
+.sk-thesis .th-stage{padding:22px 26px 28px}
+.sk-thesis .th-card{margin:0;padding:22px 24px;border-radius:2px;background:#fff;border:1px solid var(--th-line);min-width:0;min-inline-size:0}
+.sk-thesis .th-card h2{margin:4px 0 12px;font:700 26px/1.2 "Times New Roman",serif}.sk-thesis .th-card p{line-height:1.65}
+.sk-thesis .th-kick{margin:0 0 6px;font:700 10.5px system-ui,sans-serif;letter-spacing:.16em;color:var(--th-acc);text-transform:uppercase}
+.sk-thesis .th-h{display:grid;gap:2px;margin-bottom:14px}.sk-thesis .th-h b{font:700 19px "Times New Roman",serif}.sk-thesis .th-h small{color:var(--th-mute)}
+.sk-thesis .th-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border:1px solid var(--th-acc);border-radius:2px;background:var(--th-acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.sk-thesis .th-btn:hover{background:var(--th-deep)}.sk-thesis .th-btn:focus-visible{outline:3px solid #dca4ab;outline-offset:2px}
+.sk-thesis .kt-ghost{background:#fff;color:var(--th-acc)}
+.sk-thesis .th-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-thesis .th-extras{margin-top:16px}
+.sk-thesis .th-two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr);gap:18px;align-items:start}
+.sk-thesis .th-paper{border-left:3px solid var(--th-acc)}
+.sk-thesis .th-frame{display:grid;gap:10px}
+.sk-thesis .th-frame div{display:grid;gap:5px}.sk-thesis .th-frame b{font:700 14px "Times New Roman",serif}.sk-thesis .th-frame i{height:6px;border-radius:3px;background:var(--th-line)}.sk-thesis .th-frame i:last-child{width:60%}
+
+/* Dữ liệu */
+.sk-thesis .th-tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:14px;border-bottom:1px solid var(--th-line)}
+.sk-thesis .th-src{padding:9px 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--th-mute);font:inherit;font-size:13.5px;cursor:pointer}
+.sk-thesis .th-src.seen{color:var(--th-ink)}.sk-thesis .th-src.here{color:var(--th-acc);font-weight:700;border-bottom-color:var(--th-acc)}
+.sk-thesis .th-src:focus-visible{outline:2px solid var(--th-acc);outline-offset:-2px}
+.sk-thesis .th-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1px;margin-bottom:16px;background:var(--th-line);border:1px solid var(--th-line)}
+.sk-thesis .th-tile{padding:12px 14px;background:#fff}
+.sk-thesis .th-tile p{margin:0;font-size:12.5px;color:var(--th-mute);line-height:1.35}
+.sk-thesis .th-tile b{display:block;margin:4px 0 2px;font:700 22px/1.1 "Times New Roman",serif}
+.sk-thesis .th-tile small{font-size:11.5px;color:var(--th-mute)}
+.sk-thesis .th-cap{grid-column:1/-1;margin:0;padding:6px 14px;background:var(--th-soft);font-size:12px;color:var(--th-mute)}
+.sk-thesis .th-axis{margin:0 0 16px}.sk-thesis .th-axis figcaption{font-size:12.5px;color:var(--th-mute);margin-bottom:6px}
+.sk-thesis .th-line{position:relative;height:120px;margin:0 50px}
+.sk-thesis .th-line::before{content:"";position:absolute;left:-10px;right:-10px;top:59px;height:2px;background:var(--th-ink)}
+.sk-thesis .th-pt{position:absolute;top:0;bottom:0;width:0}
+.sk-thesis .th-pt i{position:absolute;top:53px;left:-7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--th-acc)}
+.sk-thesis .th-pt span{position:absolute;left:0;transform:translateX(-50%);display:grid;justify-items:center;width:120px;font-size:11.5px;line-height:1.25;text-align:center;color:var(--th-mute)}
+.sk-thesis .th-pt span b{font:700 14px "Times New Roman",serif;color:var(--th-ink)}
+.sk-thesis .th-pt.up span{top:0}.sk-thesis .th-pt.dn span{top:76px}
+.sk-thesis .th-list{display:none;margin:0;padding-left:18px;font-size:13.5px}
+.sk-thesis .th-notes{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.sk-thesis .th-notes li{padding:10px 0 10px 18px;border-bottom:1px solid var(--th-line);background:linear-gradient(var(--th-acc),var(--th-acc)) 2px 19px/8px 2px no-repeat;line-height:1.6}
+.sk-thesis .th-card .kt-table{font-variant-numeric:tabular-nums}.sk-thesis .th-card .kt-table th{border-bottom:1px solid var(--th-ink);font-size:12px}.sk-thesis .th-card .kt-table td{border-bottom:1px solid var(--th-line)}
+.sk-thesis .th-card .kt-quotes li{padding:12px;border:1px solid var(--th-line)}
+.sk-thesis .th-empty{display:grid;justify-items:center;padding:36px;color:var(--th-mute)}.sk-thesis .th-empty span{font:700 40px "Times New Roman",serif;color:var(--th-gray)}
+
+/* Phát hiện */
+.sk-thesis .th-picks.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.sk-thesis .th-p{border:1px solid var(--th-line);background:#fff}
+.sk-thesis .th-p>label{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.sk-thesis .th-p .th-n{flex:0 0 22px;font-size:16px}
+.sk-thesis .th-p b{display:block;font-size:14.5px;line-height:1.35}.sk-thesis .th-p small{color:var(--th-mute);font-size:12px}
+.sk-thesis .th-p.on{border-color:var(--th-acc);box-shadow:inset 3px 0 var(--th-acc);background:var(--th-soft)}
+.sk-thesis .th-p textarea{padding:8px;border:1px solid var(--th-gray)}
+.sk-thesis .th-p :focus-visible{outline:2px solid var(--th-acc);outline-offset:2px}
+
+/* Email */
+.sk-thesis .th-ed.eb-form{display:grid;gap:10px}
+.sk-thesis .th-eh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding-bottom:10px;border-bottom:1px solid var(--th-ink)}.sk-thesis .th-eh b{font:700 18px "Times New Roman",serif}.sk-thesis .th-eh small{color:var(--th-mute)}
+.sk-thesis .th-ed :is(input,select,textarea){padding:10px 12px;border:1px solid var(--th-line);border-radius:0;background:#fff;font:inherit;font-size:14px}
+.sk-thesis .th-ed :is(input,select,textarea):focus{outline:2px solid #dca4ab;border-color:var(--th-acc)}
+.sk-thesis .th-ed .kt-to legend,.sk-thesis .th-ed .kt-line>span{min-width:66px;font-size:13px;color:var(--th-mute)}
+.sk-thesis .th-ed .kt-tools button{padding:4px 10px;border:1px solid var(--th-line);background:#fff;font-size:12px}
+.sk-thesis .th-ed .kt-body{min-height:250px;line-height:1.65}
+.sk-thesis .th-side{position:sticky;top:12px;display:grid;gap:10px}
+.sk-thesis .th-prog{height:3px;background:var(--th-line)}.sk-thesis .th-prog span{display:block;height:100%;background:var(--th-acc)}
+
+/* Hướng xử lý */
+.sk-thesis .th-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-thesis .th-plan legend{float:left;width:100%;margin-bottom:12px;font:700 19px "Times New Roman",serif}.sk-thesis .th-plan legend small{font:700 12px system-ui,sans-serif;color:var(--th-acc)}
+.sk-thesis .th-acts,.sk-thesis .th-ks{display:grid;gap:0;margin-bottom:12px;border-top:1px solid var(--th-line)}
+.sk-thesis .th-a,.sk-thesis .th-k{display:flex!important;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--th-line);background:#fff;font-size:14px;line-height:1.5;cursor:pointer}
+.sk-thesis .th-box{flex:0 0 18px;display:grid;place-items:center;height:18px;margin-top:2px;border:1.5px solid var(--th-ink);font-size:11px;font-weight:900;color:#fff}
+.sk-thesis :is(.th-a,.th-k).on{background:var(--th-soft)}.sk-thesis :is(.th-a,.th-k).on .th-box{background:var(--th-acc);border-color:var(--th-acc)}
+.sk-thesis :is(.th-a,.th-k):focus-within{outline:2px solid var(--th-acc);outline-offset:-2px}
+.sk-thesis .th-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-thesis .th-plan .kt-target input{padding:9px 12px;border:1px solid var(--th-line)}
+
+/* Bàn giao */
+.sk-thesis .th-final.eb-handoff{display:grid;gap:12px}
+.sk-thesis .th-qq{margin:0;padding:12px 14px;border-left:3px solid var(--th-acc);background:var(--th-soft);font:italic 16px/1.5 "Times New Roman",serif}
+.sk-thesis .th-alert{padding:12px 14px;background:#fff8eb;border:1px solid #f0d49a;font-size:14px}.sk-thesis .th-alert p{margin:4px 0 0}
+.sk-thesis .th-final textarea{padding:10px;border:1px solid var(--th-line)}
+.sk-thesis .th-memo{border-top:3px solid var(--th-ink)}.sk-thesis .th-memo h3{margin:0;font:700 20px "Times New Roman",serif;line-height:1.25}
+.sk-thesis .th-memo div{padding:10px 0;border-top:1px solid var(--th-line)}.sk-thesis .th-memo small{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--th-acc);text-transform:uppercase}.sk-thesis .th-memo div p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
+
+@media (max-width:900px){.sk-thesis .th-two,.sk-thesis .th-plan.eb-plan{grid-template-columns:minmax(0,1fr)}.sk-thesis .th-side{position:static}}
+@media (max-width:560px){.sk-thesis #app{padding:8px}.sk-thesis .th-stage{padding:12px 10px 16px}.sk-thesis .th-card{padding:14px}.sk-thesis .th-ed .kt-line,.sk-thesis .th-ed .kt-to{flex-wrap:wrap}.sk-thesis .th-top,.sk-thesis .th-sim,.sk-thesis .th-nav{padding-left:12px;padding-right:12px}.sk-thesis .th-line{display:none}.sk-thesis .th-list{display:block}}
