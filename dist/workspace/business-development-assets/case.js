@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 thứ Sáu',
   duration: '15–20 phút',
   ui: {
+    skin: 'prospect',
     slug: 'business-development-executive-b2b',
     storageKey: 'vaoviec-workspace-mission-003-v1',
     caseName: 'NOVA Commerce · Quà Tết doanh nghiệp',

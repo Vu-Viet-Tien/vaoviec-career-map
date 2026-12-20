@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'scope',
     slug: 'agency-account-management',
     storageKey: 'vaoviec-workspace-mission-076-v1',
     caseName: 'NOVA Media · Khách hàng sửa lần thứ 4 và xin thêm 6 video tặng kèm',

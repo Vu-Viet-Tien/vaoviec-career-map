@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'opsroom',
     slug: 'business-operations-executive',
     storageKey: 'vaoviec-workspace-mission-069-v1',
     caseName: 'NOVA Commerce · Đơn giao trễ tăng gấp đôi trong tuần',

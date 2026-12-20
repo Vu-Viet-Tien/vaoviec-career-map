@@ -1,0 +1,106 @@
+/* Business Development B2B: sổ tìm khách — nền trắng xanh lam nhạt, mực xanh đêm, nhấn chàm tím; cột tài liệu trái, thẻ lead dạng lưới. */
+.sk-prospect{--ps-ink:#171a3a;--ps-mute:#5d6182;--ps-line:#e2e3f3;--ps-acc:#3f37c9;--ps-deep:#2e27a3;--ps-soft:#f7f7fd;--ps-pale:#e9e8fb;--ps-gray:#c9cbe3}
+.sk-prospect #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-prospect .ps{border-radius:16px;background:var(--ps-soft);border:1px solid var(--ps-line);color:var(--ps-ink);overflow:hidden}
+.sk-prospect .ps-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 22px;background:linear-gradient(100deg,#fff 55%,var(--ps-pale))}
+.sk-prospect .ps-app{flex:1 1 240px}.sk-prospect .ps-app small{display:block;font:800 10.5px system-ui,sans-serif;letter-spacing:.16em;color:var(--ps-acc)}.sk-prospect .ps-app b{font-size:19px}
+.sk-prospect .ps-due{padding:6px 12px;border-radius:8px;background:#fff;border:1px solid var(--ps-line);font-weight:700;font-size:13px}
+.sk-prospect .ps-nav{display:flex;gap:6px;padding:0 20px 14px;background:linear-gradient(100deg,#fff 55%,var(--ps-pale));overflow-x:auto;scrollbar-width:none}
+.sk-prospect .ps-step{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:8px 14px 8px 8px;border:1px solid var(--ps-line);border-radius:10px;background:#fff;color:var(--ps-mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sk-prospect .ps-sq{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--ps-soft);font-size:11px;font-weight:800}
+.sk-prospect .ps-sq.sm{flex:0 0 20px;width:20px;height:20px;border:2px solid var(--ps-gray);background:#fff}
+.sk-prospect .ps-step.ok .ps-sq{background:var(--ps-pale);color:var(--ps-acc)}
+.sk-prospect .ps-step.on{border-color:var(--ps-acc);color:var(--ps-ink)}.sk-prospect .ps-step.on .ps-sq{background:var(--ps-acc);color:#fff}
+.sk-prospect .ps-step:focus-visible{outline:2px solid var(--ps-acc);outline-offset:2px}
+.sk-prospect .ps-stage{padding:20px 22px 26px}
+.sk-prospect .ps-card{margin:0;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid var(--ps-line);min-width:0;min-inline-size:0}
+.sk-prospect .ps-card h2{margin:4px 0 8px;font-size:21px}.sk-prospect .ps-card p{line-height:1.6}
+.sk-prospect .ps-kick{margin:0 0 6px;font:800 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--ps-acc)}
+.sk-prospect .ps-h{display:grid;gap:2px;margin-bottom:14px}.sk-prospect .ps-h b{font-size:17px}.sk-prospect .ps-h small{color:var(--ps-mute)}
+.sk-prospect .ps-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border:0;border-radius:10px;background:var(--ps-acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.sk-prospect .ps-btn:hover{background:var(--ps-deep)}.sk-prospect .ps-btn:focus-visible{outline:3px solid #a5a1f0;outline-offset:2px}
+.sk-prospect .kt-ghost{background:#fff;color:var(--ps-acc);box-shadow:inset 0 0 0 2px var(--ps-acc)}
+.sk-prospect .ps-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-prospect .ps-extras{margin-top:16px}
+.sk-prospect .ps-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:18px;align-items:start}
+.sk-prospect .ps-stages{display:grid;gap:6px;justify-items:center}.sk-prospect .ps-stages .ps-kick{justify-self:start}
+.sk-prospect .ps-stages div{width:var(--w);padding:8px 10px;border-radius:8px;background:var(--ps-soft);border:1px solid var(--ps-line);text-align:center;font-size:13px;font-weight:700}
+
+/* Dữ liệu */
+.sk-prospect .ps-row{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+.sk-prospect .ps-list{display:grid;gap:4px;position:sticky;top:12px;padding:6px;border-radius:14px;background:#fff;border:1px solid var(--ps-line)}
+.sk-prospect .ps-src{display:grid;gap:2px;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--ps-ink);font:inherit;text-align:left;cursor:pointer}
+.sk-prospect .ps-src b{font-size:13.5px;line-height:1.3}.sk-prospect .ps-src small{font-size:11.5px;color:var(--ps-mute);line-height:1.35}
+.sk-prospect .ps-src.seen b::after{content:" ✓";color:var(--ps-acc);font-size:12px}
+.sk-prospect .ps-src.here{background:var(--ps-pale)}
+.sk-prospect .ps-src:focus-visible{outline:2px solid var(--ps-acc);outline-offset:-2px}
+.sk-prospect .ps-leads{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:12px}
+.sk-prospect .ps-lead{padding:14px;border-radius:12px;border:1px solid var(--ps-line);background:var(--ps-soft)}
+.sk-prospect .ps-lead header{display:flex;align-items:center;gap:10px}.sk-prospect .ps-lead header div{flex:1;min-width:0}
+.sk-prospect .ps-lead header b{display:block;font-size:14.5px;line-height:1.3}.sk-prospect .ps-lead header small{color:var(--ps-mute);font-size:12px}
+.sk-prospect .ps-logo{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--ps-gray);color:var(--ps-acc);font-weight:900}
+.sk-prospect .ps-logo.sm{flex-basis:30px;height:30px;font-size:13px}
+.sk-prospect .ps-no{font:700 11px ui-monospace,Consolas,monospace;color:var(--ps-mute)}
+.sk-prospect .ps-size{height:4px;margin:10px 0;border-radius:2px;background:#fff}.sk-prospect .ps-size i{display:block;height:100%;border-radius:2px;background:var(--ps-gray)}
+.sk-prospect .ps-lead dl{display:grid;gap:8px;margin:0}
+.sk-prospect .ps-lead dt{font-size:11px;font-weight:800;color:var(--ps-mute);text-transform:uppercase;letter-spacing:.04em}.sk-prospect .ps-lead dd{margin:2px 0 0;font-size:13.5px;line-height:1.45}
+.sk-prospect .ps-raw summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ps-acc);padding:4px 0}
+.sk-prospect .ps-sv h4{margin:0 0 10px;font-size:14px}
+.sk-prospect .ps-sr{display:grid;grid-template-columns:minmax(160px,300px) minmax(0,1fr) 64px;gap:12px;align-items:center;padding:6px 0}
+.sk-prospect .ps-sr p{margin:0;font-size:13.5px;line-height:1.35}
+.sk-prospect .ps-sr div{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.sk-prospect .ps-sr i{height:14px;border-radius:3px;background:var(--ps-line)}.sk-prospect .ps-sr i.on{background:var(--ps-acc)}
+.sk-prospect .ps-sr b{font:800 15px ui-monospace,Consolas,monospace;text-align:right}.sk-prospect .ps-sr small{font-size:11px;color:var(--ps-mute)}
+.sk-prospect .ps-mail{padding:14px 16px;border:1px solid var(--ps-line);border-radius:12px;background:var(--ps-soft)}
+.sk-prospect .ps-mail header{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px;color:var(--ps-mute)}.sk-prospect .ps-mail p{margin:0;font-size:14px}
+.sk-prospect .ps-log{position:relative;display:grid;gap:10px;margin:0;padding:0 0 0 20px;list-style:none;border-left:2px solid var(--ps-line)}
+.sk-prospect .ps-log li{position:relative}.sk-prospect .ps-log li::before{content:"";position:absolute;left:-27px;top:6px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--ps-acc)}
+.sk-prospect .ps-log b{font-size:14px}.sk-prospect .ps-log p{margin:2px 0 0;font-size:13.5px}
+.sk-prospect .ps-note{margin:12px 0 0;font-size:12.5px;color:var(--ps-mute)}
+.sk-prospect .ps-card .kt-table{font-variant-numeric:tabular-nums}.sk-prospect .ps-card .kt-table th{background:var(--ps-soft);font-size:12px}.sk-prospect .ps-card .kt-table td{border-bottom:1px solid var(--ps-line)}
+.sk-prospect .ps-card .kt-facts li{padding:10px 14px;border-radius:10px;background:var(--ps-soft)}
+.sk-prospect .ps-card .kt-quotes li{padding:12px;border:1px solid var(--ps-line);border-radius:12px}
+.sk-prospect .ps-empty{display:grid;justify-items:center;padding:36px;color:var(--ps-mute)}.sk-prospect .ps-empty span{font-size:32px;color:var(--ps-gray)}
+
+/* Lead */
+.sk-prospect .ps-picks.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.sk-prospect .ps-p{border:1px solid var(--ps-line);border-radius:12px;background:#fff}
+.sk-prospect .ps-p>label{display:flex;gap:12px;align-items:center;padding:12px 14px}
+.sk-prospect .ps-p b{display:block;font-size:14.5px;line-height:1.35}.sk-prospect .ps-p small{color:var(--ps-mute);font-size:12px}
+.sk-prospect .ps-p.on{border-color:var(--ps-acc);background:var(--ps-soft)}.sk-prospect .ps-p.on .ps-logo{background:var(--ps-acc);border-color:var(--ps-acc);color:#fff}
+.sk-prospect .ps-p textarea{padding:8px;border:1px solid var(--ps-gray);border-radius:8px}
+.sk-prospect .ps-p :focus-visible{outline:2px solid var(--ps-acc);outline-offset:2px}
+
+/* Email */
+.sk-prospect .ps-ed.eb-form{display:grid;gap:10px}
+.sk-prospect .ps-eh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-bottom:10px;border-bottom:1px solid var(--ps-line)}.sk-prospect .ps-eh small{color:var(--ps-mute)}
+.sk-prospect .ps-ed :is(input,select,textarea){padding:10px 12px;border:1px solid var(--ps-line);border-radius:10px;background:var(--ps-soft);font:inherit;font-size:14px}
+.sk-prospect .ps-ed :is(input,select,textarea):focus{outline:2px solid #a5a1f0;border-color:var(--ps-acc);background:#fff}
+.sk-prospect .ps-ed .kt-to legend,.sk-prospect .ps-ed .kt-line>span{min-width:66px;font-size:13px;color:var(--ps-mute)}
+.sk-prospect .ps-ed .kt-tools button{padding:4px 10px;border:1px solid var(--ps-line);border-radius:8px;background:#fff;font-size:12px}
+.sk-prospect .ps-ed .kt-body{min-height:250px;line-height:1.6}
+.sk-prospect .ps-side{position:sticky;top:12px;display:grid;gap:10px}
+.sk-prospect .ps-prog{height:6px;border-radius:3px;background:var(--ps-pale);overflow:hidden}.sk-prospect .ps-prog span{display:block;height:100%;background:var(--ps-acc)}
+
+/* Theo dõi */
+.sk-prospect .ps-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-prospect .ps-plan legend{float:left;width:100%;margin-bottom:12px;font-weight:800;font-size:16px}.sk-prospect .ps-plan legend small{color:var(--ps-acc)}
+.sk-prospect .ps-seq{display:grid;gap:8px;margin:0 0 12px;padding:0 0 0 18px;list-style:none;border-left:2px dashed var(--ps-gray)}
+.sk-prospect .ps-a{display:flex!important;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--ps-line);border-radius:10px;background:#fff;font-size:14px;line-height:1.45;cursor:pointer}
+.sk-prospect .ps-dot{flex:0 0 12px;height:12px;margin:4px 0 0 -33px;border-radius:50%;background:#fff;border:2px solid var(--ps-gray)}
+.sk-prospect .ps-a.on{border-color:var(--ps-acc);background:var(--ps-soft)}.sk-prospect .ps-a.on .ps-dot{background:var(--ps-acc);border-color:var(--ps-acc)}
+.sk-prospect .ps-ks{display:grid;gap:8px;margin-bottom:12px}
+.sk-prospect .ps-k{display:flex!important;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--ps-line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer}
+.sk-prospect .ps-k.on{border-color:var(--ps-acc)}.sk-prospect .ps-k.on .ps-sq{background:var(--ps-acc);border-color:var(--ps-acc);color:#fff}
+.sk-prospect :is(.ps-a,.ps-k):focus-within{outline:2px solid var(--ps-acc);outline-offset:2px}
+.sk-prospect .ps-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-prospect .ps-plan .kt-target input{padding:9px 12px;border:1px solid var(--ps-line);border-radius:10px}
+
+/* Bàn giao */
+.sk-prospect .ps-final.eb-handoff{display:grid;gap:12px}
+.sk-prospect .ps-qq{margin:0;padding:12px 14px;border-radius:10px;background:var(--ps-pale)}
+.sk-prospect .ps-alert{padding:12px 14px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;font-size:14px}.sk-prospect .ps-alert p{margin:4px 0 0}
+.sk-prospect .ps-final textarea{padding:10px;border:1px solid var(--ps-line);border-radius:10px}
+.sk-prospect .ps-sum h3{margin:0;font-size:18px;line-height:1.3}
+.sk-prospect .ps-sum div{padding:10px 12px;border-radius:10px;background:var(--ps-soft)}.sk-prospect .ps-sum small{font-size:11px;font-weight:800;color:var(--ps-acc);text-transform:uppercase}.sk-prospect .ps-sum div p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
+
+@media (max-width:900px){.sk-prospect .ps-two,.sk-prospect .ps-plan.eb-plan,.sk-prospect .ps-row{grid-template-columns:minmax(0,1fr)}.sk-prospect .ps-side,.sk-prospect .ps-list{position:static}.sk-prospect .ps-list{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+@media (max-width:560px){.sk-prospect #app{padding:8px}.sk-prospect .ps-stage{padding:12px 10px 16px}.sk-prospect .ps-card{padding:14px}.sk-prospect .ps-ed .kt-line,.sk-prospect .ps-ed .kt-to{flex-wrap:wrap}.sk-prospect .ps-sr{grid-template-columns:minmax(0,1fr) 60px}.sk-prospect .ps-sr p{grid-column:1/-1}}
