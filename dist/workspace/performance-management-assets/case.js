@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'calibrate',
     slug: 'talent-performance-management-specialist',
     storageKey: 'vaoviec-workspace-mission-047-v1',
     caseName: 'NOVA Commerce · Rà soát kết quả đánh giá hiệu suất cuối năm trước khi chốt thưởng',
