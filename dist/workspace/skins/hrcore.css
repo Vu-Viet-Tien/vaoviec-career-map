@@ -1,7 +1,7 @@
 /* HRIS: quản trị hệ thống nhân sự — nền trắng hồng xám, mực mận đậm, nhấn hồng mauve; cột biểu tượng hẹp bên trái. */
 .sk-hrcore{--hr-ink:#2a1a22;--hr-mute:#6f5d66;--hr-line:#efe4e9;--hr-acc:#c08497;--hr-deep:#8e5068;--hr-soft:#fcf8fa;--hr-pale:#f6e8ee;--hr-gray:#dacdd3}
 .sk-hrcore #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
-.sk-hrcore .hr{display:grid;grid-template-columns:132px minmax(0,1fr);border-radius:14px;background:var(--hr-soft);border:1px solid var(--hr-line);color:var(--hr-ink);overflow:hidden}
+.sk-hrcore .hr{display:grid;grid-template-columns:172px minmax(0,1fr);border-radius:14px;background:var(--hr-soft);border:1px solid var(--hr-line);color:var(--hr-ink);overflow:hidden}
 .sk-hrcore .hr-rail{display:flex;flex-direction:column;gap:4px;padding:14px 8px;background:#fff;border-right:1px solid var(--hr-line)}
 .sk-hrcore .hr-logo{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 10px;border-radius:12px;background:var(--hr-deep);color:#fff;font:900 14px system-ui,sans-serif}
 .sk-hrcore .hr-step{display:grid;justify-items:center;gap:4px;padding:8px 4px;border:0;border-radius:10px;background:none;color:var(--hr-mute);font:inherit;font-size:11px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer}
@@ -93,5 +93,5 @@
 .sk-hrcore .hr-sum h3{margin:0;font-size:18px;line-height:1.3}
 .sk-hrcore .hr-sum div{padding:10px 12px;border-radius:10px;background:var(--hr-soft)}.sk-hrcore .hr-sum small{font-size:11px;font-weight:800;color:var(--hr-deep);text-transform:uppercase}.sk-hrcore .hr-sum div p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
 
-@media (max-width:900px){.sk-hrcore .hr,.sk-hrcore .hr-two,.sk-hrcore .hr-plan.eb-plan{grid-template-columns:minmax(0,1fr)}.sk-hrcore .hr-rail{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--hr-line);scrollbar-width:none}.sk-hrcore .hr-logo{margin:0 6px 0 0;flex:0 0 40px}.sk-hrcore .hr-step{flex:0 0 92px}.sk-hrcore .hr-side{position:static}.sk-hrcore .hr-rec{grid-template-columns:80px minmax(0,1fr)}.sk-hrcore .hr-imp{grid-column:1/-1}}
+@media (max-width:900px){.sk-hrcore .hr,.sk-hrcore .hr-two,.sk-hrcore .hr-plan.eb-plan{grid-template-columns:minmax(0,1fr)}.sk-hrcore .hr-rail{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--hr-line);scrollbar-width:none}.sk-hrcore .hr-logo{margin:0 6px 0 0;flex:0 0 40px}.sk-hrcore .hr-step{flex:0 0 120px}.sk-hrcore .hr-side{position:static}.sk-hrcore .hr-rec{grid-template-columns:80px minmax(0,1fr)}.sk-hrcore .hr-imp{grid-column:1/-1}}
 @media (max-width:560px){.sk-hrcore #app{padding:8px}.sk-hrcore .hr-stage{padding:12px 10px 16px}.sk-hrcore .hr-card{padding:14px}.sk-hrcore .hr-ed .kt-line,.sk-hrcore .hr-ed .kt-to{flex-wrap:wrap}}

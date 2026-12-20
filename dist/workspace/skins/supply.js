@@ -8,7 +8,7 @@
     const h = src.head ?? [], rows = (src.rows ?? []).filter(r => r[0] && !/^tổng/i.test(r[0]));
     if (h.length !== 2 || rows.length < 2 || rows.some(r => num(r[1]) == null)) return '';
     const mx = Math.max(...rows.map(r => num(r[1])));
-    return `<figure class="sp-dem"><figcaption>${M.esc(h[1])}</figcaption><div class="sp-cols">${rows.map(r => `<div class="sp-c"><b>${M.esc(String(num(r[1]).toLocaleString('vi-VN')))}</b><i style="height:${num(r[1]) / mx * 150}px"></i><span>${M.esc(r[0])}</span></div>`).join('')}</div>
+    return `<figure class="sp-dem"><figcaption>${M.esc(h[1])}</figcaption><div class="sp-cols">${rows.map(r => `<div class="sp-c"><div class="sp-bar"><b>${M.esc(String(num(r[1]).toLocaleString('vi-VN')))}</b><i style="height:${num(r[1]) / mx * 150}px"></i></div><span>${M.esc(r[0])}</span></div>`).join('')}</div>
       ${rows.some(r => r[1].replace(/^[\d.,\s]+/, '').trim()) ? `<ul class="sp-nt">${rows.filter(r => r[1].replace(/^[\d.,\s]+/, '').trim()).map(r => `<li><b>${M.esc(r[0])}:</b> ${M.esc(r[1])}</li>`).join('')}</ul>` : ''}</figure>`;
   }
   // "Nhãn: 2.500 máy." → ô số. Chỉ nhận ghi chú ngắn bắt đầu bằng một con số sau dấu hai chấm.

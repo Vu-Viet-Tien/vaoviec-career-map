@@ -13,7 +13,7 @@
     let end = 0; steps.forEach(s => { s.at = /chờ/i.test(s.note) ? end : 0; end = Math.max(end, s.at + s.d); });
     const span = Math.max(end, due.length ? due[0] * 60 + due[1] - st0 : 0, 8 * 60 - st0) + 45, x = v => v / span * 100;
     const marks = [due.length ? [due[0] * 60 + due[1] - st0, 'Hạn ' + hm(due[0] * 60 + due[1])] : null, [8 * 60 - st0, 'Họp 8:00']].filter(Boolean);
-    return `<div class="dg-tl"><div class="dg-axis">${Array.from({ length: Math.floor(span / 60) + 1 }, (_, i) => `<span style="left:${x(i * 60)}%">${hm(st0 + i * 60)}</span>`).join('')}</div>
+    return `<div class="dg-tl"><div class="dg-axis">${Array.from({ length: Math.floor(span / 60) + 1 }, (_, i) => marks.some(([v]) => Math.abs(v - i * 60) < 45) ? '' : `<span style="left:${x(i * 60)}%">${hm(st0 + i * 60)}</span>`).join('')}</div>
       ${steps.map(s => `<div class="dg-row"><span class="dg-nm">${M.esc(s.n)}</span><div class="dg-lane"><i style="left:${x(s.at)}%;width:${x(s.d)}%"><b>${hm(st0 + s.at)}–${hm(st0 + s.at + s.d)}</b></i></div></div>`).join('')}
       ${marks.map(([v, l]) => `<s class="dg-mark" style="left:calc(184px + (100% - 198px) * ${x(v) / 100})"><em>${l}</em></s>`).join('')}</div>`;
   }

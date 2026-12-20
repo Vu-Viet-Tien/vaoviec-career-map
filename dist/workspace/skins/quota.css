@@ -6,7 +6,7 @@
 .sk-quota .qt-q{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--qt-pale)}.sk-quota .qt-q span{font:900 16px system-ui,sans-serif;color:var(--qt-acc)}
 .sk-quota .qt-app{flex:1 1 240px}.sk-quota .qt-app small{display:block;font:800 10.5px system-ui,sans-serif;letter-spacing:.14em;color:var(--qt-mute)}.sk-quota .qt-app b{font-size:19px}
 .sk-quota .qt-due{padding:6px 12px;border-radius:999px;border:1.5px solid var(--qt-acc);color:var(--qt-acc);font-weight:700;font-size:13px}
-.sk-quota .qt-nav{display:grid;grid-template-columns:repeat(6,minmax(110px,1fr));background:#fff;border-top:1px solid var(--qt-line);border-bottom:1px solid var(--qt-line);overflow-x:auto;scrollbar-width:none}
+.sk-quota .qt-nav{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));background:#fff;border-top:1px solid var(--qt-line);border-bottom:1px solid var(--qt-line);overflow-x:auto;scrollbar-width:none}
 .sk-quota .qt-step{display:flex;align-items:center;gap:8px;padding:10px 12px;border:0;border-left:1px solid var(--qt-line);background:#fff;color:var(--qt-mute);font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
 .sk-quota .qt-step:first-child{border-left:0}
 .sk-quota .qt-wk{flex:0 0 auto;padding:2px 6px;border-radius:4px;background:var(--qt-soft);font:800 11px ui-monospace,Consolas,monospace}

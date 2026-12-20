@@ -32,3 +32,5 @@
 .sk-page #app .eb-error,.sk-page #app .eb-warning{margin-bottom:12px}
 .sk-page #app :is(input,select,textarea,button,label){transition:none}
 .kt-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Màn hình hẹp: cột bảng có độ rộng tối thiểu, bảng cuộn ngang trong khung thay vì bóp chữ thành cột dọc. */
+@media (max-width:700px){.kt-tablewrap{-webkit-overflow-scrolling:touch;max-width:100%}.kt-table th,.kt-table td{min-width:7.5em}.kt-table th:first-child,.kt-table td:first-child{min-width:9em}.kt-table td:last-child:not(:first-child){min-width:10em}}

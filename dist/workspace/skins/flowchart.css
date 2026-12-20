@@ -68,7 +68,7 @@
 .sk-flowchart .fc-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
 .sk-flowchart .fc-plan legend{float:left;width:100%;margin-bottom:12px;font-weight:800;font-size:16px}.sk-flowchart .fc-plan legend small{color:var(--fc-acc)}
 .sk-flowchart .fc-grid{display:grid;border:1px solid var(--fc-line);border-radius:12px;overflow:hidden}
-.sk-flowchart .fc-gh,.sk-flowchart .fc-line{display:grid!important;grid-template-columns:minmax(0,2.4fr) repeat(4,minmax(42px,.5fr))}
+.sk-flowchart .fc-gh,.sk-flowchart .fc-line{display:grid!important;grid-template-columns:minmax(0,1fr) repeat(4,56px)}
 .sk-flowchart .fc-gh span{padding:8px;background:var(--fc-soft);font-size:11.5px;font-weight:800;color:var(--fc-mute);text-align:center}.sk-flowchart .fc-gh span:first-child{text-align:left}
 .sk-flowchart .fc-line{border-top:1px solid var(--fc-line);font-size:13.5px;line-height:1.4}
 .sk-flowchart .fc-name{padding:10px}
@@ -88,4 +88,7 @@
 .sk-flowchart .fc-blk{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 8%,#fff);border-left:4px solid var(--c)}.sk-flowchart .fc-blk small{font-weight:800;font-size:11px;color:var(--c);text-transform:uppercase}.sk-flowchart .fc-blk p{margin:3px 0 0;font-size:13.5px;line-height:1.45}
 
 @media (max-width:900px){.sk-flowchart .fc-two,.sk-flowchart .fc-plan.eb-plan{grid-template-columns:minmax(0,1fr)}.sk-flowchart .fc-side{position:static}}
-@media (max-width:560px){.sk-flowchart #app{padding:8px}.sk-flowchart .fc-stage{padding:4px 10px 16px}.sk-flowchart .fc-card{padding:14px}.sk-flowchart .fc-mail .kt-line,.sk-flowchart .fc-mail .kt-to{flex-wrap:wrap}.sk-flowchart .fc-r{grid-template-columns:minmax(0,1fr)}.sk-flowchart .fc-tgt{display:none}.sk-flowchart .fc-gh,.sk-flowchart .fc-line{grid-template-columns:minmax(0,2fr) repeat(4,minmax(26px,.4fr))}}
+@media (max-width:560px){.sk-flowchart #app{padding:8px}.sk-flowchart .fc-stage{padding:4px 10px 16px}.sk-flowchart .fc-card{padding:14px}.sk-flowchart .fc-mail .kt-line,.sk-flowchart .fc-mail .kt-to{flex-wrap:wrap}.sk-flowchart .fc-r{grid-template-columns:minmax(0,1fr)}.sk-flowchart .fc-tgt{display:none}.sk-flowchart .fc-gh,.sk-flowchart .fc-line{grid-template-columns:minmax(0,1fr) repeat(4,26px)}}
+
+.sk-flowchart .fc-gh b{font-weight:inherit}.sk-flowchart .fc-ws{display:none}
+@media (max-width:900px){.sk-flowchart .fc-wl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sk-flowchart .fc-ws{display:inline}}

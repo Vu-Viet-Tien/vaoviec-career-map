@@ -118,3 +118,4 @@
   .sk-docdesk .dd-paper-body{padding:12px}
 }
 @media (prefers-reduced-motion:reduce){.sk-docdesk .dd-sheet{animation:none}.sk-docdesk .dd-ship{transition:none}}
+.sk-docdesk .dd-paper-body:has(+ .dd-stamp){padding-bottom:48px}

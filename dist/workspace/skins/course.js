@@ -56,7 +56,7 @@
   function planView(M) {
     const { CASE, UI, MAX_CH, KPI_N, esc, s } = M, P = UI.plan;
     return `${M.errorBox('plan')}${K.plan('co-plan',
-      `<fieldset class="co-card"><legend>${esc(P.channelLegend)} <small>${s.plan.channels.length}/${MAX_CH}</small></legend><div class="co-acts">${CASE.planChannels.map((c, i) => K.planOpt(M, 'plan-channel', c, 'co-a', (id, l, on) => `<span class="co-mod" aria-hidden="true">${on ? '✓' : 'Mục ' + (i + 1)}</span><span>${esc(l)}</span>`)).join('')}</div></fieldset>`,
+      `<fieldset class="co-card"><legend>${esc(P.channelLegend)} <small>${s.plan.channels.length}/${MAX_CH}</small></legend><div class="co-acts">${CASE.planChannels.map((c, i) => K.planOpt(M, 'plan-channel', c, 'co-opt', (id, l, on) => `<span class="co-mod" aria-hidden="true">${on ? '✓' : 'Mục ' + (i + 1)}</span><span>${esc(l)}</span>`)).join('')}</div></fieldset>`,
       `<fieldset class="co-card"><legend>${esc(P.kpiLegend)} <small>${s.plan.kpis.length}/${KPI_N}</small></legend><div class="co-ks">${CASE.kpis.map(c => K.planOpt(M, 'plan-kpi', c, 'co-k', (id, l, on) => `<span class="co-ck" aria-hidden="true">${on ? '✓' : ''}</span><span>${esc(l)}</span>`)).join('')}</div>${K.target(M)}</fieldset>`)}
       <div class="co-actions">${K.next(M, 'handoff', 'Sang bàn giao →', 'co-btn')}</div>`;
   }

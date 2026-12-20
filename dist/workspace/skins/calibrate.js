@@ -14,7 +14,7 @@
     const X = v => (v - x0) / (x1 - x0) * 100, Y = v => 100 - v / y1 * 100;
     const skipped = rows.filter(r => !pts.some(p => p.r === r));
     return `<figure class="cb-sc"><div class="cb-plot" aria-hidden="true"><span class="cb-yl">${M.esc(h[yj])}</span><span class="cb-xl">${M.esc(h[xj])}</span>
-        <div class="cb-grid">${[0, 25, 50, 75, 100].map(t => `<i style="top:${t}%"></i>`).join('')}${pts.map((p, n) => `${p.x[0] !== p.x[1] ? `<b class="cb-rg" style="left:${X(p.x[0])}%;width:${X(p.x[1]) - X(p.x[0])}%;top:${Y(p.y[0])}%"></b>` : ''}<span class="cb-pt" style="left:${X((p.x[0] + p.x[1]) / 2)}%;top:${Y(p.y[0])}%">${n + 1}</span>`).join('')}</div>
+        <div class="cb-grid">${[0, 25, 50, 75, 100].map(t => `<i style="top:${t}%"></i>`).join('')}${pts.map((p, n) => `${p.x[0] !== p.x[1] ? `<b class="cb-rg" style="left:${X(p.x[0])}%;width:${X(p.x[1]) - X(p.x[0])}%;top:${Y(p.y[0])}%"></b>` : ''}<span class="cb-pt" style="left:${X((p.x[0] + p.x[1]) / 2)}%;top:${Y(p.y[0])}%${pts.some((q, m) => m !== n && Math.abs(X((q.x[0] + q.x[1]) / 2) - X((p.x[0] + p.x[1]) / 2)) < 6 && Math.abs(Y(q.y[0]) - Y(p.y[0])) < 10 && (p.x[0] === p.x[1] ? (q.x[0] !== q.x[1] || m > n) : false)) ? ';margin-top:-24px' : ''}">${n + 1}</span>`).join('')}</div>
         <div class="cb-xt"><span>${x0}%</span><span>${x1}%</span></div><div class="cb-yt"><span>${y1}%</span><span>0%</span></div></div>
       <figcaption><ol>${pts.map(p => `<li><b>${M.esc(p.r[0])}</b> · ${M.esc(h[yj])}: ${M.esc(p.r[yj])} · ${M.esc(h[xj])}: ${M.esc(p.r[xj])}${h[1] && 1 !== yj && 1 !== xj ? ` · ${M.esc(h[1])}: ${M.esc(p.r[1])}` : ''}</li>`).join('')}</ol>${skipped.length ? `<p>Không vẽ (thiếu số): ${skipped.map(r => M.esc(r[0])).join(', ')}</p>` : ''}</figcaption></figure>`;
   }
