@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'journey',
     slug: 'crm-marketing-executive',
     storageKey: 'vaoviec-workspace-mission-034-v1',
     caseName: 'NOVA Commerce · Chiến dịch kéo khách quay lại trước Tết',

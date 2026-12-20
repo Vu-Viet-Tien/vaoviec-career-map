@@ -11,6 +11,7 @@ const CASE = {
   deadline: 'buổi lập kế hoạch sprint 9:00 sáng mai',
   duration: '15–20 phút',
   ui: {
+    skin: 'backlog',
     slug: 'junior-business-analyst',
     storageKey: 'vaoviec-workspace-mission-012-v1',
     caseName: 'NOVA Commerce · Yêu cầu cho tính năng đổi trả trên app',

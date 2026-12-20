@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'limits',
     slug: 'market-risk-analyst',
     storageKey: 'vaoviec-workspace-mission-080-v1',
     caseName: 'NOVA Bank · Danh mục trái phiếu sát hạn mức rủi ro',
