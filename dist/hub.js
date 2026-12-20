@@ -50,6 +50,21 @@ function playableMissions() {
     return role ? { id, mission, role, info: missionInfo(mission), tone: toneOf(id) } : null;
   }).filter(Boolean);
 }
+// Tiến độ bài mô phỏng: MỘT nguồn duy nhất cho Trang chủ, Thử công việc, Workspace và Đối chiếu JD (20/12).
+// status: "new" (Chưa làm) · "progress" (Đang làm) · "submitted" (Đã nộp). Danh sách đã sắp bài làm gần nhất lên trước.
+const SIM_STATUS = { new: ["new", "Chưa làm"], progress: ["progress", "Đang làm"], submitted: ["done", "Đã nộp"] };
+function getSimulationProgress() {
+  const list = playableMissions();
+  const recent = st => list.filter(x => x.info.status === st).sort((a, b) => b.info.updatedAt - a.info.updatedAt);
+  const progress = recent("progress"), submitted = recent("submitted");
+  const byMission = new Map(list.map(x => [x.id, x]));
+  return {
+    list, progress, submitted,
+    started: [...progress, ...submitted].sort((a, b) => b.info.updatedAt - a.info.updatedAt),
+    of: id => byMission.get(id) ?? null,
+    statusOf: id => byMission.get(id)?.info.status ?? "new"
+  };
+}
 function ago(ts) {
   if (!ts) return "";
   const m = Math.round((Date.now() - ts) / 60000);

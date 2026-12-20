@@ -11,9 +11,14 @@
   --vv-blue: #1b4fc4;
   --vv-blue-hover: #163f9e;
   --vv-blue-soft: #e8f0fe;
+  --vv-blue-on-dark: #8fb3ff; /* chữ nhấn trên nền navy */
+  /* Chấm màu 6 lĩnh vực (Thử công việc). Luôn đi kèm tên lĩnh vực, không dùng màu làm cách phân biệt duy nhất. */
+  --vv-cat-data: #1b4fc4; --vv-cat-marketing: #e8590c; --vv-cat-fin: #136c3f; --vv-cat-hr: #7a3fb0; --vv-cat-ops: #0b1f4d; --vv-cat-sc: #8a4b00;
+  --vv-brand: #e8590c;        /* cam thương hiệu: thanh điểm, vòng điểm */
   --vv-line: #dce6f4;
   --vv-line-strong: #c3d3ea;
   --vv-surface: #ffffff;
+  --vv-surface-2: #f9fbfe;    /* nền phụ nhạt hơn surface, vd. cột kết quả */
   --vv-bg: #f4f7fc;
   --vv-ok: #136c3f;  --vv-ok-bg: #e3f7ec;
   --vv-warn: #8a4b00; --vv-warn-bg: #fff3dc;

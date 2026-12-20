@@ -4,7 +4,7 @@
 html[data-theme="dark"] {
   color-scheme: dark;
   --vv-ink: #e6edf8; --vv-muted: #9fb0cb; --vv-line: #24324f; --vv-line-strong: #33466b;
-  --vv-surface: #121b2e; --vv-bg: #0b1220; --vv-blue-soft: #1a2a4a; --vv-blue: #5b8cff;
+  --vv-surface: #121b2e; --vv-surface-2: #0f1729; --vv-cat-data: #6f9bff; --vv-cat-marketing: #ff8a4c; --vv-cat-fin: #3fbf7f; --vv-cat-hr: #b48cf0; --vv-cat-ops: #c3d3ea; --vv-cat-sc: #e0a040; --vv-bg: #0b1220; --vv-blue-soft: #1a2a4a; --vv-blue: #5b8cff;
   --vv-ok: #6ee7a8; --vv-ok-bg: #12352a; --vv-warn: #fcd38d; --vv-warn-bg: #3a2a10; --vv-err: #fca5a5; --vv-err-bg: #3b1518;
   --vv-shadow-sm: 0 1px 2px #0006, 0 2px 8px #0004; --vv-shadow-md: 0 8px 24px #0007; --vv-shadow-lg: 0 24px 60px #000a;
   --vv-focus: 0 0 0 3px #0b1220, 0 0 0 5px #6ea2ff;

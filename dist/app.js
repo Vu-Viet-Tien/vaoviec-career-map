@@ -1128,9 +1128,7 @@ document.fonts?.ready.then(drawTreeLinks);
 function renderHomeContinue() {
   const slot = document.querySelector("#home-continue");
   // Feedback 16/11: hiện nhiệm vụ làm GẦN NHẤT — ưu tiên đang làm dở (mới nhất trước), rồi tới bài đã nộp gần nhất.
-  const items = roles.filter(isPlayable).map(role => ({ role, info: missionInfo(missions[role.mission_id]) }));
-  const pick = status => items.filter(x => x.info.status === status).sort((a, b) => b.info.updatedAt - a.info.updatedAt);
-  const active = pick("progress"), done = pick("submitted");
+  const sim = getSimulationProgress(), active = sim.progress, done = sim.submitted;
   const top = active[0] ?? done[0];
   slot.hidden = !top;
   if (!top) return;
@@ -1138,7 +1136,7 @@ function renderHomeContinue() {
   const step = top.info.status === "progress" && top.info.progress ? ` · ${escape(top.info.progress.label)}` : "";
   const count = active.length + done.length;
   slot.innerHTML = `${top.info.status === "submitted" ? "Bạn vừa hoàn thành" : "Bạn đang làm dở"} <strong>${escape(top.role.role_name)}</strong>${step}.
-    <a class="text-link" href="${escape(action.url)}">${action.label} →</a>${count > 1 ? ` <a class="text-link home-continue-all" href="#/workspace">Xem cả ${count} mô phỏng</a>` : ""}`;
+    <a class="text-link" href="${escape(action.url)}">${action.label} →</a>${count > 1 ? ` <a class="text-link home-continue-all" href="#/trai-nghiem?trang-thai=da-bat-dau">Xem ${count} bài bạn đã bắt đầu (${active.length} đang làm · ${done.length} đã nộp)</a>` : ""}`;
 }
 
 // ---------- Refactor Khám phá 12/12: hai cấp thông tin nghề ----------

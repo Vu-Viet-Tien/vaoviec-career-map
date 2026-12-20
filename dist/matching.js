@@ -223,7 +223,7 @@ const flows = (() => {
   }
   const TIERS = [
     ["best", "Best-fit", "Những nghề tương thích cao với hồ sơ hiện tại."],
-    ["adjacent", "Adjacent", "Những nghề có thể tận dụng năng lực chuyển đổi."],
+    ["adjacent", "Nghề gần", "Những nghề có thể tận dụng năng lực chuyển đổi."],
     ["stretch", "Stretch", "Những nghề có thể hướng tới nếu phát triển thêm năng lực."]
   ];
   const tierName = t => TIERS.find(x => x[0] === t)?.[1] ?? "";
@@ -392,13 +392,13 @@ const flows = (() => {
     if (x.interest != null && x.interest >= 60) out += " Nghề cũng gần với những việc bạn muốn thử.";
     return out;
   }
-  const rulesHtml = () => `<details class="cm-rules" open><summary>Quy tắc phân nhóm Best-fit / Adjacent / Stretch</summary>
+  const rulesHtml = () => `<details class="cm-rules" open><summary>Quy tắc phân nhóm Best-fit / Nghề gần / Stretch</summary>
       <div class="cm-scroll"><table class="cm-table"><thead><tr><th>Nhánh</th><th>Profile Match</th><th>Điều kiện bổ sung</th></tr></thead><tbody>
         <tr><td>Best-fit</td><td>Từ 70% trở lên</td><td>Có ít nhất một liên hệ trực tiếp với nghề: ngành học thường được tuyển, hồ sơ có trải nghiệm đúng nghề, hoặc đã đạt từ 2 tiêu chí trong mô phỏng của nghề</td></tr>
-        <tr><td>Adjacent</td><td>Từ 50% (gồm cả nghề từ 70% nhưng chưa có liên hệ trực tiếp)</td><td>Đáp ứng chủ yếu nhờ năng lực chuyển đổi</td></tr>
+        <tr><td>Nghề gần</td><td>Từ 50% (gồm cả nghề từ 70% nhưng chưa có liên hệ trực tiếp)</td><td>Đáp ứng chủ yếu nhờ năng lực chuyển đổi</td></tr>
         <tr><td>Stretch</td><td>Từ 30% đến dưới 50%</td><td>Interest Match từ 60%, hoặc nghề cần năng lực bạn muốn phát triển. Hồ sơ thiếu dữ liệu không tự động xếp Stretch.</td></tr>
       </tbody></table></div>
-      <ul class="cm-list"><li>Mỗi nghề chỉ thuộc một nhánh: xét lần lượt Best-fit, Adjacent rồi Stretch, nên không có chồng lấn.</li><li>Profile Match = 80% mức đáp ứng năng lực cốt lõi + 20% mức phù hợp ngành học. Năng lực có minh chứng (CV, trải nghiệm, mô phỏng) tính 1; tự nhận diện tính 0,5; chỉ có nền tảng gần tính 0,3.</li><li>Interest Match tính từ sở thích, loại việc và môi trường bạn chọn. Market Outlook chỉ dùng để sắp thứ tự trong cùng nhánh.</li></ul>
+      <ul class="cm-list"><li>Mỗi nghề chỉ thuộc một nhánh: xét lần lượt Best-fit, Nghề gần rồi Stretch, nên không có chồng lấn.</li><li>Profile Match = 80% mức đáp ứng năng lực cốt lõi + 20% mức phù hợp ngành học. Năng lực có minh chứng (CV, trải nghiệm, mô phỏng) tính 1; tự nhận diện tính 0,5; chỉ có nền tảng gần tính 0,3.</li><li>Interest Match tính từ sở thích, loại việc và môi trường bạn chọn. Market Outlook chỉ dùng để sắp thứ tự trong cùng nhánh.</li></ul>
       <p class="ref-note">Phần trăm không phải xác suất thành công hay mức phù hợp nghề đã được kiểm chứng. Ngưỡng là đề xuất ban đầu, sẽ hiệu chỉnh khi có dữ liệu thực tế.</p>
     </details>`;
   // Công tắc chia sẻ hồ sơ với nhà tuyển dụng (tab "chỗ tick đồng ý" mục 3): mặc định tắt, dùng chung trạng thái ở mọi nơi.
@@ -539,58 +539,231 @@ const flows = (() => {
     const ds = DRILLS.map(d => ({ kind: "drill", title: d.name, mins: `${d.mins} phút`, why: (DRILL_GROUPS[d.id] ?? []).map(groupName).join(", "), url: drillUrl(d.id), id: d.id }));
     return [...ms, ...ds];
   }
-  // #/trai-nghiem không kèm nghề: chọn nghề để thử (cho phép bỏ qua Flow 1).
-  function renderPicker(box) {
+  // ---------- Thử công việc: danh sách nghề #/trai-nghiem (thiết kế lại 20/12, docs/redesign-thu-cong-viec) ----------
+  // Bộ lọc nằm trên URL: ?q=&linh-vuc=DATA&an-da-nop=1&duoi-15=1&sap=ten|phu-hop&trang-thai=da-bat-dau
+  const CATS = [["FIN", "fin"], ["MKT", "marketing"], ["HR", "hr"], ["OPS", "ops"], ["DATA", "data"], ["SC", "sc"]];
+  const catVar = id => `var(--vv-cat-${CATS.find(c => c[0] === id)?.[1] ?? "ops"})`;
+  const catName = id => (typeof industryTabs !== "undefined" && industryTabs[id]) || id;
+  const dot = id => `<span class="tc-dot" style="--dot:${catVar(id)}" aria-hidden="true"></span>`;
+  const catLabel = id => `<span class="tc-cat">${dot(id)}${esc(catName(id))}</span>`;
+  const IC = {
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>',
+    filter: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>'
+  };
+  const stOf = id => SIM_STATUS[getSimulationProgress().statusOf(id)] ?? SIM_STATUS.new;
+  const pill = ([k, l]) => `<span class="tc-st ${k}">${l}</span>`;
+  const maxMins = d => Math.max(...(String(d ?? "").match(/\d+/g) ?? [99]).map(Number));
+  const skillsOf = role => Object.values(SKILL_MAP?.[role.mission_id] ?? {});
+  // Chuỗi tìm kiếm: tên nghề (Anh, Việt, tên gọi khác), kỹ năng, công cụ, tình huống; bỏ dấu tiếng Việt.
+  const hay = new Map();
+  const hayOf = role => hay.get(role) ?? hay.set(role, norm([role.role_name, role.role_name_vi, ...(role.search_aliases ?? []), ...role.required_skills, ...skillsOf(role), ...(role.common_tools ?? []), missions[role.mission_id]?.caseName].join(" | "))).get(role);
+  function filters() {
+    const q = new URLSearchParams(location.hash.split("?")[1] ?? "");
+    const cat = q.get("linh-vuc") ?? "", sort = q.get("sap") ?? "";
+    return { q: q.get("q") ?? "", cat: CATS.some(c => c[0] === cat) ? cat : "", hideDone: q.get("an-da-nop") === "1", short: q.get("duoi-15") === "1", sort: ["ten", "phu-hop"].includes(sort) ? sort : "", started: q.get("trang-thai") === "da-bat-dau" };
+  }
+  function filterUrl(f) {
+    const q = new URLSearchParams();
+    if (f.q.trim()) q.set("q", f.q.trim());
+    if (f.cat) q.set("linh-vuc", f.cat);
+    if (f.started) q.set("trang-thai", "da-bat-dau");
+    if (f.hideDone) q.set("an-da-nop", "1");
+    if (f.short) q.set("duoi-15", "1");
+    if (f.sort) q.set("sap", f.sort);
+    const s = q.toString();
+    return "#/trai-nghiem" + (s ? "?" + s : "");
+  }
+  function pickerData(f) {
     const r = data().analysis ? compute() : null;
     const rank = new Map(r?.list.map((x, i) => [x.role, { i, tier: x.tier }]) ?? []);
-    const list = playable().sort((a, b) => r ? rank.get(a).i - rank.get(b).i : a.industry_id.localeCompare(b.industry_id));
-    box.innerHTML = `<div class="hub-hero cm-head"><h1>Thử công việc</h1><p class="hub-lead">Chọn một nghề để trải nghiệm nhiệm vụ thực tế. Không cần làm Career Matching trước.</p></div>
-      ${r ? "" : '<p class="cm-banner">Chưa biết chọn nghề nào? <a href="#/career-map?for-you">Tìm nghề phù hợp với bạn</a> trước, hoặc cứ thử một nghề bên dưới.</p>'}
-      <ul class="cm-picks">${list.map(role => {
-        const m = missions[role.mission_id], [st, stLabel] = taskState({ kind: "mission", mid: role.mission_id }), tier = rank.get(role)?.tier;
-        return `<li><a class="cm-card" href="#/trai-nghiem/${esc(role.role_slug)}"><strong>${esc(role.role_name)}</strong><span class="cm-vi">${esc(role.role_name_vi)} · ${esc(industryLabel(role))}</span>
-          <span class="cm-reason">${esc(m.caseName)}</span><span class="cm-meta">${esc(m.duration)}${tier ? ` · <b class="cm-tag-tier cm-${tier}">${tierName(tier)}</b>` : ""}</span>
-          <span class="cm-state ${st}">${stLabel}</span><span class="cm-go">Chọn nghề này →</span></a></li>`;
-      }).join("")}</ul>`;
+    const sim = getSimulationProgress(), order = { progress: 0, submitted: 1, new: 2 };
+    const all = playable();
+    const words = norm(f.q).split(" ").filter(Boolean);
+    let list = all.filter(role => {
+      const st = sim.statusOf(role.mission_id);
+      return (!words.length || words.every(w => hayOf(role).includes(w)))
+        && (!f.hideDone || st !== "submitted") && (!f.short || maxMins(missions[role.mission_id].duration) <= 15)
+        && (!f.started || st !== "new");
+    });
+    const base = list; // số đếm của chip tính trên các bộ lọc khác, trước khi lọc lĩnh vực
+    if (f.cat) list = list.filter(role => role.industry_id === f.cat);
+    const byName = (a, b) => a.role_name.localeCompare(b.role_name);
+    const sortMode = f.sort === "phu-hop" && !r ? "" : f.sort;
+    list.sort(sortMode === "ten" ? byName : sortMode === "phu-hop" ? (a, b) => (rank.get(a)?.i ?? 999) - (rank.get(b)?.i ?? 999)
+      : (a, b) => order[sim.statusOf(a.mission_id)] - order[sim.statusOf(b.mission_id)] || (sim.of(b.mission_id)?.info.updatedAt ?? 0) - (sim.of(a.mission_id)?.info.updatedAt ?? 0) || byName(a, b));
+    return { r, rank, sim, all, base, list };
+  }
+  function roleCard(role, rank) {
+    const m = missions[role.mission_id], st = stOf(role.mission_id), tier = rank.get(role)?.tier;
+    const url = st[0] === "new" ? `#/trai-nghiem/${role.role_slug}` : workspacePath(m, role) + (st[0] === "done" ? "#result" : "");
+    const verb = st[0] === "new" ? "Thử nhiệm vụ" : st[0] === "done" ? "Xem kết quả" : "Tiếp tục";
+    return `<li class="tc-card"><div class="tc-card-top">${catLabel(role.industry_id)}${pill(st)}</div>
+      <div><h3>${esc(role.role_name)}</h3><p class="tc-vi">${esc(role.role_name_vi)}</p></div>
+      <p class="tc-case"><span>TÌNH HUỐNG</span>${esc(m.caseName)}</p>
+      <div class="tc-card-foot"><span class="tc-meta">${IC.clock}${esc(m.duration)}${tier === "adjacent" ? '<span class="tc-near">Nghề gần</span>' : ""}</span>
+        <a class="tc-btn${st[0] === "new" ? " ghost" : ""}" href="${esc(url)}" aria-label="${verb} ${esc(role.role_name)}">${verb}</a></div></li>`;
+  }
+  function renderPicker(box) {
+    const f = filters(), { r, rank, sim, all, base, list } = pickerData(f);
+    const grouped = !f.cat && !f.q.trim() && !f.started;
+    const count = id => base.filter(x => x.industry_id === id).length;
+    const chips = [["", "Tất cả", base.length], ...CATS.map(([id]) => [id, catName(id), count(id)]).sort((a, b) => b[2] - a[2])];
+    const cont = sim.started;
+    const filtered = f.q || f.cat || f.hideDone || f.short || f.started;
+    const groups = CATS.map(([id]) => [id, list.filter(x => x.industry_id === id)]).filter(([, l]) => l.length).sort((a, b) => b[1].length - a[1].length);
+    const sec2 = `<div class="tc-sub" id="tc-more">
+        <div class="tc-checks"><label><input type="checkbox" data-tc-f="hideDone"${f.hideDone ? " checked" : ""}> Ẩn nghề đã nộp</label>
+          <label><input type="checkbox" data-tc-f="short"${f.short ? " checked" : ""}> Dưới 15 phút</label></div>
+        <label class="tc-sort">Sắp xếp <select data-tc-f="sort"><option value="">Đang làm lên trước</option><option value="ten"${f.sort === "ten" ? " selected" : ""}>Tên A–Z</option>${r ? `<option value="phu-hop"${f.sort === "phu-hop" ? " selected" : ""}>Phù hợp với tôi</option>` : ""}</select></label>
+        <button type="button" class="tc-btn tc-sheet-done" data-tc="sheet-close">Xem ${list.length} nghề</button></div>`;
+    box.innerHTML = `<section class="tc-hero"><p class="tc-eyebrow">THỬ CÔNG VIỆC</p>
+        <h1>Thử <em>một ngày làm</em> nghề bạn đang tò mò</h1>
+        <p class="tc-lead">${all.length} nghề, mỗi nghề một tình huống thật từ doanh nghiệp giả lập, làm trong 15–20 phút. Không cần làm bài định hướng nghề trước.</p>
+        <div class="tc-searchrow"><div class="tc-search">${IC.search}<label class="sr-only" for="tc-q">Tìm nghề hoặc kỹ năng</label><input id="tc-q" type="search" autocomplete="off" value="${esc(f.q)}" placeholder="Tìm nghề, kỹ năng hoặc tình huống… (vd: Excel, phỏng vấn, báo cáo)"></div>
+          <a class="tc-btn ghost lg" href="#/career-map?for-you">Chưa biết chọn gì? Gợi ý nghề cho tôi</a></div></section>
+      ${cont.length ? `<section class="tc-cont" aria-labelledby="tc-cont-h"><div class="tc-h2row"><h2 id="tc-cont-h">Tiếp tục nơi bạn dừng <small>${sim.progress.length} đang làm · ${sim.submitted.length} đã nộp</small></h2><a class="tc-more" href="${esc(filterUrl({ ...f, started: true, cat: "", q: "" }))}" data-tc-push>Xem tất cả →</a></div>
+        <ul class="tc-strip">${cont.map(x => { const st = SIM_STATUS[x.info.status]; return `<li><a class="tc-mini" href="${esc(workspacePath(x.mission, x.role))}${x.info.status === "submitted" ? "#result" : ""}"><span class="tc-card-top">${catLabel(x.role.industry_id)}${pill(st)}</span><strong>${esc(x.role.role_name)}</strong><span class="tc-mini-case">${esc(x.mission.caseName)}</span><span class="tc-mini-go">${x.info.status === "submitted" ? "Xem kết quả" : "Tiếp tục"} <span aria-hidden="true">→</span></span></a></li>`; }).join("")}</ul></section>` : ""}
+      <section class="tc-main" aria-label="Danh sách nghề">
+        <div class="tc-filters"><div class="tc-chips" role="group" aria-label="Lọc theo lĩnh vực">${chips.map(([id, l, n]) => `<button type="button" data-tc-cat="${id}" aria-pressed="${f.cat === id}">${id ? dot(id) : ""}${esc(l)} <span class="tc-n">${n}</span></button>`).join("")}</div>
+          <button type="button" class="tc-btn ghost tc-sheet-open" data-tc="sheet-open" aria-expanded="false" aria-controls="tc-more">${IC.filter}Bộ lọc${f.hideDone || f.short || f.sort ? ` <span class="tc-n">${[f.hideDone, f.short, f.sort].filter(Boolean).length}</span>` : ""}</button>
+          <div class="tc-sheet-back" data-tc="sheet-close" hidden></div>${sec2}</div>
+        ${f.started ? `<p class="tc-active">Đang xem: bài bạn đã bắt đầu <button type="button" data-tc="started-off" aria-label="Bỏ lọc bài đã bắt đầu">${IC.x}</button></p>` : ""}
+        <p class="sr-only" aria-live="polite" id="tc-live">Có ${list.length} nghề</p>
+        ${!list.length ? `<div class="tc-empty"><h2>Không có nghề nào khớp</h2><p>Thử bỏ bớt điều kiện lọc hoặc tìm bằng từ khoá khác.</p><button type="button" class="tc-btn" data-tc="clear">Xoá bộ lọc</button></div>`
+          : grouped ? groups.map(([id, l]) => `<div class="tc-group"><div class="tc-h2row"><h2>${dot(id)}${esc(catName(id))} <small>${l.length} nghề</small></h2>${l.length > 6 ? `<a class="tc-more" href="${esc(filterUrl({ ...f, cat: id }))}" data-tc-push>Xem tất cả ${l.length} →</a>` : ""}</div>
+              <ul class="tc-grid">${l.slice(0, 6).map(x => roleCard(x, rank)).join("")}</ul></div>`).join("")
+          : `<div class="tc-group">${filtered ? `<div class="tc-h2row"><h2>${f.cat ? `${dot(f.cat)}${esc(catName(f.cat))}` : "Kết quả"} <small>${list.length} nghề</small></h2></div>` : ""}<ul class="tc-grid">${list.map(x => roleCard(x, rank)).join("")}</ul></div>`}
+      </section>
+      <section class="tc-band" aria-labelledby="tc-how-h"><h2 id="tc-how-h">Một nhiệm vụ diễn ra <em>như thế nào?</em></h2>
+        <ol class="tc-how">${[["Đọc tình huống trong Hộp thư", "Sếp hoặc khách hàng giả lập gửi email kèm tài liệu, giống ngày đầu đi làm."], ["Chọn Làm quen hoặc Thử sức", "Làm quen có kiến thức nền và gợi ý từng bước. Thử sức tự làm theo yêu cầu."], ["Nhận phản hồi, ghi vào hồ sơ", "Xem chấm theo tiêu chí, rồi đưa bài đạt chuẩn vào hồ sơ năng lực và CV."]].map(([t, d], i) => `<li><span class="tc-stepno">BƯỚC ${i + 1}</span><strong>${t}</strong><p>${d}</p></li>`).join("")}</ol></section>`;
+    box.classList.add("tc-page");
+  }
+  // Đổi bộ lọc: ghi URL (pushState để nút Back quay lại bộ lọc trước), vẽ lại tại chỗ, giữ focus.
+  function setFilters(patch, { push = true, focus } = {}) {
+    const url = filterUrl({ ...filters(), ...patch });
+    if (url !== location.hash) history[push ? "pushState" : "replaceState"](null, "", url);
+    const box = document.querySelector("#journey");
+    const y = scrollY, wasOpen = !!box.querySelector("#tc-more.open");
+    renderPicker(box);
+    scrollTo(0, y);
+    if (wasOpen) sheet(true); // đang chỉnh trong bảng Bộ lọc trên điện thoại: giữ bảng mở
+    if (focus) box.querySelector(focus)?.focus();
+  }
+  const sheet = open => {
+    const box = document.querySelector("#journey"), more = box.querySelector("#tc-more"), btn = box.querySelector(".tc-sheet-open"), back = box.querySelector(".tc-sheet-back");
+    if (!more) return;
+    more.classList.toggle("open", open); back.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("tc-lock", open);
+    (open ? more.querySelector("input, select") : btn)?.focus();
+  };
+  let qTimer = 0;
+  document.addEventListener("input", e => {
+    if (e.target.id !== "tc-q") return;
+    clearTimeout(qTimer);
+    qTimer = setTimeout(() => { const pos = e.target.selectionStart; setFilters({ q: e.target.value, started: false }, { push: false, focus: "#tc-q" }); const i = document.querySelector("#tc-q"); i?.setSelectionRange(pos, pos); }, 150);
+  });
+  document.addEventListener("change", e => {
+    const k = e.target.closest("#journey [data-tc-f]")?.dataset.tcF;
+    if (k) setFilters({ [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value }, { focus: `[data-tc-f="${k}"]` });
+    const mode = e.target.closest("#journey [data-tc-mode]");
+    if (mode) { setMode(mode.dataset.mid, mode.value); renderTry(ui.trySlug); document.querySelector(`#journey [data-tc-mode][value="${mode.value}"]`)?.focus(); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector("#tc-more.open")) sheet(false); });
+  function pickerClick(t) {
+    const cat = t.closest("[data-tc-cat]");
+    if (cat) { setFilters({ cat: cat.dataset.tcCat }, { focus: `[data-tc-cat="${cat.dataset.tcCat}"]` }); return true; }
+    const push = t.closest("a[data-tc-push]");
+    if (push) { const q = new URLSearchParams(push.getAttribute("href").split("?")[1] ?? ""); setFilters({ cat: q.get("linh-vuc") ?? "", started: q.get("trang-thai") === "da-bat-dau", q: q.get("q") ?? "" }); document.querySelector("#journey .tc-main")?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return "prevent"; }
+    const a = t.closest("[data-tc]")?.dataset.tc;
+    if (a === "clear") { setFilters({ q: "", cat: "", hideDone: false, short: false, started: false }, { focus: "#tc-q" }); return true; }
+    if (a === "started-off") { setFilters({ started: false }, { focus: "#tc-q" }); return true; }
+    if (a === "sheet-open") { sheet(true); return true; }
+    if (a === "sheet-close") { sheet(false); return true; }
+    return false;
+  }
+
+  // ---------- Thử công việc: chi tiết nghề #/trai-nghiem/<nghề> ----------
+  // Chế độ chọn ở đây (Làm quen / Thử sức) được truyền vào Workspace qua ?mode=, Workspace không hỏi lại.
+  const modeOf = mid => flow().mode?.[mid] || (missions[mid] && missionInfo(missions[mid]).mode) || "guided";
+  const setMode = (mid, m) => { const f = flow(); write(FLOW_KEY, { ...f, mode: { ...(f.mode ?? {}), [mid]: m }, updatedAt: Date.now() }); };
+  const withMode = (url, mode) => { const [path, hash] = url.split("#"); return `${path}${path.includes("?") ? "&" : "?"}mode=${mode}${hash ? "#" + hash : ""}`; };
+  const MODE_OPTS = [["guided", "Làm quen", "Có người dẫn đường, hợp khi mới biết nghề.", ["Kiến thức nền trước khi làm", "Hướng dẫn từng bước", "Gợi ý khi bị kẹt"]],
+    ["self", "Thử sức", "Tự làm như đi làm thật, hợp khi muốn có bài đưa vào CV.", ["Chỉ có yêu cầu và tài liệu", "Chấm theo tiêu chí của nghề", "Bài đạt chuẩn được gợi ý vào CV"]]];
+  function sharedSkill(a, b) {
+    const sa = [...skillsOf(a), ...a.required_skills], sb = new Set([...skillsOf(b), ...b.required_skills].map(norm));
+    return sa.find(s => sb.has(norm(s))) ?? "";
   }
   function renderTry(slug) {
     const box = document.querySelector("#journey");
+    box.classList.add("tc-page");
     if (!slug) return renderPicker(box);
     const role = bySlug(slug);
-    if (!role) { box.innerHTML = `<div class="hub-hero"><h1>Không tìm thấy nghề</h1><p class="hub-lead"><a href="#/trai-nghiem">Chọn nghề để thử</a></p></div>`; return; }
-    const mission = role.simulation_status === "available" && missions[role.mission_id];
-    const purpose = flow().purpose?.[role.mission_id] ?? "";
-    const noFlow1 = !compute();
-    const head = `<nav class="vv-crumbs" aria-label="Breadcrumb"><a href="#/trai-nghiem">Thử công việc</a><span aria-hidden="true">/</span><a href="${noFlow1 ? `#/roles/${esc(role.role_slug)}` : `#/career-matching/${esc(role.role_slug)}`}">${esc(role.role_name)}</a><span aria-hidden="true">/</span><span>Trải nghiệm</span></nav>
-      <div class="hub-hero cm-head"><h1>${purpose && !ui.pickPurpose ? "Nhiệm vụ cho mục tiêu của bạn" : `Trải nghiệm ${esc(role.role_name)}`}</h1><p class="hub-lead">${purpose && !ui.pickPurpose ? `${esc(role.role_name)} / ${purpose === "explore" ? "Khám phá công việc" : "Phát triển năng lực"}` : "Bạn muốn trải nghiệm với mục đích gì?"}</p></div>`;
+    if (!role) { box.innerHTML = `<div class="tc-hero"><h1>Không tìm thấy nghề</h1><p class="tc-lead"><a href="#/trai-nghiem">Chọn nghề để thử</a></p></div>`; return; }
+    const mid = role.mission_id, mission = role.simulation_status === "available" && missions[mid];
+    const crumbs = `<nav class="tc-crumbs" aria-label="Đường dẫn"><a href="#/trai-nghiem">Thử công việc</a><span aria-hidden="true">/</span><span aria-current="page">${esc(role.role_name)}</span></nav>`;
+    const skills = mission ? skillsOf(role) : [], tools = role.common_tools ?? [], day = role.daily_tasks ?? [];
+    const st = mission ? stOf(mid) : SIM_STATUS.new, info = mission ? missionInfo(mission) : null;
+    const mode = mission ? modeOf(mid) : "guided", purpose = flow().purpose?.[mid] === "develop" ? "develop" : "explore";
+    const chipRow = (title, list, cls) => list.length ? `<div class="tc-chiprow"><h2>${title}</h2><p>${list.map(x => `<span class="${cls}">${esc(x)}</span>`).join("")}</p></div>` : "";
+    const hero = `<section class="tc-hero tc-dhero">${crumbs}
+      <div class="tc-dcols"><div class="tc-dmain">${catLabel(role.industry_id)}
+        <h1>${esc(role.role_name)}</h1><p class="tc-dvi">${esc(role.role_name_vi)}</p>
+        ${role.role_description ? `<p class="tc-lead">${esc(role.role_description)}</p>` : ""}
+        ${chipRow("Kỹ năng sẽ luyện", skills, "tc-skill")}${chipRow("Công cụ thường dùng", tools, "tc-tool")}
+        <div class="tc-actions">${mission ? `<a class="tc-btn lg" href="#tc-task" data-tc="to-task">${st[0] === "progress" ? "Tiếp tục nhiệm vụ" : st[0] === "done" ? "Xem nhiệm vụ" : "Bắt đầu nhiệm vụ"} <span aria-hidden="true">→</span></a>` : ""}<a class="tc-btn ghost lg" href="#/roles/${esc(role.role_slug)}">Xem trên bản đồ nghề</a></div></div>
+      ${day.length ? `<aside class="tc-day" aria-labelledby="tc-day-h"><h2 id="tc-day-h">Một ngày của ${esc(role.role_name_vi || role.role_name)}</h2><ul>${day.map(x => `<li>${IC.check}<span>${esc(x)}</span></li>`).join("")}</ul>
+        <a class="tc-link" href="#/ung-tuyen?tab=jd&buoc=1&nghe=${esc(role.role_slug)}">Xem yêu cầu tuyển dụng thường gặp <span aria-hidden="true">→</span></a></aside>` : ""}</div></section>`;
     if (!mission) {
       const alt = role.related_role_ids.map(id => roleList().find(y => y.role_id === id)).filter(y => y?.simulation_status === "available");
-      box.innerHTML = `${head}<p>Nghề này chưa có mô phỏng.</p>${window.mapX?.voteHtml(role) ?? ""}${alt.length ? `<p>Nghề gần đã có mô phỏng: ${alt.map(y => `<a class="hub-link" href="#/trai-nghiem/${esc(y.role_slug)}">${esc(y.role_name)}</a>`).join(" · ")}</p>` : ""}`;
+      box.innerHTML = `${hero}<section class="tc-body"><div class="tc-empty"><h2>Nghề này chưa có mô phỏng</h2>${window.mapX?.voteHtml(role) ?? ""}${alt.length ? `<p>Nghề gần đã có mô phỏng: ${alt.map(y => `<a class="tc-link" href="#/trai-nghiem/${esc(y.role_slug)}">${esc(y.role_name)}</a>`).join(" · ")}</p>` : ""}</div></section>`;
       window.mapX?.loadCount(role.role_slug);
       return;
     }
-    const opts = [
-      ["explore", "Career Exploration", "Khám phá công việc", "Tôi muốn trải nghiệm công việc này để hiểu rõ hơn về nghề và xác định liệu mình có muốn theo đuổi hay không.", "Đề xuất các task điển hình, bao phủ những nhiệm vụ đặc trưng của nghề.", "Hiểu nghề và khám phá mức độ hứng thú, khả năng của bản thân."],
-      ["develop", "Skill Development", "Phát triển năng lực", "Tôi muốn theo đuổi nghề này và phát triển thêm những kỹ năng cần thiết để đáp ứng yêu cầu công việc.", `Đề xuất các task dựa trên năng lực hiện tại và Skill Gaps${noFlow1 ? " theo năng lực cốt lõi của nghề" : " từ Flow 1"}.`, "Rèn luyện kỹ năng, cải thiện năng lực và tích lũy minh chứng."]
-    ];
-    if (!purpose || ui.pickPurpose) {
-      box.innerHTML = `${head}
-        <div class="cm-purpose" role="radiogroup" aria-label="Mục đích trải nghiệm">${opts.map(([id, en, vi, need, logic, focus]) => `<button type="button" role="radio" aria-checked="${purpose === id}" class="cm-pcard${purpose === id ? " on" : ""}" data-cm-purpose="${id}" data-mid="${esc(role.mission_id)}">
-          <strong>${en}</strong><span class="cm-vi">${vi}</span><span class="cm-need">“${need}”</span><span class="cm-logic"><b>Logic đề xuất</b>${logic}</span><span class="cm-logic"><b>Trọng tâm</b>${focus}</span></button>`).join("")}</div>
-        <p class="ref-note">Mục đích quyết định thứ tự nhiệm vụ và phần kết quả được ưu tiên, không phải độ khó. Đổi mục đích bất cứ lúc nào mà không mất bài nháp.</p>
-        ${noFlow1 ? `<p class="ref-note cm-skip">Bạn chưa tạo hồ sơ nền tảng. <a href="#/career-matching">Tạo hồ sơ nền tảng</a> để đề xuất sát với bạn hơn.</p>` : ""}`;
-      return;
-    }
-    const lib = ui.lib === "all" ? "all" : "pick";
-    const tasks = lib === "all" ? allTasks(role) : tasksFor(role, purpose);
-    box.innerHTML = `${head}
-      <div class="cm-views"><div class="vv-seg" role="group" aria-label="Thư viện nhiệm vụ"><button type="button" data-cm-lib="pick" aria-pressed="${lib === "pick"}">Được gợi ý</button><button type="button" data-cm-lib="all" aria-pressed="${lib === "all"}">Tất cả nhiệm vụ</button></div>
-        <button type="button" class="vv-btn vv-btn-ghost" data-cm="purpose-change">Đổi mục đích</button></div>
-      ${noFlow1 && purpose === "develop" ? `<p class="ref-note cm-skip">Skill Gaps đang tính theo năng lực cốt lõi của nghề vì bạn chưa tạo hồ sơ nền tảng. <a href="#/career-matching">Tạo hồ sơ nền tảtching</a> để gợi ý sát hồ sơ hơn.</p>` : ""}
-      <ol class="cm-tasklist">${tasks.map((t, i) => taskCard(t, lib === "pick" ? i : null, role)).join("")}</ol>
-      <p class="ref-note">Dùng chung thư viện nhiệm vụ cho cả hai mục đích. Khi vào nhiệm vụ, bạn chọn <strong>Làm quen</strong> (có hướng dẫn: kiến thức nền, hướng dẫn từng bước, gợi ý) hoặc <strong>Thử sức</strong> (tự thực hiện theo yêu cầu và tài liệu). Chế độ không phụ thuộc mục đích.</p>
-      <p><a class="hub-link" href="#/hanh-trinh?m=${esc(role.mission_id)}">Xem kết quả và hồ sơ năng lực sau nhiệm vụ →</a></p>`;
+    const url = withMode(workspacePath(mission, role) + (st[0] === "done" ? "#result" : ""), mode);
+    const drills = purpose === "develop" ? tasksFor(role, "develop").filter(t => t.kind === "drill") : [];
+    const near = role.related_role_ids.map(id => roleList().find(y => y.role_id === id)).filter(y => y?.simulation_status === "available" && missions[y.mission_id]).slice(0, 2);
+    const modeName = MODE_OPTS.find(o => o[0] === mode)[1];
+    box.innerHTML = `${hero}<section class="tc-body">
+      <div class="tc-block"><div class="tc-h2row"><h2 id="tc-mode-h">Bạn muốn làm theo cách nào?</h2>
+          <div class="tc-purpose" role="radiogroup" aria-label="Mục đích">${[["explore", "Khám phá công việc"], ["develop", "Chuẩn bị ứng tuyển"]].map(([k, l]) => `<button type="button" role="radio" aria-checked="${purpose === k}" tabindex="${purpose === k ? 0 : -1}" data-tc-purpose="${k}" data-mid="${esc(mid)}">${l}</button>`).join("")}</div></div>
+        <div class="tc-modes" role="radiogroup" aria-labelledby="tc-mode-h">${MODE_OPTS.map(([k, l, d, pts]) => `<label class="tc-mode${mode === k ? " on" : ""}"><input type="radio" name="tc-mode" value="${k}" aria-label="${l}: ${d}" data-tc-mode data-mid="${esc(mid)}"${mode === k ? " checked" : ""}>
+          <span><strong>${l}</strong><span class="tc-mode-d">${d}</span><ul>${pts.map(p => `<li>${p}</li>`).join("")}</ul></span></label>`).join("")}</div></div>
+      <div class="tc-block" id="tc-task"><h2>Nhiệm vụ đặc trưng của nghề</h2>
+        <article class="tc-task${st[0] === "progress" ? " on" : ""}"><div class="tc-task-main"><p class="tc-task-top"><span>NHIỆM VỤ 1</span>${pill(st)}</p>
+            <h3 id="tc-task-h" tabindex="-1">${esc(mission.caseName)}</h3>
+            <p class="tc-task-meta"><span>${esc(mission.duration)}</span><span>Nhiệm vụ đầy đủ</span><span>Chế độ: ${modeName}</span></p>
+            ${skills.length ? `<p class="tc-task-skills">${skills.map(s => `<span class="tc-skill">${esc(s)}</span>`).join("")}</p>` : ""}</div>
+          <div class="tc-task-act"><a class="tc-btn lg" href="${esc(url)}" data-cm-start="${esc(mid)}" aria-label="${st[0] === "progress" ? "Tiếp tục" : st[0] === "done" ? "Xem kết quả" : "Bắt đầu"} nhiệm vụ ${esc(mission.caseName)}">${st[0] === "progress" ? "Tiếp tục" : st[0] === "done" ? "Xem kết quả" : "Bắt đầu"}</a>
+            ${st[0] === "progress" ? `<button type="button" class="tc-btn text" data-restart="${esc(withMode(workspacePath(mission, role), mode))}" data-name="${esc(role.role_name)}">Làm lại từ đầu</button>` : ""}</div></article>
+        ${drills.length ? `<div class="tc-drills"><h3>Bài ngắn luyện kỹ năng còn thiếu</h3><ul>${drills.map(t => `<li><div><strong>${esc(t.title)}</strong><span>${esc(t.mins)} · ${esc(t.gap?.[0] ? "Kỹ năng: " + t.gap[0] : "")}</span></div>${pill(taskState(t)[0] === "done" ? SIM_STATUS.submitted : SIM_STATUS.new)}<a class="tc-btn ghost" href="${esc(t.url)}" aria-label="Luyện ${esc(t.title)}">Luyện ngay</a></li>`).join("")}</ul></div>` : ""}
+        ${info?.versions.length && st[0] !== "done" ? `<p class="tc-note">Bạn đã nộp ${info.versions.length} bản trước đó. <a class="tc-link" href="${esc(workspacePath(mission, role))}#result">Xem kết quả</a></p>` : ""}</div>
+      ${near.length ? `<div class="tc-block"><div><h2>So sánh với nghề gần</h2><p class="tc-sub-lead">Làm thử một nhiệm vụ của nghề cùng kỹ năng để biết mình hợp hướng nào hơn.</p></div>
+        <ul class="tc-near">${near.map(y => { const sk = sharedSkill(role, y), s2 = stOf(y.mission_id); return `<li class="tc-ncard"><p class="tc-nlabel">NGHỀ GẦN · ${esc(y.role_name)}</p><h3>${esc(missions[y.mission_id].caseName)}</h3>${sk ? `<p class="tc-nskill">Cùng kỹ năng: <b>${esc(sk)}</b></p>` : ""}
+          <div class="tc-card-foot"><span class="tc-meta">${esc(missions[y.mission_id].duration)} · ${pill(s2)}</span><a class="tc-btn ghost" href="#/trai-nghiem/${esc(y.role_slug)}">Xem nghề ${esc(y.role_name)}</a></div></li>`; }).join("")}</ul></div>` : ""}
+      <div class="tc-after"><div><h2>Làm xong thì sao?</h2><p>Bạn nhận phản hồi theo tiêu chí và có thể đưa bài vào hồ sơ năng lực.</p></div><a class="tc-btn white lg" href="#/hanh-trinh?m=${esc(mid)}">Xem kết quả và hồ sơ năng lực <span aria-hidden="true">→</span></a></div></section>`;
   }
+  function tryClick(t) {
+    const p = t.closest("[data-tc-purpose]");
+    if (p) { setPurpose(p.dataset.mid, p.dataset.tcPurpose); renderTry(ui.trySlug); document.querySelector(`#journey [data-tc-purpose="${p.dataset.tcPurpose}"]`)?.focus(); return true; }
+    if (t.closest('[data-tc="to-task"]')) {
+      const card = document.querySelector("#tc-task");
+      card?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      document.querySelector("#tc-task-h")?.focus({ preventScroll: true });
+      return "prevent";
+    }
+    return false;
+  }
+  // Bộ chọn mục đích: phím mũi tên.
+  document.addEventListener("keydown", e => {
+    const b = e.target.closest?.("#journey [data-tc-purpose]");
+    if (!b || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    const other = [...document.querySelectorAll("#journey [data-tc-purpose]")].find(x => x !== b);
+    other?.click();
+  });
 
   // ---------- Flow 2 · sau khi hoàn thành Simulation ----------
   const LEVELS = ["Rất hứng thú", "Khá hứng thú", "Muốn tìm hiểu thêm", "Chưa phù hợp với mình"];
@@ -620,7 +793,7 @@ const flows = (() => {
     const sorted = [...cur.all].sort((a, b) => ts(a) - ts(b)), latest = sorted.at(-1).score, first = sorted[0].score;
     const crit = latest.criteria;
     const flow1Of = skill => {
-      if (!r) return "Chưa làm Career Matching";
+      if (!r) return "Chưa làm bài định hướng nghề";
       const f = inferSkill(skill, r.a.items ?? [], new Set(r.bg.strengths ?? []));
       return f.status === "inferred" ? `Suy luận từ ${f.from === "CV" ? "CV" : "thông tin bạn kể"}: ${f.src}`
         : f.status === "self" ? f.src
@@ -663,7 +836,7 @@ const flows = (() => {
           <p class="ref-note"><em>Điểm quy đổi từ số tiêu chí Đạt (${sorted.length} lần nộp). Chỉ so sánh tiến bộ khi các bài có tiêu chí và độ khó tương đương.</em></p>`, "Dành cho nhánh phát triển năng lực")}
       ${sec("04", "Next Steps", `<ul class="pr-next cm-tasks">${(purpose === "explore" ? [
           related[0] && ["Trải nghiệm thêm task khác", `${related[0].role_name}: ${missions[related[0].mission_id].caseName}`, `#/trai-nghiem/${related[0].role_slug}`],
-          ["Khám phá và so sánh nghề khác", r ? "Mở Personalized Career Map của bạn" : "Làm Career Matching để có danh sách nghề riêng", "#/career-matching"],
+          ["Khám phá và so sánh nghề khác", r ? "Mở Personalized Career Map của bạn" : "Làm bài định hướng nghề để có danh sách nghề riêng", "#/career-matching"],
           ["Chuyển sang phát triển năng lực", "Nhận task theo Skill Gaps của nghề này", `#/trai-nghiem/${role.role_slug}`, "develop"]
         ] : [
           weak.length && ["Chỉnh sửa bài làm theo feedback", `Sửa phần “${weak[0].title}” rồi nộp lại`, resultUrl],
@@ -945,6 +1118,7 @@ const flows = (() => {
   document.addEventListener("drop", e => { const z = e.target.closest?.("[data-cm-drop]"); if (!z) return; e.preventDefault(); z.classList.remove("over"); pickCv(e.dataTransfer?.files?.[0]); });
   document.addEventListener("click", e => {
     const t = e.target;
+    if (t.closest("#journey.tc-page")) { const h = pickerClick(t) || tryClick(t); if (h === "prevent") e.preventDefault(); if (h) return; }
     if (ui.addMenu && !t.closest(".cm-add")) { ui.addMenu = false; if (el()?.querySelector(".cm-add-menu")) render(); }
     const step = t.closest("[data-cm-step]");
     if (step) { setStep(step.dataset.cmStep); return; }
@@ -997,7 +1171,7 @@ const flows = (() => {
       if (ui.trySlug !== slug) { ui.trySlug = slug; ui.lib = "pick"; ui.pickPurpose = false; }
       renderTry(slug);
     }
-    else if (base[1] === "hanh-trinh") renderJourney();
+    else if (base[1] === "hanh-trinh") { document.querySelector("#journey")?.classList.remove("tc-page"); document.body.classList.remove("tc-lock"); renderJourney(); }
     else render();
   }
 
@@ -1005,7 +1179,7 @@ const flows = (() => {
   function roleBanner(role) {
     const r = data().analysis ? compute() : null;
     const x = r?.list.find(y => y.role === role);
-    if (!x) return `<p class="cm-banner">Muốn biết nghề này hợp với bạn tới đâu? <a href="#/career-matching">Làm Career Matching</a></p>`;
+    if (!x) return `<p class="cm-banner">Muốn biết nghề này hợp với bạn tới đâu? <a href="#/career-matching">Làm bài định hướng nghề</a></p>`;
     return `<p class="cm-banner">${x.tier ? `Nhánh <strong>${tierName(x.tier)}</strong> trong Career Map của bạn` : "Ngoài danh sách đề xuất của bạn"} · Profile Match ${x.profile}%${x.interest != null ? ` · Interest ${x.interest}%` : ""}. <a href="#/career-matching/${esc(role.role_slug)}">Xem đối chiếu năng lực →</a></p>`;
   }
   // ---------- Career Map tổng thể: nhãn nhánh, bộ lọc "Nghề của bạn", dải mời ----------

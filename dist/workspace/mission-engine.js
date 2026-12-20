@@ -1068,6 +1068,9 @@ if (s.introSeen && s.attemptId) track('mission_started');
 // Chế độ Thử sức: đồng hồ hạn chót + tin nhắn chen ngang (case-extras.js). Dừng khi đã nộp.
 const PACE_STEP = { evp: 1, post: 2, plan: 3 };
 caseX.pace.init({ id: CASE.id, manager: CASE.managerShort, minutes: CASE.minutes ?? 25, attempt: () => s.attemptId, active: () => s.mode === 'self' && !!s.introSeen && !s.submission });
+// Chế độ chọn sẵn ở trang Thử công việc (?mode=guided|self): ghi vào lượt làm, không hỏi lại (20/12).
+const MODE_Q = new URLSearchParams(location.search).get('mode');
+if (MODE_Q && Object.hasOwn(MODES, MODE_Q) && s.mode !== MODE_Q) { s.mode = MODE_Q; save(); }
 caseX.pace.step(PACE_STEP[s.tab] ?? 0);
 render();
 if (location.hash.startsWith('#result=') && s.introSeen) {

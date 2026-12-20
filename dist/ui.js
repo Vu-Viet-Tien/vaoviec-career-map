@@ -50,6 +50,8 @@
     stack.append(el);
     setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 250); }, ms);
   };
+  // Đổi trang thì bỏ ngay mọi toast của trang cũ (tránh toast "kẹt" sang trang khác).
+  addEventListener("hashchange", () => stack?.replaceChildren());
 
   // Tooltip: nút chỉ có biểu tượng (có aria-label, không có chữ) tự nhận data-tip để hiện chú thích khi rê chuột hoặc focus.
   const tipify = root => {

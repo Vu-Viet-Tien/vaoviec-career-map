@@ -148,3 +148,321 @@
   .ap-reqrow2 label:first-child { grid-column: 1 / -1; }
 }
 .ap-chk-act { display: flex; align-items: center; gap: 6px; } .ap-chk-act .hub-link { padding: 0; min-height: 0; }
+
+/* ---------- Chuẩn bị ứng tuyển: phần đầu trang + Đối chiếu JD 3 bước (thiết kế lại 19/12/2026, theo docs/redesign-jd) ---------- */
+#apply { --jd-on-band: #c9d6ee; --jd-band: var(--vv-navy); --jd-btn: var(--vv-blue); --jd-btn-hover: var(--vv-blue-hover); --jd-brand: var(--vv-brand, #e8590c); }
+#apply em { font-style: normal; color: var(--vv-blue); }
+#apply .hub-btn { background: var(--jd-btn); }
+#apply .hub-btn:hover { background: var(--jd-btn-hover); }
+#apply .hub-btn[disabled] { opacity: .6; cursor: not-allowed; transform: none; }
+.jd-hero { margin-top: calc(-1 * clamp(28px, 4vw, 52px)); margin-bottom: 8px; padding: 40px 0 28px; display: flex; flex-direction: column; gap: 20px; border-image: linear-gradient(var(--vv-blue-soft), var(--vv-bg)) fill 0 / 0 / 0 100vmax; }
+.jd-hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.jd-hero-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.hub-page .jd-eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--vv-blue); }
+.jd-hero h1 { margin: 0; font-size: clamp(30px, 4.2vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -.5px; }
+.hub-page .jd-lead { margin: 0; max-width: 640px; font-size: 16px; line-height: 1.6; }
+.jd-tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-md); background: var(--vv-surface); flex-wrap: wrap; }
+.hub-page .jd-tabs a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 10px; color: var(--vv-ink); font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.hub-page .jd-tabs a:hover { background: var(--vv-blue-soft); }
+.hub-page .jd-tabs a[aria-current="page"] { background: var(--jd-btn); color: #fff; font-weight: 700; }
+
+.jd-progress { list-style: none; margin: 8px 0 0 !important; padding: 0; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; scroll-margin-top: 80px; }
+.jd-step { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-md); background: var(--vv-surface); }
+.jd-step.cur { border: 1.5px solid var(--vv-blue); }
+.jd-step-n { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--vv-blue-soft); color: var(--vv-muted); font-weight: 800; }
+.jd-step.cur .jd-step-n { background: var(--jd-btn); color: #fff; }
+.jd-step.done .jd-step-n { background: var(--vv-ok-bg); color: var(--vv-ok); }
+.jd-step-n svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.jd-step strong { display: block; font-size: 15px; color: var(--vv-navy); }
+.jd-step.todo strong { color: var(--vv-muted); }
+.jd-step div > span { font-size: 13px; color: var(--vv-muted); }
+.hub-page .jd-step a { font-size: 13px; font-weight: 600; color: var(--vv-blue); }
+.jd-step-of { display: none; }
+
+.hub-page .ap-body.jd-body { max-width: none; }
+.jd-card { overflow: clip; border: 1px solid var(--vv-line); border-radius: var(--vv-r-lg); background: var(--vv-surface); box-shadow: var(--vv-shadow-md); }
+.jd-card h2 { margin: 0; font-size: 20px; font-weight: 800; }
+.jd-cols { display: flex; flex-wrap: wrap; }
+.jd-main { flex: 3 1 520px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 16px; border-right: 1px solid var(--vv-line); }
+.jd-side { flex: 2 1 360px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 16px; background: var(--vv-surface-2, #f9fbfe); }
+.jd-src { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--vv-bg); }
+.jd-src button { min-height: 44px; padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: var(--vv-muted); font: 600 14px/1.25 var(--vv-font); cursor: pointer; }
+.jd-src button[aria-selected="true"] { background: var(--vv-surface); color: var(--vv-blue); font-weight: 700; box-shadow: var(--vv-shadow-sm); }
+.jd-panel { display: flex; flex-direction: column; gap: 10px; }
+.jd-card label, .jd-side-head label { font-size: 14px; font-weight: 700; color: var(--vv-ink); }
+.jd-card textarea, .jd-card input[type="text"], .jd-card input:not([type]), .jd-card select { box-sizing: border-box; width: 100%; border: 1.5px solid var(--vv-line-strong); border-radius: 12px; background: var(--vv-surface); color: var(--vv-ink); font: 14px/1.6 var(--vv-font); }
+.jd-card textarea { padding: 14px; resize: vertical; }
+.jd-card :is(input, select) { min-height: 44px; padding: 0 12px; }
+.jd-card :is(textarea, input, select):focus { border-color: var(--vv-blue); }
+#ap-jd { height: 280px; }
+.jd-card [aria-invalid="true"] { border-color: var(--vv-err); }
+.jd-under { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--vv-muted); }
+.hub-page .jd-err { margin: 0; padding: 8px 12px; border-radius: var(--vv-r-sm); background: var(--vv-err-bg); color: var(--vv-err); font-size: 14px; font-weight: 600; }
+.hub-page .jd-tip { margin: 0; font-size: 13px; line-height: 1.5; }
+.jd-textbtn { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--vv-blue); font: 700 14px var(--vv-font); cursor: pointer; }
+.jd-tip .jd-textbtn { min-height: 0; padding: 0; font-size: 13px; text-decoration: underline; }
+.jd-textbtn:hover { text-decoration: underline; }
+
+/* Vùng kéo thả: input file thật giấu đi (vẫn focus được bằng Tab), nút "Chọn file" là label của nó. */
+.jd-drop { position: relative; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 18px; border: 1.5px dashed var(--vv-line-strong); border-radius: var(--vv-r-md); background: var(--vv-surface-2, #f9fbfe); }
+.jd-drop.big { flex-direction: column; justify-content: center; text-align: center; min-height: 280px; }
+.jd-drop.over { border-color: var(--vv-blue); background: var(--vv-blue-soft); }
+.jd-drop-ic svg { width: 28px; height: 28px; fill: none; stroke: var(--vv-blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.jd-drop.big .jd-drop-ic svg { width: 40px; height: 40px; }
+.jd-drop > div { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; }
+.jd-drop.big > div { flex: none; }
+.jd-drop strong { font-size: 14px; color: var(--vv-ink); }
+.jd-drop span:not(.jd-drop-ic) { font-size: 13px; color: var(--vv-muted); }
+.jd-file-in { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+.jd-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--vv-blue); border-radius: 12px; background: var(--vv-surface); color: var(--vv-blue) !important; font-weight: 700 !important; font-size: 14px; cursor: pointer; }
+.jd-btn-outline:hover { background: var(--vv-blue-soft); }
+.jd-file-in:focus-visible + label { box-shadow: var(--vv-focus); }
+.hub-page .jd-chip-file { flex-basis: 100%; display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 4px 4px 4px 12px; width: fit-content; max-width: 100%; border: 1px solid var(--vv-line); border-radius: 999px; background: var(--vv-surface); color: var(--vv-ink); font-size: 13px; font-weight: 600; }
+.jd-drop.big .jd-chip-file { flex-basis: auto; }
+.jd-chip-file > svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--vv-blue); stroke-width: 2; }
+.jd-chip-file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jd-chip-file button, .jd-tool button { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--vv-bg); color: var(--vv-muted); cursor: pointer; }
+.jd-chip-file button:hover, .jd-tool button:hover { color: var(--vv-err); }
+.jd-chip-file button svg, .jd-tool button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+/* Ô chọn nghề có tìm kiếm */
+.jd-combo { position: relative; }
+.hub-page .jd-combo ul { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); max-height: 300px; overflow-y: auto; padding: 4px; border: 1px solid var(--vv-line); border-radius: 12px; background: var(--vv-surface); box-shadow: var(--vv-shadow-md); }
+.jd-combo li { display: flex; flex-direction: column; padding: 9px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--vv-ink); cursor: pointer; }
+.jd-combo li small { font-weight: 500; font-size: 12.5px; color: var(--vv-muted); }
+.jd-combo li[aria-selected="true"], .jd-combo li:hover { background: var(--vv-blue-soft); color: var(--vv-blue); }
+.jd-combo li.jd-none { color: var(--vv-muted); cursor: default; background: none; }
+.jd-using { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: 1.5px solid var(--vv-blue); border-radius: var(--vv-r-md); background: var(--vv-blue-soft); }
+.jd-using div { display: flex; flex-direction: column; gap: 2px; }
+.jd-using span { font-size: 13px; color: var(--vv-muted); }
+.jd-using strong { font-size: 17px; color: var(--vv-navy); }
+.jd-using small { font-size: 13px; color: var(--vv-muted); }
+
+.jd-side-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.jd-side-head label { font-size: 16px; font-weight: 800; color: var(--vv-navy); }
+#ap-cv { height: 130px; }
+.jd-cv-act { display: flex; gap: 8px; flex-wrap: wrap; }
+.jd-btn-soft { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--vv-line-strong); border-radius: 10px; background: var(--vv-surface); color: var(--vv-ink) !important; font: 600 13px var(--vv-font) !important; cursor: pointer; }
+.jd-btn-soft:hover { border-color: var(--vv-blue); }
+.jd-btn-soft svg { width: 16px; height: 16px; fill: none; stroke: var(--vv-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.jd-pill { display: inline-block; flex: none; padding: 3px 10px; border-radius: 999px; background: var(--vv-blue-soft); color: var(--vv-muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.jd-pill.ok { background: var(--vv-ok-bg); color: var(--vv-ok); }
+.jd-pill.warn { background: var(--vv-warn-bg); color: var(--vv-warn); }
+.jd-pill.err { background: var(--vv-err-bg); color: var(--vv-err); }
+.jd-pill.task { background: var(--vv-blue-soft); color: var(--vv-blue); }
+.jd-pill.req { background: var(--vv-warn-bg); color: var(--vv-warn); }
+.jd-pill.tool { background: var(--vv-bg); color: var(--vv-muted); border: 1px solid var(--vv-line); }
+.jd-ev { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-md); background: var(--vv-surface); }
+.jd-ev strong { font-size: 14px; color: var(--vv-ink); }
+.jd-ev ul { display: grid; gap: 8px; }
+.jd-ev li { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--vv-ink); }
+.hub-page .jd-ev p { margin: 0; font-size: 13px; line-height: 1.5; }
+.hub-page .jd-ev a { color: var(--vv-blue); font-weight: 600; }
+.hub-page .jd-privacy { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-size: 13px; line-height: 1.5; }
+.jd-privacy svg { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--vv-ok); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.jd-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; padding: 18px 32px; border-top: 1px solid var(--vv-line); background: var(--vv-surface); }
+.jd-bar.alt { background: var(--vv-surface-2, #f9fbfe); }
+.jd-bar > div { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; justify-content: flex-end; }
+.jd-bar-note { font-size: 13px; color: var(--vv-muted); }
+.jd-bar-warn { font-size: 13px; font-weight: 600; color: var(--vv-warn); }
+#apply .jd-go { min-height: 52px; padding: 0 28px; font-size: 16px; font-weight: 800; }
+.jd-busy { padding: 0 32px 18px; }
+.jd-card > .ap-error, .jd-card form > .ap-error { margin: 0 32px 16px; }
+.jd-goal { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 16px; padding: 14px 18px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-md); background: var(--vv-surface); }
+.jd-goal > div:first-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.jd-goal strong { font-size: 16px; color: var(--vv-navy); }
+.hub-page .jd-goal p { margin: 0; font-size: 13px; }
+.jd-goal .jd-pill { align-self: flex-start; }
+.jd-goal-act { display: flex; gap: 8px; align-items: center; }
+.jd-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--vv-line-strong); border-radius: 12px; background: var(--vv-surface); color: var(--vv-ink); font: 700 14px var(--vv-font); cursor: pointer; }
+.jd-btn-ghost:hover { border-color: var(--vv-blue); }
+.jd-btn-ghost.lg { min-height: 48px; padding: 0 20px; font-size: 15px; }
+
+/* Bước 2 */
+.jd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; padding: 28px 32px; border-bottom: 1px solid var(--vv-line); }
+.jd-head-main { display: flex; flex-direction: column; gap: 6px; max-width: 640px; min-width: 0; }
+.hub-page .jd-head .jd-eyebrow { letter-spacing: 1px; }
+.jd-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.jd-card .jd-title h2 { font-size: 26px; }
+.hub-page .jd-head-main p { margin: 0; font-size: 15px; line-height: 1.6; }
+.jd-roleform { display: flex; gap: 8px; flex-wrap: wrap; }
+.jd-roleform input { flex: 1 1 260px; font-size: 18px !important; font-weight: 700; }
+.jd-counts { display: flex; gap: 8px; flex-wrap: wrap; }
+.jd-counts span { padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.jd-counts .task { background: var(--vv-blue-soft); color: var(--vv-blue); }
+.jd-counts .req { background: var(--vv-warn-bg); color: var(--vv-warn); }
+.jd-counts .tool { background: var(--vv-bg); color: var(--vv-ink); border: 1px solid var(--vv-line); }
+.jd-counts .ok { background: var(--vv-ok-bg); color: var(--vv-ok); }
+.jd-counts .err { background: var(--vv-err-bg); color: var(--vv-err); }
+.hub-page .jd-counts.sm { margin: 0; }
+.jd-counts.sm span { padding: 4px 10px; font-size: 12px; }
+.jd-counts.sm .tool { color: var(--vv-muted); }
+.jd-icon { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 8px; background: var(--vv-bg); color: var(--vv-muted); cursor: pointer; }
+.jd-icon.bordered { border: 1px solid var(--vv-line-strong); border-radius: 10px; background: var(--vv-surface); color: var(--vv-blue); }
+.jd-icon:hover { color: var(--vv-blue); background: var(--vv-blue-soft); }
+.jd-icon[data-ap="req-del"]:hover { color: var(--vv-err); background: var(--vv-err-bg); }
+.jd-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.jd-body2 { padding: 24px 32px; display: flex; flex-direction: column; gap: 24px; }
+.jd-group { display: flex; flex-direction: column; gap: 10px; }
+.jd-card .jd-group h3 { margin: 0; font-size: 15px; font-weight: 800; }
+.hub-page .jd-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.jd-item { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border: 1px solid var(--vv-line); border-radius: 12px; background: var(--vv-surface); }
+.jd-item > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.jd-item strong { font-size: 14px; font-weight: 600; color: var(--vv-ink); line-height: 1.45; }
+.jd-item-st { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--vv-muted); }
+.jd-item-st.ok { color: var(--vv-ok); } .jd-item-st.warn { color: var(--vv-warn); }
+.jd-item-st svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.jd-item.inferred { border: 1.5px solid color-mix(in srgb, var(--vv-warn) 55%, transparent); background: var(--vv-warn-bg); }
+.jd-item.inferred .jd-icon { background: var(--vv-surface); }
+.jd-keep { flex: none; min-height: 36px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--vv-warn) 55%, transparent); border-radius: 8px; background: var(--vv-surface); color: var(--vv-warn); font: 700 13px var(--vv-font); cursor: pointer; }
+.jd-item.editing { grid-column: 1 / -1; display: block; border-color: var(--vv-blue); }
+.jd-edit { display: flex; flex-direction: column; gap: 8px; }
+.jd-edit-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.jd-edit-row label { display: flex; flex-direction: column; gap: 4px; font-size: 13px !important; }
+.jd-edit-row select { width: auto; min-width: 140px; }
+.jd-edit-btns { display: flex; gap: 8px; margin-left: auto; }
+.jd-edit-btns .hub-btn { min-height: 44px; padding: 0 20px; }
+.hub-page .jd-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.jd-tool { display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 14px; border: 1px solid var(--vv-line); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--vv-ink); }
+.jd-tool small { font-size: 11px; font-weight: 600; color: var(--vv-muted); }
+.jd-dashed { align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1.5px dashed var(--vv-line-strong); border-radius: 12px; background: var(--vv-surface); color: var(--vv-blue); font: 700 14px var(--vv-font); cursor: pointer; }
+.jd-dashed.pill { border-radius: 999px; padding: 0 14px; }
+.jd-dashed:hover { border-color: var(--vv-blue); }
+.jd-toolform { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.jd-toolform input[name="name"] { width: 180px; }
+.jd-toolpref { display: inline-flex; align-items: center; gap: 6px; font-size: 13px !important; font-weight: 600 !important; }
+.jd-toolform .hub-btn { min-height: 44px; padding: 0 18px; }
+
+/* Bước 3 */
+.jd-s3 { display: flex; flex-direction: column; gap: 24px; }
+.jd-s3-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.jd-s3-head h2 { margin: 0; font-size: 26px; font-weight: 800; }
+.jd-radio { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--vv-line); border-radius: 12px; background: var(--vv-surface); }
+.jd-radio button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: none; color: var(--vv-muted); font: 600 14px var(--vv-font); cursor: pointer; }
+.jd-radio button[aria-checked="true"] { background: var(--vv-blue-soft); color: var(--vv-blue); font-weight: 700; }
+.jd-duo { display: flex; gap: 20px; flex-wrap: wrap; }
+.jd-sum { flex: 1 1 420px; min-width: 0; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; padding: 28px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-lg); background: var(--vv-surface); box-shadow: var(--vv-shadow-md); }
+.jd-sum > div { flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; }
+.jd-sum h3 { margin: 0; font-size: 20px; font-weight: 800; }
+.hub-page .jd-sum p { margin: 0; font-size: 15px; line-height: 1.6; }
+.jd-ring { flex: none; width: 132px; height: 132px; }
+.jd-ring circle { fill: none; stroke-width: 12; }
+.jd-ring .bg { stroke: var(--vv-line); }
+.jd-ring .val { stroke: var(--jd-brand); stroke-linecap: round; }
+.jd-ring .big { font: 800 34px var(--vv-font); fill: var(--vv-navy); }
+.jd-ring .small { font: 12px var(--vv-font); fill: var(--vv-muted); }
+.jd-nextcard { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: var(--vv-r-lg); background: var(--jd-band); color: #fff; }
+.hub-page .jd-nextcard .jd-eyebrow { letter-spacing: 1px; color: var(--vv-blue-on-dark, #8fb3ff); }
+.hub-page .jd-nextcard h3 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.35; color: #fff; }
+.hub-page .jd-nextcard p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--jd-on-band); }
+.hub-page .jd-nextcard .jd-nextmeta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; color: #fff; }
+.jd-nextmeta span { padding: 4px 10px; border-radius: 999px; background: #ffffff1f; }
+.jd-nextmeta .st.warn { background: var(--vv-warn-bg); color: var(--vv-warn); font-weight: 700; }
+.jd-nextmeta .st.ok { background: var(--vv-ok-bg); color: var(--vv-ok); font-weight: 700; }
+.jd-nextmeta .st:not(.ok):not(.warn) { background: #ffffff2e; font-weight: 700; }
+.hub-page .jd-white-btn { align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 22px; border-radius: 12px; background: #fff; color: #1b4fc4; font-weight: 800; font-size: 15px; text-decoration: none; }
+.hub-page .jd-white-btn:hover { background: #e8f0fe; }
+.jd-table-card { overflow: hidden; border: 1px solid var(--vv-line); border-radius: var(--vv-r-lg); background: var(--vv-surface); }
+.jd-table-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 20px 24px; border-bottom: 1px solid var(--vv-line); }
+.jd-table-head h3 { margin: 0; font-size: 18px; font-weight: 800; }
+.jd-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.jd-filters button { min-height: 36px; padding: 0 12px; border: 1px solid var(--vv-line); border-radius: 999px; background: var(--vv-surface); color: var(--vv-ink); font: 600 13px var(--vv-font); cursor: pointer; }
+.jd-filters button[aria-pressed="true"] { border-color: var(--jd-band); background: var(--jd-band); color: #fff; font-weight: 700; }
+.jd-scroll { overflow-x: auto; }
+.jd-table { width: 100%; min-width: 720px; border-collapse: collapse; }
+.jd-table thead tr { background: var(--vv-bg); text-align: left; }
+.jd-table th[scope="col"] { padding: 10px 16px; font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--vv-muted); }
+.jd-table tbody tr { border-top: 1px solid var(--vv-line); }
+.jd-table tbody :is(th, td) { padding: 12px 16px; vertical-align: top; text-align: left; }
+.jd-table tbody th { font-size: 14px; font-weight: 600; color: var(--vv-ink); }
+.jd-table tbody th small { display: block; margin-top: 4px; font-weight: 500; font-size: 13px; color: var(--vv-muted); }
+.jd-proof { margin-top: 6px; font-weight: 500; }
+.jd-proof summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--vv-ok); }
+.hub-page .jd-proof p { margin: 6px 0 0; padding: 8px 12px; border-left: 3px solid var(--vv-ok); background: var(--vv-ok-bg); color: var(--vv-ink); font-size: 13px; line-height: 1.55; border-radius: 0 8px 8px 0; }
+.jd-where { font-size: 14px; }
+.hub-page .jd-where a { color: var(--vv-blue); font-weight: 600; }
+.jd-where small { display: block; font-size: 12px; color: var(--vv-muted); }
+.jd-muted { color: var(--vv-muted); }
+.hub-page .jd-table-foot { margin: 0; padding: 14px 24px; border-top: 1px solid var(--vv-line); font-size: 13px; line-height: 1.6; }
+.jd-warn { display: flex; gap: 16px; align-items: flex-start; padding: 20px 24px; border-radius: var(--vv-r-lg); background: var(--vv-warn-bg); }
+.jd-warn > svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--vv-warn); stroke-width: 2; stroke-linecap: round; }
+.jd-warn div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hub-page .jd-warn h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--vv-warn); }
+.hub-page .jd-warn p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--vv-ink); }
+.jd-next { display: flex; flex-direction: column; gap: 14px; }
+.jd-next h3 { margin: 0; font-size: 20px; font-weight: 800; }
+.jd-next-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.hub-page .jd-feat { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-lg); background: var(--vv-surface); color: var(--vv-ink); text-align: left; text-decoration: none; font-family: var(--vv-font); cursor: pointer; transition: border-color .16s var(--vv-ease), transform .16s var(--vv-ease); }
+.hub-page .jd-feat:hover { border-color: var(--vv-blue); transform: translateY(-2px); }
+.jd-feat svg { width: 28px; height: 28px; fill: none; stroke: var(--vv-blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.jd-feat strong { font-size: 16px; font-weight: 800; color: var(--vv-navy); }
+.jd-feat span { font-size: 13px; line-height: 1.5; color: var(--vv-muted); }
+.hub-page .jd-feat.main { border-color: var(--jd-btn); background: var(--jd-btn); }
+.jd-feat.main svg { stroke: #fff; }
+.jd-feat.main strong { color: #fff; } .jd-feat.main span { color: #e8f0fe; }
+.jd-feat[aria-disabled="true"] { cursor: default; opacity: .75; transform: none !important; }
+.hub-page .jd-foot { margin: 0; font-size: 13px; line-height: 1.6; text-align: center; }
+
+@media (max-width: 899px) {
+  .jd-hero { padding-top: 28px; }
+  .jd-tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .jd-tabs::-webkit-scrollbar { display: none; }
+  /* Thanh tiến trình rút gọn: số tròn + tên bước hiện tại */
+  .jd-progress { display: flex !important; align-items: center; gap: 8px; }
+  .jd-step { padding: 0; border: 0 !important; background: none; gap: 8px; }
+  .jd-step.cur { flex: 1; min-width: 0; }
+  .jd-step:not(.cur) > div { display: none; }
+  .jd-step.done > div { display: block; }
+  .jd-step.done strong, .jd-step.cur div > span { display: none; }
+  .jd-step-of { display: inline; }
+  .jd-step.cur strong { font-size: 14px; }
+  .jd-main { border-right: 0; border-bottom: 1px solid var(--vv-line); }
+  .jd-main, .jd-side, .jd-head, .jd-body2 { padding: 22px 18px; }
+  .jd-bar { position: sticky; bottom: 0; z-index: 6; border-radius: 0 0 var(--vv-r-lg) var(--vv-r-lg); padding: 12px 18px; box-shadow: 0 -6px 16px #0b1f4d14; }
+  .jd-bar-note { display: none; }
+  .hub-page .jd-items { grid-template-columns: 1fr; }
+  .jd-next-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jd-sum, .jd-nextcard { padding: 22px; }
+  /* Bảng yêu cầu thành danh sách thẻ */
+  .jd-table { min-width: 0; }
+  .jd-table thead { display: none; }
+  .jd-table tbody, .jd-table tr { display: block; }
+  .jd-table tbody tr { display: flex; flex-wrap: wrap; gap: 6px 8px; padding: 14px 16px; }
+  .jd-table tbody :is(th, td) { padding: 0; }
+  .jd-table tbody th { flex-basis: 100%; }
+  .jd-table .jd-where { flex-basis: 100%; }
+}
+@media (max-width: 560px) {
+  .jd-src button { font-size: 13px; }
+  .jd-bar.alt { flex-direction: column; align-items: stretch; gap: 8px; }
+  .jd-bar:not(.alt) { flex-wrap: nowrap; gap: 8px; }
+  .jd-bar:not(.alt) > div { flex: 1; }
+  #apply .jd-go { min-height: 48px; padding: 0 16px; }
+  .jd-bar > div { justify-content: stretch; }
+  .jd-bar > div > .hub-btn, .jd-bar .jd-btn-ghost { width: 100%; }
+  .jd-bar-warn { width: 100%; text-align: center; }
+  .jd-bar .jd-textbtn { flex: none; }
+  .jd-s3-head h2, .jd-card .jd-title h2 { font-size: 22px; }
+  .jd-radio { width: 100%; } .jd-radio button { flex: 1; font-size: 13px; padding: 0 8px; }
+  .jd-ring { width: 112px; height: 112px; }
+  .jd-edit-btns { margin-left: 0; width: 100%; } .jd-edit-btns > * { flex: 1; }
+}
+@media (max-width: 560px) {
+  /* Vùng bấm tối thiểu 44px trên điện thoại */
+  .hub-page .jd-tabs a, .jd-radio button, .jd-filters button, .jd-keep { min-height: 44px; }
+  .jd-icon { width: 44px; height: 44px; }
+  .jd-chip-file button, .jd-tool button { width: 44px; height: 44px; }
+  .jd-tool { padding: 0 0 0 14px; }
+  .hub-page .jd-step a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 480px) { .jd-next-grid { grid-template-columns: 1fr; } }
+/* Có thanh điều hướng dưới của app (≤960px): thanh hành động dính ngay phía trên nó. */
+@media (max-width: 899px) { body.has-bottomnav .jd-bar { bottom: calc(66px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .hub-page .jd-feat { transition: none; } .hub-page .jd-feat:hover { transform: none; } }
+
+/* Chế độ tối: .hub-page đổi --vv-navy thành màu chữ sáng, nên nền đậm dùng biến riêng. */
+html[data-theme="dark"] #apply { --jd-band: #0f1a33; --jd-btn: #2f5fd0; --jd-btn-hover: #3d6ce0; }
+html[data-theme="dark"] .jd-nextcard { border: 1px solid var(--vv-line); }
+html[data-theme="dark"] .jd-filters button[aria-pressed="true"] { border-color: var(--vv-blue); background: #1a2a4a; }
+html[data-theme="dark"] .jd-bar { box-shadow: 0 -6px 16px #0006; }

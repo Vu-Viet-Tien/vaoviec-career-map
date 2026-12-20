@@ -1294,7 +1294,7 @@ const careerData = {
       "reference_titles": [
         "Content Marketing Executive"
       ],
-      "experience_note": "Các JD tham khảo có thể khác cấp độ. JD Ahohwa nêu kinh nghiệm khoảng 1–2 năm trong nội dung, truyền thông hoặc digital marketing.",
+      "experience_note": "Các JD tham khảo có thể khác cấp độ. JD Content Marketing Executive của Mỹ phẩm Ahohwa / Vinbeauty (đăng trên TopCV) nêu kinh nghiệm khoảng 1–2 năm trong nội dung, truyền thông hoặc digital marketing.",
       "related_role_ids": [
         "MKT_002",
         "MKT_004",
