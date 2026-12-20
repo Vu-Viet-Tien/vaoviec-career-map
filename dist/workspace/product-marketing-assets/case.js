@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'launch',
     slug: 'product-marketing-executive',
     storageKey: 'vaoviec-workspace-mission-029-v1',
     caseName: 'NOVA Commerce · Định vị máy hút bụi cầm tay V2 trước ngày ra mắt',

@@ -1,0 +1,104 @@
+/* Kế toán giá thành: phiếu tính giá — nền giấy trắng xám, mực xanh thép, chi tiết kẻ ô; cột cấu thành giá bán. */
+.sk-costsheet{--cs-ink:#14262e;--cs-mute:#5c6d74;--cs-line:#d9e3e6;--cs-acc:#155e75;--cs-deep:#0c3d4d;--cs-soft:#f3f7f8;--cs-k0:#9ec5d1;--cs-k1:#e0b07a;--cs-kp:#155e75}
+.sk-costsheet #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-costsheet .cs{border-radius:10px;background:var(--cs-soft);border:1px solid var(--cs-line);color:var(--cs-ink);overflow:hidden}
+.sk-costsheet .cs-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px 20px;background:#fff;border-bottom:2px solid var(--cs-ink)}
+.sk-costsheet .cs-stamp{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--cs-acc);border-radius:50%;color:var(--cs-acc);font:900 14px "Times New Roman",serif;transform:rotate(-8deg)}
+.sk-costsheet .cs-app{flex:1 1 240px}.sk-costsheet .cs-app small{display:block;font:800 10px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--cs-mute)}.sk-costsheet .cs-app b{font:700 19px "Times New Roman",serif}
+.sk-costsheet .cs-due{padding:6px 12px;border:1px solid var(--cs-ink);font-weight:700;font-size:13px}
+.sk-costsheet .cs-nav{display:flex;gap:0;padding:0 12px;background:#fff;border-bottom:1px solid var(--cs-line);overflow-x:auto;scrollbar-width:none}
+.sk-costsheet .cs-step{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:12px 14px;border:0;border-right:1px solid var(--cs-line);background:none;color:var(--cs-mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sk-costsheet .cs-step span{font:700 11px ui-monospace,Consolas,monospace;color:var(--cs-acc)}
+.sk-costsheet .cs-step.ok span{color:#fff;background:var(--cs-acc);padding:1px 4px;border-radius:2px}.sk-costsheet .cs-step.on{background:var(--cs-soft);color:var(--cs-ink);box-shadow:inset 0 -3px var(--cs-acc)}
+.sk-costsheet .cs-step:focus-visible{outline:2px solid var(--cs-acc);outline-offset:-2px}
+.sk-costsheet .cs-stage{padding:18px 20px 24px}
+.sk-costsheet .cs-card{margin:0;padding:18px 20px;border-radius:4px;background:#fff;border:1px solid var(--cs-line);box-shadow:0 2px 0 var(--cs-line);min-width:0;min-inline-size:0}
+.sk-costsheet .cs-card h2{margin:0 0 8px;font:700 22px/1.3 "Times New Roman",serif}.sk-costsheet .cs-card p{line-height:1.6}
+.sk-costsheet .cs-kick{margin:0 0 6px;font:800 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--cs-acc)}
+.sk-costsheet .cs-h{display:grid;gap:2px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--cs-line)}.sk-costsheet .cs-h b{font-size:17px}.sk-costsheet .cs-h small{color:var(--cs-mute)}
+.sk-costsheet .cs-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border:0;border-radius:3px;background:var(--cs-acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.sk-costsheet .cs-btn:hover{background:var(--cs-deep)}.sk-costsheet .cs-btn:focus-visible{outline:3px solid var(--cs-k0);outline-offset:2px}
+.sk-costsheet .kt-ghost{background:#fff;color:var(--cs-acc);box-shadow:inset 0 0 0 2px var(--cs-acc)}
+.sk-costsheet .cs-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-costsheet .cs-extras{margin-top:16px}
+.sk-costsheet .cs-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}
+.sk-costsheet .cs-formula{background:repeating-linear-gradient(#fff 0 27px,#eef3f5 27px 28px)}
+.sk-costsheet .cs-formula div{padding:10px 0;font:15px/1.5 "Times New Roman",serif}.sk-costsheet .cs-formula b{color:var(--cs-acc)}
+
+/* Phụ lục */
+.sk-costsheet .cs-binder{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.sk-costsheet .cs-src{flex:0 0 auto;display:grid;gap:1px;min-width:150px;padding:8px 12px;border:1px solid var(--cs-line);border-top:4px solid var(--cs-line);border-radius:3px;background:#fff;color:var(--cs-ink);font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.sk-costsheet .cs-src small{font:700 10.5px ui-monospace,Consolas,monospace;color:var(--cs-mute)}
+.sk-costsheet .cs-src.seen{border-top-color:var(--cs-k0)}.sk-costsheet .cs-src.here{border-top-color:var(--cs-acc);background:var(--cs-soft)}
+.sk-costsheet .cs-src:focus-visible{outline:2px solid var(--cs-acc)}
+.sk-costsheet .cs-sheet{background-image:linear-gradient(90deg,transparent 39px,#f4c7c3 39px 40px,transparent 40px)}
+.sk-costsheet .cs-fig{margin:0 0 16px;padding:14px;border:1px solid var(--cs-line);border-radius:4px;background:#fff}
+.sk-costsheet .cs-fig figcaption{display:grid;gap:4px;margin-bottom:14px}.sk-costsheet .cs-fig figcaption small{color:var(--cs-mute);font-size:12px;line-height:1.8}
+.sk-costsheet .cs-k{display:inline-block;width:11px;height:11px;margin:0 4px -1px 8px;border-radius:2px}.sk-costsheet .cs-k.k0{background:var(--cs-k0)}.sk-costsheet .cs-k.k1{background:var(--cs-k1)}.sk-costsheet .cs-k.kp{background:var(--cs-kp)}.sk-costsheet .cs-k.kl{height:2px;margin-bottom:3px;background:var(--cs-ink)}
+.sk-costsheet .cs-cols{display:flex;justify-content:center;gap:clamp(24px,8vw,90px);padding:20px 70px 0}
+.sk-costsheet .cs-col{display:grid;justify-items:center;gap:8px}
+.sk-costsheet .cs-col>b{font-size:15px}
+.sk-costsheet .cs-bar{position:relative;display:flex;flex-direction:column-reverse;width:88px;border-bottom:2px solid var(--cs-ink)}
+.sk-costsheet .cs-bar i{display:grid;place-items:center;min-height:2px;border-top:1px solid #fff}
+.sk-costsheet .cs-bar i em{font:700 11px ui-monospace,Consolas,monospace;font-style:normal;white-space:nowrap}
+.sk-costsheet .cs-bar .k0{background:var(--cs-k0)}.sk-costsheet .cs-bar .k1{background:var(--cs-k1)}.sk-costsheet .cs-bar .kp{background:var(--cs-kp);color:#fff}
+.sk-costsheet .cs-bar s{position:absolute;left:-14px;right:-14px;border-top:2px dashed var(--cs-ink);text-decoration:none}
+.sk-costsheet .cs-bar s em{position:absolute;left:calc(100% + 6px);top:-9px;font:700 11.5px ui-monospace,Consolas,monospace;font-style:normal;white-space:nowrap}
+.sk-costsheet .cs-drv{display:grid;gap:12px;margin-bottom:16px;padding:14px;border:1px solid var(--cs-line);border-radius:4px}
+.sk-costsheet .cs-sub{margin:0;font-size:12px;font-weight:700;color:var(--cs-mute)}
+.sk-costsheet .cs-dr{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center}.sk-costsheet .cs-dr>span{font-size:13px;font-weight:700}
+.sk-costsheet .cs-dr div{display:flex;height:28px;border-radius:3px;overflow:hidden}
+.sk-costsheet .cs-dr i{display:grid;place-items:center;font:700 11.5px ui-monospace,Consolas,monospace;font-style:normal;white-space:nowrap;overflow:hidden}
+.sk-costsheet .cs-dr .d0{background:var(--cs-k0)}.sk-costsheet .cs-dr .d1{background:var(--cs-k1)}.sk-costsheet .cs-dr .d2{background:#cbd5e1}
+.sk-costsheet .cs-card .kt-table{font-variant-numeric:tabular-nums}.sk-costsheet .cs-card .kt-table th{background:var(--cs-soft);font-size:12px;border:1px solid var(--cs-line)}.sk-costsheet .cs-card .kt-table td{border:1px solid var(--cs-line)}
+.sk-costsheet .cs-card .kt-table td+td{text-align:right;font-family:ui-monospace,Consolas,monospace}
+.sk-costsheet .cs-card .kt-facts li{padding:10px 12px 10px 30px;border-bottom:1px solid var(--cs-line);line-height:1.55}
+.sk-costsheet .cs-card .kt-quotes li{padding:12px;border:1px solid var(--cs-line);border-radius:4px}
+.sk-costsheet .cs-empty{display:grid;justify-items:center;padding:36px;color:var(--cs-mute)}.sk-costsheet .cs-empty span{font-size:36px}
+
+/* Sổ nhận định */
+.sk-costsheet .cs-ledger.eb-pillars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--cs-line)}
+.sk-costsheet .cs-ln{border-bottom:1px solid var(--cs-line);border-right:1px solid var(--cs-line);background:#fff}
+.sk-costsheet .cs-ln>label{display:grid;grid-template-columns:30px 1fr 24px;gap:10px;align-items:baseline;padding:12px 14px;cursor:pointer}
+.sk-costsheet .cs-no{font:700 12px ui-monospace,Consolas,monospace;color:var(--cs-mute)}
+.sk-costsheet .cs-ln b{display:block;font-size:14px;line-height:1.35}.sk-costsheet .cs-ln small{color:var(--cs-mute);font-size:12px}
+.sk-costsheet .cs-tick{color:var(--cs-acc);font-weight:900}
+.sk-costsheet .cs-ln.on{background:#eef6f8}.sk-costsheet .cs-ln.on .cs-no{color:var(--cs-acc)}
+.sk-costsheet .cs-ln textarea{margin:0 14px 12px 54px;width:calc(100% - 68px);padding:8px;border:1px solid var(--cs-k0);border-radius:3px;font:inherit;font-size:13.5px}
+.sk-costsheet .cs-ln :focus-visible{outline:2px solid var(--cs-acc);outline-offset:2px}
+
+/* Email */
+.sk-costsheet .cs-mail.eb-form{display:grid;gap:10px}
+.sk-costsheet .cs-mail :is(input,select,textarea){padding:9px 12px;border:1px solid var(--cs-line);border-radius:3px;background:#fbfdfd;font:inherit;font-size:14px}
+.sk-costsheet .cs-mail :is(input,select,textarea):focus{outline:2px solid var(--cs-k0);border-color:var(--cs-acc)}
+.sk-costsheet .cs-mail .kt-to legend,.sk-costsheet .cs-mail .kt-line>span{min-width:66px;font-size:13px;color:var(--cs-mute)}
+.sk-costsheet .cs-mail .kt-tools button{padding:4px 10px;border:1px solid var(--cs-line);border-radius:3px;background:#fff;font-size:12px}
+.sk-costsheet .cs-mail .kt-body{min-height:250px;line-height:1.6}
+.sk-costsheet .cs-side{position:sticky;top:12px;display:grid;gap:10px}
+
+.sk-costsheet .cs-prog{height:6px;border-radius:3px;background:var(--cs-soft);overflow:hidden}.sk-costsheet .cs-prog span{display:block;height:100%;background:var(--cs-acc)}
+
+/* Đề xuất */
+.sk-costsheet .cs-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-costsheet .cs-plan legend{float:left;width:100%;margin-bottom:12px;font-weight:800;font-size:16px}.sk-costsheet .cs-plan legend small{color:var(--cs-acc)}
+.sk-costsheet .cs-vs,.sk-costsheet .cs-ks{display:grid;gap:8px;margin-bottom:12px}
+.sk-costsheet .cs-v{display:grid!important;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:12px;border:1px dashed var(--cs-line);border-radius:3px;background:#fff;font-size:14px;line-height:1.45;cursor:pointer}
+.sk-costsheet .cs-vn{font:700 11.5px ui-monospace,Consolas,monospace;color:var(--cs-mute)}
+.sk-costsheet .cs-seal{padding:2px 6px;border:2px solid var(--cs-acc);border-radius:3px;color:var(--cs-acc);font:900 10px system-ui;letter-spacing:.06em;transform:rotate(-6deg)}.sk-costsheet .cs-seal:empty{display:none}
+.sk-costsheet .cs-v.on{border-style:solid;border-color:var(--cs-acc);background:#eef6f8}
+.sk-costsheet .cs-k1{display:flex!important;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--cs-line);border-radius:3px;background:#fff;font-size:14px;cursor:pointer}
+.sk-costsheet .cs-cb{color:var(--cs-acc);font-size:15px}
+.sk-costsheet .cs-k1.on{border-color:var(--cs-acc);background:#eef6f8;font-weight:600}
+.sk-costsheet :is(.cs-v,.cs-k1):focus-within{outline:2px solid var(--cs-acc);outline-offset:2px}
+.sk-costsheet .cs-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-costsheet .cs-plan .kt-target input{padding:9px 12px;border:1px solid var(--cs-line);border-radius:3px}
+
+/* Trình */
+.sk-costsheet .cs-final.eb-handoff{display:grid;gap:12px}
+.sk-costsheet .cs-q{margin:0;padding:12px 14px;border-left:3px solid var(--cs-acc);background:var(--cs-soft)}
+.sk-costsheet .cs-alert{padding:12px 14px;background:#fff8ef;box-shadow:inset 4px 0 #d97706;font-size:14px}.sk-costsheet .cs-alert p{margin:4px 0 0}
+.sk-costsheet .cs-final textarea{padding:10px;border:1px solid var(--cs-line);border-radius:3px}
+.sk-costsheet .cs-sum h3{margin:0;font:700 18px/1.35 "Times New Roman",serif}
+.sk-costsheet .cs-sum div{padding-top:8px;border-top:1px solid var(--cs-line)}.sk-costsheet .cs-sum small{font-size:11px;font-weight:800;color:var(--cs-mute);text-transform:uppercase}.sk-costsheet .cs-sum div p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
+
+@media (max-width:900px){.sk-costsheet .cs-two,.sk-costsheet .cs-plan.eb-plan,.sk-costsheet .cs-ledger.eb-pillars{grid-template-columns:minmax(0,1fr)}.sk-costsheet .cs-side{position:static}}
+@media (max-width:560px){.sk-costsheet #app{padding:8px}.sk-costsheet .cs-stage{padding:12px 10px 16px}.sk-costsheet .cs-card{padding:14px}.sk-costsheet .cs-mail .kt-line,.sk-costsheet .cs-mail .kt-to{flex-wrap:wrap}.sk-costsheet .cs-cols{padding:20px 66px 0 0;gap:76px}.sk-costsheet .cs-bar{width:54px}.sk-costsheet .cs-bar s{left:-6px;right:-6px}.sk-costsheet .cs-dr{grid-template-columns:minmax(0,1fr)}.sk-costsheet .cs-sheet{background-image:none}.sk-costsheet .cs-ln textarea{margin-left:14px;width:calc(100% - 28px)}.sk-costsheet .cs-v{grid-template-columns:1fr}}

@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'supply',
     slug: 'supply-planning',
     storageKey: 'vaoviec-workspace-mission-037-v1',
     caseName: 'NOVA Commerce · Kế hoạch cung ứng nồi chiên NC-5L cho mùa Tết',

@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'costsheet',
     slug: 'cost-accounting',
     storageKey: 'vaoviec-workspace-mission-050-v1',
     caseName: 'NOVA Home · Tính lại giá thành trước quyết định ngừng sản xuất dòng ghế G2',
