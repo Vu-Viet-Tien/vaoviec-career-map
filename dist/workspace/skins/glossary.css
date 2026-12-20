@@ -1,0 +1,98 @@
+/* Data Governance: danh mục dữ liệu — nền trắng xám lạnh, mực chàm xám, nhấn xám chàm; cây tài sản bên trái, thẻ định nghĩa, cầu nối bậc. */
+.sk-glossary{--gl-ink:#1e2030;--gl-mute:#5f627a;--gl-line:#e3e4ec;--gl-acc:#4a4e69;--gl-deep:#363950;--gl-soft:#f7f7fa;--gl-pale:#e7e8f0;--gl-gray:#c9cad8}
+.sk-glossary #app{max-width:1320px;margin:0 auto;padding:14px 16px 28px}
+.sk-glossary .gl{border-radius:12px;background:var(--gl-soft);border:1px solid var(--gl-line);color:var(--gl-ink);overflow:hidden}
+.sk-glossary .gl-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px 22px;background:#fff;border-bottom:1px solid var(--gl-line)}
+.sk-glossary .gl-logo{display:grid;grid-template-columns:repeat(2,12px);gap:3px}.sk-glossary .gl-logo i{height:12px;border-radius:3px;background:var(--gl-acc)}.sk-glossary .gl-logo i:nth-child(2){background:#9a8c98}.sk-glossary .gl-logo i:nth-child(3){background:#c9ada7}.sk-glossary .gl-logo i:nth-child(4){background:var(--gl-gray)}
+.sk-glossary .gl-app{flex:1 1 240px}.sk-glossary .gl-app small{display:block;font:700 10.5px system-ui,sans-serif;letter-spacing:.14em;color:var(--gl-mute)}.sk-glossary .gl-app b{font-size:19px}
+.sk-glossary .gl-due{padding:6px 12px;border-radius:999px;background:var(--gl-pale);font-weight:700;font-size:13px}
+.sk-glossary .gl-nav{display:flex;gap:4px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--gl-line);overflow-x:auto;scrollbar-width:none}
+.sk-glossary .gl-step{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:7px 12px 7px 7px;border:0;border-radius:8px;background:none;color:var(--gl-mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sk-glossary .gl-ix{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border-radius:6px;background:var(--gl-pale);font:700 11px ui-monospace,Consolas,monospace;color:var(--gl-acc)}
+.sk-glossary .gl-step.ok .gl-ix{background:var(--gl-acc);color:#fff}
+.sk-glossary .gl-step.on{background:var(--gl-pale);color:var(--gl-ink)}
+.sk-glossary .gl-step:focus-visible{outline:2px solid var(--gl-acc);outline-offset:2px}
+.sk-glossary .gl-stage{padding:20px 22px 26px}
+.sk-glossary .gl-card{margin:0;padding:20px 22px;border-radius:10px;background:#fff;border:1px solid var(--gl-line);min-width:0;min-inline-size:0}
+.sk-glossary .gl-card h2{margin:4px 0 8px;font-size:21px}.sk-glossary .gl-card p{line-height:1.6}
+.sk-glossary .gl-kick{margin:0 0 6px;font:700 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--gl-acc);text-transform:uppercase}
+.sk-glossary .gl-h{display:grid;gap:2px;margin-bottom:14px}.sk-glossary .gl-h b{font-size:17px}.sk-glossary .gl-h small{color:var(--gl-mute)}
+.sk-glossary .gl-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border:0;border-radius:8px;background:var(--gl-acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.sk-glossary .gl-btn:hover{background:var(--gl-deep)}.sk-glossary .gl-btn:focus-visible{outline:3px solid #b3b5ca;outline-offset:2px}
+.sk-glossary .kt-ghost{background:#fff;color:var(--gl-acc);box-shadow:inset 0 0 0 2px var(--gl-acc)}
+.sk-glossary .gl-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.sk-glossary .gl-extras{margin-top:16px}
+.sk-glossary .gl-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:18px;align-items:start}
+.sk-glossary .gl-entry{display:grid;gap:6px}
+.sk-glossary .gl-entry div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center}
+.sk-glossary .gl-entry dt{font:700 12px ui-monospace,Consolas,monospace;color:var(--gl-mute)}.sk-glossary .gl-entry dd{margin:0;height:22px;border-radius:6px;background:var(--gl-soft);border:1px dashed var(--gl-gray)}
+
+/* Dữ liệu */
+.sk-glossary .gl-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+.sk-glossary .gl-tree{display:grid;gap:2px;position:sticky;top:12px;padding:12px;border-radius:10px;background:#fff;border:1px solid var(--gl-line)}
+.sk-glossary .gl-src{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:0;border-radius:6px;background:none;color:var(--gl-ink);font:inherit;font-size:13px;text-align:left;line-height:1.35;cursor:pointer}
+.sk-glossary .gl-src span{color:var(--gl-mute)}
+.sk-glossary .gl-src.seen{font-weight:600}.sk-glossary .gl-src.here{background:var(--gl-pale);font-weight:700}.sk-glossary .gl-src.here span{color:var(--gl-acc)}
+.sk-glossary .gl-src:focus-visible{outline:2px solid var(--gl-acc);outline-offset:-2px}
+.sk-glossary .gl-defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.sk-glossary .gl-def{padding:14px;border-radius:10px;border:1px solid var(--gl-line);background:var(--gl-soft)}
+.sk-glossary .gl-def header{display:flex;justify-content:space-between;align-items:center;gap:8px}.sk-glossary .gl-def header b{font:800 20px ui-monospace,Consolas,monospace}
+.sk-glossary .gl-tag{padding:3px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+.sk-glossary .gl-t0{background:var(--gl-acc)}.sk-glossary .gl-t1{background:#9a8c98}.sk-glossary .gl-t2{background:#b07d62}.sk-glossary .gl-t3{background:#6b9080}
+.sk-glossary .gl-bar{height:8px;margin:10px 0;border-radius:4px;background:#fff;border:1px solid var(--gl-line)}.sk-glossary .gl-bar i{display:block;height:100%;border-radius:4px}
+.sk-glossary .gl-def dl{margin:0}.sk-glossary .gl-def dt{font-size:11px;font-weight:800;color:var(--gl-mute);text-transform:uppercase;letter-spacing:.05em}.sk-glossary .gl-def dd{margin:2px 0 0;font-size:13.5px;line-height:1.45}
+.sk-glossary .gl-br{display:grid;gap:8px;margin-bottom:16px;padding:14px;border-radius:10px;background:var(--gl-soft);border:1px solid var(--gl-line)}
+.sk-glossary .gl-row{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 100px;gap:12px;align-items:center}
+.sk-glossary .gl-row>span{font-size:13px;line-height:1.35}
+.sk-glossary .gl-row>div{height:22px;background:#fff;border-radius:4px;border:1px solid var(--gl-line)}
+.sk-glossary .gl-row i{display:block;height:100%;border-radius:3px}
+.sk-glossary .gl-base{background:var(--gl-acc)}.sk-glossary .gl-inc{background:repeating-linear-gradient(135deg,#9a8c98 0 6px,#b5a8b3 6px 12px)}
+.sk-glossary .gl-row b{font:700 12.5px ui-monospace,Consolas,monospace}
+.sk-glossary .gl-ent{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.sk-glossary .gl-ent li{padding:10px 14px;border-left:3px solid var(--gl-gray);background:var(--gl-soft);border-radius:0 8px 8px 0;line-height:1.55}
+.sk-glossary .gl-card .kt-table{font-variant-numeric:tabular-nums}.sk-glossary .gl-card .kt-table th{background:var(--gl-soft);font-size:12px}.sk-glossary .gl-card .kt-table td{border-bottom:1px solid var(--gl-line)}
+.sk-glossary .gl-card .kt-quotes li{padding:12px;border:1px solid var(--gl-line);border-radius:8px}
+.sk-glossary .gl-empty{display:grid;justify-items:center;padding:36px;color:var(--gl-mute)}.sk-glossary .gl-empty span{font-size:34px;color:var(--gl-gray)}
+
+/* Phát hiện */
+.sk-glossary .gl-picks.eb-pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.sk-glossary .gl-p{border:1px solid var(--gl-line);border-radius:10px;background:#fff}
+.sk-glossary .gl-p>label{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.sk-glossary .gl-p b{display:block;font-size:14.5px;line-height:1.35}.sk-glossary .gl-p small{color:var(--gl-mute);font-size:12px}
+.sk-glossary .gl-p.on{border-color:var(--gl-acc);background:var(--gl-soft)}.sk-glossary .gl-p.on .gl-ix{background:var(--gl-acc);color:#fff}
+.sk-glossary .gl-p textarea{padding:8px;border:1px solid var(--gl-gray);border-radius:8px}
+.sk-glossary .gl-p :focus-visible{outline:2px solid var(--gl-acc);outline-offset:2px}
+
+/* Email */
+.sk-glossary .gl-ed.eb-form{display:grid;gap:10px}
+.sk-glossary .gl-eh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-bottom:10px;border-bottom:1px solid var(--gl-line)}.sk-glossary .gl-eh small{color:var(--gl-mute)}
+.sk-glossary .gl-ed :is(input,select,textarea){padding:10px 12px;border:1px solid var(--gl-line);border-radius:8px;background:var(--gl-soft);font:inherit;font-size:14px}
+.sk-glossary .gl-ed :is(input,select,textarea):focus{outline:2px solid #b3b5ca;border-color:var(--gl-acc);background:#fff}
+.sk-glossary .gl-ed .kt-to legend,.sk-glossary .gl-ed .kt-line>span{min-width:66px;font-size:13px;color:var(--gl-mute)}
+.sk-glossary .gl-ed .kt-tools button{padding:4px 10px;border:1px solid var(--gl-line);border-radius:6px;background:#fff;font-size:12px}
+.sk-glossary .gl-ed .kt-body{min-height:250px;line-height:1.6}
+.sk-glossary .gl-side{position:sticky;top:12px;display:grid;gap:10px}
+.sk-glossary .gl-prog{height:6px;border-radius:3px;background:var(--gl-pale);overflow:hidden}.sk-glossary .gl-prog span{display:block;height:100%;background:var(--gl-acc)}
+
+/* Chuẩn hoá */
+.sk-glossary .gl-plan.eb-plan{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-glossary .gl-plan legend{float:left;width:100%;margin-bottom:12px;font-weight:800;font-size:16px}.sk-glossary .gl-plan legend small{color:var(--gl-acc)}
+.sk-glossary .gl-acts,.sk-glossary .gl-ks{display:grid;gap:8px;margin-bottom:12px}
+.sk-glossary .gl-a{display:flex!important;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--gl-line);border-radius:10px;background:#fff;font-size:14px;line-height:1.45;cursor:pointer}
+.sk-glossary .gl-a.on{border-color:var(--gl-acc);background:var(--gl-soft)}.sk-glossary .gl-a.on .gl-ix{background:var(--gl-acc);color:#fff}
+.sk-glossary .gl-k{display:flex!important;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--gl-line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer}
+.sk-glossary .gl-key{color:var(--gl-gray);font-size:14px}
+.sk-glossary .gl-k.on{border-color:var(--gl-acc)}.sk-glossary .gl-k.on .gl-key{color:var(--gl-acc)}
+.sk-glossary :is(.gl-a,.gl-k):focus-within{outline:2px solid var(--gl-acc);outline-offset:2px}
+.sk-glossary .gl-plan .kt-target{display:grid;gap:6px;font-size:13px}.sk-glossary .gl-plan .kt-target input{padding:9px 12px;border:1px solid var(--gl-line);border-radius:8px}
+
+/* Bàn giao */
+.sk-glossary .gl-final.eb-handoff{display:grid;gap:12px}
+.sk-glossary .gl-qq{margin:0;padding:12px 14px;border-radius:8px;background:var(--gl-pale)}
+.sk-glossary .gl-alert{padding:12px 14px;border-radius:8px;background:#fff8eb;border:1px solid #f0d49a;font-size:14px}.sk-glossary .gl-alert p{margin:4px 0 0}
+.sk-glossary .gl-final textarea{padding:10px;border:1px solid var(--gl-line);border-radius:8px}
+.sk-glossary .gl-sum h3{margin:0;font-size:18px;line-height:1.3}
+.sk-glossary .gl-sum div{padding:10px 12px;border-radius:8px;background:var(--gl-soft)}.sk-glossary .gl-sum small{font:700 11px ui-monospace,Consolas,monospace;color:var(--gl-acc);text-transform:uppercase}.sk-glossary .gl-sum div p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
+
+@media (max-width:900px){.sk-glossary .gl-two,.sk-glossary .gl-plan.eb-plan,.sk-glossary .gl-wrap{grid-template-columns:minmax(0,1fr)}.sk-glossary .gl-side,.sk-glossary .gl-tree{position:static}}
+@media (max-width:560px){.sk-glossary #app{padding:8px}.sk-glossary .gl-stage{padding:12px 10px 16px}.sk-glossary .gl-card{padding:14px}.sk-glossary .gl-ed .kt-line,.sk-glossary .gl-ed .kt-to{flex-wrap:wrap}.sk-glossary .gl-row{grid-template-columns:minmax(0,1fr) 84px}.sk-glossary .gl-row>span{grid-column:1/-1}.sk-glossary .gl-entry div{grid-template-columns:minmax(0,1fr)}}

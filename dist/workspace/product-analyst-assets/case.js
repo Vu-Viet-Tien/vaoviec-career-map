@@ -11,6 +11,7 @@ const CASE = {
   deadline: '15:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'abtest',
     slug: 'product-analyst',
     storageKey: 'vaoviec-workspace-mission-024-v1',
     caseName: 'NOVA Commerce · Có nên mở tính năng “Mua lại nhanh” cho mọi người dùng?',

@@ -11,6 +11,7 @@ const CASE = {
   deadline: '16:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'dqrules',
     slug: 'data-quality-analysis',
     storageKey: 'vaoviec-workspace-mission-035-v1',
     caseName: 'NOVA Commerce · Kiểm tra dữ liệu sản phẩm trước đợt đồng bộ giá Tết',

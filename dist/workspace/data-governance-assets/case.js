@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'glossary',
     slug: 'data-governance-specialist',
     storageKey: 'vaoviec-workspace-mission-071-v1',
     caseName: 'NOVA Commerce · Ba phòng, ba con số doanh thu',
