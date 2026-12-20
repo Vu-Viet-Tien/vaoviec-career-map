@@ -7,9 +7,14 @@
   .subnav ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
   .subnav :is(a, button) { display: block; width: 100%; padding: 9px 12px; border: 0; border-radius: 9px; background: none; color: var(--vv-ink, #1b2f52); font: 600 14px/1.35 inherit; font-family: inherit; text-align: left; text-decoration: none; cursor: pointer; }
   .subnav :is(a, button):hover { background: var(--vv-blue-soft, #eef4ff); color: var(--vv-blue, #2563eb); }
+  .subnav a[aria-current="location"] { color: var(--vv-blue, #2563eb); font-weight: 700; box-shadow: inset 3px 0 0 var(--vv-blue, #2563eb); }
   .subnav a[aria-current="page"] { background: var(--vv-blue-soft, #eef4ff); color: var(--vv-blue, #2563eb); font-weight: 750; box-shadow: inset 3px 0 0 var(--vv-blue, #2563eb); }
   .subnav :is(a, button):focus-visible { outline: 3px solid #7198ec; outline-offset: 1px; }
   html[data-theme="dark"] .subnav { background: #0f1a2c; border-color: #24344f; }
   html[data-theme="dark"] .subnav :is(a, button) { color: #dbe5f4; }
+  html[data-theme="dark"] .subnav a[aria-current="location"] { color: #8ab8ff; }
   html[data-theme="dark"] .subnav :is(a, button):hover, html[data-theme="dark"] .subnav a[aria-current="page"] { background: #172a4a; color: #8ab8ff; }
 }
+
+/* Các phần đích của Hồ sơ (?muc=): landing.css đã chừa 76px cho header cố định (scroll-padding-top), thêm 12px cho thoáng. */
+#profile :is(h1, .cm-pcard-profile, #pf-shown, #pf-fit-h, #pf-feat, #pf-all) { scroll-margin-top: 12px; }

@@ -521,6 +521,7 @@ html[data-theme="dark"] .cm-stepper .on b { background: #0f1729; color: #8fb4ff;
 /* ---------- Thử công việc: danh sách nghề và chi tiết nghề (thiết kế lại 20/12, docs/redesign-thu-cong-viec) ---------- */
 .hub-page.tc-page { --tc-band: var(--vv-navy); --tc-on-band: #c3d3ea; --tc-btn: var(--vv-blue); --tc-btn-hover: var(--vv-blue-hover); --tc-chip-on: var(--vv-navy);
   max-width: 1200px; padding: 0 32px 0; display: flex; flex-direction: column; gap: 32px; }
+.hub-page.tc-page[hidden] { display: none; } /* display: flex ở trên đè thuộc tính hidden, làm trang Thử công việc hiện ở mọi route */
 .tc-page em { font-style: normal; color: var(--vv-blue); }
 .tc-hero { display: flex; flex-direction: column; gap: 20px; padding: 48px 0 8px; border-image: linear-gradient(var(--vv-blue-soft), var(--vv-bg)) fill 0 / 0 / 0 100vmax; }
 .hub-page .tc-eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--vv-blue); }

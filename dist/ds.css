@@ -3,6 +3,9 @@
    Không đổi bố cục; selector dùng :where() để độ ưu tiên thấp, trang nào cần khác vẫn ghi đè được. */
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 
+/* Phần tử có thuộc tính hidden luôn ẩn, dù class nào đặt display (lỗi 20/12: trang Thử công việc lộ ở mọi route). */
+[hidden] { display: none !important; }
+
 :root {
   --vv-font: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
   --vv-navy: #0b1f4d;
