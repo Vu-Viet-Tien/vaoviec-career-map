@@ -11,6 +11,7 @@ const CASE = {
   deadline: '16:00 hôm nay (giờ chốt đơn của Kho)',
   duration: '15–20 phút',
   ui: {
+    skin: 'orderdesk',
     slug: 'sales-admin',
     storageKey: 'vaoviec-workspace-mission-028-v1',
     caseName: 'NOVA Commerce · Kiểm tra 6 đơn đại lý trước giờ chốt xuất kho',

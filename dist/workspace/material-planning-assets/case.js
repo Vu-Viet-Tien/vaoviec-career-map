@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'bom',
     slug: 'production-material-planning',
     storageKey: 'vaoviec-workspace-mission-053-v1',
     caseName: 'NOVA Home · Thiếu vật tư cho đơn hàng xuất khẩu 6.000 ghế',

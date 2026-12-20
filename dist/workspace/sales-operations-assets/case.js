@@ -11,6 +11,7 @@ const CASE = {
   deadline: '17:00 hôm nay',
   duration: '15–20 phút',
   ui: {
+    skin: 'quota',
     slug: 'sales-operations',
     storageKey: 'vaoviec-workspace-mission-038-v1',
     caseName: 'NOVA Commerce · Làm sạch pipeline và dự báo doanh số quý 1',
