@@ -20,6 +20,13 @@ const WEATHER = {
 export function contextLines(s, occasion) {
   const lines = [];
   if (s) lines.push(...(WEATHER[s.outfit]?.({ ...s, t: Math.round(s.temp) }) ?? []));
+  if (s?.smog) lines.unshift(`Bụi mịn đang cao (AQI ${Math.round(s.aqi)}), ra ngoài nhớ đeo khẩu trang nhé 😷`);
+  if (s?.windy) lines.push('Gió to quá, giữ chặt mũ nhé! 🌬️');
+  if (s?.foggy) lines.push('Sương mù dày, đi đường cẩn thận nhé 🌫️');
+  if (s?.humid) lines.push('Trời nồm ghê, mình phải tự hong khô đây 💧');
+  if (s?.arid) lines.push('Trời hanh khô, nhớ uống nước và dưỡng ẩm nhé 💦');
+  if (s?.breezy && s.day) lines.push('Gió nhẹ thế này thả diều là nhất 🪁');
+  if (s?.clear && !s.day) lines.push('Trời quang, đêm nay nhiều sao lắm ✨');
   // Xen kẽ: thời tiết trước, rồi tới dịp trong ngày.
   lines.splice(1, 0, ...(OCCASION[occasion] ?? []));
   const hour = new Date().getHours();

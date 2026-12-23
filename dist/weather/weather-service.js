@@ -1,6 +1,6 @@
 // Nguồn thời tiết chung cho nền Trang chủ và VaVi. Mỗi trang chỉ gọi /api/weather một lần, lưu tạm 30 phút.
 // Khi có dữ liệu mới, phát window 'vv:weather' với detail = trạng thái, hoặc null (tắt / lỗi: giữ giao diện gốc).
-// Xem thử: ?thoitiet=nong|nang|may|mat|mua|dong|lanh  &ngay=2027-02-06  &dem=1
+// Xem thử: ?thoitiet=nong|nang|may|mat|mua|dong|lanh|gio|suong|nom|bui|phun|hanh|diu  &ngay=2027-02-06  &dem=1
 import { dayInfo } from './day-info.js';
 
 const PREF_KEY = 'vaoviec-weather';
@@ -8,7 +8,9 @@ const CACHE_KEY = 'vaoviec-weather-cache';
 const TTL = 30 * 60e3;
 const DEMO = {
   nong: { temp: 36, feels: 39, code: 0 }, nang: { temp: 27, feels: 28, code: 0 }, may: { temp: 25, feels: 25, code: 3 },
-  mat: { temp: 18, feels: 18, code: 3 }, mua: { temp: 23, feels: 23, code: 63 }, dong: { temp: 26, feels: 28, code: 95 }, lanh: { temp: 11, feels: 9, code: 3 }
+  mat: { temp: 18, feels: 18, code: 3 }, mua: { temp: 23, feels: 23, code: 63 }, dong: { temp: 26, feels: 28, code: 95 }, lanh: { temp: 11, feels: 9, code: 3 },
+  gio: { temp: 20, feels: 18, code: 3, wind: 42 }, suong: { temp: 19, feels: 19, code: 45 }, nom: { temp: 22, feels: 23, code: 3, humidity: 97 }, bui: { temp: 21, feels: 20, code: 3, aqi: 190 },
+  phun: { temp: 21, feels: 21, code: 51 }, hanh: { temp: 21, feels: 20, code: 1, humidity: 32 }, diu: { temp: 25, feels: 25, code: 1, wind: 21 }
 };
 const query = new URLSearchParams(location.search);
 const pad = n => String(n).padStart(2, '0');
@@ -32,7 +34,7 @@ export const today = () => {
 
 // sky: cảnh nền. outfit: trang phục, xét theo nhiệt độ cảm nhận; mưa được ưu tiên hơn lạnh.
 function derive(raw) {
-  const { code, cloud = 0 } = raw;
+  const { code, cloud = 0, wind = 0, humidity = 0, aqi = 0 } = raw;
   const feels = Math.round(raw.feels);
   const occasion = today();
   const time = localTime();
@@ -46,7 +48,15 @@ function derive(raw) {
   const date = /^\d{4}-\d{2}-\d{2}$/.test(query.get('ngay') ?? '') ? query.get('ngay') : time.slice(0, 10);
   if (!wet && (date.endsWith('-12-24') || date.endsWith('-12-25'))) sky = 'snow';
   const outfit = wet ? 'rain' : feels >= 32 ? 'hot' : feels >= 22 ? 'mild' : feels >= 16 ? 'cool' : 'cold';
-  return { ...raw, feels, sky, outfit, occasion, chilly: feels <= 15, hour: Number(time.slice(11, 13)) };
+  return {
+    ...raw, feels, sky, outfit, occasion,
+    windy: wind >= 30, foggy: code === 45 || code === 48, smog: aqi > 150,
+    humid: !wet && humidity >= 93 && raw.temp >= 16 && raw.temp <= 27, // trời nồm
+    arid: !wet && humidity > 0 && humidity < 45, // hanh khô
+    breezy: !wet && wind >= 16 && wind < 30, drizzle: [51, 53, 56, 61, 80].includes(code),
+    clear: !wet && code <= 1 && cloud < 50,
+    chilly: feels <= 15, hour: Number(time.slice(11, 13))
+  };
 }
 
 function publish(raw) {

@@ -23,17 +23,20 @@ function locate(req) {
 }
 
 async function load({ lat, lon }) {
-  const key = `wx:${lat},${lon}`;
+  const key = `wx2:${lat},${lon}`;
   try {
     const [hit] = await redis([['GET', key]]);
     if (hit) return JSON.parse(hit);
   } catch { /* chưa nối Redis: gọi thẳng nguồn */ }
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
-    '&current=temperature_2m,apparent_temperature,weather_code,cloud_cover,wind_speed_10m,is_day&timezone=auto&forecast_days=1';
+    '&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,cloud_cover,wind_speed_10m,is_day&timezone=auto&forecast_days=1';
+  // Chỉ số không khí lấy kèm; nguồn này lỗi thì vẫn trả thời tiết bình thường.
+  const air = fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi`, { signal: AbortSignal.timeout(4000) })
+    .then(r => (r.ok ? r.json() : null)).then(d => d?.current?.us_aqi ?? null).catch(() => null);
   const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
   if (!res.ok) throw new Error(`Open-Meteo ${res.status}`);
   const { current: c } = await res.json();
-  const out = { temp: c.temperature_2m, feels: c.apparent_temperature, code: c.weather_code, cloud: c.cloud_cover, wind: c.wind_speed_10m, day: c.is_day === 1, time: c.time };
+  const out = { temp: c.temperature_2m, feels: c.apparent_temperature, code: c.weather_code, cloud: c.cloud_cover, wind: c.wind_speed_10m, humidity: c.relative_humidity_2m, aqi: await air, day: c.is_day === 1, time: c.time };
   if (![out.temp, out.feels, out.code].every(Number.isFinite)) throw new Error('Open-Meteo trả dữ liệu thiếu');
   try { await redis([['SET', key, JSON.stringify(out), 'EX', TTL]]); } catch { /* bỏ qua */ }
   return out;

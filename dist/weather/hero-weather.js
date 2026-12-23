@@ -188,6 +188,7 @@ function mount() {
     clearTimeout(bolt);
     if (wx.current?.sky !== 'storm') return;
     bolt = setTimeout(() => {
+      if (particles.active) dispatchEvent(new Event('vv:lightning'));
       if (particles.active) flash.animate([{ opacity: 0 }, { opacity: .5, offset: .12 }, { opacity: .18, offset: .4 }, { opacity: 0 }], { duration: 900, easing: 'ease-out' });
       lightning();
     }, 7000 + Math.random() * 9000);

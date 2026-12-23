@@ -6,6 +6,7 @@ import { NovaAnimation } from './nova-animation.js';
 import { NovaSpeechBubble } from './nova-speech-bubble.js';
 import { NovaChatWindow } from './nova-chat-window.js';
 import { dress } from './nova-outfits.js';
+import { ACTIONS, actionsFor } from './nova-actions.js';
 import { contextLines, greeting, changeLine } from './nova-lines.js';
 import * as wx from '../weather/weather-service.js';
 
@@ -83,20 +84,49 @@ class NovaAssistant {
     addEventListener('vv:weather', e => this.wear(e.detail, e.previous));
     this.bind();
     this.restore();
-    this.schedule();
+    if (!this.demo()) this.schedule();
   }
 
   // Thay đồ theo thời tiết và ngày. Tắt hiệu ứng thời tiết thì VaVi về hình gốc.
   wear(s, previous) {
     const occasion = wx.prefs.on ? wx.today() : '';
-    dress(this.root, 'nova-m', s?.outfit, occasion);
+    const extras = [];
+    if (s?.outfit === 'hot' && s.sky === 'sunny' && s.day) extras.push('glasses');
+    if (s?.smog && s.outfit !== 'rain') extras.push('mask');
+    dress(this.root, 'nova-m', s?.outfit, occasion, extras);
     this.bubble.extra = wx.prefs.on ? contextLines(s, occasion) : [];
     if (!s || !previous || previous.outfit === s.outfit || this.open) return;
-    this.anim.play('react');
-    if (this.bubbles < 4) { this.bubbles++; this.lastBubble = Date.now(); this.bubble.say(changeLine(s), 4200); }
+    // Vừa tạnh mưa ban ngày thì có cầu vồng.
+    const rainbow = previous.outfit === 'rain' && s.day;
+    this.anim.play(rainbow ? 'rainbow' : s.outfit === 'hot' ? 'wipe' : s.outfit === 'cold' ? 'sneeze' : 'react');
+    if (this.bubbles < 4) { this.bubbles++; this.lastBubble = Date.now(); this.bubble.say(rainbow ? 'Tạnh mưa rồi, cầu vồng kìa! 🌈' : changeLine(s), 4200); }
+  }
+
+  // Một hành động hợp thời tiết, tránh lặp lại hành động vừa làm.
+  pickAction() {
+    if (!wx.prefs.on) return null;
+    const all = actionsFor(wx.current);
+    const fresh = all.filter(a => a !== this.lastAction);
+    const list = fresh.length ? fresh : all;
+    return list.length ? (this.lastAction = list[Math.floor(Math.random() * list.length)]) : null;
+  }
+
+  // Xem thử một hành động: ?vavi=sneeze (tên trong nova-actions.js), lặp lại liên tục.
+  demo() {
+    const name = new URLSearchParams(location.search).get('vavi');
+    if (!Object.hasOwn(ACTIONS, name ?? '')) return false;
+    const loop = () => { if (!this.open) this.anim.play(name); this.anim.later(loop, ACTIONS[name].ms + 900); };
+    this.anim.later(loop, 600);
+    return true;
   }
 
   bind() {
+    // Chớp trên nền Trang chủ: thỉnh thoảng giật mình.
+    addEventListener('vv:lightning', () => {
+      if (this.open || this.anim.shot || Date.now() - (this.lastStartle ?? 0) < 25000) return;
+      this.lastStartle = Date.now();
+      this.anim.play('startle');
+    });
     this.mascot.addEventListener('click', () => {
       this.touch();
       if (!this.open) this.show();
@@ -138,15 +168,16 @@ class NovaAssistant {
       const idle = Date.now() - this.lastInteraction > 6000;
       if (!document.hidden && idle && !this.open && !this.anim.shot) {
         const roll = Math.random();
+        let action = null;
         if (this.bubbles < 4 && roll < .3 && Date.now() - (this.lastBubble ?? 0) > 40000) {
           this.bubbles++;
           this.lastBubble = Date.now();
           const text = this.bubble.next();
-          this.anim.play(this.root.dataset.outfit ? 'react' : this.bubbles % 2 ? 'wave' : 'jump');
+          this.anim.play(this.pickAction() ?? (this.bubbles % 2 ? 'wave' : 'jump'));
           this.bubble.say(text, 4000);
-        } else if (roll < .6 && this.root.dataset.outfit) {
-          this.anim.play('react');
-        } else if (roll < .82) {
+        } else if (roll < .72 && (action = this.pickAction())) {
+          this.anim.play(action);
+        } else if (roll < .88) {
           this.anim.play('jump');
         } else {
           this.anim.play('excited');

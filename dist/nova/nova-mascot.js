@@ -109,15 +109,25 @@ function head(p) {
           <circle cx="78" cy="80" r="1.5" fill="#eaffff"/>
           <circle cx="116" cy="80" r="1.5" fill="#eaffff"/>
         </g>
+        <g class="nv-eyes-sad"><path d="M72 76Q81 71 90 72Q90 87 81 87T72 76Z" fill="#62f4ff"/><path d="M128 76Q119 71 110 72Q110 87 119 87T128 76Z" fill="#62f4ff"/><path d="M70 69Q78 65 87 60M130 69Q122 65 113 60" fill="none" stroke="#62f4ff" stroke-width="3.6" stroke-linecap="round"/></g>
+        <g class="nv-eyes-squeeze" fill="none" stroke="#62f4ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M73 67L89 76L73 85"/><path d="M127 67L111 76L127 85"/></g>
+        <g class="nv-eyes-scared"><circle cx="81" cy="75" r="11" fill="none" stroke="#62f4ff" stroke-width="4"/><circle cx="119" cy="75" r="11" fill="none" stroke="#62f4ff" stroke-width="4"/><circle cx="81" cy="75" r="3.6" fill="#62f4ff"/><circle cx="119" cy="75" r="3.6" fill="#62f4ff"/></g>
+        <g class="nv-eyes-star" fill="#62f4ff"><path d="M81 63L84.7 71.4L93.8 72.300L87 78.300L89 87.200L81 82.500L73 87.200L75 78.300L68.2 72.300L77.3 71.400Z"/><path d="M119 63L122.7 71.400L131.8 72.300L125 78.300L127 87.200L119 82.500L111 87.200L113 78.300L106.2 72.300L115.3 71.400Z"/></g>
+        <g class="nv-eyes-sleepy" fill="none" stroke="#62f4ff" stroke-width="4.6" stroke-linecap="round"><path d="M73 76Q81 83 89 76"/><path d="M111 76Q119 83 127 76"/></g>
+        <g class="nv-eyes-squint" fill="#62f4ff"><rect x="72" y="73" width="18" height="6.5" rx="3.2"/><rect x="110" y="73" width="18" height="6.5" rx="3.2"/></g>
       </g>
       <g class="nv-mouth">
         <path class="nv-mouth-smile" d="M91 96Q100 104 109 96" fill="none" stroke="#62f4ff" stroke-width="3.6" stroke-linecap="round"/>
         <path class="nv-mouth-open" d="M88 94Q100 95 112 94Q110 107 100 107Q90 107 88 94Z" fill="#62f4ff"/>
         <path class="nv-mouth-think" d="M89 99q3.7-4 7.3 0t7.3 0t7.3 0" fill="none" stroke="#62f4ff" stroke-width="3.2" stroke-linecap="round"/>
         <ellipse class="nv-mouth-talk" cx="100" cy="99" rx="7" ry="4.5" fill="#62f4ff"/>
+        <path class="nv-mouth-sad" d="M91 103Q100 94 109 103" fill="none" stroke="#62f4ff" stroke-width="3.6" stroke-linecap="round"/>
+        <ellipse class="nv-mouth-wide" cx="100" cy="100" rx="8" ry="8.5" fill="#62f4ff"/>
       </g>
+      <g class="nv-sweat" fill="#8fdcff" opacity="0"><path d="M66 84q6 9 0 12q-6-3 0-12"/><path d="M134 80q6 9 0 12q-6-3 0-12"/><path d="M127 94q4 6 0 9q-4-3 0-9"/></g>
+      <path class="nv-snot" d="M100 84q7 10 0 14q-7-4 0-14" fill="#b9ecff" opacity="0"/>
     </g>
-    <g class="nv-w" data-w="face"></g><g class="nv-w" data-w="hat"></g><g class="nv-w" data-w="ears"></g>
+    <g class="nv-w" data-w="face"></g><g class="nv-w" data-w="mask"></g><g class="nv-w" data-w="hat"></g><g class="nv-w" data-w="ears"></g>
   </g></g>`;
 }
 
@@ -134,7 +144,7 @@ function arm(p, side) {
         <circle cx="${x(157)}" cy="179" r="8.5" fill="url(#${p}-blueball)"/>
         <path d="M${x(151)} 183q${-side * 2} 6 ${side * 3} 7M${x(157)} 186.5v6.5M${x(163)} 183q${side * 2} 6 ${-side * 3} 7" stroke="#0d3a92" stroke-width="4.6" stroke-linecap="round" fill="none"/>
         <circle cx="${x(147.5)}" cy="176" r="3.6" fill="#1d5fd6"/>
-        ${side > 0 ? '<g class="nv-w" data-w="hand"></g>' : ''}
+        <g class="nv-w" data-w="${side > 0 ? 'hand' : 'gear'}"></g>
       </g>
     </g>
     <circle cx="${x(135)}" cy="140" r="10.5" fill="url(#${p}-blueball)"/>
@@ -179,6 +189,7 @@ export function createMascotSVG(prefix = 'nova') {
       ${arm(prefix, -1)}${arm(prefix, 1)}
       <g class="nv-w" data-w="neck"></g>
       ${head(prefix)}
+      <g class="nv-w nv-front" data-w="front"></g>
     </g>
   </svg>`;
 }

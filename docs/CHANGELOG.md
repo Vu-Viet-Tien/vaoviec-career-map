@@ -1,5 +1,11 @@
 # Changelog
 
+## 23/12/2026 · Thêm hành động cho VaVi
+- 11 hành động theo thời tiết: hắt hơi, hứng tuyết, lau mồ hôi, quạt mini, giật mình khi có sấm chớp, giữ mũ khi gió to, ho khi bụi mịn cao, soi đèn trong sương mù, hong khô khi trời nồm, nhảy khi đẹp trời, ngáp buổi khuya.
+- 12 hành động nữa: ăn kem, che nắng, uống trà nóng, hơ lửa, nhảy vũng nước, hứng mưa phùn, cầu vồng khi vừa tạnh mưa, ngắm sao đêm quang, thả diều khi gió nhẹ, chọc mây, tưới cây ngày nắng, xịt khoáng khi hanh khô.
+- Đồ mùa nóng: áo cộc, quần đùi, nón rơm; kính râm khi nắng gắt; khẩu trang khi AQI trên 150.
+- `/api/weather` trả thêm độ ẩm và chỉ số không khí (Open-Meteo).
+
 ## 23/12/2026 · Thời tiết cho Trang chủ và VaVi
 - Nền Trang chủ đổi theo thời tiết (nắng, mây, mưa, dông, lạnh có tuyết trang trí, đêm trăng sao), có cả chế độ tối. Dừng khi chuyển tab hoặc cuộn qua; cảnh tĩnh khi máy bật giảm chuyển động.
 - VaVi mặc đồ theo nhiệt độ cảm nhận và mưa, thêm phụ kiện theo dịp (Tết, Trung thu, 8/3, 20/10, 30/4, 2/9, 20/11, Giáng sinh, thứ Hai, cuối tuần), cử chỉ và lời thoại tương ứng.
