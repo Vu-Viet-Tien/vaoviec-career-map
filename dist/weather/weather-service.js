@@ -54,6 +54,7 @@ function derive(raw) {
     humid: !wet && humidity >= 93 && raw.temp >= 16 && raw.temp <= 27, // trời nồm
     arid: !wet && humidity > 0 && humidity < 45, // hanh khô
     breezy: !wet && wind >= 16 && wind < 30, drizzle: [51, 53, 56, 61, 80].includes(code),
+    sunlit: !wet && !!raw.day && feels > 15 && code <= 2 && cloud < 70, // có nắng, kể cả ngày Noel có tuyết trang trí
     clear: !wet && code <= 1 && cloud < 50,
     chilly: feels <= 15, hour: Number(time.slice(11, 13))
   };

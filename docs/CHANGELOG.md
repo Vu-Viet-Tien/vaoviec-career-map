@@ -1,5 +1,8 @@
 # Changelog
 
+## 23/12/2026 · Mũ và khăn của VaVi theo thời tiết
+- Có nắng thì đội nón lá; mưa có ô nên không đội mũ; trời rét quấn khăn len nhiều vòng. Mũ Noel chỉ đội khi trời rét (cảm nhận từ 15°C trở xuống) trong các ngày 20-25/12.
+
 ## 23/12/2026 · Thêm hành động cho VaVi
 - 11 hành động theo thời tiết: hắt hơi, hứng tuyết, lau mồ hôi, quạt mini, giật mình khi có sấm chớp, giữ mũ khi gió to, ho khi bụi mịn cao, soi đèn trong sương mù, hong khô khi trời nồm, nhảy khi đẹp trời, ngáp buổi khuya.
 - 12 hành động nữa: ăn kem, che nắng, uống trà nóng, hơ lửa, nhảy vũng nước, hứng mưa phùn, cầu vồng khi vừa tạnh mưa, ngắm sao đêm quang, thả diều khi gió nhẹ, chọc mây, tưới cây ngày nắng, xịt khoáng khi hanh khô.

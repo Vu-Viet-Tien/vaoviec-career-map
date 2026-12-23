@@ -127,7 +127,7 @@ function head(p) {
       <g class="nv-sweat" fill="#8fdcff" opacity="0"><path d="M66 84q6 9 0 12q-6-3 0-12"/><path d="M134 80q6 9 0 12q-6-3 0-12"/><path d="M127 94q4 6 0 9q-4-3 0-9"/></g>
       <path class="nv-snot" d="M100 84q7 10 0 14q-7-4 0-14" fill="#b9ecff" opacity="0"/>
     </g>
-    <g class="nv-w" data-w="face"></g><g class="nv-w" data-w="mask"></g><g class="nv-w" data-w="hat"></g><g class="nv-w" data-w="ears"></g>
+    <g class="nv-w" data-w="face"></g><g class="nv-w" data-w="mask"></g><g class="nv-w" data-w="ears"></g><g class="nv-w" data-w="hat"></g>
   </g></g>`;
 }
 

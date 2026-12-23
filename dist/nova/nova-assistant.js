@@ -91,7 +91,8 @@ class NovaAssistant {
   wear(s, previous) {
     const occasion = wx.prefs.on ? wx.today() : '';
     const extras = [];
-    if (s?.outfit === 'hot' && s.sky === 'sunny' && s.day) extras.push('glasses');
+    if (s?.sunlit || (s?.outfit === 'hot' && s.day)) extras.push('nonla');
+    if (s?.outfit === 'hot' && s.sunlit) extras.push('glasses');
     if (s?.smog && s.outfit !== 'rain') extras.push('mask');
     dress(this.root, 'nova-m', s?.outfit, occasion, extras);
     this.bubble.extra = wx.prefs.on ? contextLines(s, occasion) : [];

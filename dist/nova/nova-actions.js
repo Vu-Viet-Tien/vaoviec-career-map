@@ -88,7 +88,7 @@ export function actionsFor(s, hour = new Date().getHours()) {
   if (s.day && s.breezy && warm && !s.smog) list.push('kite', 'kite');
   if (!s.day && s.clear && !s.foggy && !s.smog) list.push('stargaze', 'stargaze');
   if (s.arid && s.outfit !== 'hot') list.push('mist', 'mist');
-  if (s.sky === 'snow' && s.outfit !== 'hot') list.push('catch');
+  if (s.sky === 'snow' && s.chilly) list.push('catch');
   if (s.sky === 'storm') list.push('startle');
   if (s.windy) list.push('wind', 'wind');
   if (s.smog) list.push('cough', 'cough');

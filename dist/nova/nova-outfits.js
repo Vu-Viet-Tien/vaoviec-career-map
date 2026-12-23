@@ -23,16 +23,15 @@ const star = (cx, cy, r, k = .42) => Array.from({ length: 10 }, (_, i) => {
   return `${(cx + Math.cos(a) * d).toFixed(1)} ${(cy + Math.sin(a) * d).toFixed(1)}`;
 }).join('L');
 
-const beanie = `<path d="M54 44C53 18 75 5 100 5S147 18 146 44Z" fill="#2f5bb8"/>
-  <path d="M76 12Q70 26 71 40M100 6V40M124 12Q130 26 129 40" stroke="#6f9bee" stroke-width="3.5" fill="none"/>
-  <rect x="48" y="35" width="104" height="15" rx="7.5" fill="#f4f8ff"/><circle cx="100" cy="2" r="10" fill="#f4f8ff"/>`;
+// Nón lá: chóp nhọn, vành rộng, quai lụa buộc dưới cằm.
+const nonLa = `<path d="M46 50C38 84 50 112 84 122M154 50C162 84 150 112 116 122" stroke="#e8437a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="100" cy="42" rx="86" ry="13" fill="#c99a4c"/><path d="M100 -30Q104 -30 106 -26L186 40Q150 55 100 55T14 40L94 -26Q96 -30 100 -30Z" fill="#f6e2ae"/>
+  <path d="M106 -26L186 40Q160 51 122 54Z" fill="#e6c987"/>
+  <path d="M79 -13Q100 -7 121 -13M61 2Q100 13 139 2M42 18Q100 34 158 18" stroke="#d2ab62" stroke-width="2.5" fill="none"/><path d="M14 40Q50 55 100 55T186 40" stroke="#c99a4c" stroke-width="4" fill="none" stroke-linecap="round"/>`;
 
-const strawHat = (band, extra = '') => `<ellipse cx="100" cy="42" rx="76" ry="13" fill="#d9ab5c"/><ellipse cx="100" cy="39.5" rx="74" ry="11.5" fill="#f3d18c"/>
-  <path d="M63 39C62 8 78 1 100 1S138 8 137 39Q100 48 63 39Z" fill="#f3d18c"/><path d="M63 28Q100 38 137 28L137 39Q100 49 63 39Z" fill="${band}"/>
-  <path d="M74 12Q100 19 126 12M68 20Q100 28 132 20" stroke="#d9ab5c" stroke-width="2.5" fill="none"/>${extra}`;
-
-// Đồ đeo thêm theo điều kiện: kính râm khi nắng gắt, khẩu trang khi bụi mịn cao.
+// Đồ đeo thêm theo điều kiện: nón lá khi có nắng, kính râm khi nắng gắt, khẩu trang khi bụi mịn cao.
 export const EXTRAS = {
+  nonla: { hat: nonLa },
   glasses: { face: `<path d="M60 68H140" stroke="#ffc53d" stroke-width="5" stroke-linecap="round"/>
     <g fill="#ff9d2e" fill-opacity=".42" stroke="#ffc53d" stroke-width="4"><path d="M63 66H98V78C98 90 90 94 81 94S63 90 63 78Z"/><path d="M102 66H137V78C137 90 129 94 119 94S102 90 102 78Z"/></g>` },
   mask: { mask: `<path d="M60 92L44 84M140 92L156 84M62 110L46 98M138 110L154 98" stroke="#dcecff" stroke-width="3.5" stroke-linecap="round"/><path d="M60 91Q100 82 140 91L137 112Q100 126 63 112Z" fill="#eaf4ff"/><path d="M66 98Q100 91 134 98M67 106Q100 101 133 106" stroke="#a9c8ea" stroke-width="2.5" fill="none"/>` }
@@ -43,7 +42,6 @@ export const OUTFITS = {
     body: p => `<path d="M65 164H135L135 200H105L100 191L95 200H65Z" fill="#2c4fb8"/><path d="M100 178V191" stroke="#1d3a94" stroke-width="2.5"/>
       <path d="M64 141C64 126 80 121 100 121S136 126 136 141L135 173Q100 180 65 173Z" fill="#ff8a3d"/><path d="M84 124Q100 135 116 124" stroke="#fff3df" stroke-width="4.5" fill="none" stroke-linecap="round"/>
       <path d="M65 163Q100 170 135 163" stroke="#fff3df" stroke-width="5" fill="none"/><path d="M64 141C64 126 80 121 100 121S136 126 136 141L135 173Q100 180 65 173Z" fill="url(#${p}-shade)"/>`,
-    hat: strawHat('#e0533d'),
     'arm-l': () => upper(-1, '#ff8a3d'), 'arm-r': () => upper(1, '#ff8a3d')
   },
   mild: {
@@ -61,9 +59,9 @@ export const OUTFITS = {
     body: p => `<path d="M59 142C59 125 78 120 100 120S141 125 141 142L140 175C139 190 121 195 100 195S61 190 60 175Z" fill="#f0605a"/>
       <path d="M60 142Q100 151 140 142M60 158Q100 167 140 158M60 174Q100 184 140 174" stroke="#c9403f" stroke-width="3" fill="none"/>
       <path d="M100 121V194" stroke="#ffd6cf" stroke-width="3"/><path d="M59 142C59 125 78 120 100 120S141 125 141 142L140 175C139 190 121 195 100 195S61 190 60 175Z" fill="url(#${p}-shade)"/>`,
-    neck: () => `<path d="M115 128L124 160L137 156L128 124Z" fill="#ffe3a1"/><path d="M121 149L134 145" stroke="#e8a63a" stroke-width="4"/>
-      <path d="M64 126C70 115 130 115 136 126C138 140 62 140 64 126Z" fill="#ffd57a"/><path d="M80 120L77 134M100 119V137M120 120L123 134" stroke="#e8a63a" stroke-width="4"/>`,
-    hat: () => beanie,
+    neck: () => `<path d="M116 138L124 186L145 181L135 134Z" fill="#ffd057"/><path d="M121 163L141 158M123 174L143 169" stroke="#2f5bb8" stroke-width="5"/><path d="M126 186v7M133 184.5v7M140 183v7" stroke="#ffd057" stroke-width="4" stroke-linecap="round"/>
+      <path d="M52 136C52 124 148 124 148 136C150 158 50 158 52 136Z" fill="#f2b632"/><path d="M50 125C52 110 148 110 150 125C152 146 48 146 50 125Z" fill="#ffd057"/>
+      <path d="M66 118L62 138M84 121L82 141M116 121L118 141M134 118L138 138" stroke="#2f5bb8" stroke-width="5" stroke-linecap="round"/><path d="M50 126C54 146 146 146 150 126" stroke="#d99a1c" stroke-width="2.5" fill="none"/>`,
     ...sleeves('#f0605a', '#ffd6cf', 20)
   },
   rain: {
@@ -73,7 +71,7 @@ export const OUTFITS = {
     body: p => `<path d="M62 141C62 126 79 121 100 121S138 126 138 141L144 188C132 198 68 198 56 188Z" fill="#ffca2b"/>
       <path d="M100 124V195" stroke="#d99a08" stroke-width="2.5"/><circle cx="107" cy="171" r="3" fill="#d99a08"/><circle cx="107" cy="183" r="3" fill="#d99a08"/>
       <path d="M56 188C68 198 132 198 144 188" stroke="#d99a08" stroke-width="4" fill="none" stroke-linecap="round"/>`,
-    hood: () => `<rect x="33" y="21" width="134" height="107" rx="49" fill="#ffca2b"/><rect x="48" y="37" width="104" height="83" rx="34" fill="#d99a08"/>`,
+    neck: () => `<path d="M66 132C70 118 130 118 134 132C126 142 74 142 66 132Z" fill="#ffdc6b"/><path d="M66 132C74 142 126 142 134 132" stroke="#d99a08" stroke-width="3" fill="none"/>`,
     'leg-l': () => boot(-1, '#ffca2b', '#d99a08'), 'leg-r': () => boot(1, '#ffca2b', '#d99a08'),
     ...sleeves('#ffca2b', '#d99a08')
   }
@@ -111,13 +109,13 @@ export const OCCASIONS = {
   }
 };
 
-// Mặc đồ: phụ kiện của ngày thay mảnh cùng ô của trang phục (vd. mũ Noel thay mũ len).
+// Mặc đồ: phụ kiện của ngày thay mảnh cùng ô của trang phục (vd. khăn đóng ngày Tết).
 export function dress(root, prefix, outfit = '', occasion = '', extras = []) {
   const parts = {};
   for (const [slot, draw] of Object.entries(OUTFITS[outfit] ?? {})) parts[slot] = typeof draw === 'function' ? draw(prefix) : draw;
   Object.assign(parts, OCCASIONS[occasion]);
-  // Trời nóng vẫn đội nón; dịp Giáng sinh chỉ đổi băng nón cho hợp.
-  if (outfit === 'hot' && occasion === 'giang-sinh') parts.hat = strawHat('#d3202f', '<path d="M112 34q8-12 18-5q-7 9-18 5M112 34q-9-11-18-4q8 9 18 4" fill="#2f9e5b"/><circle cx="112" cy="34" r="4" fill="#ffcf4a"/>');
+  // Mũ theo thời tiết trước, theo dịp sau: mưa đã có ô nên không đội mũ, mũ Noel chỉ khi trời rét.
+  if (outfit === 'rain' || (occasion === 'giang-sinh' && outfit !== 'cold')) delete parts.hat;
   for (const x of extras) Object.assign(parts, EXTRAS[x]);
   const key = [outfit, occasion, ...extras].join('|');
   if (root.dataset.dressed === key) return;

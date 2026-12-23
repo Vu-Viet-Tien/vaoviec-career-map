@@ -21,7 +21,7 @@ export function contextLines(s, occasion) {
   const lines = [];
   if (s) lines.push(...(WEATHER[s.outfit]?.({ ...s, t: Math.round(s.temp) }) ?? []));
   if (s?.smog) lines.unshift(`Bụi mịn đang cao (AQI ${Math.round(s.aqi)}), ra ngoài nhớ đeo khẩu trang nhé 😷`);
-  if (s?.windy) lines.push('Gió to quá, giữ chặt mũ nhé! 🌬️');
+  if (s?.windy) lines.push('Gió to quá, đi đường cẩn thận nhé! 🌬️');
   if (s?.foggy) lines.push('Sương mù dày, đi đường cẩn thận nhé 🌫️');
   if (s?.humid) lines.push('Trời nồm ghê, mình phải tự hong khô đây 💧');
   if (s?.arid) lines.push('Trời hanh khô, nhớ uống nước và dưỡng ẩm nhé 💦');
@@ -35,4 +35,4 @@ export function contextLines(s, occasion) {
 }
 
 export const greeting = (s, occasion) => contextLines(s, occasion)[0];
-export const changeLine = s => ({ rain: 'Ơ, mưa rồi! Để mình lấy ô ☔', hot: 'Nóng lên rồi, mình thay đồ mát đây 😎', cold: 'Trời trở lạnh, mình mặc áo phao đây 🧣', cool: 'Se lạnh rồi, mình khoác hoodie nhé 🍂', mild: 'Thời tiết dễ chịu hơn rồi!' })[s.outfit];
+export const changeLine = s => ({ rain: 'Ơ, mưa rồi! Để mình lấy ô ☔', hot: 'Nóng lên rồi, mình thay đồ mát đây 😎', cold: 'Trời trở lạnh, mình quàng khăn dày đây 🧣', cool: 'Se lạnh rồi, mình khoác hoodie nhé 🍂', mild: 'Thời tiết dễ chịu hơn rồi!' })[s.outfit];
