@@ -1,9 +1,10 @@
 // NovaAnimation: máy trạng thái hoạt ảnh của VaVi.
-// Trạng thái nền: idle | listening | thinking | responding. Trạng thái ngắn (chạy xong tự về nền): jump | wave | excited.
+// Trạng thái nền: idle | listening | thinking | responding. Trạng thái ngắn (chạy xong tự về nền): jump | wave | excited | react
+// (react = cử chỉ theo trang phục: quạt, xoa tay, run, xoay ô; CSS chọn theo data-outfit).
 // CSS (nova.css) vẽ chuyển động theo data-state + data-face; file này chỉ quyết định khi nào đổi trạng thái.
 
-const FACES = { idle: 'neutral', jump: 'happy', wave: 'happy', excited: 'happy', thinking: 'think', listening: 'listen', responding: 'talk' };
-const ONE_SHOT = { jump: 1150, wave: 2600, excited: 1600 };
+const FACES = { idle: 'neutral', jump: 'happy', wave: 'happy', excited: 'happy', thinking: 'think', listening: 'listen', responding: 'talk', react: 'happy' };
+const ONE_SHOT = { jump: 1150, wave: 2600, excited: 1600, react: 2400 };
 
 const STAR = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l2.6 6.9 7.4.4-5.8 4.6 2 7.1L12 16.4l-6.2 4.1 2-7.1L2 8.8l7.4-.4z"/></svg>';
 const CHECK = '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M4 13l5 5L20 6"/></svg>';
@@ -61,6 +62,10 @@ export class NovaAnimation {
       this.burst('stars');
       this.later(() => this.burst('stars'), 520);
     }
+    if (state === 'react') {
+      const kind = { rain: 'drops', cold: 'snow', hot: 'sweat' }[this.root.dataset.outfit];
+      if (kind) this.later(() => this.burst(kind), 300);
+    }
     this.shotTimer = this.later(() => {
       this.root.classList.remove('is-jump');
       this.shot = null;
@@ -108,9 +113,11 @@ export class NovaAnimation {
     });
   }
 
+  // Giọt nước (giũ ô, mồ hôi) và bông tuyết 'drops' | 'sweat' | 'snow'.
   // Hạt sáng: 'land' = bụi sáng khi tiếp đất, 'stars' = sao và dấu tích khi vui.
   burst(kind) {
     if (!this.motion || !this.fx) return;
+    if (kind === 'drops' || kind === 'sweat' || kind === 'snow') return this.sprinkle(kind);
     const stars = kind === 'stars';
     const count = stars ? 9 : 6;
     for (let i = 0; i < count; i++) {
@@ -124,6 +131,21 @@ export class NovaAnimation {
         `--r:${(Math.random() - .5) * 240}deg;--d:${(stars ? .9 : .6) + Math.random() * .4}s;` +
         `--c:${stars && i % 3 === 1 ? '#4da3ff' : '#2fd8f0'};margin:${-size / 2}px 0 0 ${-size / 2}px`;
       el.innerHTML = stars ? (i % 3 === 2 ? CHECK : STAR) : DOT;
+      el.addEventListener('animationend', () => el.remove(), { once: true });
+      this.fx.append(el);
+    }
+  }
+
+  sprinkle(kind) {
+    const count = kind === 'sweat' ? 3 : 8;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('span');
+      el.className = 'nova-spark';
+      const side = i % 2 ? 1 : -1, size = kind === 'snow' ? 5 + Math.random() * 4 : 4 + Math.random() * 3;
+      const x = kind === 'sweat' ? 50 + side * 34 : 10 + Math.random() * 80, y = kind === 'sweat' ? 22 : -18 + Math.random() * 16;
+      el.style.cssText = `--x:${x}%;--y:${y}%;--s:${size}px;--dx:${side * (12 + Math.random() * 26)}%;--dy:${26 + Math.random() * 40}%;` +
+        `--r:0deg;--d:${1 + Math.random() * .8}s;--c:${kind === 'snow' ? '#a9d4ff' : '#4db2ff'};margin:${-size / 2}px 0 0 ${-size / 2}px`;
+      el.innerHTML = DOT;
       el.addEventListener('animationend', () => el.remove(), { once: true });
       this.fx.append(el);
     }

@@ -1,5 +1,6 @@
 // NovaMascot: hình robot VaVi vẽ bằng SVG, chia thành từng bộ phận (đầu, mắt, miệng, tay, chân)
 // để nova-animation.js và nova.css điều khiển riêng từng phần.
+// Các ô rỗng <g data-w="..."> là chỗ nova-outfits.js gắn quần áo và phụ kiện.
 // Mọi id trong <defs> có tiền tố riêng, nên có thể vẽ nhiều VaVi trên một trang (linh vật + avatar trong chat).
 
 function defs(p) {
@@ -69,6 +70,7 @@ function head(p) {
     <rect x="41" y="30" width="118" height="93" rx="42" fill="url(#${p}-shell)"/>
     <rect x="41" y="30" width="118" height="93" rx="42" fill="url(#${p}-shade)"/>
     <ellipse cx="72" cy="40" rx="20" ry="6" fill="#fff" opacity=".85" filter="url(#${p}-soft)"/>
+    <g class="nv-w" data-w="hood"></g>
     <g class="nv-ear">
       <circle cx="42" cy="80" r="15" fill="url(#${p}-blueball)"/>
       <circle cx="39.5" cy="80" r="9.5" fill="#0c2f73"/>
@@ -115,6 +117,7 @@ function head(p) {
         <ellipse class="nv-mouth-talk" cx="100" cy="99" rx="7" ry="4.5" fill="#62f4ff"/>
       </g>
     </g>
+    <g class="nv-w" data-w="face"></g><g class="nv-w" data-w="hat"></g><g class="nv-w" data-w="ears"></g>
   </g></g>`;
 }
 
@@ -126,14 +129,17 @@ function arm(p, side) {
     <path d="M${x(136)} 142L${x(149)} 158" stroke="url(#${p}-shell)" stroke-width="13" stroke-linecap="round"/>
     <g class="nv-forearm">
       <path d="M${x(149)} 158L${x(155)} 172" stroke="url(#${p}-blue)" stroke-width="12" stroke-linecap="round"/>
+      <g class="nv-w" data-w="forearm-${name}"></g>
       <g class="nv-hand">
         <circle cx="${x(157)}" cy="179" r="8.5" fill="url(#${p}-blueball)"/>
         <path d="M${x(151)} 183q${-side * 2} 6 ${side * 3} 7M${x(157)} 186.5v6.5M${x(163)} 183q${side * 2} 6 ${-side * 3} 7" stroke="#0d3a92" stroke-width="4.6" stroke-linecap="round" fill="none"/>
         <circle cx="${x(147.5)}" cy="176" r="3.6" fill="#1d5fd6"/>
+        ${side > 0 ? '<g class="nv-w" data-w="hand"></g>' : ''}
       </g>
     </g>
     <circle cx="${x(135)}" cy="140" r="10.5" fill="url(#${p}-blueball)"/>
     <circle cx="${x(135)}" cy="140" r="4" fill="none" stroke="#6ff4ff" stroke-width="1.6" opacity=".8"/>
+    <g class="nv-w" data-w="arm-${name}"></g>
   </g>`;
 }
 
@@ -143,6 +149,7 @@ function leg(p, side) {
     <path d="M${x(112)} 184L${x(114)} 199" stroke="url(#${p}-shell)" stroke-width="15" stroke-linecap="round"/>
     <path d="M${x(103)} 206C${x(103)} 199 ${x(108)} 196 ${x(114)} 196S${x(126)} 199 ${x(126)} 206C${x(126)} 211 ${x(120)} 213 ${x(114)} 213S${x(103)} 211 ${x(103)} 206Z" fill="url(#${p}-blue)"/>
     <path d="M${x(106)} 209Q${x(114)} 213 ${x(123)} 209" stroke="#6ff4ff" stroke-width="1.6" fill="none" opacity=".7"/>
+    <g class="nv-w" data-w="leg-${side < 0 ? 'l' : 'r'}"></g>
   </g>`;
 }
 
@@ -156,6 +163,7 @@ function torso(p) {
       <path d="M60 123H140V140Q100 133 60 140Z" fill="#1c3d7a" opacity=".12"/>
     </g>
     <ellipse cx="84" cy="134" rx="10" ry="4" fill="#fff" opacity=".8" filter="url(#${p}-soft)"/>
+    <g class="nv-w" data-w="body"></g>
     <circle cx="100" cy="149" r="12.5" fill="#c7d3e2"/>
     <circle cx="100" cy="149" r="10" fill="#0b2a63"/>
     <circle class="nv-core nv-light" cx="100" cy="149" r="7.6" fill="url(#${p}-core)" filter="url(#${p}-glow)"/>
@@ -166,9 +174,10 @@ export function createMascotSVG(prefix = 'nova') {
   return `<svg class="nova-svg" viewBox="0 0 200 222" aria-hidden="true" focusable="false">
     ${defs(prefix)}
     <g class="nv-rig">
-      ${leg(prefix, -1)}${leg(prefix, 1)}
+      <g class="nv-w" data-w="back"></g>${leg(prefix, -1)}${leg(prefix, 1)}
       ${torso(prefix)}
       ${arm(prefix, -1)}${arm(prefix, 1)}
+      <g class="nv-w" data-w="neck"></g>
       ${head(prefix)}
     </g>
   </svg>`;

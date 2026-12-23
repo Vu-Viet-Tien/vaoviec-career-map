@@ -17,6 +17,7 @@ const api = {
   '/api/vote': (await import('../api/vote.js')).default,
   '/api/comments': (await import('../api/comments.js')).default,
   '/api/community': (await import('../api/community.js')).default,
+  '/api/weather': (await import('../api/weather.js')).default,
   '/api/career': (await import('../api/career.js')).default
 };
 

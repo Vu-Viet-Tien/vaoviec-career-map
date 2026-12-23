@@ -1,5 +1,11 @@
 # Changelog
 
+## 23/12/2026 · Thời tiết cho Trang chủ và VaVi
+- Nền Trang chủ đổi theo thời tiết (nắng, mây, mưa, dông, lạnh có tuyết trang trí, đêm trăng sao), có cả chế độ tối. Dừng khi chuyển tab hoặc cuộn qua; cảnh tĩnh khi máy bật giảm chuyển động.
+- VaVi mặc đồ theo nhiệt độ cảm nhận và mưa, thêm phụ kiện theo dịp (Tết, Trung thu, 8/3, 20/10, 30/4, 2/9, 20/11, Giáng sinh, thứ Hai, cuối tuần), cử chỉ và lời thoại tương ứng.
+- Nút thời tiết ở góc Trang chủ: tắt hiệu ứng, chọn thành phố, nguồn dữ liệu. Điều khoản mục 2 bổ sung cách dùng vị trí.
+- API mới `/api/weather` (Open-Meteo), lưu tạm 30 phút theo khu vực.
+
 ## 13/12/2026 · Feedback "Sửa CV + Map", "Sửa hiển thị" và "NOTE"
 
 ### Tạo bản đồ nghề (Hồ sơ → Sở thích → Gợi ý nghề)

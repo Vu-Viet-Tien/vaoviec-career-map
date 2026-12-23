@@ -31,6 +31,7 @@ Khóa `GEMINI_API_KEY` đặt trong Vercel → Project → Settings → Environm
 - `dist/ds.css`, `dist/ui.js` — design system dùng chung; `dist/theme-dark.css` — chế độ tối (nút trên header, lưu `vaoviec-theme`).
 - `dist/workspace/talent-acquisition.html` và `dist/workspace/talent-acquisition-assets/` — Workspace VaVi: `case.js` (nội dung case), `app.js` (logic), `style.css`, ảnh văn phòng, PDF JD và PDF.js.
 - `dist/nova/` — trợ lý VaVi ở góc phải dưới mọi trang: `nova-mascot.js` (robot SVG), `nova-animation.js` (trạng thái hoạt ảnh), `nova-speech-bubble.js`, `nova-chat-window.js`, `nova-assistant.js` (gắn tất cả, gọi `/api/assistant`), `nova.css`.
+- `dist/weather/` + `api/weather.js` — thời tiết cho nền Trang chủ và trang phục VaVi: `weather-service.js` (lấy dữ liệu, tùy chọn, sự kiện `vv:weather`), `day-info.js` (dịp trong năm; bảng ngày âm lịch tới 2031), `cities.js`, `hero-weather.js/.css` (nền động). Trang phục ở `dist/nova/nova-outfits.js`, lời thoại ở `dist/nova/nova-lines.js`. Xem thử: `/?thoitiet=nong|nang|may|mat|mua|dong|lanh&ngay=2027-02-06&dem=1`. Nguồn Open-Meteo miễn phí chỉ cho mục đích phi thương mại: trước khi thu phí cần mua gói hoặc đổi nguồn.
 - `lib/gemini.js` — gọi Gemini với chuỗi model dự phòng. `lib/review-core.js` — rubric chấm bài. `lib/assistant-core.js` — lời nhắc của VaVi (ngữ cảnh nghề và nhiệm vụ do server tự đọc; chế độ Thử sức không đưa đáp án).
 - `api/review.js`, `api/assistant.js` là hàm Vercel; `scripts/dev-server.mjs` là máy chủ local.
 

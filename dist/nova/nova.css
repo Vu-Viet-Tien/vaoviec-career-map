@@ -450,6 +450,50 @@ body.laptop-mode .nova-root { --nova-bottom: 58px; }
 
 .nova-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* ---------- Trang phục và phụ kiện (nova-outfits.js) ---------- */
+.nova-root .nv-new { animation: nv-dress .5s ease-out both; }
+@keyframes nv-dress { from { opacity: 0; transform: translateY(-8px); } }
+.nova-root .nv-umbrella, .nova-root .nv-canopy, .nova-root .nv-lantern, .nova-root .nv-flag { transform-box: view-box; }
+.nova-root .nv-umbrella { transform-origin: 40px 138px; transform: rotate(7deg); }
+.nova-root .nv-canopy { transform-origin: 40px -64px; }
+.nova-root .nv-lantern { transform-origin: 186px 150px; animation: nv-sway 2.6s ease-in-out infinite; }
+.nova-root .nv-flag { transform-origin: 170px 143px; animation: nv-flag 1.4s ease-in-out infinite; }
+.nova-root .nv-steam { animation: nv-glow 2s ease-in-out infinite; }
+@keyframes nv-flag { 50% { transform: skewY(-5deg) scaleX(.95); } }
+
+/* Cầm ô: tay trái luôn gập giữ cán, các động tác khác chỉ dùng tay phải. */
+.nova-root[data-outfit="rain"] .nv-arm-l { animation: none !important; transform: none !important; }
+.nova-root[data-outfit="rain"] .nv-arm-l .nv-forearm { animation: none !important; transform: rotate(130deg) !important; }
+.nova-root[data-outfit="rain"] .nova-bubble { bottom: 124%; }
+/* Cầm đồ ở tay phải: chỉ nhấc nhẹ để đồ vật không che mặt. */
+.nova-root.has-prop .nv-arm-r { animation: nv-prop 3.8s ease-in-out infinite !important; }
+.nova-root.has-prop .nv-arm-r .nv-forearm { animation: none !important; transform: none !important; }
+.nova-root.has-prop:is([data-state="wave"], [data-state="excited"], [data-state="react"], .is-jump) .nv-arm-r { animation: nv-prop-show .55s ease-in-out infinite alternate !important; }
+@keyframes nv-prop { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(2deg); } }
+@keyframes nv-prop-show { from { transform: rotate(-12deg); } to { transform: rotate(-34deg); } }
+.nova-root.has-prop:not([data-outfit="rain"])[data-state="wave"] .nv-arm-l { animation: none; transform: rotate(128deg); }
+.nova-root.has-prop:not([data-outfit="rain"])[data-state="wave"] .nv-arm-l .nv-forearm { animation: nv-wave .42s ease-in-out infinite alternate; }
+
+/* Cử chỉ theo thời tiết (data-state="react"). */
+.nova-root[data-state="react"][data-outfit="hot"] .nv-arm-l { animation: none; transform: rotate(96deg); }
+.nova-root[data-state="react"][data-outfit="hot"] .nv-arm-l .nv-forearm { animation: nv-fan .2s ease-in-out infinite alternate; }
+.nova-root[data-state="react"][data-outfit="hot"] .nv-head { transform: rotate(-6deg); }
+@keyframes nv-fan { from { transform: rotate(10deg); } to { transform: rotate(60deg); } }
+.nova-root[data-state="react"]:is([data-outfit="cool"], [data-outfit="cold"]) .nv-arm-l { animation: none; transform: rotate(-16deg); }
+.nova-root[data-state="react"]:is([data-outfit="cool"], [data-outfit="cold"]) .nv-arm-r { animation: none; transform: rotate(16deg); }
+.nova-root[data-state="react"]:is([data-outfit="cool"], [data-outfit="cold"]) .nv-arm-l .nv-forearm { animation: nv-rub-l .22s ease-in-out infinite alternate; }
+.nova-root[data-state="react"]:is([data-outfit="cool"], [data-outfit="cold"]) .nv-arm-r .nv-forearm { animation: nv-rub-r .22s ease-in-out infinite alternate; }
+@keyframes nv-rub-l { from { transform: rotate(-66deg); } to { transform: rotate(-88deg); } }
+@keyframes nv-rub-r { from { transform: rotate(88deg); } to { transform: rotate(66deg); } }
+.nova-root[data-state="react"][data-outfit="cold"] .nova-jump { animation: nv-shiver .11s linear 16 alternate; }
+@keyframes nv-shiver { from { transform: translateX(-1.4%); } to { transform: translateX(1.4%); } }
+.nova-root[data-state="react"][data-outfit="rain"] .nv-umbrella { animation: nv-umbrella .6s ease-in-out infinite alternate; }
+.nova-root[data-state="react"][data-outfit="rain"] .nv-canopy { animation: nv-canopy .4s ease-in-out infinite alternate; }
+@keyframes nv-umbrella { from { transform: rotate(-1deg); } to { transform: rotate(13deg); } }
+@keyframes nv-canopy { to { transform: scaleX(.86); } }
+.nova-root[data-state="react"][data-outfit="mild"] .nv-arm-l { animation: none; transform: rotate(128deg); }
+.nova-root[data-state="react"][data-outfit="mild"] .nv-arm-l .nv-forearm { animation: nv-wave .42s ease-in-out infinite alternate; }
+
 /* ---------- Giảm chuyển động ---------- */
 @media (prefers-reduced-motion: reduce) {
   .nova-root *, .nova-root *::before, .nova-root *::after { animation: none !important; }

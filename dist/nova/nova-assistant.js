@@ -5,6 +5,9 @@ import { createMascotSVG } from './nova-mascot.js';
 import { NovaAnimation } from './nova-animation.js';
 import { NovaSpeechBubble } from './nova-speech-bubble.js';
 import { NovaChatWindow } from './nova-chat-window.js';
+import { dress } from './nova-outfits.js';
+import { contextLines, greeting, changeLine } from './nova-lines.js';
+import * as wx from '../weather/weather-service.js';
 
 const API = '/api/assistant';
 const HISTORY_KEY = 'vaoviec-nova-chat';
@@ -75,9 +78,22 @@ class NovaAssistant {
 
     this.history = store.read();
     this.lastInteraction = Date.now();
+    this.bubbles = 0;
+    this.wear(wx.current);
+    addEventListener('vv:weather', e => this.wear(e.detail, e.previous));
     this.bind();
     this.restore();
     this.schedule();
+  }
+
+  // Thay đồ theo thời tiết và ngày. Tắt hiệu ứng thời tiết thì VaVi về hình gốc.
+  wear(s, previous) {
+    const occasion = wx.prefs.on ? wx.today() : '';
+    dress(this.root, 'nova-m', s?.outfit, occasion);
+    this.bubble.extra = wx.prefs.on ? contextLines(s, occasion) : [];
+    if (!s || !previous || previous.outfit === s.outfit || this.open) return;
+    this.anim.play('react');
+    if (this.bubbles < 4) { this.bubbles++; this.lastBubble = Date.now(); this.bubble.say(changeLine(s), 4200); }
   }
 
   bind() {
@@ -106,7 +122,6 @@ class NovaAssistant {
 
   // Nhịp tự động khi người dùng không tương tác: thỉnh thoảng nhảy, đôi khi chào bằng bong bóng thoại.
   schedule() {
-    let bubbles = 0;
     const greetedKey = 'vaoviec-nova-greeted';
     let greeted = false;
     try { greeted = sessionStorage.getItem(greetedKey) === '1'; } catch { /* bỏ qua */ }
@@ -114,8 +129,8 @@ class NovaAssistant {
       this.anim.later(() => {
         if (this.open) return;
         this.anim.play('wave');
-        this.bubble.say(typeof window.novaTips === 'function' ? 'Cần gợi ý cho việc đang làm? Bấm vào mình nhé 👋' : firstRun() ? 'Lần đầu ghé? Bấm vào mình để biết nên bắt đầu từ đâu 👋' : 'Xin chào! Mình là VaVi 👋', 5000);
-        bubbles++;
+        this.bubble.say(typeof window.novaTips === 'function' ? 'Cần gợi ý cho việc đang làm? Bấm vào mình nhé 👋' : firstRun() ? 'Lần đầu ghé? Bấm vào mình để biết nên bắt đầu từ đâu 👋' : (wx.prefs.on && greeting(wx.current, wx.today())) || 'Xin chào! Mình là VaVi 👋', 5000);
+        this.bubbles++;
         try { sessionStorage.setItem(greetedKey, '1'); } catch { /* bỏ qua */ }
       }, 1800);
     }
@@ -123,20 +138,22 @@ class NovaAssistant {
       const idle = Date.now() - this.lastInteraction > 6000;
       if (!document.hidden && idle && !this.open && !this.anim.shot) {
         const roll = Math.random();
-        if (bubbles < 4 && roll < .3 && Date.now() - (this.lastBubble ?? 0) > 40000) {
-          bubbles++;
+        if (this.bubbles < 4 && roll < .3 && Date.now() - (this.lastBubble ?? 0) > 40000) {
+          this.bubbles++;
           this.lastBubble = Date.now();
           const text = this.bubble.next();
-          this.anim.play(bubbles % 2 ? 'wave' : 'jump');
+          this.anim.play(this.root.dataset.outfit ? 'react' : this.bubbles % 2 ? 'wave' : 'jump');
           this.bubble.say(text, 4000);
-        } else if (roll < .78) {
+        } else if (roll < .6 && this.root.dataset.outfit) {
+          this.anim.play('react');
+        } else if (roll < .82) {
           this.anim.play('jump');
         } else {
           this.anim.play('excited');
         }
       }
       tick();
-    }, 9000 + Math.random() * 7000);
+    }, 8000 + Math.random() * 6000);
     this.lastBubble = Date.now();
     tick();
   }

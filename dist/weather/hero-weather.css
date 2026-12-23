@@ -1,0 +1,95 @@
+/* Nền động Trang chủ theo thời tiết. Chỉ dùng opacity và transform để chuyển cảnh nhẹ máy. */
+.wx, .wx-sky, .wx-stars, .wx-clouds, .wx-flash { position: absolute; inset: 0; pointer-events: none; }
+.wx { z-index: -1; overflow: hidden; --wx-clear: radial-gradient(ellipse 52% 83% at 50% 42%, transparent 42%, #000 100%); }
+.wx-sky, .wx-stars, .wx-sun, .wx-moon, .wx-clouds, .wx-fall { opacity: 0; transition: opacity 1.2s ease; }
+.wx-sky, .wx-stars, .wx-clouds { -webkit-mask-image: var(--wx-clear); mask-image: var(--wx-clear); }
+
+.wx-sky-sunny { background: radial-gradient(ellipse 60% 80% at 0% 0%, #ffdf8f 0%, #ffeec4 34%, #fff4d800 72%), linear-gradient(200deg, #9fd8ff, #d5efff 60%, #fff3d6); }
+.wx-sky-cloudy { background: linear-gradient(#b4c6d9, #d3dfea 55%, #eaf0f6); }
+.wx-sky-rain { background: linear-gradient(#94afc9, #b9cee1 55%, #dbe7f1); }
+.wx-sky-storm { background: linear-gradient(#7189a8, #9db3cb 55%, #cad8e6); }
+.wx-sky-snow { background: linear-gradient(#a3c9ec, #c6dff5 55%, #eef6fd); }
+.wx-sky-night { background: linear-gradient(#7d8fd0, #a9b6e6 50%, #d9e0f7); }
+.wx[data-sky="sunny"][data-time="day"] .wx-sky-sunny, .wx[data-sky="cloudy"] .wx-sky-cloudy, .wx[data-sky="rain"] .wx-sky-rain,
+.wx[data-sky="storm"] .wx-sky-storm, .wx[data-sky="snow"] .wx-sky-snow { opacity: 1; }
+.wx[data-time="night"] .wx-sky-night { opacity: .85; }
+.wx[data-time="night"][data-sky="sunny"] .wx-sky-night { opacity: 1; }
+
+/* Mặt trời: đĩa sáng và tia quay chậm ở góc trái trên. */
+.wx-sun { position: absolute; left: clamp(-70px, 1vw, 30px); top: clamp(-50px, 1vw, 24px); width: clamp(120px, 13vw, 210px); aspect-ratio: 1; }
+.wx-disc, .wx-rays { position: absolute; border-radius: 50%; }
+.wx-disc { inset: 27%; background: radial-gradient(circle at 40% 36%, #fff6cf, #ffd95e 48%, #ffb930); box-shadow: 0 0 50px 14px #ffd76699, 0 0 130px 60px #ffe9a866; }
+.wx-rays { inset: -260%; background: repeating-conic-gradient(#ffd45e 0 7deg, transparent 13deg 24deg, #ffe28f 30deg, transparent 37deg 45deg); -webkit-mask-image: radial-gradient(circle, transparent 5%, #000a 9%, #0004 28%, transparent 62%); mask-image: radial-gradient(circle, transparent 5%, #000a 9%, #0004 28%, transparent 62%); opacity: .55; animation: wx-spin 110s linear infinite; }
+.wx[data-sky="sunny"][data-time="day"] .wx-sun { opacity: 1; }
+@keyframes wx-spin { to { transform: rotate(1turn); } }
+
+.wx-moon { position: absolute; left: 6%; top: 8%; width: clamp(52px, 5.5vw, 88px); filter: drop-shadow(0 0 22px #fff6cfcc); }
+.wx-moon svg { display: block; fill: #fff3c4; }
+.wx[data-time="night"]:is([data-sky="sunny"], [data-sky="snow"]) .wx-moon, .wx[data-time="night"]:is([data-sky="sunny"], [data-sky="snow"]) .wx-stars { opacity: 1; }
+.wx-stars i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px #fffc; animation: wx-twinkle 5s var(--d) ease-in-out infinite; }
+@keyframes wx-twinkle { 50% { opacity: .25; } }
+
+.wx[data-sky="cloudy"] .wx-clouds { opacity: 1; }
+.wx:is([data-sky="rain"], [data-sky="storm"]) .wx-clouds { opacity: .8; }
+.wx[data-sky="sunny"] .wx-clouds { opacity: .55; }
+.wx-cloud { position: absolute; left: 0; width: var(--w); fill: #fff; opacity: .85; will-change: transform; animation: wx-drift var(--t) var(--d) linear infinite; }
+.wx-cloud-1 { --w: 260px; --t: 130s; --d: -12s; top: 5%; }
+.wx-cloud-2 { --w: 180px; --t: 165s; --d: -150s; top: 24%; opacity: .65; }
+.wx-cloud-3 { --w: 320px; --t: 150s; --d: -126s; top: 7%; }
+.wx-cloud-4 { --w: 210px; --t: 185s; --d: -22s; top: 46%; opacity: .55; }
+.wx-cloud-5 { --w: 160px; --t: 140s; --d: -72s; top: 1%; opacity: .7; }
+.wx:is([data-sky="rain"], [data-sky="storm"]) .wx-cloud { fill: #e4ecf5; }
+@keyframes wx-drift { from { transform: translateX(-340px); } to { transform: translateX(100vw); } }
+
+/* Lớp đang ẩn thì không vẽ, để nhẹ máy. */
+.wx:not([data-sky="sunny"][data-time="day"]) .wx-sun, .wx:not([data-time="night"]) :is(.wx-stars, .wx-moon), .wx:is([data-sky="snow"], :not([data-sky])) .wx-clouds { visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; }
+.wx:not([data-sky="sunny"][data-time="day"]) .wx-rays, .wx:not([data-time="night"]) .wx-stars i, .wx:is([data-sky="snow"], :not([data-sky])) .wx-cloud { animation-play-state: paused; }
+
+/* Vùng giữa giữ hạt rất nhạt để không cản chữ. */
+.wx-fall { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(ellipse 48% 74% at 50% 42%, #0005 50%, #000 100%); mask-image: radial-gradient(ellipse 48% 74% at 50% 42%, #0005 50%, #000 100%); }
+.wx:is([data-sky="rain"], [data-sky="storm"], [data-sky="snow"]) .wx-fall { opacity: 1; }
+.wx-flash { opacity: 0; background: linear-gradient(#fff, #fff0 80%); }
+
+/* ---------- Nút và bảng tùy chọn ---------- */
+.wx-ui { position: absolute; right: clamp(10px, 2.4vw, 36px); top: 14px; z-index: 3; text-align: left; font-size: 13px; }
+.wx-pill { display: flex; align-items: center; gap: 7px; min-height: 36px; margin-left: auto; padding: 6px 13px; border: 1px solid #c9dcf0; border-radius: 999px; background: #ffffffd9; color: #17407c; font: inherit; font-weight: 600; cursor: pointer; }
+.wx-pill:hover { background: #fff; border-color: #8db6f2; }
+.wx-pill svg { width: 18px; height: 18px; flex: none; }
+.wx-pop { width: min(270px, calc(100vw - 24px)); margin-top: 8px; padding: 14px 16px; border: 1px solid #d5e2f2; border-radius: 16px; background: #fff; color: #22385f; box-shadow: 0 18px 40px #12305b2b; }
+.wx-pop[hidden] { display: none; }
+.wx-pop label { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; font-weight: 600; }
+.wx-pop select { max-width: 150px; min-height: 34px; padding: 4px 8px; border: 1px solid #c9d7ec; border-radius: 9px; background: #f7faff; color: inherit; font: inherit; }
+.wx-pop select:disabled { opacity: .5; }
+.wx-pop p { margin: 8px 0 0; color: #52647f; font-size: 12px; line-height: 1.45; }
+.wx-pop a { color: #1b4fc4; }
+.wx-switch input { appearance: none; flex: none; position: relative; width: 40px; height: 24px; margin: 0; border-radius: 99px; background: #a9b8cc; cursor: pointer; transition: background .2s; }
+.wx-switch input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.wx-switch input:checked { background: #1b5fe0; }
+.wx-switch input:checked::after { transform: translateX(16px); }
+.wx-ui :is(button, input, select, a):focus-visible { outline: 3px solid #7198ec; outline-offset: 2px; }
+
+/* ---------- Chế độ tối ---------- */
+html[data-theme="dark"] .wx-sky-sunny { background: radial-gradient(ellipse 60% 80% at 0% 0%, #6b5426 0%, #3a3a3e 38%, #13213d00 74%), linear-gradient(200deg, #1b4a7a, #122a4a); }
+html[data-theme="dark"] .wx-sky-cloudy { background: linear-gradient(#2b3a52, #1a2740 60%, #0f1a2e); }
+html[data-theme="dark"] .wx-sky-rain { background: linear-gradient(#1d3350, #14263f 60%, #0d1a2e); }
+html[data-theme="dark"] .wx-sky-storm { background: linear-gradient(#1c2640, #141d33 60%, #0c1424); }
+html[data-theme="dark"] .wx-sky-snow { background: linear-gradient(#254a75, #18304f 60%, #0f1d33); }
+html[data-theme="dark"] .wx-sky-night { background: linear-gradient(#171d4a, #121a3a 55%, #0c1328); }
+html[data-theme="dark"] .wx-rays { opacity: .16; }
+html[data-theme="dark"] .wx-disc { box-shadow: 0 0 60px 12px #ffd76655; }
+html[data-theme="dark"] .wx-cloud { fill: #51658a; opacity: .5; }
+html[data-theme="dark"] .wx-flash { background: linear-gradient(#a9c6ff99, #a9c6ff00 80%); }
+html[data-theme="dark"] .wx-pill { background: #16213ae6; border-color: #2f4778; color: #dbe6f7; }
+html[data-theme="dark"] .wx-pop { background: #121b2e; border-color: #2a3a5c; color: #e6edf8; }
+html[data-theme="dark"] .wx-pop select { background: #0f1729; border-color: #33466b; }
+html[data-theme="dark"] .wx-pop p { color: #a9b8d0; }
+html[data-theme="dark"] .wx-pop a { color: #8fb8f5; }
+
+@media (max-width: 700px) {
+  .wx-ui { top: 8px; }
+  .wx-pill { min-height: 32px; padding: 4px 11px; font-size: 12px; }
+  .wx-cloud { scale: .6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wx *, .wx-ui * { animation-play-state: paused !important; transition: none !important; }
+}
