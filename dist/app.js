@@ -858,7 +858,8 @@ function missionInfo(mission) {
   const pastVersions = pastRuns.reduce((n, run) => n + run.versions.length, 0);
   const past = pastRuns.flatMap((run, r) => run.versions.map((sub, i) => versionOf(sub, i, { past: true, run: pastRuns.length - r, mode: run.mode ?? "" })));
   const started = !!(state && (state.introSeen || state.posts?.length || Object.keys(state.people ?? {}).length));
-  const status = !state ? "new" : state.submission ? "submitted" : started ? "progress" : "new";
+  // Đã nộp ở lượt trước rồi bấm "Chơi lại case" mà chưa làm gì ở lượt mới: vẫn là bài đã nộp, không phải nghề chưa thử.
+  const status = state?.submission ? "submitted" : started ? "progress" : pastVersions ? "submitted" : "new";
   const versions = subs.map((sub, i) => versionOf(sub, i));
   const lastSubmittedAt = Math.max(0, ...versions.map(v => v.at), ...past.map(v => v.at));
   return {
@@ -890,7 +891,7 @@ const { branches, roles } = careerData;
 const industries = new Map(branches.map(branch => [branch.industry_id, branch.industry_group]));
 const rolesById = new Map(roles.map(role => [role.role_id, role]));
 // Danh mục 19/11: tên lĩnh vực đầy đủ hiện ở gốc cây; tab dùng nhãn ngắn để 6 lĩnh vực vừa một hàng.
-const industryTabs = { HR: "Nhân sự", MKT: "Marketing", FIN: "Tài chính & Ngân hàng", OPS: "Kinh doanh & Vận hành", SC: "Chuỗi cung ứng", DATA: "Dữ liệu" };
+const industryTabs = Object.fromEntries(Object.entries(INDUSTRY_TONES).map(([id, t]) => [id, t.label]));
 // Nhãn loại nguồn: JD Việt Nam hay khung nghề (Dev_Guide: khung nghề không phải điều kiện tuyển dụng Việt Nam).
 const basisNote = {
   professional_framework: "Nội dung tổng hợp từ khung nghề chuyên môn, chưa phải JD doanh nghiệp Việt Nam.",
@@ -1379,7 +1380,7 @@ function setDescription(text) {
 }
 const pages = {
   "#/workspace": { key: "workspace", el: "#hub", title: "Workspace", desc: "82 mô phỏng công việc tại NOVA Commerce, có chế độ Làm quen và Thử sức, chấm AI theo 4 tiêu chí.", draw: () => renderHub() },
-  "#/ho-so": { key: "profile", el: "#profile", title: "Hồ sơ trải nghiệm", desc: "Hồ sơ trải nghiệm: bài làm, kỹ năng đã thể hiện và minh chứng thực hành của bạn.", draw: () => { renderProfile(); window.vvCommunity?.mountFeatured(document.querySelector("#profile")); } },
+  "#/ho-so": { key: "profile", el: "#profile", title: "Hồ sơ trải nghiệm", desc: "Hồ sơ trải nghiệm: bài làm, kỹ năng đã thể hiện và minh chứng thực hành của bạn.", draw: () => { renderProfile(); } },
   // Đề xuất của Nhi và Hà Anh (07/12): apply.js, company-map.js.
   "#/ung-tuyen": { key: "apply", el: "#apply", title: "Ứng tuyển", desc: "Đối chiếu JD, CV từ bài làm, luyện vòng tuyển dụng và theo dõi đơn ứng tuyển.", draw: () => applyPage.render() },
   // Tab "tính năng" trong sheet (11/12): practice.js. Các trang này nhận tham số, ví dụ #/luyen-tap?tab=ngan.

@@ -79,6 +79,8 @@ function initials(name) {
 const avatarMarkup = account => (window.vv?.avatarSrc() || account.picture)
   ? `<span class="account-avatar has-photo" aria-hidden="true"><img src="${escapeHeader(window.vv?.avatarSrc() || account.picture)}" alt="" referrerpolicy="no-referrer"></span>`
   : `<span class="account-avatar" aria-hidden="true">${escapeHeader(initials(account.name))}</span>`;
+// Che bớt email khi hiện trên trang: vu••••@gmail.com
+const maskEmail = email => String(email ?? "").replace(/^(.{1,2})[^@]*@/, "$1••••@");
 function accountMarkup() {
   const account = readAccount();
   if (!account?.id) return '<button type="button" class="account-login" data-account="login">Đăng nhập</button>';
@@ -86,7 +88,7 @@ function accountMarkup() {
   return `<button type="button" class="account-chip" data-account="menu" aria-haspopup="menu" aria-expanded="false">
       ${avatarMarkup(account)}<span class="account-name">${escapeHeader(first)}</span></button>
     <div class="account-menu" role="menu" hidden>
-      <p><strong>${escapeHeader(account.name)}</strong><span>${escapeHeader(account.email)}</span>${account.school ? `<span>${escapeHeader(account.school)}</span>` : ""}</p>
+      <p><strong>${escapeHeader(account.name)}</strong><span>${escapeHeader(maskEmail(account.email))}</span>${account.school ? `<span>${escapeHeader(account.school)}</span>` : ""}</p>
       <p class="account-sync" data-sync-status>${syncLabel()}</p>
       <a role="menuitem" href="/#/ho-so">Hồ sơ trải nghiệm</a>
       <a role="menuitem" href="/#/career-map?for-you">Nghề dành cho bạn</a>

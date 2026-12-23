@@ -4,7 +4,7 @@
 const community = (() => {
   const KINDS = { "bai-lam": "Bài làm", "hoi-dap": "Hỏi đáp", "ung-tuyen": "Ứng tuyển", "hanh-trinh": "Hành trình", "tai-nguyen": "Tài nguyên" };
   const KIND_HINT = { "tai-nguyen": "Gợi ý một link hữu ích (bài viết, khoá học miễn phí, công cụ). Mọi tài nguyên được duyệt trước khi hiện.", "bai-lam": "Chia sẻ cách bạn làm một mô phỏng, kèm điểm 4 tiêu chí.", "hoi-dap": "Hỏi điều bạn đang vướng về nghề, case hay kỹ năng.", "ung-tuyen": "CV, phỏng vấn, quy trình tuyển: kinh nghiệm của bạn.", "hanh-trinh": "Câu chuyện thử nghề và chọn hướng đi của bạn." };
-  const IND = { HR: "Nhân sự", MKT: "Marketing", FIN: "Tài chính", OPS: "Kinh doanh & Vận hành", SC: "Chuỗi cung ứng", DATA: "Dữ liệu" };
+  const IND = Object.fromEntries(Object.entries(INDUSTRY_TONES).map(([id, t]) => [id, t.label])); // tên lĩnh vực: hub.js
   const DRAFT = "vaoviec-cd-draft";
   const root = () => document.querySelector("#community");
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -357,7 +357,7 @@ const community = (() => {
         }
         if (act === "save") { detail.item.saved = res.saved; feed.key = ""; window.vvToast?.(res.saved ? "Đã lưu. Xem lại ở tab Đã lưu." : "Đã bỏ lưu.", "success"); return paintPost(); }
         if (act === "report") { window.vvToast?.(res.hidden ? "Cảm ơn bạn. Bài đã tạm ẩn để xem lại." : "Cảm ơn bạn đã báo cáo. Quản trị viên sẽ xem.", "success"); b.remove(); return; }
-        if (act === "feature") { detail.item.featured = res.featured; window.vvToast?.(res.featured ? "Đã ghim lên mục Bài nổi bật trên Hồ sơ." : "Đã bỏ khỏi Hồ sơ.", "success"); return paintPost(); }
+        if (act === "feature") { detail.item.featured = res.featured; pinned.at = 0; window.vvToast?.(res.featured ? "Đã ghim lên mục Bài nổi bật trên Hồ sơ." : "Đã bỏ khỏi Hồ sơ.", "success"); return paintPost(); }
         if (act === "pin") { detail.item.pinned = res.pinned; feed.key = ""; return paintPost(); }
         if (act === "approve" || act === "reject" || (act === "delete" && r.view === "admin")) { queue.items = queue.items.filter(p => p.id !== id); window.vvToast?.(act === "approve" ? "Đã duyệt bài." : act === "reject" ? "Đã từ chối bài." : "Đã xoá bài.", "success"); return paintQueue(); }
         if (act === "delete") { feed.key = ""; window.vvToast?.("Đã xoá bài.", "success"); location.hash = "#/cong-dong"; }
@@ -366,20 +366,20 @@ const community = (() => {
     addEventListener("vaoviec:account", () => { if (!el.hidden) { feed.key = ""; detail.id = ""; render(); } });
   }
 
-  // "Bài nổi bật" trên Hồ sơ: bài của chính mình đã bấm "Ghim lên hồ sơ".
+  // Bài viết của chính mình đã bấm "Ghim lên hồ sơ": hiện trong khối Bài nổi bật (chỗ [data-cd-featured], profile.js).
+  // Hồ sơ vẽ lại sau mỗi thao tác nên giữ kết quả trong 1 phút, không gọi máy chủ liên tục.
+  let pinned = { at: 0, uid: "", items: [] };
   async function mountFeatured(page) {
-    if (!page || !signedIn()) return;
-    page.querySelector(".cd-featured")?.remove();
-    const sec = document.createElement("section");
-    sec.className = "hub-section cd-featured";
-    sec.setAttribute("aria-labelledby", "cd-feat-h");
-    sec.innerHTML = '<h2 id="cd-feat-h">Bài nổi bật</h2><p class="cd-loading" role="status">Đang tải…</p>';
-    page.append(sec);
+    const slot = page?.querySelector("[data-cd-featured]"), uid = readAccount()?.id;
+    if (!slot || !uid) return;
+    const paint = el => { el.innerHTML = pinned.items.length ? `<h3>Bài viết đã ghim từ Cộng đồng</h3><ul>${pinned.items.slice(0, 4).map(p => `<li><a href="#/cong-dong/bai/${esc(p.id)}">${esc(p.title)}</a><small>${KINDS[p.kind] ?? ""}</small></li>`).join("")}</ul>` : ""; };
+    if (pinned.uid === uid && Date.now() - pinned.at < 60000) return paint(slot);
     try {
       const items = ((await api("mine=1")).items ?? []).filter(p => p.featured && p.status === "live");
-      sec.innerHTML = `<h2 id="cd-feat-h">Bài nổi bật <small>${items.length || ""}</small></h2>${items.length ? `<div class="cd-list">${items.slice(0, 4).map(card).join("")}</div>`
-        : '<div class="vv-empty"><strong>Chưa có bài nổi bật.</strong><p>Mở một bài bạn đã đăng ở Cộng đồng và bấm "Ghim lên hồ sơ".</p><a class="vv-btn" href="#/cong-dong?tab=cua-toi">Bài của tôi</a></div>'}`;
-    } catch { sec.remove(); }
+      pinned = { at: Date.now(), uid, items };
+      const now = page.querySelector("[data-cd-featured]");
+      if (now) paint(now);
+    } catch { /* không tải được: bỏ qua, khối Bài nổi bật vẫn dùng được */ }
   }
 
   return { render: () => { bind(); render(); }, mountFeatured, md };

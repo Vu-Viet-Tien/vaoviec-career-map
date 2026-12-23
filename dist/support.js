@@ -5,7 +5,7 @@
 const supportPage = (() => {
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const el = () => document.querySelector("#support");
-  const IND = { HR: "Nhân sự", MKT: "Marketing", FIN: "Tài chính", OPS: "Kinh doanh & Vận hành", SC: "Chuỗi cung ứng", DATA: "Dữ liệu" };
+  const IND = Object.fromEntries(Object.entries(INDUSTRY_TONES).map(([id, t]) => [id, t.label])); // tên lĩnh vực: hub.js
   const FORMATS = { "tro-chuyen": "Trò chuyện 30 phút về nghề", "gop-y-cv": "Góp ý CV", "gop-y-bai": "Góp ý một bài mô phỏng" };
   const FB = { loi: "Báo lỗi", "de-xuat": "Đề xuất tính năng", "noi-dung": "Nội dung chưa đúng", khac: "Khác" };
   const PII = /[^\s@]+@[^\s@]+\.[a-z]{2,}|(?:\+?84|0)(?:[ .-]?\d){8,10}\b/i;

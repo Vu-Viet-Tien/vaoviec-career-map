@@ -9,7 +9,7 @@ const vvProgress = (() => {
   const GOALS = "vaoviec-user-goals", ROADMAP = "vaoviec-user-roadmap", LOG = "vaoviec-user-activity";
   const CATS = { "mo-phong": "Mô phỏng", cv: "CV", "phong-van": "Phỏng vấn", doc: "Đọc", khac: "Khác" };
   const TYPES = { mission: "Nộp mô phỏng", drill: "Bài ngắn", chat: "Hội thoại AI", story: "Câu chuyện STAR", journal: "Nhật ký nghề", aptitude: "Bài test", goal: "Mục tiêu", community: "Cộng đồng" };
-  const IND = { HR: "Nhân sự", MKT: "Marketing", FIN: "Tài chính", OPS: "Kinh doanh & Vận hành", SC: "Chuỗi cung ứng", DATA: "Dữ liệu" };
+  const IND = Object.fromEntries(Object.entries(INDUSTRY_TONES).map(([id, t]) => [id, t.label])); // tên lĩnh vực: hub.js
   const st = window.vvStore;
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const put = (k, v) => st.set(k, { ...v, updatedAt: Date.now() });

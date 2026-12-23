@@ -15,6 +15,3 @@
   html[data-theme="dark"] .subnav a[aria-current="location"] { color: #8ab8ff; }
   html[data-theme="dark"] .subnav :is(a, button):hover, html[data-theme="dark"] .subnav a[aria-current="page"] { background: #172a4a; color: #8ab8ff; }
 }
-
-/* Các phần đích của Hồ sơ (?muc=): landing.css đã chừa 76px cho header cố định (scroll-padding-top), thêm 12px cho thoáng. */
-#profile :is(h1, .cm-pcard-profile, #pf-shown, #pf-fit-h, #pf-feat, #pf-all) { scroll-margin-top: 12px; }

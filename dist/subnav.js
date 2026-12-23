@@ -1,17 +1,20 @@
 // Thanh điều hướng phụ bên trái (tab NOTE 13/12, kiểu Compa): menu chính ở header giữ nguyên,
 // thanh này hiện các mục con của công cụ đang mở. Chỉ hiện trên màn rộng (≥1280px, xem subnav.css).
 // Mục là liên kết (đổi route) hoặc nút cuộn tới một phần trong trang (không đổi hash để không phá router).
-// Riêng Hồ sơ (20/12): các mục là link thật #/ho-so?muc=…, dùng được từ #/thong-ke và mở thẳng bằng link.
+// Riêng Hồ sơ: các mục là link thật #/ho-so?muc=…, mở thẳng được. Trên trang #/ho-so các mục nằm ở thanh ngang trong trang
+// (profile.js .ps-tabs, mọi khổ màn hình) nên thanh trái ẩn; thanh trái chỉ còn ở #/thong-ke và #/hanh-trinh.
 (() => {
-  // Thứ tự khớp thứ tự trên trang Hồ sơ (hub.js renderProfile).
+  // Thứ tự khớp thứ tự trên trang Hồ sơ (profile.js renderProfile).
   const SECTIONS = [
     ["tong-quan", "Tổng quan", "#profile h1"],
-    ["ky-nang", "Kỹ năng đã thể hiện", "#pf-shown"],
-    ["hanh-trinh", "Hành trình nghề nghiệp", "#profile .cm-pcard-profile"],
-    ["hop-nghe", "Hợp nghề", "#pf-fit-h"],
-    ["bai-lam", "Bài làm", "#pf-feat, #pf-all"]
+    ["bai-lam", "Bài làm", "#ps-work, #profile .ps-main:not(:has(#ps-work)) #ps-feat"],
+    ["hanh-trinh", "Hành trình nghề nghiệp", "#ps-journey"],
+    ["hop-nghe", "Hợp nghề", "#ps-fit"]
   ];
-  const targetOf = muc => SECTIONS.find(s => s[0] === muc)?.[2];
+  // Đích phụ, không có mục riêng: [muc, mục được đánh dấu, đích]. ky-nang là link cũ.
+  const EXTRA = [["noi-bat", "tong-quan", "#ps-feat"], ["hoan-thien", "tong-quan", "#ps-comp"], ["ky-nang", "hanh-trinh", "#ps-journey"]];
+  const targetOf = muc => [...SECTIONS, ...EXTRA].find(s => s[0] === muc)?.[2];
+  const tabOf = muc => EXTRA.find(s => s[0] === muc)?.[1] ?? muc;
   const onProfile = () => (location.hash || "#/").split("?")[0] === "#/ho-so";
   const mucOf = () => onProfile() ? new URLSearchParams(location.hash.split("?")[1] ?? "").get("muc") : null;
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,9 +42,9 @@
     },
     profile: {
       label: "Hồ sơ",
-      match: h => /^#\/(ho-so|hanh-trinh|thong-ke)\b/.test(h),
+      match: h => /^#\/(hanh-trinh|thong-ke)\b/.test(h),
       items: [
-        ...SECTIONS.map(([muc, label, target]) => ({ label, muc, target, href: `#/ho-so?muc=${muc}` })),
+        ...SECTIONS.map(([muc, label]) => ({ label, href: `#/ho-so?muc=${muc}` })),
         { label: "Thống kê và mục tiêu", href: "#/thong-ke", on: h => h.startsWith("#/thong-ke") }
       ]
     }
@@ -57,39 +60,44 @@
     const key = Object.keys(AREAS).find(k => AREAS[k].match(h));
     if (document.body.classList.contains("has-subnav") !== !!key) document.body.classList.toggle("has-subnav", !!key);
     if (nav.hidden !== !key) nav.hidden = !key;
+    watch(); mark();
     if (!key) { current = null; return; }
     const a = AREAS[key];
     if (nav.getAttribute("aria-label") !== "Mục trong " + a.label) nav.setAttribute("aria-label", "Mục trong " + a.label);
-    // Mục cuộn chỉ hiện khi phần đó có trên trang; mục Hồ sơ ẩn khi đang ở #/ho-so mà phần đó chưa có (vd. chưa có bài làm).
-    const items = a.items.filter(it => (!it.scroll || document.querySelector(it.scroll)) && (!it.muc || !onProfile() || document.querySelector(it.target)));
+    // Mục cuộn chỉ hiện khi phần đó có trên trang.
+    const items = a.items.filter(it => !it.scroll || document.querySelector(it.scroll));
     const html = `<p class="subnav-title">${esc(a.label)}</p><ul>${items.map(it => it.href
-      ? `<li><a href="${esc(it.href)}"${it.muc ? ` data-muc="${it.muc}"` : ""}${it.on?.(h) ? ' aria-current="page"' : ""}>${esc(it.label)}</a></li>`
+      ? `<li><a href="${esc(it.href)}"${it.on?.(h) ? ' aria-current="page"' : ""}>${esc(it.label)}</a></li>`
       : `<li><button type="button" data-sn="${esc(it.scroll)}">${esc(it.label)}</button></li>`).join("")}</ul>`;
-    if (html !== current) { nav.innerHTML = html; current = html; mark(); }
-    watch();
+    if (html !== current) { nav.innerHTML = html; current = html; }
   };
 
   // ---------- Hồ sơ: cuộn tới ?muc= và đánh dấu mục đang xem ----------
-  let active = null, io = null, watched = [];
-  const mark = () => nav.querySelectorAll("a[data-muc]").forEach(a => {
-    if (onProfile() && a.dataset.muc === active) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+  // held: mục vừa bấm được giữ đánh dấu tới khi người dùng tự cuộn (đích ở cột phụ hoặc cuối trang không cuộn lên sát header được).
+  let active = null, io = null, watched = [], held = false;
+  const mark = () => document.querySelectorAll("#profile .ps-tabs a[data-muc]").forEach(a => {
+    const on = a.dataset.muc === (active ?? "tong-quan");
+    if (on === a.hasAttribute("aria-current")) return;
+    if (on) { a.setAttribute("aria-current", "location"); const bar = a.parentElement; if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2; }
+    else a.removeAttribute("aria-current");
   });
+  window.vvMuc = () => active;
   const setActive = muc => { if (active !== muc) { active = muc; mark(); } };
-  // Mục đang xem: phần cuối cùng đã cuộn qua mép dưới header; cuộn hết trang thì là phần cuối.
+  // Mục đang xem: phần cuối cùng đã cuộn qua mép dưới header. Bỏ qua phần nằm ở cột phụ (dính khi cuộn) trên màn rộng.
   const pick = () => {
-    if (!watched.length) return;
+    if (held || !watched.length) return;
     let cur = watched[0][0];
-    for (const [muc, el] of watched) if (el.getBoundingClientRect().top <= 140) cur = muc;
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = watched.at(-1)[0];
+    for (const [muc, el] of watched) if (!(innerWidth >= 1024 && el.closest(".ps-aside")) && el.getBoundingClientRect().top <= 160) cur = muc;
     setActive(cur);
   };
+  for (const ev of ["wheel", "touchmove", "keydown", "pointerdown"]) addEventListener(ev, () => { held = false; }, { passive: true });
   function watch() {
     const els = onProfile() && !document.querySelector("#profile")?.hidden
       ? SECTIONS.map(([muc, , sel]) => [muc, document.querySelector(sel)]).filter(x => x[1]) : [];
     if (els.length === watched.length && els.every((x, i) => x[1] === watched[i][1])) return;
     io?.disconnect();
     watched = els;
-    if (!els.length) { setActive(null); return; }
+    if (!els.length) { held = false; setActive(null); return; }
     io = new IntersectionObserver(pick, { rootMargin: "-88px 0px -55% 0px" });
     els.forEach(([, el]) => io.observe(el));
     pick();
@@ -108,20 +116,23 @@
       const focusEl = el.matches("h1, h2, h3") ? el : el.querySelector("h1, h2, h3") ?? el;
       if (!focusEl.hasAttribute("tabindex")) focusEl.setAttribute("tabindex", "-1");
       focusEl.focus({ preventScroll: true });
-      setActive(muc);
+      held = true;
+      setActive(tabOf(muc));
     };
     setTimeout(run, 0);
   }
-  addEventListener("hashchange", () => { const m = mucOf(); if (m) goTo(m, false); });
-  nav.addEventListener("click", e => {
+  addEventListener("hashchange", () => { const m = mucOf(); if (m) goTo(m, false); else { held = false; active = null; } });
+  addEventListener("scroll", pick, { passive: true });
+  document.addEventListener("click", e => {
     // Đang ở Hồ sơ: chỉ đổi ?muc= và cuộn, không vẽ lại trang. Ở trang khác: để link đổi route như thường (Back quay lại được).
-    const link = e.target.closest("a[data-muc]");
+    const link = e.target.closest("#profile a[data-muc]");
     if (link && onProfile() && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       e.preventDefault();
-      history.replaceState(history.state, "", `#/ho-so?muc=${link.dataset.muc}`);
+      history.replaceState(history.state, "", link.getAttribute("href"));
       goTo(link.dataset.muc, true);
-      return;
     }
+  });
+  nav.addEventListener("click", e => {
     const b = e.target.closest("[data-sn]");
     if (!b) return;
     const el = document.querySelector(b.dataset.sn);

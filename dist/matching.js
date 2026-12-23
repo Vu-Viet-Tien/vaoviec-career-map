@@ -540,9 +540,9 @@ const flows = (() => {
     return [...ms, ...ds];
   }
   // ---------- Thử công việc: danh sách nghề #/trai-nghiem (thiết kế lại 20/12, docs/redesign-thu-cong-viec) ----------
-  // Bộ lọc nằm trên URL: ?q=&linh-vuc=DATA&an-da-nop=1&duoi-15=1&sap=ten|phu-hop&trang-thai=da-bat-dau
-  const CATS = [["FIN", "fin"], ["MKT", "marketing"], ["HR", "hr"], ["OPS", "ops"], ["DATA", "data"], ["SC", "sc"]];
-  const catVar = id => `var(--vv-cat-${CATS.find(c => c[0] === id)?.[1] ?? "ops"})`;
+  // Bộ lọc nằm trên URL: ?q=&linh-vuc=DATA&an-da-nop=1&duoi-15=1&sap=ten|phu-hop&trang-thai=da-bat-dau|chua-lam
+  const CATS = [["FIN"], ["MKT"], ["HR"], ["OPS"], ["DATA"], ["SC"]];
+  const catVar = id => INDUSTRY_TONES[id]?.dot ?? "var(--vv-cat-ops)";
   const catName = id => (typeof industryTabs !== "undefined" && industryTabs[id]) || id;
   const dot = id => `<span class="tc-dot" style="--dot:${catVar(id)}" aria-hidden="true"></span>`;
   const catLabel = id => `<span class="tc-cat">${dot(id)}${esc(catName(id))}</span>`;
@@ -563,13 +563,13 @@ const flows = (() => {
   function filters() {
     const q = new URLSearchParams(location.hash.split("?")[1] ?? "");
     const cat = q.get("linh-vuc") ?? "", sort = q.get("sap") ?? "";
-    return { q: q.get("q") ?? "", cat: CATS.some(c => c[0] === cat) ? cat : "", hideDone: q.get("an-da-nop") === "1", short: q.get("duoi-15") === "1", sort: ["ten", "phu-hop"].includes(sort) ? sort : "", started: q.get("trang-thai") === "da-bat-dau" };
+    return { q: q.get("q") ?? "", cat: CATS.some(c => c[0] === cat) ? cat : "", hideDone: q.get("an-da-nop") === "1", short: q.get("duoi-15") === "1", sort: ["ten", "phu-hop"].includes(sort) ? sort : "", started: q.get("trang-thai") === "da-bat-dau", fresh: q.get("trang-thai") === "chua-lam" };
   }
   function filterUrl(f) {
     const q = new URLSearchParams();
     if (f.q.trim()) q.set("q", f.q.trim());
     if (f.cat) q.set("linh-vuc", f.cat);
-    if (f.started) q.set("trang-thai", "da-bat-dau");
+    if (f.started) q.set("trang-thai", "da-bat-dau"); else if (f.fresh) q.set("trang-thai", "chua-lam");
     if (f.hideDone) q.set("an-da-nop", "1");
     if (f.short) q.set("duoi-15", "1");
     if (f.sort) q.set("sap", f.sort);
@@ -586,7 +586,7 @@ const flows = (() => {
       const st = sim.statusOf(role.mission_id);
       return (!words.length || words.every(w => hayOf(role).includes(w)))
         && (!f.hideDone || st !== "submitted") && (!f.short || maxMins(missions[role.mission_id].duration) <= 15)
-        && (!f.started || st !== "new");
+        && (!f.started || st !== "new") && (!f.fresh || st === "new");
     });
     const base = list; // số đếm của chip tính trên các bộ lọc khác, trước khi lọc lĩnh vực
     if (f.cat) list = list.filter(role => role.industry_id === f.cat);
@@ -612,7 +612,7 @@ const flows = (() => {
     const count = id => base.filter(x => x.industry_id === id).length;
     const chips = [["", "Tất cả", base.length], ...CATS.map(([id]) => [id, catName(id), count(id)]).sort((a, b) => b[2] - a[2])];
     const cont = sim.started;
-    const filtered = f.q || f.cat || f.hideDone || f.short || f.started;
+    const filtered = f.q || f.cat || f.hideDone || f.short || f.started || f.fresh;
     const groups = CATS.map(([id]) => [id, list.filter(x => x.industry_id === id)]).filter(([, l]) => l.length).sort((a, b) => b[1].length - a[1].length);
     const sec2 = `<div class="tc-sub" id="tc-more">
         <div class="tc-checks"><label><input type="checkbox" data-tc-f="hideDone"${f.hideDone ? " checked" : ""}> Ẩn nghề đã nộp</label>
@@ -630,7 +630,7 @@ const flows = (() => {
         <div class="tc-filters"><div class="tc-chips" role="group" aria-label="Lọc theo lĩnh vực">${chips.map(([id, l, n]) => `<button type="button" data-tc-cat="${id}" aria-pressed="${f.cat === id}">${id ? dot(id) : ""}${esc(l)} <span class="tc-n">${n}</span></button>`).join("")}</div>
           <button type="button" class="tc-btn ghost tc-sheet-open" data-tc="sheet-open" aria-expanded="false" aria-controls="tc-more">${IC.filter}Bộ lọc${f.hideDone || f.short || f.sort ? ` <span class="tc-n">${[f.hideDone, f.short, f.sort].filter(Boolean).length}</span>` : ""}</button>
           <div class="tc-sheet-back" data-tc="sheet-close" hidden></div>${sec2}</div>
-        ${f.started ? `<p class="tc-active">Đang xem: bài bạn đã bắt đầu <button type="button" data-tc="started-off" aria-label="Bỏ lọc bài đã bắt đầu">${IC.x}</button></p>` : ""}
+        ${f.started ? `<p class="tc-active">Đang xem: bài bạn đã bắt đầu <button type="button" data-tc="started-off" aria-label="Bỏ lọc bài đã bắt đầu">${IC.x}</button></p>` : f.fresh ? `<p class="tc-active">Đang xem: nghề bạn chưa thử <button type="button" data-tc="started-off" aria-label="Bỏ lọc nghề chưa thử">${IC.x}</button></p>` : ""}
         <p class="sr-only" aria-live="polite" id="tc-live">Có ${list.length} nghề</p>
         ${!list.length ? `<div class="tc-empty"><h2>Không có nghề nào khớp</h2><p>Thử bỏ bớt điều kiện lọc hoặc tìm bằng từ khoá khác.</p><button type="button" class="tc-btn" data-tc="clear">Xoá bộ lọc</button></div>`
           : grouped ? groups.map(([id, l]) => `<div class="tc-group"><div class="tc-h2row"><h2>${dot(id)}${esc(catName(id))} <small>${l.length} nghề</small></h2>${l.length > 6 ? `<a class="tc-more" href="${esc(filterUrl({ ...f, cat: id }))}" data-tc-push>Xem tất cả ${l.length} →</a>` : ""}</div>
@@ -676,10 +676,10 @@ const flows = (() => {
     const cat = t.closest("[data-tc-cat]");
     if (cat) { setFilters({ cat: cat.dataset.tcCat }, { focus: `[data-tc-cat="${cat.dataset.tcCat}"]` }); return true; }
     const push = t.closest("a[data-tc-push]");
-    if (push) { const q = new URLSearchParams(push.getAttribute("href").split("?")[1] ?? ""); setFilters({ cat: q.get("linh-vuc") ?? "", started: q.get("trang-thai") === "da-bat-dau", q: q.get("q") ?? "" }); document.querySelector("#journey .tc-main")?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return "prevent"; }
+    if (push) { const q = new URLSearchParams(push.getAttribute("href").split("?")[1] ?? ""); setFilters({ cat: q.get("linh-vuc") ?? "", started: q.get("trang-thai") === "da-bat-dau", fresh: q.get("trang-thai") === "chua-lam", q: q.get("q") ?? "" }); document.querySelector("#journey .tc-main")?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return "prevent"; }
     const a = t.closest("[data-tc]")?.dataset.tc;
-    if (a === "clear") { setFilters({ q: "", cat: "", hideDone: false, short: false, started: false }, { focus: "#tc-q" }); return true; }
-    if (a === "started-off") { setFilters({ started: false }, { focus: "#tc-q" }); return true; }
+    if (a === "clear") { setFilters({ q: "", cat: "", hideDone: false, short: false, started: false, fresh: false }, { focus: "#tc-q" }); return true; }
+    if (a === "started-off") { setFilters({ started: false, fresh: false }, { focus: "#tc-q" }); return true; }
     if (a === "sheet-open") { sheet(true); return true; }
     if (a === "sheet-close") { sheet(false); return true; }
     return false;
@@ -1215,43 +1215,23 @@ const flows = (() => {
     ui.step = d.analysis && d.analysis.confirmed !== false ? "interest" : "info";
     window.vvToast?.(ui.step === "interest" ? "Đã điền sẵn sở thích từ trắc nghiệm. Kiểm tra rồi bấm Xem nghề dành cho bạn." : "Đã điền sẵn sở thích từ trắc nghiệm. Thêm CV hoặc vài trải nghiệm để phân tích.", "success", 4200);
   }
-  // Thẻ trong trang Hồ sơ (hub.js): lối vào Hành trình nghề nghiệp và Career Map riêng.
-  // S13 (bản thiết kế 12/12): tách rõ ba nguồn để người xem không nhầm điều tự khai hay AI đoán với điều đã làm được.
-  function sourcesHtml(ev) {
+  // Hành trình nghề nghiệp trên trang Hồ sơ (profile.js). Tách rõ ba nguồn: tự khai, AI suy ra, đã làm được.
+  // Tên năng lực do AI trả về đôi khi là tiếng Anh: đổi sang tiếng Việt khi hiện, dữ liệu đã lưu giữ nguyên.
+  const COMP_VI = {
+    "academic achievement": "Thành tích học tập", "mathematical problem solving": "Giải quyết bài toán", "leadership": "Lãnh đạo", "project management": "Quản lý dự án", "algorithm design": "Thiết kế thuật toán",
+    "problem solving": "Giải quyết vấn đề", "critical thinking": "Tư duy phản biện", "analytical thinking": "Tư duy phân tích", "communication": "Giao tiếp", "teamwork": "Làm việc nhóm", "collaboration": "Phối hợp", "data analysis": "Phân tích dữ liệu",
+    "software development": "Phát triển phần mềm", "programming": "Lập trình", "system design": "Thiết kế hệ thống", "research": "Nghiên cứu", "presentation": "Thuyết trình", "time management": "Quản lý thời gian", "team leadership": "Dẫn dắt nhóm", "negotiation": "Đàm phán", "planning": "Lập kế hoạch", "creativity": "Sáng tạo", "adaptability": "Khả năng thích nghi", "customer service": "Chăm sóc khách hàng"
+  };
+  function journeyData() {
     const d = data(), a = d.analysis?.confirmed === false ? null : d.analysis, bg = d.input?.bg ?? {};
-    const self = [...(a?.items ?? []).map(i => i.text), ...(bg.strengths ?? []).map(g => `Thế mạnh: ${groupName(g)}`)].filter(Boolean);
-    const inferred = [...new Set((a?.items ?? []).flatMap(i => i.competencies ?? []))];
-    const done = [...ev.skills.entries()];
-    if (!self.length && !inferred.length && !done.length) return "";
-    const list = (xs, f, empty) => xs.length ? `<ul>${xs.slice(0, 5).map(f).join("")}</ul>${xs.length > 5 ? `<small>+${xs.length - 5} mục khác</small>` : ""}` : `<p class="cm-src-empty">${empty}</p>`;
-    return `<div class="cm-sources" role="list">
-      <div role="listitem" class="cm-srccol"><h3><span class="cm-dot self" aria-hidden="true"></span>Kinh nghiệm &amp; hoạt động<small>Do bạn cung cấp</small></h3>${list(self, t => `<li>${esc(t)}</li>`, "Chưa có. Thêm ở Khám phá → Dành cho bạn.")}</div>
-      <div role="listitem" class="cm-srccol"><h3><span class="cm-dot ai" aria-hidden="true"></span>Năng lực suy luận<small>Từ hồ sơ · Chưa kiểm chứng</small></h3>${list(inferred, t => `<li>${esc(t)}</li>`, "Chưa có. Năng lực được suy ra sau khi bạn tạo hồ sơ nền tảng.")}</div>
-      <div role="listitem" class="cm-srccol"><h3><span class="cm-dot ok" aria-hidden="true"></span>Minh chứng thực hành<small>Từ kết quả mô phỏng</small></h3>${list(done, ([k, src]) => `<li><strong>${esc(k)}</strong><small>${esc(src)}</small></li>`, "Chưa có. Làm một nhiệm vụ để có minh chứng đầu tiên.")}</div>
-    </div>`;
-  }
-  // Thông tin nền tảng đã nhập (giai đoạn, ngành, trải nghiệm, kỹ năng, sở thích): xem nhanh và sửa, dùng chung với Khám phá → Dành cho bạn.
-  function basisHtml() {
-    const bg = data().input?.bg;
-    if (!bg) return "";
-    const stage = STAGES.find(s => s[0] === bg.stage)?.[1];
-    const exps = (bg.exps ?? []).filter(x => x.role || x.did).length;
-    const rows = [["Giai đoạn", [stage, bg.stage === "study" ? bg.year : ""].filter(Boolean).join(" · ")], ["Ngành học", bg.noMajor ? "Chưa có chuyên ngành" : bg.major], ["Trải nghiệm", bg.noExp ? "Chưa có" : exps ? `${exps} mục` : ""], ["Kỹ năng", bg.noSkill ? "Chưa rõ" : (bg.skills ?? []).slice(0, 4).join(", ") + ((bg.skills ?? []).length > 4 ? "…" : "")], ["Sở thích", bg.q?.goal ? "Đã trả lời 5 câu" : ""]].filter(([, v]) => v);
-    if (!rows.length) return "";
-    return `<div class="cm-basis" aria-label="Thông tin nền tảng"><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><a class="hub-link" href="#/career-matching?buoc=info">Sửa thông tin nền</a><a class="hub-link" href="#/career-matching?buoc=interest">Sửa sở thích</a></div>`;
-  }
-  function profileCard() {
-    const ev = evidence(), r = cached();
-    const n = r ? r.list.filter(x => x.tier).length : 0;
-    const best = r?.list.filter(x => x.tier === "best").slice(0, 2).map(x => x.role.role_name) ?? [];
-    return `<section class="hub-section cm-pcard-profile pf-noprint" aria-labelledby="cm-prof-h">
-      <h2 id="cm-prof-h">Hành trình nghề nghiệp</h2>
-      <ul class="hub-stats"><li><b>${ev.done.length}</b> nhiệm vụ có kết quả</li><li><b>${ev.skills.size}</b> kỹ năng đã thể hiện</li><li><b>${n}</b> nghề trong Career Map của bạn</li></ul>
-      <p>${r ? `${best.length ? `Hợp nhất lúc này: <strong>${best.map(esc).join(", ")}</strong>. ` : ""}Career Map được tính lại sau mỗi nhiệm vụ bạn làm.` : "Bạn chưa có Career Map riêng. Dán CV hoặc kể vài trải nghiệm để biết nghề nào hợp và năng lực nào cần bổ sung."}</p>
-      ${basisHtml()}
-      ${sourcesHtml(ev)}
-      <div class="hub-actions">${ev.done.length ? '<a class="hub-btn" href="#/hanh-trinh">Xem năng lực được cập nhật</a>' : ""}<a class="${ev.done.length ? "hub-link" : "hub-btn"}" href="#/career-map?for-you">${r ? "Mở bản đồ nghề dành cho bạn" : "Tìm nghề phù hợp với bạn"}</a></div>
-    </section>`;
+    // Chưa phân tích hồ sơ: dùng thẳng các trải nghiệm người dùng đã nhập.
+    const exps = a?.items?.length ? a.items.map(i => i.text) : (bg.exps ?? []).map(x => [x.role, x.org].filter(Boolean).join(" · ") || x.did);
+    const r = cached();
+    return {
+      self: [...exps, ...(bg.strengths ?? []).map(g => `Thế mạnh: ${groupName(g)}`)].filter(Boolean),
+      inferred: [...new Set((a?.items ?? []).flatMap(i => i.competencies ?? []).map(c => COMP_VI[norm(c)] ?? c))],
+      hasBasis: !!d.input?.bg, picks: r?.list.filter(x => x.tier).map(x => x.role) ?? []
+    };
   }
   // Bản đồ nghề nghiệp · Dành cho bạn (app.js) dùng chung dữ liệu và cách giải thích của Career Matching.
   function status() {
@@ -1261,6 +1241,6 @@ const flows = (() => {
   }
   const forYou = () => status() === "ready" ? cached() : null;
   const fitOf = role => forYou()?.list.find(x => x.role === role) ?? null;
-  return { status, forYou, fitOf, reason, whyList, competencyHtml, rulesHtml, tierName, TIERS, statusLabel, majorsOf, render: route, renderTry, renderJourney, roleBanner, compute, tierOf, tierClass, paintMap, prefill, profileCard, shareToggle };
+  return { status, forYou, fitOf, reason, whyList, competencyHtml, rulesHtml, tierName, TIERS, statusLabel, majorsOf, render: route, renderTry, renderJourney, roleBanner, compute, tierOf, tierClass, paintMap, prefill, journeyData, shareToggle };
 })();
 window.flows = flows;

@@ -6,6 +6,14 @@
 - Nút thời tiết ở góc Trang chủ: tắt hiệu ứng, chọn thành phố, nguồn dữ liệu. Điều khoản mục 2 bổ sung cách dùng vị trí.
 - API mới `/api/weather` (Open-Meteo), lưu tạm 30 phút theo khu vực.
 
+## 23/12/2026 · Thiết kế lại Hồ sơ trải nghiệm (docs/redesign-ho-so)
+- Trang mới hai cột: thẻ đầu hồ sơ, thanh mục Tổng quan / Bài làm / Hành trình nghề nghiệp / Hợp nghề / Thống kê và mục tiêu, Bài nổi bật, danh sách bài gọn 3 dòng, thẻ bài đã nộp, cột phụ (hoàn thiện, số liệu, Hợp nghề, ứng tuyển). Thanh trái chỉ còn ở Thống kê và Hành trình.
+- Xem như nhà tuyển dụng là một chế độ của trang (`?xem=nha-tuyen-dung`): không hiện bài đang làm, bài đã ẩn, email, số điện thoại. Xuất PDF dùng đúng bản này.
+- Nhận xét, lịch sử phiên bản và so sánh phiên bản gom vào "Xem nhận xét". Đánh giá mức hứng thú có hộp "Đánh giá nhanh". Ghim bài đạt chuẩn ngay trên trang, tối đa 3 bài.
+- Một nguồn số liệu: phân biệt "bài đã nộp" và "phiên bản đã nộp"; "đạt chuẩn" là từ 2/4 tiêu chí và không bị đánh giá "Làm cho có". Bài Talent Acquisition bấm "Chơi lại case" vẫn tính là đã nộp.
+- Tên lĩnh vực lấy từ một nơi (INDUSTRY_TONES). Email trong menu tài khoản được che bớt.
+- Thử công việc lọc được `?trang-thai=chua-lam`.
+
 ## 13/12/2026 · Feedback "Sửa CV + Map", "Sửa hiển thị" và "NOTE"
 
 ### Tạo bản đồ nghề (Hồ sơ → Sở thích → Gợi ý nghề)

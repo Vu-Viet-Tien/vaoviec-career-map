@@ -2,13 +2,15 @@
 // Nạp TRƯỚC app.js; dùng missions, roles, missionInfo, missionActions, workspacePath, escape của app.js khi được gọi.
 // Mọi dữ liệu đọc từ localStorage của từng Workspace, không có số liệu giả.
 
+// Tên và màu 6 lĩnh vực: nguồn DUY NHẤT của cả app (app.js industryTabs, matching.js, progress.js, community.js, support.js đều đọc từ đây).
+// dot: màu chấm lĩnh vực, biến --vv-cat-* trong ds.css (đổi theo chế độ tối).
 const INDUSTRY_TONES = {
-  HR: { hue: "#2f6fe0", soft: "#e8f0fe", label: "Nhân sự" },
-  MKT: { hue: "#d4467e", soft: "#fdeaf2", label: "Marketing" },
-  FIN: { hue: "#0f9a6a", soft: "#e2f6ee", label: "Tài chính" },
-  OPS: { hue: "#d9821a", soft: "#fdf1e1", label: "Kinh doanh & Vận hành" },
-  SC: { hue: "#7a5bd1", soft: "#efeafc", label: "Chuỗi cung ứng" },
-  DATA: { hue: "#0c95ad", soft: "#e0f5f8", label: "Dữ liệu" }
+  HR: { hue: "#2f6fe0", soft: "#e8f0fe", label: "Nhân sự", dot: "var(--vv-cat-hr)" },
+  MKT: { hue: "#d4467e", soft: "#fdeaf2", label: "Marketing", dot: "var(--vv-cat-marketing)" },
+  FIN: { hue: "#0f9a6a", soft: "#e2f6ee", label: "Tài chính & Ngân hàng", dot: "var(--vv-cat-fin)" },
+  OPS: { hue: "#d9821a", soft: "#fdf1e1", label: "Kinh doanh & Vận hành", dot: "var(--vv-cat-ops)" },
+  SC: { hue: "#7a5bd1", soft: "#efeafc", label: "Chuỗi cung ứng", dot: "var(--vv-cat-sc)" },
+  DATA: { hue: "#0c95ad", soft: "#e0f5f8", label: "Dữ liệu", dot: "var(--vv-cat-data)" }
 };
 const INTEREST_LEVELS = ["Rất hứng thú", "Khá hứng thú", "Muốn tìm hiểu thêm", "Chưa phù hợp với mình"];
 const MODE_LABELS = { guided: "Làm quen", self: "Thử sức" };
@@ -58,13 +60,22 @@ function getSimulationProgress() {
   const recent = st => list.filter(x => x.info.status === st).sort((a, b) => b.info.updatedAt - a.info.updatedAt);
   const progress = recent("progress"), submitted = recent("submitted");
   const byMission = new Map(list.map(x => [x.id, x]));
+  const started = [...progress, ...submitted].sort((a, b) => b.info.updatedAt - a.info.updatedAt);
   return {
-    list, progress, submitted,
-    started: [...progress, ...submitted].sort((a, b) => b.info.updatedAt - a.info.updatedAt),
+    list, progress, submitted, started,
+    untried: list.filter(x => x.info.status === "new"),
+    // "Bài đã nộp" (submitted) đếm theo bài. "Phiên bản đã nộp" (versions) đếm mọi lần nộp, kể cả của bài đang làm lại.
+    versions: started.reduce((n, x) => n + x.info.versions.length + x.info.pastVersions, 0),
+    passed: started.filter(x => isPassed(x.info)),
+    fields: new Set(started.map(x => x.role.industry_id)),
     of: id => byMission.get(id) ?? null,
     statusOf: id => byMission.get(id)?.info.status ?? "new"
   };
 }
+// Bản tốt nhất của một bài, và chuẩn "đạt": từ 2/4 tiêu chí, không bị đánh giá "Làm cho có" (cùng chuẩn với link minh chứng và CV).
+const bestVersion = info => [...info.past, ...info.versions].filter(v => v.score).sort((a, b) => b.score.pass - a.score.pass || b.at - a.at)[0] ?? null;
+const passedVersion = v => !!v?.score && v.score.pass >= 2 && v.score.effort !== "Làm cho có";
+const isPassed = info => [...info.past, ...info.versions].some(passedVersion);
 function ago(ts) {
   if (!ts) return "";
   const m = Math.round((Date.now() - ts) / 60000);
@@ -255,7 +266,7 @@ function renderHub() {
         <div class="hub-sugg">${sugg.map(x => `<a href="${escape(workspacePath(x.mission, x.role))}" style="--tone:${x.tone.hue};--tone-soft:${x.tone.soft}"><i aria-hidden="true"></i><span><strong>${escape(x.role.role_name)}</strong><small>${escape(x.reason)} · ${escape(x.mission.duration)}</small></span><span aria-hidden="true">→</span></a>`).join("")}</div>
       </section>` : ""}
     </div>
-    <p class="hub-foot"><a class="text-link" href="#/career-map?playable">Khám phá thêm nghề trên Career Map →</a></p>`;
+    <p class="hub-foot"><a class="text-link" href="#/career-map?playable">Khám phá thêm nghề trên Bản đồ nghề →</a></p>`;
 }
 function rerenderHub(focusSel) {
   const y = scrollY;
@@ -267,22 +278,14 @@ function rerenderHub(focusSel) {
 }
 document.addEventListener("input", e => {
   if (e.target.id === "hub-q") { hubState.q = e.target.value; rerenderHub("#hub-q"); }
-  if (e.target.id === "pf-q") { pfState.q = e.target.value; rerenderProfile("#pf-q", true); }
 });
 document.addEventListener("change", e => {
   if (e.target.id === "hub-field") { hubState.field = e.target.value; rerenderHub("#hub-field"); }
   if (e.target.id === "hub-mode") { hubState.mode = e.target.value; rerenderHub("#hub-mode"); }
-  if (e.target.id === "pf-field") { pfState.field = e.target.value; rerenderProfile("#pf-field"); }
-  if (e.target.id === "pf-sort") { pfState.sort = e.target.value; rerenderProfile("#pf-sort"); }
 });
 
-// ---------- #/ho-so ----------
-// Feedback 18/11: đếm "đã nộp" theo mọi lượt chơi; bỏ ô tiêu chí Đạt; bấm phiên bản xem được chi tiết;
-// mô phỏng đang làm xếp trên, đã nộp xếp dưới kèm ngày giờ nộp cuối; có Làm lại từ đầu ở mọi thẻ.
-// Nâng cấp 19/11: hồ sơ cá nhân (ảnh, bìa, giới thiệu, kỹ năng, liên kết, CV), mức hoàn thiện,
-// dự án nổi bật (sắp xếp được), yêu thích, tìm / lọc / sắp xếp bài làm, xem như người khác, xuất PDF, chia sẻ công khai.
-const pickedVersion = {};
-const pfState = { q: "", field: "", status: "all", sort: "recent" };
+// ---------- Hồ sơ trải nghiệm: dữ liệu và hộp thoại dùng chung ----------
+// Trang #/ho-so vẽ ở profile.js (thiết kế lại 23/12, docs/redesign-ho-so).
 const fullDate = ts => ts ? new Date(ts).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" }) : "";
 const restartButton = (mission, role, cls = "restart-link") => `<button type="button" class="${cls}" data-restart="${escape(workspacePath(mission, role))}" data-name="${escape(role.role_name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5"/></svg>Làm lại từ đầu</button>`;
 const pfPrefs = () => window.vv ? vv.portfolio.get() : { favorites: [], featured: [] };
@@ -293,185 +296,35 @@ function minutesOf(mission) {
   return id && window.vv ? vv.duration(id) : 0;
 }
 
-function versionDetail(v, url) {
-  const s = v.score;
-  const head = `<p class="pf-vhead"><strong>${v.past ? `Lượt trước · ` : ""}Bản ${v.version}</strong><span>Nộp lúc ${escape(fullDate(v.at))}${v.mode ? ` · Chế độ ${escape(MODE_LABELS[v.mode] ?? v.mode)}` : ""}</span></p>`;
-  if (v.pending) return `${head}<p class="hub-meta">AI đang chấm bản này. Mở Workspace để xem khi có kết quả.</p>`;
-  if (!s) return `${head}<p class="hub-meta">Bản này chưa có kết quả AI${v.past ? "." : ". Mở trong Workspace để chấm lại."}</p>${v.past ? "" : `<a class="hub-link" href="${escape(url)}#result=${encodeURIComponent(v.id)}">Mở trong Workspace →</a>`}`;
-  return `${head}
-    <ul class="pf-criteria">${s.criteria.map(c => `<li class="${c.ok ? "ok" : "no"}"><span aria-hidden="true">${c.ok ? "✓" : "!"}</span>${escape(c.title)}<span class="sr-only">: ${c.ok ? "Đạt" : "Cần bổ sung"}</span></li>`).join("")}</ul>
-    ${s.summary ? `<p class="pf-summary">${escape(s.summary)}</p>` : ""}
-    ${s.priority && s.pass < s.total ? `<p class="pf-priority"><strong>Ưu tiên sửa:</strong> ${escape(s.priority)}</p>` : ""}
-    <p class="pf-vfoot">${s.effort ? `<span>Mức độ đầu tư: <strong>${escape(s.effort)}</strong></span>` : ""}${v.past ? "" : `<a class="hub-link" href="${escape(url)}#result=${encodeURIComponent(v.id)}">Mở nhận xét đầy đủ →</a>`}</p>`;
+// Bài nổi bật: tối đa 3 bài đạt chuẩn, theo thứ tự người dùng xếp.
+const FEATURED_MAX = 3;
+function featuredItems(list = playableMissions()) {
+  return pfPrefs().featured.map(k => list.find(x => x.mission.storageKey === k)).filter(x => x && isPassed(x.info)).slice(0, FEATURED_MAX);
 }
+// Người xem ngoài chỉ thấy bài đã nộp, có ít nhất 1 tiêu chí Đạt và không bị người dùng ẩn (hub-extras.js). Bản đang làm lại không bao giờ hiện.
+function publicItems(list = playableMissions()) {
+  return list.filter(x => x.info.everSubmitted && (bestVersion(x.info)?.score.pass ?? 0) > 0 && !window.hubX?.isHidden(x.mission.storageKey));
+}
+// Bỏ email và số điện thoại khỏi chữ người dùng tự nhập trước khi hiện cho người xem ngoài.
+const hideContacts = text => String(text ?? "").replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[đã ẩn email]").replace(/(?<![\d.,/])(?:\+?84|0)(?:[\s.-]?\d){8,10}(?!\d)/g, "[đã ẩn số điện thoại]");
 
 // Ảnh chụp hồ sơ để xem như người khác / chia sẻ công khai / in: chỉ gồm thông tin người dùng đã nhập và bài đã nộp.
 function profileSnapshot() {
   const p = window.vv ? vv.profile() : {};
   const prefs = pfPrefs();
-  const best = x => { const all = [...x.info.past, ...x.info.versions].filter(v => v.score); return all.sort((a, b) => b.score.pass - a.score.pass || b.at - a.at)[0]; };
-  // Người xem ngoài chỉ thấy bài đã nộp, có ít nhất 1 tiêu chí Đạt và không bị người dùng ẩn (hub-extras.js).
-  const items = playableMissions().filter(x => x.info.everSubmitted && (best(x)?.score.pass ?? 0) > 0 && !window.hubX?.isHidden(x.mission.storageKey));
+  const best = x => bestVersion(x.info);
+  const items = publicItems();
+  const featured = featuredItems().map(x => x.mission.storageKey);
   const versions = items.reduce((n, x) => n + x.info.versions.length + x.info.pastVersions, 0);
-  const order = x => { const i = prefs.featured.indexOf(x.mission.storageKey); return i < 0 ? 999 : i; };
+  const order = x => { const i = featured.indexOf(x.mission.storageKey); return i < 0 ? 999 : i; };
   const projects = items.sort((a, b) => order(a) - order(b) || b.info.lastSubmittedAt - a.info.lastSubmittedAt).map(x => {
     const v = best(x);
-    return { title: x.role.role_name, company: x.mission.company, caseName: x.mission.caseName, field: x.tone.label, pass: v?.score.pass ?? 0, total: v?.score.total ?? 0, summary: v?.score.summary ?? "", versions: x.info.versions.length + x.info.pastVersions, at: x.info.lastSubmittedAt, minutes: minutesOf(x.mission), featured: prefs.featured.includes(x.mission.storageKey),
-      ...(prefs.featured.includes(x.mission.storageKey) && v?.sub && window.hubX ? { detail: hubX.detailOf(v.sub) } : {}) };
+    return { title: x.role.role_name, company: x.mission.company, caseName: x.mission.caseName, field: x.tone.label, pass: v?.score.pass ?? 0, total: v?.score.total ?? 0, summary: v && v.score.effort !== "Làm cho có" ? v.score.summary : "", versions: x.info.versions.length + x.info.pastVersions, at: x.info.lastSubmittedAt, minutes: minutesOf(x.mission), featured: featured.includes(x.mission.storageKey),
+      ...(featured.includes(x.mission.storageKey) && v?.sub && window.hubX ? { detail: hubX.detailOf(v.sub) } : {}) };
   });
-  return { name: window.vv ? vv.displayName() : "", avatar: window.vv ? vv.avatarSrc() : "", cover: p.cover ?? "", bio: p.bio ?? "", university: p.university ?? "", major: p.major ?? "", cohort: p.cohort ?? "", skills: p.skills ?? [], links: p.links ?? {}, seek: prefs.seek ?? null, days: prefs.shareDays ?? 0, stats: { submitted: items.length, fields: new Set(items.map(x => x.role.industry_id)).size, versions }, projects, shown: window.hubX ? hubX.shownSkills(items).map(({ skill, missions }) => ({ skill, missions })) : [] };
+  return { name: window.vv ? vv.displayName() : "", avatar: window.vv ? vv.avatarSrc() : "", cover: p.cover ?? "", bio: hideContacts(p.bio), university: p.university ?? "", major: p.major ?? "", cohort: p.cohort ?? "", skills: p.skills ?? [], links: p.links ?? {}, seek: prefs.seek ?? null, days: prefs.shareDays ?? 0, stats: { submitted: items.length, fields: new Set(items.map(x => x.role.industry_id)).size, versions }, projects, shown: window.hubX ? hubX.shownSkills(items).map(({ skill, missions }) => ({ skill, missions })) : [] };
 }
 
-function renderProfile() {
-  const page = document.querySelector("#profile");
-  const items = playableMissions();
-  const tried = items.filter(x => x.info.status !== "new" || x.info.everSubmitted);
-  const everSubmitted = items.filter(x => x.info.everSubmitted);
-  const versions = items.reduce((n, x) => n + x.info.versions.length + x.info.pastVersions, 0);
-  const fields = new Set(tried.map(x => x.role.industry_id));
-  const account = typeof readAccount === "function" ? readAccount() : null;
-  const prefs = pfPrefs();
-  const vvOk = !!window.vv;
-  const p = vvOk ? vv.profile() : {};
-  const name = vvOk ? vv.displayName() : account?.name?.trim();
-  const comp = vvOk ? vv.completion() : null;
-
-  const card = ({ id, mission, role, info, tone }, featured = false, idx = 0, total = 0) => {
-    const url = workspacePath(mission, role);
-    const all = [...info.past, ...info.versions].sort((a, b) => a.at - b.at);
-    const chosen = all.find(v => v.id === pickedVersion[mission.storageKey]) ?? all.at(-1);
-    const status = info.status === "progress"
-      ? `<span class="hub-pill warn">${info.everSubmitted ? "Đang làm lại" : "Đang làm"}</span>`
-      : `<span class="hub-pill ok">Đã nộp</span>`;
-    const mins = minutesOf(mission);
-    const when = info.lastSubmittedAt
-      ? `<p class="pf-when"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Nộp lần cuối ${escape(fullDate(info.lastSubmittedAt))}${mins ? ` · làm trong ${mins} phút` : ""}</p>`
-      : info.updatedAt ? `<p class="pf-when">Cập nhật ${ago(info.updatedAt)}</p>` : "";
-    const key = mission.storageKey;
-    const isFav = prefs.favorites.includes(key), isFeat = prefs.featured.includes(key);
-    const isPriv = !!window.hubX?.isHidden(key);
-    const noPass = info.everSubmitted && !all.some(v => v.score?.pass > 0);
-    return `<article class="pf-card${isFeat ? " is-featured" : ""}${isPriv ? " is-private" : ""}" style="--tone:${tone.hue};--tone-soft:${tone.soft}">
-      <div class="pf-head">
-        ${illus(mission, id)}
-        <div class="pf-title">
-          <div class="hub-chips">${isFeat ? `<span class="hub-pill feat">${vvOk ? vv.icon(vv.I.star) : ""}Nổi bật</span>` : ""}${isPriv ? `<span class="hub-pill">Ẩn khỏi công khai</span>` : noPass ? `<span class="hub-pill" title="Bài chưa đạt tiêu chí nào nên không hiện với người xem ngoài">Chưa hiện công khai</span>` : ""}${chip(tone.label, tone)}${status}${info.mode ? chip("Chế độ " + MODE_LABELS[info.mode]) : ""}</div>
-          <h3>${escape(role.role_name)}</h3>
-          <p class="hub-sub">${escape(mission.company)} · ${escape(mission.caseName)}</p>
-          ${when}
-        </div>
-        ${chosen ? scoreBadge(chosen.score, "lg") : ""}
-      </div>
-      <div class="pf-tools pf-noprint">
-        <button type="button" class="pf-tool${isFav ? " on" : ""}" data-pf-fav="${escape(key)}" aria-pressed="${isFav}">${vvOk ? vv.icon(vv.I.star) : ""}${isFav ? "Đã yêu thích" : "Yêu thích"}</button>
-        ${info.everSubmitted ? `<button type="button" class="pf-tool${isFeat ? " on" : ""}" data-pf-feat="${escape(key)}" aria-pressed="${isFeat}">${vvOk ? vv.icon(vv.I.pin) : ""}${isFeat ? "Bỏ nổi bật" : "Đánh dấu nổi bật"}</button>` : ""}
-        ${info.everSubmitted && window.hubX ? `<button type="button" class="pf-tool${isPriv ? " on" : ""}" data-pf-hide="${escape(key)}" aria-pressed="${isPriv}"><svg viewBox="0 0 24 24" aria-hidden="true" class="pf-eye"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.2A9.6 9.6 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13 13 0 0 1-2.7 3.8M6.2 6.2C4.3 7.6 3 9.6 2.5 12c1 2.5 4.5 7 9.5 7a9.4 9.4 0 0 0 4.6-1.2"/></svg>${isPriv ? "Hiện trên hồ sơ công khai" : "Ẩn khỏi hồ sơ công khai"}</button>` : ""}
-        ${featured && total > 1 ? `<span class="pf-order"><button type="button" class="vv-icon-btn sm" data-pf-move="${escape(key)}" data-dir="-1" ${idx === 0 ? "disabled" : ""} aria-label="Đưa ${escape(role.role_name)} lên trên">${vvOk ? vv.icon(vv.I.up) : "↑"}</button><button type="button" class="vv-icon-btn sm" data-pf-move="${escape(key)}" data-dir="1" ${idx === total - 1 ? "disabled" : ""} aria-label="Đưa ${escape(role.role_name)} xuống dưới">${vvOk ? vv.icon(vv.I.down) : "↓"}</button></span>` : ""}
-      </div>
-      ${info.status === "progress" ? progressBar(info) : ""}
-      ${all.length ? `<div class="pf-vblock">
-        <p class="pf-vtitle">${info.status === "progress" ? "Các bản đã nộp trước đó" : "Lịch sử phiên bản"} <span>· bấm để xem</span></p>
-        <div class="pf-versions" role="group" aria-label="Chọn phiên bản để xem">${all.map(v => `<button type="button" class="pf-version${v.past ? " past" : ""}" aria-pressed="${v === chosen}" data-pick-version="${escape(v.id)}" data-key="${escape(key)}">${v.past ? "Lượt trước · " : ""}Bản ${v.version}<b>${v.score ? `${v.score.pass}/${v.score.total}` : v.pending ? "…" : "–"}</b></button>`).join("")}</div>
-        <div class="pf-vdetail" aria-live="polite">${versionDetail(chosen, url)}</div>
-      </div>` : ""}
-      ${(() => { const iv = readJSON(mission.storageKey)?.interview; const t = iv?.status === "done" ? iv.result?.star_answer : ""; return t ? `<details class="pf-star"><summary>Câu trả lời phỏng vấn mẫu từ bài này</summary><p>${escape(t)}</p><button type="button" class="hub-link" data-pf-copy="${escape(t)}">Sao chép</button></details>` : ""; })()}
-      <div class="pf-interest pf-noprint">
-        <span>Bạn thấy công việc này thế nào?</span>
-        <div role="radiogroup" aria-label="Mức độ hứng thú với ${escape(role.role_name)}">${INTEREST_LEVELS.map(level => `<button type="button" role="radio" aria-checked="${info.interest === level}" data-interest="${escape(level)}" data-key="${escape(key)}">${escape(level)}</button>`).join("")}</div>
-      </div>
-      <div class="pf-actions pf-noprint">
-        ${info.status === "progress"
-          ? `<a class="hub-btn" href="${escape(url)}">Tiếp tục <span aria-hidden="true">→</span></a>`
-          : `<a class="hub-btn" href="${escape(url)}#result">Xem nhận xét chi tiết</a><a class="hub-link" href="${escape(url)}">Sửa & nộp lại</a>`}
-        ${featured && chosen?.sub && window.hubX ? `<button type="button" class="hub-link pf-detail-btn" data-pf-detail="${escape(key)}">Xem bài nộp như người xem hồ sơ</button>` : ""}
-        ${proofCandidate({ info }) ? `<button type="button" class="hub-link pf-proof-btn" data-pf-proof="${escape(key)}">${(typeof readAccount === "function" ? readAccount() : null)?.proofs?.[key] ? "Link minh chứng" : "Tạo link minh chứng"}</button>` : ""}
-        <a class="hub-link" href="#/roles/${escape(role.role_slug)}">Về nghề này</a>
-        ${restartButton(mission, role)}
-      </div>
-    </article>`;
-  };
-
-  // Phân cấp: Dự án nổi bật (thứ tự do người dùng chọn) → Bài làm (lọc / tìm / sắp xếp) → Nghề chưa thử.
-  const featuredItems = prefs.featured.map(k => tried.find(x => x.mission.storageKey === k)).filter(Boolean);
-  const scoreOf = x => (x.info.latest ? x.info.latest.pass / x.info.latest.total : -1);
-  const s = pfState;
-  const rest = tried.filter(x => !featuredItems.includes(x))
-    .filter(x => matchItem(x, s.q) && (!s.field || x.role.industry_id === s.field) &&
-      (s.status === "all" || (s.status === "fav" ? prefs.favorites.includes(x.mission.storageKey) : x.info.status === s.status)))
-    .sort((a, b) => s.sort === "oldest" ? (a.info.lastSubmittedAt || a.info.updatedAt) - (b.info.lastSubmittedAt || b.info.updatedAt)
-      : s.sort === "score" ? scoreOf(b) - scoreOf(a)
-      : s.sort === "name" ? a.role.role_name.localeCompare(b.role.role_name, "vi")
-      : (b.info.status === "progress") - (a.info.status === "progress") || Math.max(b.info.lastSubmittedAt, b.info.updatedAt) - Math.max(a.info.lastSubmittedAt, a.info.updatedAt));
-  const counts = { all: tried.length - featuredItems.length, progress: tried.filter(x => !featuredItems.includes(x) && x.info.status === "progress").length, submitted: tried.filter(x => !featuredItems.includes(x) && x.info.status === "submitted").length, fav: tried.filter(x => !featuredItems.includes(x) && prefs.favorites.includes(x.mission.storageKey)).length };
-  const untried = items.filter(x => !tried.includes(x));
-  const headline = [p.major, p.university, p.cohort].filter(Boolean).join(" · ");
-  const linkIcons = { linkedin: ["LinkedIn", '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>'], github: ["GitHub", '<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.5 11.5 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>'], portfolio: ["Portfolio", '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'] };
-  const shareOn = !!account?.shareId;
-
-  page.innerHTML = `
-    <nav class="vv-crumbs pf-noprint" aria-label="Breadcrumb"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Hồ sơ trải nghiệm</span></nav>
-    <section class="pp-card pf-identity" aria-label="Hồ sơ cá nhân">
-      <div class="pp-cover"${p.cover ? ` style="background-image:url('${escape(p.cover)}')"` : ""}>
-        <button type="button" class="pf-cover-btn pf-noprint" data-vv="edit-profile" data-section="photo">${vvOk ? vv.icon(vv.I.camera) : ""}${p.cover ? "Đổi ảnh bìa" : "Thêm ảnh bìa"}</button>
-      </div>
-      <div class="pp-main">
-        <div class="pp-who">
-          <button type="button" class="pf-avatar-btn" data-vv="edit-profile" data-section="photo" aria-label="Đổi ảnh đại diện">${vvOk ? vv.avatarHTML() : ""}<span class="pf-avatar-cam pf-noprint" aria-hidden="true">${vvOk ? vv.icon(vv.I.camera) : ""}</span></button>
-          <div class="pp-id">
-            <p class="hub-eyebrow">Hồ sơ trải nghiệm</p>
-            <h1>${name ? escape(name) : "Hành trình thử nghề của bạn"}</h1>
-            <p>${headline ? escape(headline) : `<button type="button" class="vv-btn vv-btn-text pf-noprint" data-vv="edit-profile" data-section="info">+ Thêm trường, chuyên ngành, khoá học</button>`}</p>
-          </div>
-          <div class="pf-id-actions pf-noprint">
-            <button type="button" class="vv-btn vv-btn-primary" data-vv="edit-profile" data-section="info">Chỉnh sửa hồ sơ</button>
-            <button type="button" class="vv-btn vv-btn-ghost" data-pf="preview">Xem như người khác</button>
-            <button type="button" class="vv-btn vv-btn-ghost" data-pf="share">${vvOk ? vv.icon(vv.I.share) : ""}${shareOn ? "Liên kết công khai" : "Chia sẻ hồ sơ"}</button>
-            <button type="button" class="vv-btn vv-btn-ghost" data-pf="pdf">Xuất PDF</button>
-          </div>
-        </div>
-        ${p.bio ? `<p class="pp-bio">${escape(p.bio)}</p>` : `<p class="pp-bio pf-empty-line pf-noprint"><button type="button" class="vv-btn vv-btn-text" data-vv="edit-profile" data-section="bio">+ Viết vài câu giới thiệu bản thân</button></p>`}
-        ${p.skills?.length ? `<div class="pp-skills" aria-label="Kỹ năng">${p.skills.map(x => `<span>${escape(x)}</span>`).join("")}</div>` : ""}
-        <div class="pp-links">
-          ${Object.entries(linkIcons).filter(([k]) => p.links?.[k]).map(([k, [l, ic]]) => `<a href="${escape(p.links[k])}" target="_blank" rel="noopener noreferrer">${vvOk ? vv.icon(ic) : ""}${l}</a>`).join("")}
-          ${p.cv ? `<button type="button" class="pf-cv-chip" data-pf="cv">${vvOk ? vv.icon(vv.I.file) : ""}CV: ${escape(p.cv.name)}</button>` : ""}
-        </div>
-      </div>
-    </section>
-    ${comp && comp.pct < 100 ? `<section class="pf-complete pf-noprint" aria-labelledby="pf-comp">
-      <div class="pf-comp-head"><h2 id="pf-comp">Hồ sơ hoàn thiện <b>${comp.pct}%</b></h2><button type="button" class="pf-comp-cta" data-vv="complete-profile">Hoàn thiện hồ sơ</button></div>
-      <button type="button" class="pf-comp-bar" data-vv="complete-profile" aria-label="Hồ sơ hoàn thiện ${comp.pct}%. Mở các bước hoàn thiện hồ sơ"><i style="width:${comp.pct}%"></i></button>
-    </section>` : comp ? `<p class="pf-sync on pf-noprint"><span>Hồ sơ đã hoàn thiện 100%. Tuyệt vời!</span></p>` : ""}
-    ${account?.id
-      ? `<p class="pf-sync on pf-noprint"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5h9a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5.3 8.6a3 3 0 0 0 .2 5.9z"/><path d="m7.6 11 1.7 1.7 3.2-3.4"/></svg><span>Hồ sơ đang lưu vào tài khoản <strong>${escape(account.email)}</strong>, mở lại được trên mọi thiết bị.</span></p>`
-      : `<div class="pf-sync pf-noprint"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5h9a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5.3 8.6a3 3 0 0 0 .2 5.9z"/><path d="M10 9.2v4M8.2 11l1.8-1.8 1.8 1.8"/></svg><span><strong>Hồ sơ đang chỉ lưu trên trình duyệt này.</strong> Đăng nhập để giữ tiến độ, bài nộp và nhận xét khi đổi máy.</span><button type="button" class="pf-sync-btn" data-account="login">Đăng nhập</button></div>`}
-    <ul class="pf-stats" aria-label="Tổng quan hồ sơ">
-      <li><b>${everSubmitted.length}<small>/${items.length}</small></b><span>mô phỏng đã nộp</span></li>
-      <li><b>${tried.filter(x => x.info.status === "progress").length}</b><span>đang làm dở</span></li>
-      <li><b>${versions}</b><span>phiên bản đã nộp</span></li>
-      <li><b>${fields.size}<small>/${Object.keys(INDUSTRY_TONES).length}</small></b><span>lĩnh vực đã thử</span></li>
-    </ul>
-    ${everSubmitted.length ? '<p class="pf-noprint"><a class="hub-link" href="#/ung-tuyen">Dùng bài đã làm để chuẩn bị ứng tuyển</a></p>' : ""}
-    ${shownSkillsHtml(everSubmitted)}
-    ${window.flows?.profileCard() ?? ""}
-    ${fitHtml(tried)}
-    ${workPreferenceHtml(tried)}
-    ${tried.length ? "" : `<div class="vv-empty hub-empty"><strong>Portfolio của bạn đang trống.</strong><span>Hoàn thành một mô phỏng, kết quả và nhận xét sẽ tự xuất hiện ở đây.</span><a class="hub-btn" href="#/workspace">Chọn mô phỏng đầu tiên</a></div>`}
-    ${featuredItems.length ? `<section class="hub-section pf-featured" aria-labelledby="pf-feat"><h2 id="pf-feat">Dự án nổi bật <span class="hub-count">${featuredItems.length}</span><span class="hub-meta pf-noprint">Dùng ↑ ↓ để sắp xếp thứ tự hiển thị khi chia sẻ.</span></h2><div class="pf-list">${featuredItems.map((x, i) => card(x, true, i, featuredItems.length)).join("")}</div></section>` : ""}
-    ${tried.length > featuredItems.length ? `<section class="hub-section" aria-labelledby="pf-all"><h2 id="pf-all">${featuredItems.length ? "Bài làm khác" : "Bài làm gần đây"} <span class="hub-count">${rest.length}</span></h2>
-      <div class="vv-toolbar pf-noprint">
-        <label class="vv-field">${vvOk ? vv.icon(vv.I.search) : ""}<span class="vv-sr">Tìm bài làm</span><input id="pf-q" type="search" placeholder="Tìm bài làm…" value="${escape(s.q)}"></label>
-        <div class="vv-seg" role="group" aria-label="Lọc trạng thái">${[["all", "Tất cả"], ["progress", "Đang làm"], ["submitted", "Đã nộp"], ["fav", "Yêu thích"]].map(([k, l]) => `<button type="button" data-pf-status="${k}" aria-pressed="${s.status === k}">${l}<b>${counts[k]}</b></button>`).join("")}</div>
-        <select class="vv-select" id="pf-field" aria-label="Lọc theo lĩnh vực"><option value="">Mọi lĩnh vực</option>${[...fields].map(f => `<option value="${f}"${s.field === f ? " selected" : ""}>${escape(INDUSTRY_TONES[f]?.label ?? f)}</option>`).join("")}</select>
-        <select class="vv-select" id="pf-sort" aria-label="Sắp xếp"><option value="recent"${s.sort === "recent" ? " selected" : ""}>Mới nhất</option><option value="oldest"${s.sort === "oldest" ? " selected" : ""}>Cũ nhất</option><option value="score"${s.sort === "score" ? " selected" : ""}>Điểm cao nhất</option><option value="name"${s.sort === "name" ? " selected" : ""}>Tên A–Z</option></select>
-      </div>
-      ${rest.length ? `<div class="pf-list">${rest.map(x => card(x)).join("")}</div>` : `<div class="vv-empty hub-empty"><strong>Không có bài làm khớp bộ lọc.</strong><span>${s.status === "fav" ? "Bấm “Yêu thích” trên thẻ bài làm để lưu vào đây." : "Thử đổi từ khoá hoặc bỏ bớt bộ lọc."}</span><button type="button" class="hub-btn" data-pf-reset>Xoá bộ lọc</button></div>`}
-    </section>` : ""}
-    ${untried.length ? `<section class="hub-section pf-noprint" aria-labelledby="pf-next"><h2 id="pf-next">Nghề bạn chưa thử</h2>
-      <div class="pf-next">${untried.map(({ mission, role, tone }) => `<a href="${escape(workspacePath(mission, role))}" style="--tone:${tone.hue};--tone-soft:${tone.soft}"><i aria-hidden="true"></i><span><strong>${escape(role.role_name)}</strong><small>${escape(tone.label)} · ${escape(mission.duration)}</small></span><span aria-hidden="true">→</span></a>`).join("")}</div></section>` : ""}
-    <p class="pf-note pf-noprint">${account?.id ? "Hồ sơ, ảnh và bài làm được lưu trên trình duyệt và đồng bộ với tài khoản." : "Hồ sơ được lưu trên trình duyệt này. Đổi máy hoặc xoá dữ liệu trình duyệt sẽ làm mất hồ sơ, trừ khi bạn đăng nhập."}</p>`;
-}
-
-// Kỹ năng đã thể hiện qua mô phỏng: từ tiêu chí đạt "Đạt" (skill-map.js). Không phải chứng chỉ.
 // ---------- Thẻ "Hợp nghề" (đề xuất 2): hứng thú × làm tốt ----------
 // Trục ngang: tỉ lệ tiêu chí Đạt của bản tốt nhất. Trục dọc: mức hứng thú người dùng tự chọn (ở cuối bài hoặc trên thẻ hồ sơ).
 // "liked" = loại việc người dùng thích nhất (chọn ở hộp kết quả trong Workspace) → gợi ý nghề có loại việc tương tự.
@@ -485,30 +338,31 @@ const WORK_TYPE_MISSIONS = {
   plan: ["MISSION_009", "MISSION_010", "MISSION_012", "MISSION_004", "MISSION_006"],
   advise: ["MISSION_003", "MISSION_008", "MISSION_011", "MISSION_006", "MISSION_012"]
 };
-function fitHtml(items) {
-  const best = x => { const all = [...x.info.past, ...x.info.versions].filter(v => v.score); return all.sort((a, b) => b.score.pass - a.score.pass || b.at - a.at)[0]; };
-  const fitOf = x => readJSON(x.mission.storageKey + "-interest") ?? {};
-  const dots = items.map(x => ({ x, b: best(x), f: fitOf(x) })).filter(d => d.b && INTEREST_Y[d.f.level] != null);
-  const rated = items.filter(x => fitOf(x).level || fitOf(x).liked?.length);
-  if (!rated.length) {
-    const done = items.filter(x => x.info.everSubmitted).length;
-    if (!done) return "";
-    return `<section class="hub-section pf-fit pf-noprint" aria-labelledby="pf-fit-h"><h2 id="pf-fit-h">Hợp nghề</h2>
-      <p class="hub-meta">Chọn “Bạn thấy công việc này thế nào?” trên thẻ bài làm bên dưới (hoặc ở cuối mỗi bài), VAOVIEC sẽ so các nghề bạn đã thử theo hai trục <strong>thích</strong> và <strong>làm tốt</strong>, rồi gợi ý nghề nên thử tiếp.</p></section>`;
-  }
-  // Gợi ý nghề tiếp theo: chưa thử; cộng điểm khi cùng loại việc người dùng thích, cùng lĩnh vực với nghề hứng thú cao; trừ điểm khi cùng lĩnh vực với nghề "chưa phù hợp".
-  const liked = {};
-  for (const x of rated) for (const t of fitOf(x).liked ?? []) liked[t] = (liked[t] ?? 0) + 1;
-  const hot = new Set(rated.filter(x => (INTEREST_Y[fitOf(x).level] ?? 0) >= 0.68).map(x => x.role.industry_id));
-  const cold = new Set(rated.filter(x => fitOf(x).level === "Chưa phù hợp với mình").map(x => x.role.industry_id));
-  const untried = playableMissions().filter(x => x.info.status === "new" && !x.info.everSubmitted);
-  const scored = untried.map(x => {
+const interestOf = x => readJSON(x.mission.storageKey + "-interest") ?? {};
+// Chấm trên biểu đồ thích × làm tốt: bài đã có điểm và đã chọn mức hứng thú.
+const fitDots = items => items.map(x => ({ x, b: bestVersion(x.info), f: interestOf(x) })).filter(d => d.b && INTEREST_Y[d.f.level] != null);
+// Gợi ý nghề tiếp theo: chưa thử; cộng điểm khi cùng loại việc người dùng thích, cùng lĩnh vực với nghề hứng thú cao; trừ điểm khi cùng lĩnh vực với nghề "chưa phù hợp".
+function fitSuggestions(items) {
+  const rated = items.filter(x => interestOf(x).level || interestOf(x).liked?.length), liked = {};
+  for (const x of rated) for (const t of interestOf(x).liked ?? []) liked[t] = (liked[t] ?? 0) + 1;
+  const hot = new Set(rated.filter(x => (INTEREST_Y[interestOf(x).level] ?? 0) >= 0.68).map(x => x.role.industry_id));
+  const cold = new Set(rated.filter(x => interestOf(x).level === "Chưa phù hợp với mình").map(x => x.role.industry_id));
+  return playableMissions().filter(x => x.info.status === "new").map(x => {
     let score = 0; const why = [];
     for (const [t, n] of Object.entries(liked)) if (WORK_TYPE_MISSIONS[t]?.includes(x.id)) { score += 2 * n; why.push(WORK_TYPE_LABELS[t]); }
     if (hot.has(x.role.industry_id)) { score += 2; why.push(`cùng lĩnh vực ${INDUSTRY_TONES[x.role.industry_id]?.label ?? ""} bạn hứng thú`); }
     if (cold.has(x.role.industry_id)) score -= 3;
     return { x, score, why };
-  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 2);
+  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score);
+}
+function fitHtml(items) {
+  const fitOf = interestOf, dots = fitDots(items);
+  const rated = items.filter(x => fitOf(x).level || fitOf(x).liked?.length);
+  if (!rated.length) return "";
+  const liked = {};
+  for (const x of rated) for (const t of fitOf(x).liked ?? []) liked[t] = (liked[t] ?? 0) + 1;
+  const untried = playableMissions().filter(x => x.info.status === "new");
+  const scored = fitSuggestions(items).slice(0, 2);
   // Câu chốt: so nghề "thích × làm tốt" cao nhất với nghề thấp nhất.
   const val = d => d.b.score.pass / d.b.score.total + INTEREST_Y[d.f.level];
   const sorted = dots.slice().sort((a, b) => val(b) - val(a));
@@ -573,26 +427,6 @@ function workPreferenceHtml(items) {
     ${insights.map(t => `<p class="pf-fit-verdict">${t}</p>`).join("")}
     <ul class="wp-list">${rows.map(r => { const label = WORK_TYPE_LABELS[r.id]; return `<li><strong>${escape(label[0].toUpperCase() + label.slice(1))}</strong><div>Thích ${Math.round(r.like * 100)}%<span class="wp-bar like"><i style="width:${r.like * 100}%"></i></span></div><div>${r.good == null ? "Chưa có kết quả chấm" : `Tiêu chí Đạt ${Math.round(r.good * 100)}%<span class="wp-bar"><i style="width:${r.good * 100}%"></i></span>`}</div></li>`; }).join("")}</ul>
     ${ideas.length ? `<h3>Nghề có nhiều phần việc bạn thích</h3><p class="wp-roles">${ideas.map(({ r }) => `<a class="cm-role" href="#/roles/${escape(r.role_slug)}">${escape(r.role_name)}${r.simulation_status === "available" ? " <small>Có mô phỏng</small>" : ""}</a>`).join("")}</p>` : ""}</section>`;
-}
-
-function shownSkillsHtml(items) {
-  const list = window.hubX ? hubX.shownSkills(items) : [];
-  if (!list.length) return "";
-  const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-  return `<section class="hub-section pf-skills" aria-labelledby="pf-shown"><h2 id="pf-shown">Kỹ năng đã thể hiện qua mô phỏng <span class="hub-count">${list.length}</span></h2>
-    <p class="hub-meta">Tổng hợp từ các tiêu chí bạn đạt “Đạt” trong bài mô phỏng do AI của VAOVIEC. đánh giá. Đây là kết quả luyện tập, không phải chứng chỉ.</p>
-    <ul>${list.map(s => `<li title="${escape(s.missions.join(", "))}">${tick}${escape(s.skill)}${s.src ? ` <button type="button" data-pf-skill="${escape(s.skill)}" aria-label="Mở bài làm thể hiện ${escape(s.skill)}">${escape(s.src.x.role.role_name)}, bản ${s.src.v.version}</button>` : ""}${s.missions.length > 1 ? ` <small>· ${s.missions.length} mô phỏng</small>` : ""}</li>`).join("")}</ul></section>`;
-}
-
-// Vẽ lại hồ sơ mà không nhảy trang, rồi trả focus về đúng nút vừa bấm.
-function rerenderProfile(selector, keepCaret = false) {
-  const y = scrollY;
-  const caret = keepCaret ? document.activeElement?.selectionEnd : null;
-  renderProfile();
-  scrollTo(0, y);
-  const el = document.querySelector(selector);
-  el?.focus({ preventScroll: true });
-  if (caret != null && el?.setSelectionRange) el.setSelectionRange(caret, caret);
 }
 
 // ---------- Link minh chứng (đề xuất 4a) ----------
@@ -732,7 +566,7 @@ async function pfShare() {
       <div class="pf-share-body">${shareId ? `<p>Ai có liên kết này đều xem được hồ sơ công khai của bạn: ảnh, giới thiệu, kỹ năng, liên kết và các bài đã nộp kèm kết quả; riêng bài nổi bật hiện cả nội dung bài nộp và nhận xét AI. Bài bạn ẩn hoặc chưa đạt tiêu chí nào không hiện. <strong>Không gồm email và CV.</strong></p>
         <div class="pf-share-url"><input readonly value="${escape(url)}" aria-label="Liên kết công khai"><button type="button" class="vv-btn vv-btn-primary" data-act="copy">${vv.icon(vv.I.link)} Sao chép</button></div>
         <p class="vv-hint">Liên kết hiển thị hồ sơ tại thời điểm bấm “Cập nhật”. Sửa hồ sơ xong, bấm “Cập nhật nội dung” để người xem thấy bản mới.</p>${expiryHtml(pfPrefs().shareExpires)}`
-        : `<p>Tạo một liên kết để gửi hồ sơ thực hành cho nhà tuyển dụng, giảng viên hoặc bạn bè. Liên kết chỉ hiện những gì bạn thấy trong “Xem như người khác” (bài nổi bật hiện cả nội dung bài nộp), <strong>không gồm email và CV</strong>.</p>`}
+        : `<p>Tạo một liên kết để gửi hồ sơ thực hành cho nhà tuyển dụng, giảng viên hoặc bạn bè. Liên kết chỉ hiện những gì bạn thấy trong phần xem trước (bài nổi bật hiện cả nội dung bài nộp), <strong>không gồm email và CV</strong>.</p>`}
       <fieldset class="pf-opts"><legend>Dành cho nhà tuyển dụng</legend><div class="pf-opts-row"><label>Trạng thái<select data-seek="status"><option value="">Không hiện</option>${["Đang tìm thực tập", "Đang tìm việc", "Sẵn sàng trao đổi", "Hiện không tìm cơ hội"].map(t => `<option${t === pfPrefs().seek?.status ? " selected" : ""}>${t}</option>`).join("")}</select></label>
       <label>Thời hạn liên kết<select data-seek="days">${[[0, "Không hết hạn"], [7, "7 ngày"], [30, "30 ngày"], [90, "90 ngày"]].map(([n, l]) => `<option value="${n}"${n === +(pfPrefs().shareDays ?? 0) ? " selected" : ""}>${l}</option>`).join("")}</select></label></div>
       <label>Vị trí quan tâm<input data-seek="roles" maxlength="160" value="${escape(pfPrefs().seek?.roles ?? "")}" placeholder="Ví dụ: Thực tập sinh Phân tích dữ liệu, Hà Nội"></label>
@@ -782,8 +616,8 @@ async function pfShare() {
 function pfPreview() {
   const dlg = document.createElement("dialog");
   dlg.className = "vv-dialog vv-preview";
-  dlg.innerHTML = `<div class="vv-dialog-body"><header class="vv-dialog-head"><h2>Xem như người khác</h2><button type="button" class="vv-icon-btn" data-x aria-label="Đóng">${vv.icon(vv.I.close)}</button></header>
-    <div class="vv-dialog-scroll"><p class="pp-note">Đây là cách người khác thấy hồ sơ khi bạn chia sẻ liên kết công khai hoặc xuất PDF. Email và CV không hiển thị.</p>${vv.publicCard(profileSnapshot())}</div>
+  dlg.innerHTML = `<div class="vv-dialog-body"><header class="vv-dialog-head"><h2>Bản hiện trong liên kết chia sẻ</h2><button type="button" class="vv-icon-btn" data-x aria-label="Đóng">${vv.icon(vv.I.close)}</button></header>
+    <div class="vv-dialog-scroll"><p class="pp-note">Đây là cách người khác thấy hồ sơ khi bạn chia sẻ liên kết công khai. Email và CV không hiển thị.</p>${vv.publicCard(profileSnapshot())}</div>
     <footer class="vv-dialog-foot"><button type="button" class="vv-btn vv-btn-ghost" data-vv="edit-profile" data-section="info">Chỉnh sửa hồ sơ</button><button type="button" class="vv-btn vv-btn-primary" data-x>Đóng</button></footer></div>`;
   document.body.append(dlg);
   const close = () => { dlg.close(); dlg.remove(); };
@@ -817,86 +651,6 @@ document.addEventListener("click", event => {
     if (location.hash === "#/workspace") rerenderHub(`[data-fav-mission="${CSS.escape(fm.dataset.favMission)}"]`);
     return;
   }
-  // Hồ sơ: yêu thích, nổi bật, sắp xếp nổi bật, lọc, xem trước, chia sẻ, PDF, CV.
-  const pfs = event.target.closest("[data-pf-status]");
-  if (pfs) { pfState.status = pfs.dataset.pfStatus; rerenderProfile(`[data-pf-status="${pfs.dataset.pfStatus}"]`); return; }
-  if (event.target.closest("[data-pf-reset]")) { Object.assign(pfState, { q: "", field: "", status: "all" }); rerenderProfile("#pf-q"); return; }
-  const pfh = event.target.closest("[data-pf-hide]");
-  if (pfh && window.hubX) {
-    const on = hubX.toggleHidden(pfh.dataset.pfHide);
-    rerenderProfile(`[data-pf-hide="${CSS.escape(pfh.dataset.pfHide)}"]`);
-    window.vvToast?.(on ? "Đã ẩn bài này khỏi hồ sơ công khai. Nếu đã chia sẻ, bấm “Cập nhật nội dung” để áp dụng." : "Bài này sẽ hiện trên hồ sơ công khai.", "success");
-    return;
-  }
-  const pfd = event.target.closest("[data-pf-detail]");
-  if (pfd && window.hubX) {
-    const x = playableMissions().find(m => m.mission.storageKey === pfd.dataset.pfDetail);
-    const pr = x && profileSnapshot().projects.find(p => p.detail && p.title === x.role.role_name);
-    if (pr) hubX.openDeliverable(pr); else window.vvToast?.("Bài này chưa hiện công khai (đang bị ẩn hoặc chưa đạt tiêu chí nào).", "info");
-    return;
-  }
-  const pff = event.target.closest("[data-pf-fav]");
-  if (pff) {
-    const k = pff.dataset.pfFav, list = pfPrefs().favorites, on = !list.includes(k);
-    pfSave({ favorites: on ? [...list, k] : list.filter(x => x !== k) });
-    window.vvToast?.(on ? "Đã đánh dấu yêu thích." : "Đã bỏ yêu thích.", "success", 2200);
-    rerenderProfile(`[data-pf-fav="${CSS.escape(k)}"]`); return;
-  }
-  const pft = event.target.closest("[data-pf-feat]");
-  if (pft) {
-    const k = pft.dataset.pfFeat, list = pfPrefs().featured, on = !list.includes(k);
-    pfSave({ featured: on ? [...list, k] : list.filter(x => x !== k) });
-    window.vvToast?.(on ? "Đã thêm vào Dự án nổi bật." : "Đã bỏ khỏi Dự án nổi bật.", "success", 2200);
-    rerenderProfile(`[data-pf-feat="${CSS.escape(k)}"]`); return;
-  }
-  const mv = event.target.closest("[data-pf-move]");
-  if (mv) {
-    const k = mv.dataset.pfMove, list = [...pfPrefs().featured], i = list.indexOf(k), j = i + Number(mv.dataset.dir);
-    if (i < 0 || j < 0 || j >= list.length) return;
-    [list[i], list[j]] = [list[j], list[i]];
-    pfSave({ featured: list });
-    rerenderProfile(`[data-pf-move="${CSS.escape(k)}"][data-dir="${mv.dataset.dir}"]`); return;
-  }
-  const copyBtn = event.target.closest("[data-pf-copy]");
-  if (copyBtn) { navigator.clipboard?.writeText(copyBtn.dataset.pfCopy).then(() => window.vvToast?.("Đã sao chép câu trả lời mẫu.", "success")); return; }
-  const skillBtn = event.target.closest("[data-pf-skill]");
-  if (skillBtn && window.hubX) {
-    const src = hubX.shownSkills(playableMissions().filter(x => x.info.everSubmitted)).find(s => s.skill === skillBtn.dataset.pfSkill)?.src;
-    if (src) hubX.openDeliverable({ title: src.x.role.role_name, caseName: `Bản ${src.v.version}`, company: `Đạt tiêu chí “${src.criterion}”`, pass: src.v.score.pass, total: src.v.score.total, detail: hubX.detailOf(src.v.sub) });
-    return;
-  }
-  const proofBtn = event.target.closest("[data-pf-proof]");
-  if (proofBtn && window.vv) { pfProof(proofBtn.dataset.pfProof); return; }
-  const pf = event.target.closest("[data-pf]");
-  if (pf && window.vv) {
-    const a = pf.dataset.pf;
-    if (a === "preview") pfPreview();
-    if (a === "share") pfShare();
-    if (a === "cv") vv.cv.preview();
-    if (a === "pdf") { window.vvToast?.("Chọn “Lưu dưới dạng PDF” trong hộp in để xuất hồ sơ.", "info", 5000); setTimeout(() => print(), 300); }
-    return;
-  }
-  const pick = event.target.closest("#profile [data-pick-version]");
-  if (pick) {
-    pickedVersion[pick.dataset.key] = pick.dataset.pickVersion;
-    rerenderProfile(`#profile [data-key="${CSS.escape(pick.dataset.key)}"][data-pick-version="${CSS.escape(pick.dataset.pickVersion)}"]`);
-    return;
-  }
-  const btn = event.target.closest("#profile [data-interest]");
-  if (btn) {
-    const key = btn.dataset.key + "-interest";
-    const level = btn.dataset.interest;
-    const current = readJSON(key)?.level;
-    try {
-      // Giữ "liked" (loại việc thích nhất, chọn trong Workspace) khi đổi hoặc bỏ mức hứng thú.
-      const { level: _old, ...rest } = readJSON(key) ?? {};
-      const next = current === level ? rest : { ...rest, level, updatedAt: Date.now() };
-      if (Object.keys(next).filter(k => k !== "updatedAt").length) localStorage.setItem(key, JSON.stringify(next)); else localStorage.removeItem(key);
-    } catch { /* Trình duyệt chặn lưu. */ }
-    rerenderProfile(`#profile [data-key="${CSS.escape(btn.dataset.key)}"][data-interest="${CSS.escape(level)}"]`);
-    window.vvToast?.(current === level ? "Đã bỏ chọn mức hứng thú." : "Đã ghi nhận cảm nhận của bạn.", "success");
-    return;
-  }
   // Làm lại từ đầu (Career Map, trang Workspace, Hồ sơ): xác nhận ở đây, Workspace nhận #restart và bắt đầu lượt mới.
   const restart = event.target.closest("[data-restart]");
   if (restart) {
@@ -909,6 +663,6 @@ document.addEventListener("click", event => {
 });
 
 // Đăng nhập/đăng xuất/sửa hồ sơ/đồng bộ: vẽ lại trang đang mở.
-const redrawOpenPage = () => { if (location.hash === "#/ho-so") rerenderProfile("body"); if (location.hash === "#/workspace") rerenderHub("body"); };
+const redrawOpenPage = () => { if (location.hash.split("?")[0] === "#/ho-so") rerenderProfile("body"); if (location.hash === "#/workspace") rerenderHub("body"); };
 addEventListener("vaoviec:account", redrawOpenPage);
 addEventListener("vaoviec:profile", redrawOpenPage);
