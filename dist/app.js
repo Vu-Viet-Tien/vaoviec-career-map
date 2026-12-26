@@ -195,7 +195,15 @@ const missions = {
     deliverable: "3 phát hiện có số liệu, 1 email báo cáo số đã kiểm tra, việc sửa kèm 2 chỉ số độ tin cậy của báo cáo.",
     url: "/workspace/bi-analyst",
     // Trùng CASE.ui.storageKey trong workspace/bi-analyst-assets/case.js.
-    storageKey: "vaoviec-workspace-mission-019-v1"
+    storageKey: "vaoviec-workspace-mission-019-v1",
+    // Người rà soát chuyên môn (26/12).
+    reviewer: {
+      name: "Hiếu Nguyễn",
+      title: "Business Intelligence Analyst tại BIDV",
+      updated: "12/2026",
+      photo: "/reviewers/hieu-nguyen.jpg",
+      linkedin: "https://www.linkedin.com/in/hi%E1%BA%BFuxnguy%E1%BB%85n"
+    }
   },
   MISSION_020: {
     company: "NOVA Commerce",
@@ -275,7 +283,14 @@ const missions = {
     deliverable: "3 nguyên nhân có số liệu, 1 email đề xuất gửi quản lý kho, giải pháp kèm 2 chỉ số theo dõi.",
     url: "/workspace/hr-generalist",
     // Trùng CASE.ui.storageKey trong workspace/hr-generalist-assets/case.js.
-    storageKey: "vaoviec-workspace-mission-027-v1"
+    storageKey: "vaoviec-workspace-mission-027-v1",
+    // Người rà soát chuyên môn (26/12).
+    reviewer: {
+      name: "Phạm Thị Trang",
+      title: "Phòng Hành chính - Tổng hợp, Trung tâm Kỹ thuật, Cục Tần số vô tuyến điện",
+      updated: "12/2026",
+      photo: "/reviewers/pham-thi-trang.jpg"
+    }
   },
   MISSION_028: {
     company: "NOVA Commerce",
@@ -495,7 +510,15 @@ const missions = {
     deliverable: "3 nhận định có số liệu, 1 email báo khách kèm phương án, việc cần làm kèm 2 chỉ số.",
     url: "/workspace/freight-forwarding",
     // Trùng CASE.ui.storageKey trong workspace/freight-forwarding-assets/case.js.
-    storageKey: "vaoviec-workspace-mission-049-v1"
+    storageKey: "vaoviec-workspace-mission-049-v1",
+    // Người rà soát chuyên môn (26/12).
+    reviewer: {
+      name: "Trịnh Phú Thăng",
+      title: "AFR Customer Service Specialist tại DHL Global Forwarding",
+      updated: "12/2026",
+      photo: "/reviewers/trinh-phu-thang.jpg",
+      linkedin: "https://www.linkedin.com/in/phuthang2202"
+    }
   },
   MISSION_050: {
     company: "NOVA Home",
