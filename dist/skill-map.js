@@ -84,5 +84,6 @@ const SKILL_MAP = {
   MISSION_079: { C1: "Tín dụng doanh nghiệp", C2: "Viết email cho khách hàng", C3: "Phân tích hồ sơ tài chính", C4: "Cấu trúc khoản vay" },
   MISSION_080: { C1: "Đo lường rủi ro thị trường", C2: "Viết email công việc rõ ràng", C3: "Kiểm định mô hình", C4: "Giữ nguyên tắc quản trị rủi ro" },
   MISSION_081: { C1: "Phân tích báo cáo tài chính", C2: "Viết khuyến nghị rõ ràng", C3: "Định giá doanh nghiệp", C4: "Tuân thủ quy định thông tin" },
-  MISSION_082: { C1: "Định giá doanh nghiệp", C2: "Viết email cho khách hàng", C3: "Mô hình tài chính", C4: "Bảo mật thương vụ" }
+  MISSION_082: { C1: "Định giá doanh nghiệp", C2: "Viết email cho khách hàng", C3: "Mô hình tài chính", C4: "Bảo mật thương vụ" },
+  MISSION_083: { C1: "Kiểm tra dữ liệu, phát hiện lỗi", C2: "Viết email cho khách hàng", C3: "Nhận diện và kiểm soát rủi ro", C4: "Đề xuất cho người quản lý" }
 };

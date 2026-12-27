@@ -97,7 +97,8 @@ const caseX = (() => {
     MISSION_079: [["Phát hiện có số liệu so với chính sách", PICK], ["Email khách hàng rõ hồ sơ, hạn, không hứa", WRITE], ["Cấu trúc khớp nguồn trả nợ, chỉ số", PLAN], ["Ý kiến cho anh Thắng", ADVISE]],
     MISSION_080: [["Phát hiện có số liệu so với ngưỡng", PICK], ["Email Khối Nguồn vốn rõ việc, hạn, đúng phương pháp", WRITE], ["Hành động giảm rủi ro theo chính sách, chỉ số", PLAN], ["Ý kiến cho chị Hà", ADVISE]],
     MISSION_081: [["Phát hiện có số liệu sau con số tiêu đề", PICK], ["Email Giám đốc Đầu tư rõ khuyến nghị, lý do, tuân thủ", WRITE], ["Khuyến nghị có điều kiện, tuân thủ, chỉ số", PLAN], ["Ý kiến cho anh Long", ADVISE]],
-    MISSION_082: [["Phát hiện có số liệu về định giá và rủi ro", PICK], ["Email khách hàng rõ việc, cơ sở, không cam kết", WRITE], ["Kế hoạch định giá có cơ sở, bảo mật, chỉ số", PLAN], ["Ý kiến cho chị Ngọc", ADVISE]]
+    MISSION_082: [["Phát hiện có số liệu về định giá và rủi ro", PICK], ["Email khách hàng rõ việc, cơ sở, không cam kết", WRITE], ["Kế hoạch định giá có cơ sở, bảo mật, chỉ số", PLAN], ["Ý kiến cho chị Ngọc", ADVISE]],
+    MISSION_083: [["Điểm cần sửa có số liệu và chứng từ", PICK], ["Email khách hàng rõ số lượng, số tiền, bảo mật", WRITE], ["Xử lý theo chứng từ và chỉ số chất lượng hoá đơn", PLAN], ["Ý kiến cho chị Vân", ADVISE]]
   };
   function criteria(id) {
     const list = CRITERIA[id];

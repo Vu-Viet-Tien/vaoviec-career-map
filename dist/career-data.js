@@ -190,7 +190,7 @@ const careerData = {
       "function_id": "fin_accounting",
       "function": "Kế toán doanh nghiệp",
       "function_order": 5,
-      "role_count": 5
+      "role_count": 6
     },
     {
       "industry_id": "FIN",
@@ -3308,6 +3308,78 @@ const careerData = {
           "market": "Việt Nam",
           "type": "JD doanh nghiệp",
           "url": "https://jobs.jabil.com/en/job/nhon-trach/sr-cost-accountant/626/102778598800"
+        }
+      ]
+    },
+    {
+      "role_id": "FIN_020",
+      "role_name": "Sales Accounting",
+      "role_name_vi": "Kế toán bán hàng",
+      "industry_group": "Tài chính, Kế toán & Ngân hàng",
+      "function": "Kế toán doanh nghiệp",
+      "simulation_status": "available",
+      "mission_id": "MISSION_083",
+      "role_description": "Kiểm tra đơn hàng, lập hóa đơn bán hàng, theo dõi công nợ và đối chiếu số liệu với kho.",
+      "daily_tasks": [
+        "Kiểm tra đơn hàng, giá bán và chứng từ giao hàng",
+        "Lập hóa đơn và theo dõi hóa đơn cần điều chỉnh hoặc thay thế",
+        "Đối chiếu số lượng xuất bán với kho",
+        "Theo dõi và đối chiếu công nợ khách hàng"
+      ],
+      "required_skills": [
+        "Lập và kiểm tra hóa đơn",
+        "Đối chiếu chứng từ",
+        "Theo dõi công nợ",
+        "Giao tiếp với khách hàng"
+      ],
+      "common_tools": [
+        "Phần mềm kế toán",
+        "Hóa đơn điện tử",
+        "Excel (nhóm công cụ)"
+      ],
+      "typical_outputs": [
+        "Hóa đơn bán hàng khớp chứng từ",
+        "Bảng đối chiếu bán hàng, kho và công nợ"
+      ],
+      "experience_level": "varies_by_jd",
+      "reference_titles": [
+        "Kế toán bán hàng"
+      ],
+      "experience_note": "Các JD tham khảo có thể khác cấp độ. Yêu cầu kinh nghiệm theo JD/nguồn; không tự suy diễn Intern hoặc Junior.",
+      "related_role_ids": [
+        "FIN_011",
+        "FIN_010",
+        "FIN_013"
+      ],
+      "search_aliases": [
+        "Sales Accounting",
+        "Sales Accountant",
+        "Kế toán bán hàng",
+        "kế toán",
+        "hóa đơn",
+        "văn phòng phẩm"
+      ],
+      "role_slug": "sales-accounting",
+      "industry_id": "FIN",
+      "function_id": "fin_accounting",
+      "role_order": 6,
+      "content_basis": "reviewed_jd",
+      "publication_status": "ready_for_review",
+      "review_note": "Thêm ngày 27/12/2026. Hai JD trên JobsGO mới đọc qua kết quả tìm kiếm (trang chặn đọc tự động): cần mở tay để đối chiếu. Chờ người có chuyên môn kế toán rà soát.",
+      "sources": [
+        {
+          "org": "Văn Phòng Phẩm Hồng Hà",
+          "title": "Kế toán bán hàng",
+          "market": "Việt Nam",
+          "type": "JD trên JobsGO",
+          "url": "https://jobsgo.vn/viec-lam/ke-toan-ban-hang-28051077251.html"
+        },
+        {
+          "org": "Shanghai M&G Stationery (HCM)",
+          "title": "Kế Toán Bán Hàng",
+          "market": "Việt Nam",
+          "type": "JD trên JobsGO",
+          "url": "https://jobsgo.vn/viec-lam/ke-toan-ban-hang-28722721749.html"
         }
       ]
     },

@@ -161,6 +161,7 @@ Cùng engine `workspace/mission-engine.js`, rubric M08–M12-A (bản nháp, ch�
 | MISSION_080 `/workspace/market-risk` | FIN_009 Phân tích rủi ro thị trường (Tài chính) | Danh mục trái phiếu sát hạn mức, chị Hà | VaR 18/20 tỷ; 7 lần vượt trong 250 ngày; lỗ sốc 96 tỷ vượt 80 tỷ; 62% kỳ hạn dài; không nới hạn mức, không đổi dữ liệu cho số đẹp |
 | MISSION_081 `/workspace/investment-analyst` | FIN_004 Phân tích đầu tư (Tài chính) | Bán lẻ Sao Mai tăng trưởng 30%, anh Long | Cửa hàng hiện hữu −4%; biên 24%→21%; lãi 85 tỷ nhưng dòng tiền −120 tỷ; giá 52.000đ so với ~41.000đ; không mua theo tin đồn, báo Tuân thủ về tin nội bộ |
 | MISSION_082 `/workspace/investment-banking` | FIN_006 Phân tích Ngân hàng đầu tư (Tài chính) | Định giá bán 40% Dược Bình An, chị Ngọc | EBITDA 150 tỷ có 30 tỷ một lần; khoảng 760–1.120 tỷ so với 1.500 tỷ; khách hàng 35% doanh thu; 5/12 quỹ ký NDA; không thổi giá, không gửi bên chưa ký |
+| MISSION_083 `/workspace/sales-accounting` | FIN_020 Kế toán bán hàng (Tài chính) | Giang Anh: rà 5 hoá đơn văn phòng phẩm trước khi phát hành, chị Vân | Nhầm giá thùng/ram 10,88 triệu; trường ký nhận 460/500 sổ; thiếu chiết khấu 5%; đơn chưa giao; phát hành 22,95 thay vì 39,1 triệu |
 
 ## Theo dõi hành vi (Vercel Analytics, 18/11)
 

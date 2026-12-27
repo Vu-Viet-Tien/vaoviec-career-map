@@ -1,9 +1,15 @@
 # Changelog
 
-## 26/12/2026 · Người rà soát nghề HR Generalist, Freight Forwarding Customer Service và Business Intelligence
+## 27/12/2026 · Thêm nghề Kế toán bán hàng, case văn phòng phẩm Giang Anh
+- Nghề mới FIN_020 và MISSION_083 `/workspace/sales-accounting`: rà 5 hoá đơn nháp trước khi phát hành, có biến cố khách xin ghi đủ số lượng chưa nhận.
+- Giao diện riêng `stationery`: giấy ô ly, liên hoá đơn, tem giá, thanh Kho xuất / Khách ký nhận.
+- Tổng số nghề và mô phỏng: 83. Case dùng số liệu giả lập, chờ người có chuyên môn kế toán rà soát.
+
+## 26/12/2026 · Người rà soát nghề HR Generalist, Freight Forwarding Customer Service, Business Intelligence và Performance Marketing
 - MISSION_027 hiện "Đã rà soát chuyên môn" với Phạm Thị Trang (Trung tâm Kỹ thuật, Cục Tần số vô tuyến điện).
 - MISSION_049 hiện "Đã rà soát chuyên môn" với Trịnh Phú Thăng (DHL Global Forwarding), có liên kết LinkedIn.
 - MISSION_019 hiện "Đã rà soát chuyên môn" với Hiếu Nguyễn (BIDV), có liên kết LinkedIn.
+- MISSION_009 hiện "Đã rà soát chuyên môn" với Ngô Trọng Hiếu (Zenius Education).
 
 ## 23/12/2026 · Mũ và khăn của VaVi theo thời tiết
 - Có nắng thì đội nón lá; mưa có ô nên không đội mũ; trời rét quấn khăn len nhiều vòng. Mũ Noel chỉ đội khi trời rét (cảm nhận từ 15°C trở xuống) trong các ngày 20-25/12.
