@@ -1,5 +1,9 @@
 # Changelog
 
+## 28/12/2026 · Hộp giới thiệu của 82 nghề theo kiểu Talent Acquisition
+- Ba bước Vai trò, Về công ty, Chế độ bấm qua lại được; có thẻ nhân viên theo tên công ty; phím Esc không còn đóng hộp giữa chừng.
+- Bước Về công ty chia mục từ nội dung case: Về công ty, Bối cảnh, Về vị trí này, Nhiệm vụ lần này. Không đổi nội dung `case.js`.
+
 ## 28/12/2026 · Trang chủ mở cửa kính bước vào văn phòng
 - Hero mới (`hero-door.css`, `hero-door.js`, ảnh `hero/office-azure.webp`): cửa kính trượt mở, camera tiến vào văn phòng, rồi hiện logo, khẩu hiệu và ba thẻ. Dài 3,2 giây, tự chạy một lần mỗi lượt tải trang, có nút Bỏ qua / Xem lại.
 - Máy bật giảm chuyển động hoặc ảnh lỗi: hiện ngay trạng thái hoàn chỉnh.

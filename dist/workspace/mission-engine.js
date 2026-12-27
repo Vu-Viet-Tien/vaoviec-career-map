@@ -607,17 +607,47 @@ function portfolioView() {
     ${subs.length ? `<table class="eb-table"><thead><tr><th>Bản</th><th>Thời gian</th><th>Kết quả</th><th></th></tr></thead><tbody>${subs.slice().reverse().map(x => `<tr><td>Bản ${x.version}</td><td>${new Date(x.at).toLocaleString('vi-VN')}</td><td>${passCount(x) != null ? `${passCount(x)}/4 tiêu chí Đạt` : x.ai?.status === 'error' ? 'Chưa chấm AI' : 'Đang chấm'}</td><td><button class="link" data-do="version" data-id="${x.id}">Xem</button></td></tr>`).join('')}</tbody></table>` : '<p class="empty">Chưa có bài nộp. Hoàn thành nhiệm vụ và gửi đề xuất, bài làm sẽ tự lưu ở đây kèm nhận xét.</p>'}
     <div class="actions"><button data-do="reset">Chơi lại case</button><button class="primary" data-do="close">Đóng</button></div>`;
 }
+// Hộp giới thiệu 3 bước, cùng kiểu với Talent Acquisition. Nội dung lấy từ case.js:
+// roleIntro = [nghề làm gì, vì sao quan trọng, việc trong nhiệm vụ]; companyIntro = [công ty, bối cảnh, việc được giao].
+const INTRO_STEPS = [['intro-role', 'Vai trò'], ['intro-company', 'Về công ty'], ['intro-mode', 'Chế độ']];
+const introStep = o => Math.max(0, INTRO_STEPS.findIndex(([id]) => id === o));
+let introBusy = false;
 function introView() {
-  const step = overlay === 'intro-role' ? 0 : overlay === 'intro-company' ? 1 : 2;
+  const step = introStep(overlay);
+  const brand = /^NOVA\b/.test(CASE.company) ? 'NOVA' : CASE.company.split(' ').slice(-2).join(' ');
+  const [does, why, task] = CASE.roleIntro, [about, context, assigned] = CASE.companyIntro;
+  const lead = task.replace(/^Trong nhiệm vụ này, bạn /, 'Bạn ');
+  const section = ([title, ...texts], i) => `<section><h2${i ? '' : ' id="intro-heading" tabindex="-1"'}>${esc(title)}</h2>${texts.map(t => `<p>${esc(t)}</p>`).join('')}</section>`;
   const body = [
-    () => `<h3>Bạn sẽ vào vai</h3><h2 class="intro-title">${esc(CASE.role)}</h2><p class="eyebrow">${esc(CASE.roleVi)} · ${esc(CASE.company)} · ${esc(CASE.duration)}</p>${CASE.roleIntro.map(p => `<p>${esc(p)}</p>`).join('')}`,
-    () => `<h3>Về ${esc(CASE.company)}</h3>${CASE.companyIntro.map(p => `<p>${esc(p)}</p>`).join('')}`,
-    () => `<h3>Bạn muốn trải nghiệm theo cách nào?</h3><p>Hai chế độ dùng chung nhiệm vụ và tiêu chí đánh giá, khác nhau ở mức hỗ trợ và áp lực trong lúc làm.</p>
+    () => `<div class="intro-role">
+        <div><p>Bạn sẽ vào vai</p><h1 id="intro-heading" tabindex="-1">${esc(CASE.role)}</h1><h2>${esc(CASE.company)}</h2>
+        <p class="intro-meta">${esc(CASE.roleVi)} · ${esc(CASE.duration)}</p><p>${esc(lead)}</p></div>
+        <div class="intro-badge-scene" aria-hidden="true"><div class="intro-badge"><strong${brand.length > 5 ? ' class="long"' : ''}>${esc(brand)}</strong><div class="intro-badge-photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2z"/></svg></div><i></i><i></i></div></div>
+      </div>`,
+    () => [[`Về ${CASE.company}`, about], ['Bối cảnh', context], ['Về vị trí này', does, why], ['Nhiệm vụ lần này', assigned]].map(section).join(''),
+    () => `<h2 id="intro-heading" tabindex="-1">Bạn muốn trải nghiệm theo cách nào?</h2><p>Hai chế độ dùng chung nhiệm vụ và tiêu chí đánh giá, khác nhau ở mức hỗ trợ và áp lực trong lúc làm.</p>
       <div class="mode-options" role="radiogroup" aria-label="Chế độ trải nghiệm">${Object.entries(MODES).map(([id, m]) => `<button class="mode-option" role="radio" aria-checked="${s.mode === id}" data-do="mode" data-id="${id}"><strong>${m.label}</strong><span>${m.summary}</span><ul>${m.points.map(x => `<li>${x}</li>`).join('')}</ul></button>`).join('')}</div>${s.mode === 'self' ? caseX.minutes() : ''}${caseX.criteria(CASE.id)}`
   ][step]();
-  const next = [['Về công ty', 'intro-company'], ['Chọn chế độ', 'intro-mode'], ['Bắt đầu nhiệm vụ', 'intro-enter']][step];
-  return `${body}<div class="actions">${step === 2 && !s.mode ? '<span class="eb-note">Chọn một chế độ để bắt đầu.</span>' : ''}<button class="primary" data-do="${next[1]}" ${step === 2 && !s.mode ? 'disabled' : ''}>${next[0]} →</button></div>`;
+  const next = [['Về công ty', 'intro-company'], ['Chọn chế độ', 'intro-mode'], ['Bắt đầu nhiệm vụ', 'intro-enter']][step], locked = step === 2 && !s.mode;
+  return `<nav class="intro-steps" aria-label="Giới thiệu nhiệm vụ">${INTRO_STEPS.map(([id, label], i) => `<button data-do="${id}" aria-current="${i === step ? 'step' : 'false'}"><span>${i + 1}</span> ${label}</button>`).join('')}</nav>
+    <div class="intro-content">${body}</div>
+    <div class="intro-footer">${locked ? '<p class="intro-hint">Chọn một chế độ để bắt đầu.</p>' : ''}<button class="primary" data-do="${next[1]}"${locked ? ' disabled' : ''}>${next[0]} <span aria-hidden="true">→</span></button></div>`;
 }
+// Chuyển bước giới thiệu: mờ nhanh rồi trượt nhẹ theo hướng đi, như Talent Acquisition.
+async function goIntro(o) {
+  if (introBusy || overlay === o) return;
+  introBusy = true;
+  try {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, forward = introStep(o) > introStep(overlay);
+    if (!reduced) await fade([{ opacity: 1 }, { opacity: 0 }], { duration: 80, fill: 'forwards' });
+    open(o);
+    introBusy = false;
+    modal.querySelector('#intro-heading')?.focus({ preventScroll: true });
+    if (!reduced) await fade([{ opacity: 0, transform: `translateX(${forward ? 8 : -8}px)` }, { opacity: 1, transform: 'none' }], { duration: 120, easing: 'ease-out' });
+  } finally { introBusy = false; }
+}
+// Không chờ quá 300 ms: trình duyệt ngừng cấp khung hình thì vẫn chuyển bước.
+const fade = (frames, opts) => Promise.race([modal.querySelector('.intro-content').animate(frames, opts).finished.catch(() => {}), new Promise(r => setTimeout(r, 300))]);
 function assistantView() {
   const tip = CASE.assistant[assistKey()];
   const guided = s.mode !== 'self';
@@ -901,13 +931,22 @@ function render() {
 }
 function renderModal() {
   if (!overlay) { if (modal.open) modal.close(); return; }
-  const titles = { 'intro-role': 'Vai trò', 'intro-company': 'Về công ty', 'intro-mode': 'Chế độ', feedback: `Phản hồi từ ${CASE.managerShort} · AI`, portfolio: 'Hồ sơ trải nghiệm', assistant: 'Trợ lý công việc', interview: `${CASE.managerShort[0].toUpperCase()}${CASE.managerShort.slice(1)} hỏi lại`, event: 'Email mới' };
-  const body = overlay.startsWith('intro') ? introView() : { feedback: feedbackView, portfolio: portfolioView, assistant: assistantView, interview: interviewView, event: eventView }[overlay]();
+  if (overlay.startsWith('intro')) {
+    modal.className = 'case-intro';
+    modal.setAttribute('aria-labelledby', 'intro-heading');
+    modal.innerHTML = introView();
+    if (!modal.open) modal.showModal();
+    return;
+  }
+  modal.removeAttribute('aria-labelledby');
+  const titles = { feedback: `Phản hồi từ ${CASE.managerShort} · AI`, portfolio: 'Hồ sơ trải nghiệm', assistant: 'Trợ lý công việc', interview: `${CASE.managerShort[0].toUpperCase()}${CASE.managerShort.slice(1)} hỏi lại`, event: 'Email mới' };
+  const body = { feedback: feedbackView, portfolio: portfolioView, assistant: assistantView, interview: interviewView, event: eventView }[overlay]();
   modal.className = overlay === 'feedback' || overlay === 'interview' ? 'wide' : '';
-  modal.innerHTML = `<div class="modal-head"><h2>${esc(titles[overlay])}</h2>${overlay.startsWith('intro') ? '' : '<button data-do="close" aria-label="Đóng">×</button>'}</div><div class="modal-body">${body}</div>`;
+  modal.innerHTML = `<div class="modal-head"><h2>${esc(titles[overlay])}</h2><button data-do="close" aria-label="Đóng">×</button></div><div class="modal-body">${body}</div>`;
   if (!modal.open) modal.showModal();
 }
 function open(o) { overlay = o; renderModal(); }
+modal.addEventListener('cancel', e => { if (overlay.startsWith('intro')) e.preventDefault(); });
 
 // ---------- Sự kiện ----------
 function goTab(id) { s.tab = id; if (DESK) s.atDesk = false; if (id === 'brief') s.read.brief = true; errors = {}; marks = {}; overlay = ''; renderModal(); save(); render(); scrollTo({ top: 0, behavior: 'smooth' }); caseX.pace.step(PACE_STEP[id] ?? 0); if (id === 'handoff') { maybeEvent(); if (s.event?.shownAt) render(); } }
@@ -933,7 +972,7 @@ document.addEventListener('click', e => {
       (first?.matches('input, textarea, select') ? first : first?.querySelector('input:not([disabled]), textarea, summary'))?.focus({ preventScroll: true });
       return;
     }
-    case 'intro-company': case 'intro-mode': open(action); return;
+    case 'intro-role': case 'intro-company': case 'intro-mode': goIntro(action); return;
     case 'mode': s.mode = id; save(); renderModal(); stagesBar(); return;
     case 'intro-enter': s.introSeen = true; s.read.brief = true; if (!s.attemptId) startAttempt(); save(); overlay = location.hash === '#profile' ? 'portfolio' : ''; renderModal(); render(); return;
     case 'assistant': (s.assistUses ??= {})[assistKey()] = (s.assistUses[assistKey()] ?? 0) + 1; save(); open('assistant'); return;
