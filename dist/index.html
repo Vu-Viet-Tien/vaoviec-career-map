@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><script>try{var t=localStorage.getItem("vaoviec-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script><meta name="color-scheme" content="light">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("vv-wait");setTimeout(function(){document.documentElement.classList.remove("vv-wait")},4000)}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VAOVIEC. · Khám phá nghề qua trải nghiệm</title>
 <meta name="description" content="VAOVIEC. giúp sinh viên thử việc qua mô phỏng tại công ty giả lập NOVA Commerce, nhận nhận xét AI theo 4 tiêu chí và dùng bài làm làm minh chứng khi ứng tuyển.">
@@ -12,6 +13,7 @@
 <meta property="og:image" content="https://vaoviec-career-map.vercel.app/vaoviec-logo.png">
 <meta property="og:url" content="https://vaoviec-career-map.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" type="image/webp" href="/hero/office-azure.webp" fetchpriority="high">
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="/vaoviec-logo.css">
 <link rel="stylesheet" href="./home.css">
@@ -28,43 +30,30 @@
 <script src="./hub-extras.js" defer></script>
 <script src="./qr.js" defer></script><script src="./hub.js" defer></script><script src="./profile.js" defer></script>
 <script src="./recruit-test.js" defer></script><script src="./practice-data.js" defer></script><script src="./aptitude-data.js" defer></script><script src="./recruit-prep.js" defer></script><script src="./practice.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="./matching.js" defer></script><script src="./legal.js" defer></script><script src="/discuss.js" defer></script><script src="./community-data.js" defer></script><script src="./community.js" defer></script><script src="./progress.js" defer></script><script src="./library.js" defer></script><script src="./guide-data.js" defer></script><script src="./guide.js" defer></script><script src="./pricing-config.js" defer></script><script src="./support.js" defer></script>
-<script src="./app.js" defer></script><script src="./subnav.js" defer></script>
+<script src="./app.js" defer></script><script src="/hero-door.js" defer></script><script src="./subnav.js" defer></script>
 <link rel="stylesheet" href="/nova/nova.css">
 <script type="module" src="/nova/nova-assistant.js"></script>
-<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./profile.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./community.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./guide.css"><link rel="stylesheet" href="./support.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"><link rel="stylesheet" href="/weather/hero-weather.css"><script type="module" src="/weather/hero-weather.js"></script></head>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./profile.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./community.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./guide.css"><link rel="stylesheet" href="./support.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"><link rel="stylesheet" href="/weather/hero-weather.css"><link rel="stylesheet" href="/hero-door.css"><script type="module" src="/weather/hero-weather.js"></script></head>
 <body>
 <header class="site-header"></header>
 <main id="home">
-  <svg class="home-ribbons" viewBox="0 0 1672 865" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="ribbon-fade" x2="0" y2="1">
-        <stop stop-color="white" stop-opacity=".1"/>
-        <stop offset=".52" stop-color="white" stop-opacity=".9"/>
-        <stop offset="1" stop-color="white" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <path fill="url(#ribbon-fade)" d="M0 166C104 199 214 213 267 247C322 286 192 310 127 335C-89 414 148 463 369 565L425 638C136 519-164 475 0 391C70 345 109 340 127 335C192 310 319 286 265 249C213 215 104 201 0 168Z"/>
-    <path fill="url(#ribbon-fade)" d="M1672 255C1582 270 1501 290 1465 317C1348 398 1510 385 1570 418C1741 502 1386 542 1132 678L1092 733C1423 601 1799 511 1594 420C1511 383 1356 395 1467 319C1503 292 1582 272 1672 257Z"/>
-    <g fill="#6bc9fa" stroke="white" stroke-width="3">
-      <circle cx="183" cy="213" r="5.5"/><circle cx="127" cy="335" r="7"/>
-      <circle cx="1465" cy="317" r="5.5"/><circle cx="1538" cy="405" r="7"/><circle cx="1493" cy="537" r="7"/>
-    </g>
-    <circle class="home-ribbon-spark" cx="0" cy="0" r="4" fill="white"/>
-  </svg>
+  <!-- Hero 28/12: mở cửa kính bước vào văn phòng (hero-door.css, hero-door.js). -->
+  <div class="vv-scene" aria-hidden="true">
+    <div class="vv-camera">
+      <div class="vv-office"><img src="/hero/office-azure.webp" width="1344" height="756" fetchpriority="high" alt=""></div>
+      <div class="vv-gate"><div class="vv-entry"><div class="vv-leaf vv-leaf-l"></div><div class="vv-leaf vv-leaf-r"></div></div><div class="vv-lintel"></div><div class="vv-sill"></div></div>
+    </div>
+    <div class="vv-light"></div>
+  </div>
+  <div class="home-stage">
   <section class="home-hero" aria-labelledby="home-tagline">
-    <span class="vaoviec-wordmark home-wordmark"><img src="/vaoviec-logo.png" alt="VAOVIEC." width="1200" height="390"></span>
-    <h1 id="home-tagline">
-      <span class="tagline-line">Thử việc để <span class="tagline-gradient">hiểu nghề.</span></span>
-      <span class="tagline-line tagline-line-accent">Thực hành để <span class="tagline-gradient">mở cơ hội.</span></span>
-    </h1>
-    <p>VAOVIEC. giúp sinh viên thử công việc trước khi ứng tuyển, đồng thời giúp doanh nghiệp kết nối với ứng viên thông qua minh chứng thực hành.</p>
-    <!-- Feedback 12/12 "Sửa trang chủ": trang chủ chỉ còn logo, khẩu hiệu, ba điểm bắt đầu, hai bước đồng hành và Cách VAOVIEC hoạt động. -->
-    <p id="home-continue" class="home-continue" hidden></p>
+    <span class="vaoviec-wordmark home-wordmark" data-at="1.67" data-length=".61" data-rise="9"><img src="/vaoviec-logo.png" alt="VAOVIEC." width="1200" height="390"></span>
+    <h1 id="home-tagline"><span data-at="1.93">Thử việc để <em>hiểu nghề.</em></span> <span data-at="2.06">Thực hành để <em>mở cơ hội.</em></span></h1>
   </section>
   <!-- S01 (bản thiết kế 12/12): ba điểm bắt đầu, cùng một hồ sơ phát triển. -->
   <h2 class="home-starts-title">Hôm nay bạn muốn bắt đầu từ đâu?</h2>
   <ul class="home-features">
-    <li>
+    <li data-at="2.38" data-length=".62" data-rise="14">
       <svg viewBox="0 0 88 80" aria-hidden="true" focusable="false">
         <path d="m12 32 19-8 22 8 16-7 5 44-22-8-22 8-23-8zM31 24l-1 45m23-37-1 29"/>
         <path class="home-icon-accent" d="M68 21c0 9-13 24-13 24S42 30 42 21a13 13 0 1 1 26 0Z" fill="#0975f3" stroke="white"/>
@@ -73,7 +62,7 @@
       <span class="home-start"><b>Tìm nghề phù hợp với tôi</b><small>Tạo bản đồ nghề từ CV và thông tin cá nhân.</small></span>
       <a class="home-feature-link" href="#/career-map?for-you" aria-label="Tìm nghề phù hợp với tôi"></a>
     </li>
-    <li>
+    <li data-at="2.48" data-length=".62" data-rise="14">
       <svg viewBox="0 0 88 80" aria-hidden="true" focusable="false">
         <path d="M12 59V21a7 7 0 0 1 7-7h50a7 7 0 0 1 7 7v38M5 59h78v4a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7z"/>
         <path class="home-icon-accent" d="m39 27 16 11-16 11z" fill="#0975f3" stroke="none"/>
@@ -81,7 +70,7 @@
       <span class="home-start"><b>Thử công việc</b><small>Trải nghiệm nhiệm vụ của nghề bạn quan tâm.</small></span>
       <a class="home-feature-link" href="#/trai-nghiem" aria-label="Thử công việc: chọn nghề để thử"></a>
     </li>
-    <li>
+    <li data-at="2.58" data-length=".62" data-rise="14">
       <svg viewBox="0 0 88 80" aria-hidden="true" focusable="false">
         <path d="M30 16H17a6 6 0 0 0-6 6v49a6 6 0 0 0 6 6h54a6 6 0 0 0 6-6V22a6 6 0 0 0-6-6H58M30 20v-7h9a5 5 0 1 1 10 0h9v7ZM44 40h19M44 58h19"/>
         <path class="home-icon-accent" d="m23 40 4 4 8-9m-12 23 4 4 8-9" stroke="#0975f3"/>
@@ -90,6 +79,9 @@
       <a class="home-feature-link" href="#/ung-tuyen?tab=jd" aria-label="Chuẩn bị theo JD: phân tích JD"></a>
     </li>
   </ul>
+  <p id="home-continue" class="home-continue" data-at="2.58" data-length=".62" data-rise="14" hidden></p>
+  </div>
+  <div class="vv-controls" hidden><button type="button">Bỏ qua</button></div>
 </main>
 <!-- Tab "Sửa hiển thị" 13/12: gộp "đồng hành" và "Cách VAOVIEC hoạt động" thành một Product Journey dạng timeline dọc. -->
 <section id="how" class="pj home-only" aria-labelledby="pj-title">

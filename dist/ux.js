@@ -929,7 +929,12 @@
       setInterval(scanNotifications, 8000);
     }
     if (location.hash === "#tour") { history.replaceState(null, "", location.pathname); setTimeout(() => startTour(true), 400); }
-    else if ((location.pathname === "/" || location.pathname.endsWith("index.html")) && !location.hash) setTimeout(() => startTour(false), 900);
+    else if ((location.pathname === "/" || location.pathname.endsWith("index.html")) && !location.hash) {
+      // Chờ intro mở cửa của Trang chủ (hero-door.js) xong rồi mới mở hướng dẫn, tối đa 6 giây.
+      let called = false;
+      const go = () => { if (called) return; called = true; setTimeout(() => { if (!location.hash) startTour(false); }, 900); };
+      if (window.vvIntroDone) go(); else { addEventListener("vv:intro-done", go, { once: true }); setTimeout(go, 6000); }
+    }
     if (typeof refreshAccount === "function") refreshAccount();
   };
   // Chờ mọi script defer (case.js, app.js…) chạy xong rồi mới khởi động.

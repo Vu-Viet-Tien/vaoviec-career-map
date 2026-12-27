@@ -1,0 +1,120 @@
+/* Hero Trang chủ: mở cửa kính bước vào văn phòng (28/12). Chuyển động do hero-door.js điều khiển.
+   Mặc định (không có JS) là trạng thái hoàn chỉnh: không cửa, đủ chữ và thẻ. */
+#home {
+  display: grid;
+  grid-template-columns: 100%;
+  place-items: center;
+  align-content: center;
+  padding: 76px 3.6vw 77px;
+  background: #d9e5ed;
+}
+#home[hidden] { display: none; }
+
+/* ---------- Cảnh văn phòng và cửa kính ---------- */
+.vv-scene, .vv-camera, .vv-office, .vv-gate, .vv-light { position: absolute; inset: 0; pointer-events: none; }
+.vv-scene { z-index: -2; perspective: 1000px; background: linear-gradient(#bbd1e1 12%, #d9e5ed 53%, #e2ecf1 78%, #c2d4e0); overflow: hidden; }
+.vv-camera { transform-style: preserve-3d; }
+.vv-office { overflow: hidden; backface-visibility: hidden; }
+.vv-office img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 51%; }
+.vv-gate { visibility: hidden; transform-style: preserve-3d; --frame: clamp(7px, .9vw, 18px); }
+.vv-wait .vv-gate { visibility: visible; }
+.vv-gate::before, .vv-gate::after { content: ""; position: absolute; inset: 0 85.5% 0 0; background: linear-gradient(114deg, #a9c1d3, #d5e4ee 40%, #eef5f9 80%, #d4e3ed); border-right: 1px solid #6d8a9e; box-shadow: inset -13px 0 14px #62839c38; }
+.vv-gate::after { inset: 0 0 0 85.5%; transform: scaleX(-1); }
+.vv-lintel, .vv-sill { position: absolute; left: 0; right: 0; top: 0; height: 8.5%; background: linear-gradient(#b3c8da, #e3eff7 58%, #8faabd 59%, #cadbe7 62%, #9cb2c3 90%, #71899a 92%); box-shadow: 0 3px 10px #324c652d; border-bottom: 1px solid #60778a; }
+.vv-lintel::before { content: ""; position: absolute; width: clamp(34px, 4.4vw, 88px); height: 22%; bottom: 4%; left: 50%; transform: translateX(-50%); border: 1px solid #4b6373; border-radius: 3px 3px 9px 9px; background: radial-gradient(circle, #c0f2ff 4%, #b0d9ed88 7%, transparent 12%), linear-gradient(#6f8599, #304b61); box-shadow: 0 1px 2px #21415f40; }
+.vv-sill { top: auto; bottom: 0; height: 6%; border-top: 1px solid #728a9f; border-bottom: 0; background: linear-gradient(#baceda, #e2ecf4 7%, #99afc0 10%, #b6cbd8 15%, #90a8bb 17%, #deebf4 19%, #c8dae5); box-shadow: none; }
+.vv-entry { position: absolute; inset: 8.5% 14% 6%; overflow: hidden; }
+.vv-entry::before, .vv-entry::after { content: ""; position: absolute; width: var(--frame); inset: 0 auto 0 0; background: linear-gradient(90deg, #677e93, #c6d7e4 28%, #eaf3fa 56%, #7893a9 90%); z-index: 2; }
+.vv-entry::after { left: auto; right: 0; transform: scaleX(-1); }
+.vv-leaf { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background: linear-gradient(120deg, transparent 26%, #ffffff4a 26.2%, #fff1 36%, transparent 36.1%, transparent 39%, #ffffff38 39.2%, #fff2 41%, transparent 41.1%), linear-gradient(135deg, #a4cde455, #edf7fd38 55%, #8dbbda52); border: 1px solid #7896ab; box-shadow: inset -3px 0 #f3fbffb3, inset -5px 0 #65869f66, inset 0 0 30px #6387aa2b; }
+.vv-leaf-r { left: 50%; transform: scaleX(-1); }
+.vv-leaf::before { position: absolute; content: ""; left: 0; right: 0; top: 55%; height: 6%; border-block: 1px solid #ffffffcf; background: linear-gradient(180deg, #f5fbff33, #f5fbff99); box-shadow: 0 4px 0 #e7f4f978; }
+.vv-leaf::after { content: ""; position: absolute; top: 41%; bottom: 34%; right: 6%; width: clamp(6px, .82vw, 16px); background: linear-gradient(90deg, #89a3b7, #eaf6fd 25%, #fbfdff 40%, #bdd2e1 72%, #819baa); box-shadow: -2px 4px 3px #163f6240; border: 1px solid #708b9f; border-radius: 4px; }
+.vv-light { background: radial-gradient(circle at 15% 35%, #fff9 0 2px, transparent 3px), radial-gradient(circle at 84% 20%, #fff8 0 3px, transparent 4px); animation: vv-drift 8s ease-in-out alternate infinite; }
+@keyframes vv-drift { to { transform: translate(9px, -18px); opacity: .48; } }
+
+/* ---------- Logo, khẩu hiệu và vùng mờ sau chữ ---------- */
+.home-stage { position: relative; width: min(100%, 1060px); text-align: center; }
+.vv-wait [data-at] { opacity: 0; }
+#home .home-hero { position: relative; display: flow-root; width: fit-content; max-width: 100%; margin: 0 auto clamp(50px, 8.4vh, 100px); --focus: 1; }
+.vv-wait #home .home-hero { --focus: 0; }
+#home .home-hero::before {
+  content: ""; pointer-events: none; position: absolute; inset: -46% -33% -47%;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 54%, #000 56%, #000d 68%, #0004 85%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 54%, #000 56%, #000d 68%, #0004 85%, transparent 100%);
+  opacity: var(--focus);
+}
+#home .home-hero > :is(.home-wordmark, h1) { position: relative; z-index: 1; }
+#home .home-wordmark { width: clamp(200px, 18vw, 274px); margin: 0 auto; }
+#home .home-hero h1 { margin: clamp(14px, 2.2vh, 28px) 0 0; color: #041b3a; font-size: clamp(2.5rem, min(4.1vw, 7.5vh), 4rem); font-weight: 700; line-height: 1.24; letter-spacing: -.035em; -webkit-text-stroke: .012em currentColor; paint-order: stroke fill; text-shadow: 0 2px 0 #fff9, 0 3px 9px #10356014; }
+#home .home-hero h1 > span { display: block; }
+#home .home-hero h1 em { font-style: normal; color: #084891; }
+
+/* ---------- Ba thẻ bắt đầu ---------- */
+.home-starts-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#home .home-features { position: relative; max-width: none; margin: 0; gap: clamp(14px, 1.5vw, 24px); }
+#home .home-features li { min-height: 0; gap: 16px; padding: 22px 19px; border: 1px solid #9eb8cddb; border-radius: 18px; background: linear-gradient(118deg, #f4fafffa, #fffffff7 76%); box-shadow: inset 0 0 0 2px #ffffffbe, 0 4px 0 #b3cbdc80, 0 12px 26px #1a395324; transform: none; transition: translate .24s ease-out, border-color .24s ease-out, box-shadow .24s ease-out; }
+#home .home-features li:is(:hover, :focus-within) { translate: 0 -5px; border-color: #42789e; box-shadow: 0 4px 0 #93b6d0, 0 15px 32px #17396230; }
+#home .home-features svg { flex: 0 0 52px; width: 52px; stroke-width: 3; }
+#home .home-start b { font-size: 1.08rem; letter-spacing: -.02em; }
+#home .home-start small { color: #3f566f; font-size: .92rem; }
+#home .home-continue { position: relative; width: fit-content; max-width: 100%; margin: 18px auto 0; padding: 8px 18px; border: 1px solid #9eb8cd99; border-radius: 18px; background: #f7fbfff2; color: #2b405e; font-size: 14px; line-height: 1.5; }
+#home .home-continue[hidden] { display: none; }
+
+/* ---------- Nút Bỏ qua / Xem lại ---------- */
+.vv-controls { position: absolute; z-index: 2; right: 3vw; top: 14px; }
+.vv-controls[hidden] { display: none; }
+.vv-controls button { min-height: 36px; padding: 6px 16px; border: 1px solid #87a7c0aa; border-radius: 999px; background: #f5fbffdf; color: #173b60; font: 700 13px/1.2 "Be Vietnam Pro", system-ui, sans-serif; cursor: pointer; }
+.vv-controls button:hover { background: #fff; }
+.vv-controls button:focus-visible { outline: 3px solid #1269ae; outline-offset: 3px; }
+
+/* ---------- Lớp thời tiết: ảnh văn phòng thay cho bầu trời; giữ mưa, tuyết, chớp và nút tùy chọn ---------- */
+#home .wx :is(.wx-sky, .wx-stars, .wx-sun, .wx-moon, .wx-clouds) { display: none; }
+#home .wx { transition: opacity .8s ease-out; }
+:is(.vv-wait #home, #home.vv-playing) .wx { opacity: 0; transition: none; }
+#home .wx-ui { right: auto; left: 3vw; }
+#home .wx-pill { margin-left: 0; }
+
+@media (max-width: 1150px) {
+  #home .home-features li { gap: 12px; padding: 19px 14px; }
+  #home .home-features svg { flex-basis: 42px; width: 42px; }
+}
+@media (max-height: 660px) and (min-width: 931px) {
+  #home { padding-block: 60px 44px; }
+  #home .home-wordmark { width: clamp(172px, 34vh, 210px); }
+  #home .home-hero { margin-bottom: 7vh; }
+  #home .home-hero h1 { margin-top: 8px; font-size: clamp(2.125rem, 8vh, 3rem); }
+  #home .home-features li { padding-block: 16px; }
+}
+@media (max-width: 930px) {
+  #home { padding: 76px 18px 46px; }
+  .home-stage { max-width: 490px; }
+  #home .home-wordmark { width: min(50vw, 230px); }
+  #home .home-hero { margin-bottom: clamp(32px, 5.8vh, 54px); }
+  #home .home-hero h1 { margin-top: 15px; font-size: clamp(1.42rem, 7.45vw, 2.44rem); line-height: 1.25; }
+  #home .home-features { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; gap: 13px; }
+  #home .home-features li { padding: 15px 16px; gap: 16px; }
+  .vv-office img { object-position: 50% 49%; }
+  .vv-gate::before { right: 94%; }
+  .vv-gate::after { left: 94%; }
+  .vv-entry { left: 5%; right: 5%; }
+  .vv-controls { right: 18px; }
+  #home .wx-ui { left: 18px; top: 14px; }
+}
+
+/* ---------- Chế độ tối: cùng cảnh, hạ sáng; chữ đổi theo ---------- */
+html[data-theme="dark"] .vv-scene { filter: brightness(.42) saturate(1.15); }
+html[data-theme="dark"] #home .home-hero h1 { color: #f1f5fc; text-shadow: 0 2px 10px #050b1a99; }
+html[data-theme="dark"] #home .home-hero h1 em { color: #9cc2ff; }
+html[data-theme="dark"] #home .home-features li { border-color: #33486b; background: linear-gradient(118deg, #16213afa, #121b2ef7); box-shadow: 0 12px 26px #0007; }
+html[data-theme="dark"] #home .home-features li:is(:hover, :focus-within) { border-color: #5b8de0; }
+html[data-theme="dark"] #home .home-start small { color: #a9b8cf; }
+html[data-theme="dark"] #home .home-continue { border-color: #33486b; background: #121b2ef2; color: #b6c4dc; }
+html[data-theme="dark"] .vv-controls button { border-color: #2f4778; background: #16213ae6; color: #dbe6f7; }
+html[data-theme="dark"] .vv-controls button:hover { background: #1d2c4d; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vv-light { animation: none; }
+  #home .home-features li, #home .wx { transition: none; }
+}

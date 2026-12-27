@@ -1,5 +1,11 @@
 # Changelog
 
+## 28/12/2026 · Trang chủ mở cửa kính bước vào văn phòng
+- Hero mới (`hero-door.css`, `hero-door.js`, ảnh `hero/office-azure.webp`): cửa kính trượt mở, camera tiến vào văn phòng, rồi hiện logo, khẩu hiệu và ba thẻ. Dài 3,2 giây, tự chạy một lần mỗi lượt tải trang, có nút Bỏ qua / Xem lại.
+- Máy bật giảm chuyển động hoặc ảnh lỗi: hiện ngay trạng thái hoàn chỉnh.
+- Ảnh văn phòng thay nền trời theo thời tiết; vẫn giữ mưa, tuyết, chớp, nút tùy chọn (chuyển sang góc trái) và trang phục VaVi.
+- Hướng dẫn cho người mới chờ intro xong mới mở.
+
 ## 27/12/2026 · Thêm nghề Kế toán bán hàng, case văn phòng phẩm Giang Anh
 - Nghề mới FIN_020 và MISSION_083 `/workspace/sales-accounting`: rà 5 hoá đơn nháp trước khi phát hành, có biến cố khách xin ghi đủ số lượng chưa nhận.
 - Giao diện riêng `stationery`: giấy ô ly, liên hoá đơn, tem giá, thanh Kho xuất / Khách ký nhận.

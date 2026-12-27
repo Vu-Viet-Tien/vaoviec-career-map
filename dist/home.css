@@ -17,64 +17,6 @@
     linear-gradient(108deg, #d9edfc 0%, #bee4fa 18%, #edf7fd 40%, #edf7fd 60%, #bee4fa 100%);
 }
 
-.home-ribbons {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.home-ribbons circle {
-  filter: drop-shadow(0 0 8px white);
-}
-
-#home .home-wordmark {
-  width: min(100%, 32.5vw, 545px);
-  margin: 0 auto;
-}
-
-.home-hero h1 {
-  margin: clamp(17px, 1.5vw, 25px) 0 0;
-  color: #08234d;
-  font-size: clamp(30px, 3.26vw, 55px);
-  font-weight: 700;
-  line-height: 1.19;
-  letter-spacing: -.045em;
-}
-
-.tagline-line {
-  display: block;
-}
-
-.tagline-gradient {
-  color: #0f2952;
-}
-
-@supports (background-clip: text) {
-  .tagline-gradient {
-    background: linear-gradient(105deg, #0f2952, #2563eb 50%, #0f2952);
-    background-size: 180% 100%;
-    background-clip: text;
-    color: transparent;
-  }
-}
-
-.tagline-line-accent {
-  color: #2467c2;
-}
-
-.home-hero p {
-  max-width: min(100%, 460px);
-  margin: clamp(14px, 1.35vw, 23px) auto 0;
-  color: #192443;
-  font-size: 14px;
-  line-height: 1.5;
-  text-wrap: balance;
-  letter-spacing: -.032em;
-}
-
 .home-action {
   position: relative;
   isolation: isolate;
@@ -155,63 +97,12 @@
 
 @media (max-width: 760px) {
   #home { padding: 36px 6% 28px; }
-  #home .home-wordmark { width: min(76%, 335px); }
-  .home-hero h1 { font-size: clamp(21px, 5.7vw, 38px); }
-  .home-hero p {
-    max-width: min(94vw, 460px);
-    width: min(94vw, 460px);
-    margin-inline: calc((100% - min(94vw, 460px)) / 2);
-    font-size: clamp(10px, 2.82vw, 14px);
-  }
   .home-action { min-width: min(100%, 260px); }
   .home-features { grid-template-columns: 1fr; max-width: min(92%, 405px); gap: 12px; }
   .home-features li { min-height: 63px; justify-content: flex-start; padding-inline: 18px; }
-  .home-ribbons { opacity: .64; }
-}
-
-.home-ribbon-spark {
-  opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #home:not([hidden]) .home-ribbon-spark {
-    offset-path: path("M 0 167 C 104 200 214 214 266 248 C 321 286 192 310 127 335 C 38 368 4 395 38 424");
-    offset-rotate: 0deg;
-    filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px #73cdff);
-    animation: home-ribbon-travel 900ms ease-out both;
-  }
-
-  #home:not([hidden]) .home-wordmark {
-    animation: home-logo-spring 780ms ease-out both;
-  }
-
-  #home:not([hidden]) .home-wordmark::after {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 24%;
-    clip-path: polygon(0 9%, 10% 3%, 39% 12%, 57% 45%, 74% 13%, 100% 3%, 100% 25%, 78% 93%, 56% 100%, 32% 92%);
-    background: linear-gradient(112deg, transparent 39%, #fff9 50%, transparent 61%) -100% 0 / 200% 100% no-repeat;
-    animation: home-logo-shine 780ms ease-out both;
-    pointer-events: none;
-    content: "";
-  }
-
-  #home:not([hidden]) .tagline-line {
-    animation: home-hero-enter 520ms 120ms ease-out both;
-  }
-
-  #home:not([hidden]) .tagline-line-accent {
-    animation-delay: 320ms;
-  }
-
-  #home:not([hidden]) .tagline-gradient {
-    animation: home-tagline-gradient 6s 840ms ease-in-out 2 alternate;
-  }
-
-  #home:not([hidden]) .home-hero p {
-    animation: home-hero-enter 400ms ease-out both;
-  }
-
   .home-action::before,
   .home-action span {
     transition: opacity 150ms ease-out, transform 150ms ease-out;
@@ -223,37 +114,6 @@
 
   #explore:not([hidden]) {
     animation: home-map-enter 180ms ease-out both;
-  }
-
-  @keyframes home-ribbon-travel {
-    0% { opacity: 0; offset-distance: 0%; }
-    16% { opacity: 1; }
-    62% { opacity: .9; }
-    100% { opacity: 0; offset-distance: 100%; }
-  }
-
-  @keyframes home-logo-spring {
-    0% { transform: scale(.92); }
-    62% { transform: scale(1.015); }
-    82% { transform: scale(.997); }
-    100% { transform: scale(1); }
-  }
-
-  @keyframes home-logo-shine {
-    0% { opacity: 0; background-position: 100% 0; }
-    32% { opacity: .7; }
-    75% { opacity: .45; }
-    100% { opacity: 0; background-position: 0 0; }
-  }
-
-  @keyframes home-tagline-gradient {
-    from { background-position: 0 50%; }
-    to { background-position: 100% 50%; }
-  }
-
-  @keyframes home-hero-enter {
-    from { opacity: 0; transform: translateY(7px); }
-    to { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes home-map-enter {
@@ -290,9 +150,6 @@ html[data-theme="dark"] .home-try-eyebrow { color: #8fb3ec; }
 .home-try-mail header > div { min-width: 0; }
 
 /* ===== Tab "Sửa hiển thị" 13/12: hero gọn hơn, thẻ bắt đầu mới, Product Journey ===== */
-#home .home-wordmark { width: min(100%, 24vw, 400px); }
-.home-hero h1 { margin-top: clamp(12px, 1.1vw, 18px); }
-.home-hero p { margin-top: clamp(10px, 1vw, 16px); font-size: 13.5px; }
 .home-starts-title { margin-top: clamp(20px, 2vw, 30px); }
 .home-features { margin-top: clamp(16px, 1.8vw, 28px); align-items: stretch; }
 .home-features li {
@@ -305,7 +162,6 @@ html[data-theme="dark"] .home-try-eyebrow { color: #8fb3ec; }
 .home-start b { font-size: clamp(15px, 1.25vw, 20px); }
 .home-start small { color: #4a5d7a; font-size: clamp(12.5px, .85vw, 14px); font-weight: 500; letter-spacing: -.01em; line-height: 1.4; }
 @media (max-width: 760px) {
-  #home .home-wordmark { width: min(58%, 250px); }
   .home-features li { padding: 12px 16px; }
 }
 
