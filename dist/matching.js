@@ -222,9 +222,9 @@ const flows = (() => {
     return { list: out.sort((p, q) => q.rank - p.rank), a, bg, ev, at: d.updatedAt };
   }
   const TIERS = [
-    ["best", "Best-fit", "Những nghề tương thích cao với hồ sơ hiện tại."],
+    ["best", "Hợp nhất", "Những nghề tương thích cao với hồ sơ hiện tại."],
     ["adjacent", "Nghề gần", "Những nghề có thể tận dụng năng lực chuyển đổi."],
-    ["stretch", "Stretch", "Những nghề có thể hướng tới nếu phát triển thêm năng lực."]
+    ["stretch", "Vươn xa", "Những nghề có thể hướng tới nếu phát triển thêm năng lực."]
   ];
   const tierName = t => TIERS.find(x => x[0] === t)?.[1] ?? "";
   // ---------- Luồng tạo bản đồ nghề (tab "SỬA CV + MAP" 13/12): Hồ sơ → Sở thích → Gợi ý nghề ----------
@@ -392,20 +392,19 @@ const flows = (() => {
     if (x.interest != null && x.interest >= 60) out += " Nghề cũng gần với những việc bạn muốn thử.";
     return out;
   }
-  const rulesHtml = () => `<details class="cm-rules" open><summary>Quy tắc phân nhóm Best-fit / Nghề gần / Stretch</summary>
+  const rulesHtml = () => `<details class="cm-rules" open><summary>Quy tắc phân nhóm Hợp nhất / Nghề gần / Vươn xa</summary>
       <div class="cm-scroll"><table class="cm-table"><thead><tr><th>Nhánh</th><th>Profile Match</th><th>Điều kiện bổ sung</th></tr></thead><tbody>
-        <tr><td>Best-fit</td><td>Từ 70% trở lên</td><td>Có ít nhất một liên hệ trực tiếp với nghề: ngành học thường được tuyển, hồ sơ có trải nghiệm đúng nghề, hoặc đã đạt từ 2 tiêu chí trong mô phỏng của nghề</td></tr>
+        <tr><td>Hợp nhất</td><td>Từ 70% trở lên</td><td>Có ít nhất một liên hệ trực tiếp với nghề: ngành học thường được tuyển, hồ sơ có trải nghiệm đúng nghề, hoặc đã đạt từ 2 tiêu chí trong mô phỏng của nghề</td></tr>
         <tr><td>Nghề gần</td><td>Từ 50% (gồm cả nghề từ 70% nhưng chưa có liên hệ trực tiếp)</td><td>Đáp ứng chủ yếu nhờ năng lực chuyển đổi</td></tr>
-        <tr><td>Stretch</td><td>Từ 30% đến dưới 50%</td><td>Interest Match từ 60%, hoặc nghề cần năng lực bạn muốn phát triển. Hồ sơ thiếu dữ liệu không tự động xếp Stretch.</td></tr>
+        <tr><td>Vươn xa</td><td>Từ 30% đến dưới 50%</td><td>Interest Match từ 60%, hoặc nghề cần năng lực bạn muốn phát triển. Hồ sơ thiếu dữ liệu không tự động xếp Vươn xa.</td></tr>
       </tbody></table></div>
-      <ul class="cm-list"><li>Mỗi nghề chỉ thuộc một nhánh: xét lần lượt Best-fit, Nghề gần rồi Stretch, nên không có chồng lấn.</li><li>Profile Match = 80% mức đáp ứng năng lực cốt lõi + 20% mức phù hợp ngành học. Năng lực có minh chứng (CV, trải nghiệm, mô phỏng) tính 1; tự nhận diện tính 0,5; chỉ có nền tảng gần tính 0,3.</li><li>Interest Match tính từ sở thích, loại việc và môi trường bạn chọn. Market Outlook chỉ dùng để sắp thứ tự trong cùng nhánh.</li></ul>
+      <ul class="cm-list"><li>Mỗi nghề chỉ thuộc một nhánh: xét lần lượt Hợp nhất, Nghề gần rồi Vươn xa, nên không có chồng lấn.</li><li>Profile Match = 80% mức đáp ứng năng lực cốt lõi + 20% mức phù hợp ngành học. Năng lực có minh chứng (CV, trải nghiệm, mô phỏng) tính 1; tự nhận diện tính 0,5; chỉ có nền tảng gần tính 0,3.</li><li>Interest Match tính từ sở thích, loại việc và môi trường bạn chọn. Market Outlook chỉ dùng để sắp thứ tự trong cùng nhánh.</li></ul>
       <p class="ref-note">Phần trăm không phải xác suất thành công hay mức phù hợp nghề đã được kiểm chứng. Ngưỡng là đề xuất ban đầu, sẽ hiệu chỉnh khi có dữ liệu thực tế.</p>
     </details>`;
   // Công tắc chia sẻ hồ sơ với nhà tuyển dụng (tab "chỗ tick đồng ý" mục 3): mặc định tắt, dùng chung trạng thái ở mọi nơi.
   const shareOn = () => !!read(SHARE_KEY, {})?.on;
-  function shareToggle(compact = false) {
+  function shareToggle() {
     const on = shareOn(), signed = typeof readAccount === "function" && !!readAccount()?.id;
-    if (compact) return `<div class="cm-share compact"><svg class="cm-ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS.activity}</svg><strong id="cm-share-l">Chia sẻ hồ sơ với nhà tuyển dụng</strong><p id="cm-share-d">Cho phép nhà tuyển dụng đối tác xem hồ sơ tuyển dụng của bạn để liên hệ về cơ hội phù hợp.${on && !signed ? " Đăng nhập để lựa chọn này gắn với tài khoản." : ""}</p><button type="button" role="switch" aria-checked="${on}" class="cm-switch" data-cm="share" aria-labelledby="cm-share-l" aria-describedby="cm-share-d"><i aria-hidden="true"></i></button></div>`;
     return `<div class="cm-share"><button type="button" role="switch" aria-checked="${on}" class="cm-switch" data-cm="share" aria-labelledby="cm-share-l" aria-describedby="cm-share-d"><i aria-hidden="true"></i></button>
       <div><strong id="cm-share-l">Chia sẻ hồ sơ với nhà tuyển dụng</strong><p id="cm-share-d">Cho phép nhà tuyển dụng đối tác xem hồ sơ tuyển dụng của bạn để liên hệ về cơ hội phù hợp.</p>
       <small>${on ? "Đang bật cho nhóm đối tác. " : ""}Chỉ chia sẻ hồ sơ tuyển dụng đã lập; bài vừa làm và điểm AI không tự được gửi.${on && !signed ? " Đăng nhập để lựa chọn này gắn với tài khoản của bạn." : ""} <a href="#/dieu-khoan?muc=chia-se">Họ thấy những gì?</a></small></div></div>`;
@@ -1145,7 +1144,7 @@ const flows = (() => {
       write(SHARE_KEY, { on, at: Date.now() });
       document.querySelectorAll('[data-cm="share"]').forEach(b => b.setAttribute("aria-checked", String(on)));
       window.vvToast?.(on ? "Đã bật chia sẻ hồ sơ tuyển dụng với nhóm nhà tuyển dụng đối tác." : "Đã tắt chia sẻ. Đối tác không còn xem được hồ sơ của bạn trên VAOVIEC.", "success", 4200);
-      const box = t.closest(".cm-share"); if (box) { const compact = box.classList.contains("compact"); box.outerHTML = shareToggle(compact); document.querySelector('.cm-share [data-cm="share"]')?.focus(); }
+      const box = t.closest(".cm-share"); if (box) { const main = box.closest("main"); box.outerHTML = shareToggle(); main?.querySelector('.cm-share [data-cm="share"]')?.focus(); }
       return;
     }
     const p = t.closest("[data-cm-purpose]");

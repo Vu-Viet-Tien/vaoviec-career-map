@@ -7,27 +7,6 @@ header a{text-decoration:none}.brand{font-size:26px;font-weight:800;letter-spaci
 @media(min-width:961px){.detail{position:sticky;top:84px}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;margin:22px auto}.hero h1{margin-bottom:15px}.intro p{font-size:15px}}
 
-body:has(#explore:not([hidden])) {
-  min-height: 100svh;
-  background-color: #edf6fd;
-  background-image:
-    radial-gradient(ellipse 142% 225% at 115% -125%,
-      transparent 86%, #ffffff4d 96%, #ffffffb3 99.4%, #ffffffdf 99.8%, transparent 100%),
-    radial-gradient(ellipse 142% 225% at -15% 225%,
-      transparent 86%, #ffffff4d 96%, #ffffffb3 99.4%, #ffffffdf 99.8%, transparent 100%),
-    radial-gradient(ellipse at 35% 37%, #fcfdff 18%, #f6faff 46%, transparent 77%),
-    radial-gradient(ellipse at top right, #c0e1f9, transparent 63%),
-    radial-gradient(ellipse at bottom left, #c6e4fa, transparent 57%);
-  background-size: min(52vw, 760px) clamp(130px, 22vw, 320px),
-    min(52vw, 760px) clamp(130px, 22vw, 320px), 100% 100%, 100% 100%, 100% 100%;
-  background-position: right top 68px, left bottom, center, center, center;
-  background-repeat: no-repeat;
-}
-
-#explore .map,
-#explore .detail {
-  background-color: rgb(255 255 255 / 96%);
-}
 .trees{display:grid;gap:22px}.search-summary{font-size:13px;margin:-6px 0 14px}
 @media(min-width:501px){.toolbar input{width:230px}}
 .mission-facts{display:grid;grid-template-columns:1fr;gap:2px;margin:10px 0 0;font-size:13px}.mission-facts dt{font-weight:740;color:#204c9e}.mission-facts dd{margin:0 0 6px;color:#3e526f}.mission-status{margin-top:10px;font-weight:700;color:#17634a}.mission-secondary{display:block;text-align:center;margin-top:8px;font-size:13px}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 28/12/2026 · Khám phá: mỗi lĩnh vực là một cánh cửa
+- Đầu trang dùng cảnh văn phòng, một ô tìm kiếm cho cả 83 nghề và sáu cửa ảnh. Danh sách nghề xem dạng Thẻ hoặc Sơ đồ, nhãn Đang làm / Đã nộp / Đã lưu. Mã ở `explore.js`, kiểu ở `explore.css`; bỏ sơ đồ cây và khung chi tiết bên phải. Đề bài và hình mẫu: `docs/redesign-kham-pha`.
+- Bấm một nghề mở tấm xem nhanh trượt từ phải, có nút Thử công việc / Làm tiếp / Xem kết quả. So sánh và Chia sẻ nằm trong nút ba chấm.
+- Dành cho bạn: nghề khớp nhất ở thẻ lớn, ba mức Hợp nhất, Nghề gần, Vươn xa; quy tắc nằm trong nút Cách tính. Chưa có hồ sơ thì hiện lời mời thay vì chuyển trang.
+- Lĩnh vực, nhóm, từ khoá, bộ lọc và cách xem nằm trên đường dẫn. Link cũ (`?playable`, `?linh-vuc`, `?for-you`) vẫn mở được.
+- Công tắc chia sẻ hồ sơ với nhà tuyển dụng chuyển sang trang Hồ sơ, giữ nguyên lựa chọn đã lưu và mặc định tắt.
+
 ## 28/12/2026 · Ảnh thật cho 83 nghề, VaVi mặc đồ theo nghề
 - Workspace: thẻ Đang thực hiện, Đã nộp và Có thể thử dùng ảnh nghề kèm VaVi mặc đồ nghề, lưu tại `dist/nghe`. Bỏ hình vẽ cũ (khoảng 70 nghề dùng chung hình 3 thẻ ứng viên).
 - Trong trang mô phỏng, VaVi mặc đồ của nghề đó thay cho đồ thời tiết. Nghề chưa có đồ thì giữ đồ thời tiết.

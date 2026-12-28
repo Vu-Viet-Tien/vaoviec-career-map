@@ -271,7 +271,7 @@ function renderProfile() {
     <nav class="ps-tabs pf-noprint" aria-label="Mục trong Hồ sơ">${tabs.map(([k, l, n]) => `<a href="${base}${k}" data-muc="${k}"${k === current ? ' aria-current="location"' : ""}>${l}${n == null ? "" : ` <span>${n}</span>`}</a>`).join("")}${pub ? "" : '<a href="#/thong-ke">Thống kê và mục tiêu</a>'}</nav>
     <div class="ps-body">
       <div class="ps-main">${psFeatured(sim, pub)}${pub ? psPublicWork(pubItems) : psWork(sim)}${psJourney(sim, pub, pubItems)}${pub ? "" : psNext(sim)}</div>
-      ${pub ? "" : `<aside class="ps-aside pf-noprint" aria-label="Tóm tắt hồ sơ">${psTodo(sim, vvOk ? vv.completion() : null)}${psStats(sim)}${psFit(sim)}${psApply()}</aside>`}
+      ${pub ? "" : `<aside class="ps-aside pf-noprint" aria-label="Tóm tắt hồ sơ">${psTodo(sim, vvOk ? vv.completion() : null)}${psStats(sim)}${psFit(sim)}${psApply()}${window.flows?.shareToggle() ?? ""}</aside>`}
     </div>
     ${pub || account?.id ? "" : '<p class="ps-guest pf-noprint">Hồ sơ đang chỉ lưu trên trình duyệt này. Đăng nhập để giữ bài làm và nhận xét khi đổi máy. <button type="button" class="ps-link sm" data-account="login">Đăng nhập</button></p>'}`;
   if (!pub) window.vvCommunity?.mountFeatured(page);

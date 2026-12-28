@@ -142,6 +142,8 @@ const mapX = (() => {
     if (majorSel) majorSel.value = state.major;
   }
   const pass = role => (!state.tool || toolsOf(role).includes(state.tool)) && (!state.major || majorsOf(role).includes(state.major)) && (!state.compass || state.compass.includes(role.role_id)) && (!state.mine || !!window.flows?.tierOf(role));
+  const filters = () => ({ tool: state.tool, major: state.major });
+  const set = ({ tool, major }) => { if (tool != null) state.tool = tool; if (major != null) state.major = major; };
   const active = () => !!(state.tool || state.major || state.compass || state.mine);
   const label = () => [state.mine ? "trong Career Map của bạn" : "", state.compass ? "gợi ý cho bạn" : "", state.tool ? `dùng ${state.tool}` : "", state.major ? `gợi ý cho ngành ${state.major}` : ""].filter(Boolean).join(", ");
   function reset() { state.tool = ""; state.major = ""; state.compass = null; state.mine = false; fillFilters(); }
@@ -222,7 +224,7 @@ const mapX = (() => {
       if (e.target.closest("[data-mx-back]")) { answers.pop(); return paint(); }
       if (e.target.closest("[data-mx-again]")) { answers.length = 0; return paint(); }
       const show = e.target.closest("[data-mx-show]");
-      if (show) { state.compass = show.dataset.mxShow.split(","); dlg.close(); dlg.remove(); if (location.hash !== "#/career-map") location.hash = "#/career-map"; else if (typeof renderTree === "function") renderTree(); document.querySelector("#tree")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      if (show) { state.compass = show.dataset.mxShow.split(","); dlg.close(); dlg.remove(); if (location.hash !== "#/career-map") location.hash = "#/career-map"; else if (typeof xpPaint === "function") xpPaint(); document.querySelector("#xp-list")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
       if (e.target.closest("[data-mx-go]")) { dlg.close(); dlg.remove(); }
       // Gộp với Flow 1: câu 1, 2, 4 có cùng thứ tự lựa chọn với LIKES, WORK, ENV trong matching.js.
       if (e.target.closest("[data-mx-full]")) { window.flows?.prefill(answers); dlg.close(); dlg.remove(); location.hash = "#/career-matching"; }
@@ -235,16 +237,8 @@ const mapX = (() => {
   document.addEventListener("click", e => {
     const v = e.target.closest("[data-mx-vote]");
     if (v) return vote(v);
-    const mj = e.target.closest("[data-mx-major]");
-    if (mj) { state.major = mj.dataset.mxMajor; fillFilters(); if (typeof renderTree === "function") renderTree(); document.querySelector("#major-filter")?.scrollIntoView({ block: "nearest" }); return; }
     if (e.target.closest("#compass-open")) openCompass();
-    if (e.target.closest("#mine-filter")) { state.mine = !state.mine; if (typeof renderTree === "function") renderTree(); }
   });
-  document.addEventListener("change", e => {
-    if (e.target.id === "tool-filter") { state.tool = e.target.value; if (typeof renderTree === "function") renderTree(); }
-    if (e.target.id === "major-filter") { state.major = e.target.value; if (typeof renderTree === "function") renderTree(); }
-  });
-
-  return { marketHtml, matchBadge, matchHint, skillMatched, voteHtml, loadCount, pass, active, label, reset, isPick, mine, setMine, fillFilters, groupsOf, groupName, scoreRoles };
+  return { marketHtml, matchBadge, matchHint, skillMatched, voteHtml, loadCount, pass, active, filters, set, label, reset, isPick, mine, setMine, fillFilters, groupsOf, groupName, scoreRoles };
 })();
 window.mapX = mapX;

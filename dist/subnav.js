@@ -21,10 +21,11 @@
   const AREAS = {
     explore: {
       label: "Khám phá",
-      match: h => /^#\/(career-map|roles|explore|career-matching|trai-nghiem|doanh-nghiep)\b/.test(h),
+      // Trang Khám phá (#/career-map) có sáu cửa và nút Dành cho bạn thay cho thanh này.
+      match: h => /^#\/(career-matching|trai-nghiem|doanh-nghiep)\b/.test(h),
       items: [
-        { label: "Dành cho bạn", href: "#/career-map?for-you", on: h => /^#\/(career-map|roles)/.test(h) && !!document.querySelector(".map.is-you") },
-        { label: "Theo lĩnh vực", href: "#/career-map?linh-vuc", on: h => /^#\/(career-map|roles|explore)/.test(h) && !document.querySelector(".map.is-you") },
+        { label: "Dành cho bạn", href: "#/career-map?for-you" },
+        { label: "Theo lĩnh vực", href: "#/career-map?linh-vuc" },
         { label: "Hồ sơ nền tảng", href: "#/career-matching?buoc=info", on: h => h.startsWith("#/career-matching") },
         { label: "Trải nghiệm công việc", href: "#/trai-nghiem", on: h => h.startsWith("#/trai-nghiem") },
         { label: "Bên trong doanh nghiệp", href: "#/doanh-nghiep", on: h => h.startsWith("#/doanh-nghiep") }

@@ -57,8 +57,6 @@ body { font-family: var(--vv-font); -webkit-font-smoothing: antialiased; text-re
 
 /* ---------- Career Map ---------- */
 #explore h1 { letter-spacing: -.03em; color: var(--vv-navy); }
-#tabs button { border-radius: 999px; box-shadow: var(--vv-shadow-sm); }
-#tabs button:not(.active):hover { border-color: #8db6f2; background: #f6f9ff; }
 .map, .detail { border-radius: var(--vv-r-lg); box-shadow: var(--vv-shadow-sm); border-color: var(--vv-line); }
 .toolbar input { border-radius: 999px; padding-left: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3ba' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 11px 50% / 16px no-repeat; }
 .role { box-shadow: var(--vv-shadow-sm); }
