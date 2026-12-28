@@ -78,6 +78,12 @@
   .pr-role li { grid-template-columns: 1fr; gap: 2px; }
 }
 
+/* Workspace: việc nên làm tiếp */
+.hub-today { display: grid; gap: 2px; width: fit-content; max-width: 620px; margin: 14px auto 8px; padding: 12px 18px; border: 1px solid var(--vv-line-strong); border-radius: var(--vv-r-md, 14px); background: var(--vv-surface); color: var(--vv-ink); text-align: left; text-decoration: none; }
+.hub-today:hover { border-color: var(--vv-blue); }
+.hub-today :is(small, span) { color: var(--vv-muted); font-size: 13.5px; }
+.hub-today strong { font-size: 16.5px; }
+
 /* Hồ sơ: lựa chọn chia sẻ và góp ý nhận được */
 .pf-opts { margin: 16px 0 0; padding: 14px 0 0; border: 0; border-top: 1px solid var(--vv-line); text-align: left; }
 .pf-opts legend { float: left; width: 100%; margin-bottom: 8px; padding: 0; font-weight: 700; }

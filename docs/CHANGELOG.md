@@ -1,5 +1,8 @@
 # Changelog
 
+## 28/12/2026 · Workspace: quay lại bản trước
+- Đưa trang Workspace về bản trước ngày 28/12 (Đang thực hiện, Đã nộp, Mô phỏng có thể thử). Hồ sơ và Khám phá mới giữ nguyên. Bản bàn làm việc nằm ở commit `1686785`, đề bài và hình mẫu vẫn ở `docs/redesign-workspace`.
+
 ## 28/12/2026 · Khám phá: Sơ đồ toả nhánh
 - Nút Sơ đồ mở mindmap của lĩnh vực đang chọn: ảnh cửa ở giữa, nhóm nghề toả hai bên, mỗi nghề có ảnh tròn. Trỏ hoặc focus vào một nhóm thì nhánh đó đậm lên. Bấm nghề vẫn mở tấm xem nhanh.
 - Bấm một cửa lĩnh vực thì mở Sơ đồ và trượt xuống đó. Sơ đồ là kiểu xem mặc định; ai đã chọn Thẻ thì lần sau vào vẫn là Thẻ. Đường dẫn luôn ghi `xem=so-do` hoặc `xem=the`.

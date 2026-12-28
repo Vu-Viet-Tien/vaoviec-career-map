@@ -97,8 +97,6 @@ body { font-family: var(--vv-font); -webkit-font-smoothing: antialiased; text-re
 .vv-toast { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 12px; background: var(--vv-navy); color: #fff; font: 600 14px/1.4 var(--vv-font); box-shadow: var(--vv-shadow-lg); animation: vv-toast-in .28s var(--vv-ease); }
 .vv-toast svg { flex: none; width: 18px; height: 18px; }
 .vv-toast-success svg { color: #4ade80; } .vv-toast-error svg { color: #fca5a5; } .vv-toast-info svg { color: #93c5fd; }
-.vv-toast button { min-height: 44px; margin: -8px -10px -8px 2px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: #ffcf57; font: 700 14px/1.4 var(--vv-font); cursor: pointer; pointer-events: auto; }
-.vv-toast button:hover { background: #ffffff1f; }
 .vv-toast.out { opacity: 0; transform: translateY(6px); transition: opacity .22s, transform .22s; }
 @keyframes vv-toast-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
 /* Toast sẵn có của Workspace TA: cùng phong cách. */

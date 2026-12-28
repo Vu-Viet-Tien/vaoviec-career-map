@@ -39,8 +39,7 @@
 
   // Toast: thông báo ngắn ở cuối màn hình, tự ẩn. kind: info | success | error.
   let stack;
-  // action: { label, run } thêm một nút, ví dụ "Hoàn tác".
-  window.vvToast = (message, kind = "info", ms = 3600, action = null) => {
+  window.vvToast = (message, kind = "info", ms = 3600) => {
     stack ??= Object.assign(document.body.appendChild(document.createElement("div")), { className: "vv-toasts" });
     stack.setAttribute("role", "status");
     stack.setAttribute("aria-live", "polite");
@@ -48,11 +47,6 @@
     el.className = `vv-toast vv-toast-${kind}`;
     const icon = { success: '<path d="m5 12 5 5 9-10"/>', error: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>' }[kind] ?? "";
     el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><span>${esc(message)}</span>`;
-    if (action) {
-      const b = Object.assign(document.createElement("button"), { type: "button", textContent: action.label });
-      b.addEventListener("click", () => { el.remove(); action.run(); });
-      el.append(b);
-    }
     stack.append(el);
     setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 250); }, ms);
   };
