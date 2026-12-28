@@ -285,13 +285,22 @@ html[data-theme="dark"] .pj-tier:nth-of-type(5) text { fill: #f5b25e; }
 .pj-art-tag svg { width: 12px; height: 12px; fill: currentColor; }
 .pj-map .pj-art-tag + svg { margin-top: 6px; }
 .pj-art-head { margin: 0 0 12px; color: #0d2a57; font-size: 14.5px; font-weight: 750; }
-.pj { background: linear-gradient(#f3f8fc, #fff 140px, #fff calc(100% - 160px), #f3f6fa); }
+/* 28/12: cùng tông xanh với văn phòng ở hero, liền mạch từ sàn nhà xuống chân trang. */
+:root { --vv-floor: #c0d5ed; }
+html[data-theme="dark"] { --vv-floor: #0f1a2c; }
+.pj { margin-top: -2px; background: linear-gradient(var(--vv-floor) 2px, #d6e5f5 300px, #e6effa 50%, #d3e3f4); }
+html:not([data-theme="dark"]) body:has(#how:not([hidden])) .site-footer { border-top: 0; background: linear-gradient(#d3e3f4, #c0d5ed); }
+html:not([data-theme="dark"]) body:has(#how:not([hidden])) .site-footer :is(p, nav a, .site-footer-note) { color: #34496a; }
+html:not([data-theme="dark"]) body:has(#how:not([hidden])) .site-footer-note { border-top-color: #a5c0de; }
+html:not([data-theme="dark"]) :is(#pj-title span, .pj-eyebrow, .pj-kicker, .pj-link) { color: #1a4bc4; }
+html:not([data-theme="dark"]) :is(.pj-sub, .pj-text > p:not(.pj-kicker)) { color: #34496a; }
+html:not([data-theme="dark"]) .pj-art { border-color: #bfd3ea; box-shadow: 0 18px 40px #1a53851f; }
 body:has(#how:not([hidden])) .site-footer { border-top-color: transparent; }
 @media (prefers-reduced-motion: no-preference) {
   .pj-anim .pj-mail-body > :not(ol) { opacity: 0; transform: translateY(10px); transition: opacity .5s ease-out .3s, transform .5s ease-out .3s; }
   .pj-anim .pj-step.is-in .pj-mail-body > :not(ol) { opacity: 1; transform: none; }
 }
-.pj-track { background: #d6e5fa; }
+.pj-track { background: #a9c5e6; }
 .pj-close { margin-bottom: 0; }
 html[data-theme="dark"] .pj { background: linear-gradient(#0f1a2c, #0b1322 140px, #0b1322 calc(100% - 160px), #0a101d); }
 html[data-theme="dark"] .pj-art-head { color: #eef3fb; }

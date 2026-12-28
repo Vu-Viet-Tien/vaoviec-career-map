@@ -35,6 +35,7 @@
     state = "done";
     cancelAnimationFrame(raf);
     clearTimeout(timer);
+    window.vvSpark?.clear();
     paint(DURATION + .01);
     // Bỏ transform để chữ và thẻ nét tuyệt đối.
     for (const p of parts) p.el.style.opacity = p.el.style.transform = "";
@@ -51,6 +52,7 @@
     const t = (now - start) / 1000;
     if (t >= DURATION) return finish();
     paint(t);
+    window.vvSpark?.draw(t);
     raf = requestAnimationFrame(frame);
   }
 

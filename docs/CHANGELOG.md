@@ -1,5 +1,10 @@
 # Changelog
 
+## 28/12/2026 · Trang chủ liền một tông xanh, thêm đốm sáng
+- Lúc cửa kính mở, một đốm sáng vàng bay vào văn phòng rồi đậu vào ngôi sao trong logo (`hero-spark.js`). Tắt khi máy bật giảm chuyển động.
+- Ảnh văn phòng mới có cửa kính nhìn ra thành phố (`hero/office-city.webp`), thay `office-azure.webp`.
+- Sàn văn phòng ở hero tan dần vào mục "Cách VAOVIEC hoạt động"; mục này và chân trang Trang chủ dùng nền xanh nhạt cùng tông. Chữ xanh đậm hơn một bậc cho dễ đọc.
+
 ## 28/12/2026 · Hộp giới thiệu của 82 nghề theo kiểu Talent Acquisition
 - Ba bước Vai trò, Về công ty, Chế độ bấm qua lại được; có thẻ nhân viên theo tên công ty; phím Esc không còn đóng hộp giữa chừng.
 - Bước Về công ty chia mục từ nội dung case: Về công ty, Bối cảnh, Về vị trí này, Nhiệm vụ lần này. Không đổi nội dung `case.js`.
