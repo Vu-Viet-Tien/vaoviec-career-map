@@ -15,14 +15,6 @@ const INDUSTRY_TONES = {
 const INTEREST_LEVELS = ["Rất hứng thú", "Khá hứng thú", "Muốn tìm hiểu thêm", "Chưa phù hợp với mình"];
 const MODE_LABELS = { guided: "Làm quen", self: "Thử sức" };
 
-// Ảnh thật của nghề và VaVi mặc đồ nghề đó (dữ liệu: nghe/nghe-data.js). Ảnh hỏng thì còn nền màu lĩnh vực và VaVi.
-// Mọi nơi dùng đều nằm trong liên kết đã có tên nghề nên alt để trống.
-function illus(mission, id) {
-  const role = roleOfMission(id), art = role && window.vvNghe?.[role.role_id];
-  const img = (src, cls, w, h) => `<img class="${cls}" src="/nghe/${src}.webp" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" onerror="this.remove()">`;
-  return `<span class="hub-illus${art?.side === "left" ? " is-left" : ""}" style="--tone-soft:${toneOf(id).soft}">${art ? img(role.role_id, "hub-photo", 880, 587) + img("vavi/" + role.role_id, "hub-vavi", 456, 508) : ""}</span>`;
-}
-
 function roleOfMission(id) { return roles.find(r => r.mission_id === id && r.simulation_status === "available"); }
 function toneOf(id) { return INDUSTRY_TONES[roleOfMission(id)?.industry_id] ?? INDUSTRY_TONES.HR; }
 function playableMissions() {
@@ -67,51 +59,14 @@ function ago(ts) {
   if (d < 7) return `${d} ngày trước`;
   return new Date(ts).toLocaleDateString("vi-VN");
 }
-const chip = (text, tone) => `<span class="hub-chip"${tone ? ` style="--tone:${tone.hue};--tone-soft:${tone.soft}"` : ""}>${escape(text)}</span>`;
-function progressBar(info) {
-  const p = info.progress;
-  const pct = p ? Math.round(p.done / p.total * 100) : 8;
-  const text = p ? `Bước ${Math.min(p.done + 1, p.total)}/${p.total} · Tiếp theo: ${p.label}` : "Đã bắt đầu";
-  return `<div class="hub-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Tiến độ ${pct}%"><i style="width:${pct}%"></i></div>
-    <p class="hub-step">${escape(text)}</p>`;
-}
-function scoreBadge(score, size = "") {
-  if (!score) return `<span class="hub-score pending ${size}" title="Chưa có kết quả AI">…</span>`;
-  const full = score.pass === score.total;
-  return `<span class="hub-score ${full ? "full" : score.pass >= 2 ? "mid" : "low"} ${size}" style="--p:${score.pass / score.total}" aria-label="${score.pass}/${score.total} tiêu chí Đạt"><b>${score.pass}</b><small>/${score.total}</small></span>`;
-}
-
-// ---------- #/workspace ----------
-// Nâng cấp 19/11: tìm kiếm, lọc theo trạng thái / lĩnh vực / yêu thích, xem dạng lưới hoặc danh sách,
-// hoạt động gần đây và gợi ý nhiệm vụ liên quan. Luồng làm nhiệm vụ không đổi.
-const hubState = { q: "", status: "all", field: "", mode: "", view: (() => { try { return localStorage.getItem("vaoviec-hub-view") || "grid"; } catch { return "grid"; } })() };
-const favM = () => window.vv?.fav("mission");
-const starBtn = (id, name) => {
-  const on = favM()?.has(id);
-  return `<button type="button" class="vv-icon-btn sm hub-star${on ? " on" : ""}" data-fav-mission="${escape(id)}" aria-pressed="${!!on}" aria-label="${on ? "Bỏ yêu thích" : "Yêu thích"} ${escape(name)}">${window.vv ? vv.icon(vv.I.star) : "★"}</button>`;
-};
+// ---------- Dùng chung với trang Workspace (desk.js), Hồ sơ và Luyện tập ----------
 function matchItem(x, q) {
   if (!q) return true;
   const hay = normalize([x.role.role_name, x.role.role_name_vi, x.mission.company, x.mission.caseName, x.tone.label, x.mission.description].join(" "));
   return normalize(q).split(" ").every(w => hay.includes(w));
 }
-function activityLog(items) {
-  const ev = [];
-  const attempts = readJSON("vaoviec-user-attempts")?.items ?? {};
-  for (const x of items) {
-    const url = workspacePath(x.mission, x.role);
-    for (const v of [...x.info.past, ...x.info.versions]) {
-      if (v.at) ev.push({ at: v.at, ic: "trophy", text: `Nộp bản ${v.version} · <strong>${escape(x.role.role_name)}</strong>`, sub: v.score ? `${v.score.pass}/${v.score.total} tiêu chí Đạt` : v.pending ? "AI đang chấm" : "", url: v.past ? "#/ho-so" : url + "#result=" + encodeURIComponent(v.id) });
-    }
-    if (x.info.status === "progress" && x.info.updatedAt) ev.push({ at: x.info.updatedAt, ic: "laptop", text: `Làm tiếp <strong>${escape(x.role.role_name)}</strong>`, sub: x.info.progress?.label ? "Tiếp theo: " + x.info.progress.label : "", url });
-  }
-  for (const a of Object.values(attempts)) {
-    const x = items.find(i => i.id === a.mission);
-    if (x && a.start) ev.push({ at: a.start, ic: "play", text: `Bắt đầu <strong>${escape(x.role.role_name)}</strong>`, sub: "", url: workspacePath(x.mission, x.role) });
-  }
-  return ev.sort((a, b) => b.at - a.at).slice(0, 8);
-}
-function suggestions(items) {
+// Bài chưa thử, bài gần với nghề đã thử đứng trước.
+function rankFresh(items) {
   const tried = items.filter(x => x.info.status !== "new" || x.info.everSubmitted);
   const fields = new Set(tried.map(x => x.role.industry_id));
   const related = new Set(tried.flatMap(x => x.role.related_role_ids));
@@ -119,149 +74,9 @@ function suggestions(items) {
     const reason = related.has(x.role.role_id) ? "Liên quan nghề bạn đã thử" : fields.has(x.role.industry_id) ? `Cùng lĩnh vực ${x.tone.label}` : tried.length ? "Mở rộng sang lĩnh vực mới" : "Bắt đầu nhanh trong 15–20 phút";
     const rank = related.has(x.role.role_id) ? 0 : fields.has(x.role.industry_id) ? 1 : 2;
     return { ...x, reason, rank };
-  }).sort((a, b) => a.rank - b.rank).slice(0, 3);
+  }).sort((a, b) => a.rank - b.rank);
 }
-// Số phiên bản: bấm để so sánh khi có từ 2 bản (hub-extras.js).
-function versionsBadge(id, info) {
-  const n = info.versions.length + info.pastVersions;
-  return n >= 2 && window.hubX ? `<button type="button" class="hub-vbadge" data-hub-diff="${escape(id)}" aria-haspopup="dialog">${n} phiên bản · so sánh</button>` : `${n} phiên bản`;
-}
-// Gợi ý cải thiện khi bài chưa đạt nửa số tiêu chí: lấy từ phần Gợi ý của tiêu chí chưa đạt.
-function coachLine(info) {
-  const sc = info.latest;
-  const tip = sc && sc.pass <= sc.total / 2 && window.hubX ? hubX.coachTip(sc) : "";
-  return tip ? `<p class="hub-coach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span><strong>Nên sửa trước:</strong> ${escape(tip.length > 170 ? tip.slice(0, 167).trimEnd() + "…" : tip)}</span></p>` : "";
-}
-function renderHub() {
-  if (window.vvLibrary?.render()) return;
-  const hub = document.querySelector("#hub");
-  const all = playableMissions();
-  const s = hubState;
-  const fav = favM();
-  // Thẻ "Đang làm" đã lưu trữ: không tính vào Đang làm, gom vào mục Đã lưu trữ ở cuối (hubX trong hub-extras.js).
-  const archived = x => x.info.status === "progress" && !!window.hubX?.isArchived(x.id, x.info);
-  const pass = x => matchItem(x, s.q) && (!s.field || x.role.industry_id === s.field) && (!s.mode || x.info.mode === s.mode) &&
-    (s.status === "all" || (s.status === "fav" ? fav?.has(x.id) : s.status === "progress" ? x.info.status === "progress" && !archived(x) : s.status === "submitted" ? x.info.status === "submitted" : x.info.status === "new"));
-  const items = all.filter(pass);
-  const shelved = items.filter(archived).sort((a, b) => b.info.updatedAt - a.info.updatedAt);
-  const active = items.filter(x => x.info.status === "progress" && !archived(x)).sort((a, b) => b.info.updatedAt - a.info.updatedAt);
-  const done = items.filter(x => x.info.status === "submitted").sort((a, b) => b.info.updatedAt - a.info.updatedAt);
-  const fresh = items.filter(x => x.info.status === "new");
-  const counts = { all: all.length, progress: all.filter(x => x.info.status === "progress" && !archived(x)).length, submitted: all.filter(x => x.info.status === "submitted").length, new: all.filter(x => x.info.status === "new").length, fav: all.filter(x => fav?.has(x.id)).length };
-  const filtered = !!(s.q || s.field || s.mode || s.status !== "all");
-  const activeCard = ({ id, mission, role, info, tone }) => `
-    <article class="hub-card hub-active" style="--tone:${tone.hue};--tone-soft:${tone.soft}">
-      <a class="hub-art" href="${escape(workspacePath(mission, role))}" tabindex="-1" aria-hidden="true">${illus(mission, id)}</a>
-      <div class="hub-body">
-        <div class="hub-chips">${chip(tone.label, tone)}${info.mode ? chip("Chế độ " + MODE_LABELS[info.mode]) : ""}${starBtn(id, role.role_name)}</div>
-        <h3><a href="${escape(workspacePath(mission, role))}">${escape(role.role_name)}</a></h3>
-        <p class="hub-sub">${escape(mission.company)} · ${escape(mission.caseName)}</p>
-        ${progressBar(info)}
-        ${info.updatedAt ? `<p class="hub-meta">Cập nhật ${ago(info.updatedAt)}</p>` : ""}
-      </div>
-      <div class="hub-side">
-        <a class="hub-btn" href="${escape(workspacePath(mission, role))}">Tiếp tục <span aria-hidden="true">→</span></a>
-        ${restartButton(mission, role)}
-        <button type="button" class="restart-link hub-archive-btn" data-hub-archive="${escape(id)}" data-name="${escape(role.role_name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3H4zM6 10v9h12v-9M10 14h4"/></svg>Ẩn / Lưu trữ</button>
-      </div>
-    </article>`;
-  const shelvedCard = ({ id, mission, role, info, tone }) => `
-    <li class="hub-shelf-item" style="--tone:${tone.hue};--tone-soft:${tone.soft}"><i aria-hidden="true"></i>
-      <span><strong>${escape(role.role_name)}</strong><small>${escape(mission.caseName)}${info.progress ? ` · Bước ${Math.min(info.progress.done + 1, info.progress.total)}/${info.progress.total}` : ""}</small></span>
-      <button type="button" class="hub-link" data-hub-unarchive="${escape(id)}">Bỏ lưu trữ</button>
-      <a class="hub-link" href="${escape(workspacePath(mission, role))}">Làm tiếp →</a></li>`;
-  const doneCard = ({ id, mission, role, info, tone }) => `
-    <article class="hub-card hub-done" style="--tone:${tone.hue};--tone-soft:${tone.soft}">
-      <div class="hub-done-art"><a class="hub-art" href="${escape(workspacePath(mission, role))}#result" tabindex="-1" aria-hidden="true">${illus(mission, id)}</a>${scoreBadge(info.latest)}</div>
-      <div class="hub-body">
-        <div class="hub-chips">${chip(tone.label, tone)}${starBtn(id, role.role_name)}</div>
-        <h3><a href="${escape(workspacePath(mission, role))}#result">${escape(role.role_name)}</a></h3>
-        <p class="hub-sub">${escape(mission.caseName)}</p>
-        <p class="hub-meta">${versionsBadge(id, info)} · nộp lần cuối ${escape(fullDate(info.lastSubmittedAt || info.updatedAt))}</p>
-        ${coachLine(info)}
-      </div>
-      <div class="hub-actions"><a class="hub-btn" href="${escape(workspacePath(mission, role))}#result">Xem kết quả</a><a class="hub-link" href="${escape(workspacePath(mission, role))}">Sửa & nộp lại</a>${info.latest ? `<a class="hub-link" href="#/hanh-trinh?m=${escape(role.mission_id)}">Năng lực được cập nhật</a>` : ""}${restartButton(mission, role)}</div>
-    </article>`;
-  const freshCard = ({ id, mission, role, tone }) => `
-    <article class="hub-card hub-fresh" style="--tone:${tone.hue};--tone-soft:${tone.soft}">
-      <a class="hub-fresh-link" href="${escape(workspacePath(mission, role))}">
-        ${illus(mission, id)}
-        <div class="hub-chips">${chip(tone.label, tone)}<span class="hub-time">⏱ ${escape(mission.duration)}</span></div>
-        <h3>${escape(role.role_name)}</h3>
-        <p>${escape(mission.description)}</p>
-        <span class="hub-start">Bắt đầu mô phỏng <span aria-hidden="true">→</span></span>
-      </a>
-      ${starBtn(id, role.role_name).replace("hub-star", "hub-star hub-star-float")}
-    </article>`;
-  const log = activityLog(all);
-  const sugg = suggestions(all);
-  const fields = [...new Set(all.map(x => x.role.industry_id))];
-  hub.innerHTML = `
-    <div class="hub-hero">
-      <p class="hub-eyebrow">Workspace</p>
-      <h1>Bàn làm việc của bạn</h1>
-      <p class="hub-lead">Tiếp tục các mô phỏng đang làm dở, xem lại kết quả hoặc thử sức với một nghề mới. <a class="hub-link" href="#/ung-tuyen">Chuẩn bị ứng tuyển</a></p>
-      ${(a => a ? `<a class="hub-today" href="${escape(a.url)}"><small>Nên làm tiếp</small><strong>${escape(a.title)}</strong><span>${escape(a.why)}</span></a>` : "")(practice.actions()[0])}
-      <p><a class="hub-link" href="#/luyen-tap">Xem việc nên làm hôm nay và kế hoạch tuần</a> · <a class="hub-link" href="#/workspace?tab=thu-vien">Thư viện bài làm của tôi</a></p>
-      <ul class="hub-stats" aria-label="Tổng quan">
-        <li><b>${counts.progress}</b><span>đang làm</span></li>
-        <li><b>${counts.submitted}</b><span>đã nộp</span></li>
-        <li><b>${counts.new}</b><span>chưa thử</span></li>
-      </ul>
-    </div>
-    <div class="vv-toolbar hub-toolbar">
-      <label class="vv-field">${window.vv ? vv.icon(vv.I.search) : ""}<span class="vv-sr">Tìm nhiệm vụ</span><input id="hub-q" type="search" placeholder="Tìm nhiệm vụ, công ty, nghề…" value="${escape(s.q)}"></label>
-      <div class="vv-seg" role="group" aria-label="Lọc theo trạng thái">${[["all", "Tất cả"], ["progress", "Đang làm"], ["submitted", "Đã nộp"], ["new", "Chưa thử"], ["fav", "Yêu thích"]].map(([k, l]) => `<button type="button" data-hub-status="${k}" aria-pressed="${s.status === k}">${l}<b>${counts[k]}</b></button>`).join("")}</div>
-      <select class="vv-select" id="hub-field" aria-label="Lọc theo lĩnh vực"><option value="">Mọi lĩnh vực</option>${fields.map(f => `<option value="${f}"${s.field === f ? " selected" : ""}>${escape(INDUSTRY_TONES[f]?.label ?? f)}</option>`).join("")}</select>
-      <select class="vv-select" id="hub-mode" aria-label="Lọc theo chế độ"><option value="">Mọi chế độ</option>${Object.entries(MODE_LABELS).map(([k, l]) => `<option value="${k}"${s.mode === k ? " selected" : ""}>${l}</option>`).join("")}</select>
-      <span class="vv-grow"></span>
-      <div class="vv-seg hub-view" role="group" aria-label="Kiểu hiển thị"><button type="button" data-hub-view="grid" aria-pressed="${s.view === "grid"}" aria-label="Dạng lưới">${window.vv ? vv.icon('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>') : "▦"}</button><button type="button" data-hub-view="list" aria-pressed="${s.view === "list"}" aria-label="Dạng danh sách">${window.vv ? vv.icon('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>') : "☰"}</button></div>
-    </div>
-    <div class="hub-sections ${s.view === "list" && innerWidth > 640 ? "is-list" : ""}">
-    ${!items.length ? `<div class="vv-empty hub-empty"><strong>Không có nhiệm vụ nào khớp bộ lọc.</strong><span>${s.status === "fav" && !counts.fav ? "Bấm biểu tượng ☆ trên thẻ nhiệm vụ để thêm vào Yêu thích." : "Thử bỏ bớt bộ lọc hoặc đổi từ khoá."}</span><button type="button" class="hub-btn" data-hub-reset>Xoá bộ lọc</button></div>` : ""}
-    ${(!filtered || active.length) && items.length ? `<section class="hub-section" aria-labelledby="hub-active">
-      <h2 id="hub-active">Đang thực hiện <span class="hub-count">${active.length}</span></h2>
-      ${active.length ? `<div class="hub-list">${active.map(activeCard).join("")}</div>` : `
-        <div class="vv-empty hub-empty"><strong>Bạn chưa có mô phỏng nào đang làm dở.</strong><span>${done.length ? "Mọi mô phỏng đã bắt đầu đều đã nộp. Thử thêm một nghề mới bên dưới nhé." : "Chọn một mô phỏng bên dưới, mỗi nhiệm vụ chỉ mất 15–20 phút."}</span></div>`}
-    </section>` : ""}
-    ${done.length ? `<section class="hub-section" aria-labelledby="hub-done">
-      <h2 id="hub-done">Đã nộp <span class="hub-count">${done.length}</span><a class="hub-more" href="#/ho-so">Xem hồ sơ trải nghiệm →</a></h2>
-      <div class="hub-grid two">${done.map(doneCard).join("")}</div>
-    </section>` : ""}
-    ${shelved.length ? `<details class="hub-section hub-shelf"${s.status === "progress" ? " open" : ""}>
-      <summary><h2>Đã lưu trữ <span class="hub-count">${shelved.length}</span></h2><span class="hub-meta">Ẩn khỏi Đang làm, dữ liệu vẫn giữ nguyên. Làm tiếp sẽ tự hiện lại.</span></summary>
-      <ul class="hub-shelf-list">${shelved.map(shelvedCard).join("")}</ul>
-    </details>` : ""}
-    ${fresh.length && !s.mode ? `<section class="hub-section" aria-labelledby="hub-fresh">
-      <h2 id="hub-fresh">Mô phỏng có thể thử <span class="hub-count">${fresh.length}</span></h2>
-      <div class="hub-grid">${fresh.map(freshCard).join("")}</div>
-    </section>` : ""}
-    </div>
-    <div class="hub-aside-row">
-      <section class="hub-panel" aria-labelledby="hub-log"><h2 id="hub-log">Hoạt động gần đây</h2>
-        ${log.length ? `<ol class="hub-log">${log.map(e => `<li><a href="${escape(e.url)}"><span class="hub-log-ic">${window.vv ? vv.icon(vv.I[e.ic]) : ""}</span><span><span>${e.text}</span>${e.sub ? `<small>${escape(e.sub)}</small>` : ""}</span><time>${ago(e.at)}</time></a></li>`).join("")}</ol>` : `<p class="hub-meta">Chưa có hoạt động nào. Bắt đầu một mô phỏng để thấy lịch sử ở đây.</p>`}
-      </section>
-      ${sugg.length ? `<section class="hub-panel" aria-labelledby="hub-sugg"><h2 id="hub-sugg">Gợi ý cho bạn</h2>
-        <div class="hub-sugg">${sugg.map(x => `<a href="${escape(workspacePath(x.mission, x.role))}" style="--tone:${x.tone.hue};--tone-soft:${x.tone.soft}"><i aria-hidden="true"></i><span><strong>${escape(x.role.role_name)}</strong><small>${escape(x.reason)} · ${escape(x.mission.duration)}</small></span><span aria-hidden="true">→</span></a>`).join("")}</div>
-      </section>` : ""}
-    </div>
-    <p class="hub-foot"><a class="text-link" href="#/career-map?playable">Khám phá thêm nghề trên Bản đồ nghề →</a></p>`;
-}
-function rerenderHub(focusSel) {
-  const y = scrollY;
-  const caret = document.activeElement?.id === "hub-q" ? document.activeElement.selectionEnd : null;
-  renderHub();
-  scrollTo(0, y);
-  const el = document.querySelector(focusSel);
-  if (el) { el.focus({ preventScroll: true }); if (caret != null && el.setSelectionRange) el.setSelectionRange(caret, caret); }
-}
-document.addEventListener("input", e => {
-  if (e.target.id === "hub-q") { hubState.q = e.target.value; rerenderHub("#hub-q"); }
-});
-document.addEventListener("change", e => {
-  if (e.target.id === "hub-field") { hubState.field = e.target.value; rerenderHub("#hub-field"); }
-  if (e.target.id === "hub-mode") { hubState.mode = e.target.value; rerenderHub("#hub-mode"); }
-});
+const suggestions = items => rankFresh(items).slice(0, 3);
 
 // ---------- Hồ sơ trải nghiệm: dữ liệu và hộp thoại dùng chung ----------
 // Trang #/ho-so vẽ ở profile.js (thiết kế lại 23/12, docs/redesign-ho-so).
@@ -606,28 +421,10 @@ function pfPreview() {
 }
 
 document.addEventListener("click", event => {
-  // Workspace: lọc, chế độ xem, yêu thích.
-  const hs = event.target.closest("[data-hub-status]");
-  if (hs) { hubState.status = hs.dataset.hubStatus; rerenderHub(`[data-hub-status="${hs.dataset.hubStatus}"]`); return; }
-  const hv = event.target.closest("[data-hub-view]");
-  if (hv) { hubState.view = hv.dataset.hubView; try { localStorage.setItem("vaoviec-hub-view", hubState.view); } catch {} rerenderHub(`[data-hub-view="${hubState.view}"]`); return; }
-  if (event.target.closest("[data-hub-reset]")) { Object.assign(hubState, { q: "", status: "all", field: "", mode: "" }); rerenderHub("#hub-q"); return; }
-  // Lưu trữ / bỏ lưu trữ thẻ đang làm; so sánh phiên bản (hub-extras.js).
-  const arc = event.target.closest("[data-hub-archive]");
-  if (arc && window.hubX) { hubX.setArchived(arc.dataset.hubArchive, true); rerenderHub("#hub-q"); window.vvToast?.(`Đã lưu trữ ${arc.dataset.name}. Xem lại ở mục Đã lưu trữ cuối trang.`, "success"); return; }
-  const unarc = event.target.closest("[data-hub-unarchive]");
-  if (unarc && window.hubX) { hubX.setArchived(unarc.dataset.hubUnarchive, false); rerenderHub("#hub-active"); return; }
   const diff = event.target.closest("[data-hub-diff]");
   if (diff && window.hubX) {
     const x = playableMissions().find(m => m.id === diff.dataset.hubDiff);
     if (x) hubX.openDiff(x.role.role_name, [...x.info.past, ...x.info.versions]);
-    return;
-  }
-  const fm = event.target.closest("[data-fav-mission]");
-  if (fm && window.vv) {
-    const on = vv.fav("mission").toggle(fm.dataset.favMission);
-    window.vvToast?.(on ? "Đã thêm vào nhiệm vụ yêu thích." : "Đã bỏ khỏi yêu thích.", "success", 2200);
-    if (location.hash === "#/workspace") rerenderHub(`[data-fav-mission="${CSS.escape(fm.dataset.favMission)}"]`);
     return;
   }
   // Làm lại từ đầu (Career Map, trang Workspace, Hồ sơ): xác nhận ở đây, Workspace nhận #restart và bắt đầu lượt mới.
@@ -635,13 +432,13 @@ document.addEventListener("click", event => {
   if (restart) {
     const go = () => { location.href = restart.dataset.restart + "#restart"; };
     const ask = window.vvConfirm
-      ? window.vvConfirm({ title: "Làm lại từ đầu?", message: `Bài đang làm của ${restart.dataset.name} sẽ được xoá để bạn bắt đầu lại từ đầu. Các bản đã nộp vẫn được giữ trong Hồ sơ trải nghiệm.`, confirmLabel: "Làm lại từ đầu", tone: "danger" })
+      ? window.vvConfirm({ title: "Làm lại từ đầu?", message: restart.dataset.lose || `Bài đang làm của ${restart.dataset.name} sẽ được xoá để bạn bắt đầu lại từ đầu. Các bản đã nộp vẫn được giữ trong Hồ sơ trải nghiệm.`, confirmLabel: "Làm lại từ đầu", tone: "danger" })
       : Promise.resolve(confirm("Làm lại từ đầu? Các bản đã nộp vẫn được giữ trong Hồ sơ trải nghiệm."));
     ask.then(ok => { if (ok) go(); });
   }
 });
 
 // Đăng nhập/đăng xuất/sửa hồ sơ/đồng bộ: vẽ lại trang đang mở.
-const redrawOpenPage = () => { if (location.hash.split("?")[0] === "#/ho-so") rerenderProfile("body"); if (location.hash === "#/workspace") rerenderHub("body"); };
+const redrawOpenPage = () => { if (location.hash.split("?")[0] === "#/ho-so") rerenderProfile("body"); if (/^#\/workspace(\?|$)/.test(location.hash)) renderHub(); };
 addEventListener("vaoviec:account", redrawOpenPage);
 addEventListener("vaoviec:profile", redrawOpenPage);

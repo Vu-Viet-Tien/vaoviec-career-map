@@ -3,9 +3,7 @@
 ## 28/12/2026 · Khám phá: quay lại Bản đồ nghề nghiệp
 - Đưa trang Khám phá về bản trước: hàng nút lĩnh vực, sơ đồ cây từ trái sang phải, khung thông tin nghề bên phải. Bỏ sáu cửa ảnh, mindmap toả nhánh và `explore.js`, `explore.css`. Bản đó nằm ở commit `2076f0f`, đề bài và hình mẫu vẫn ở `docs/redesign-kham-pha`.
 - Công tắc chia sẻ dưới bản đồ Dành cho bạn cũng hỏi xác nhận ở lần bật đầu, dùng chung hộp với trang Hồ sơ.
-
-## 28/12/2026 · Workspace: quay lại bản trước
-- Đưa trang Workspace về bản trước ngày 28/12 (Đang thực hiện, Đã nộp, Mô phỏng có thể thử). Hồ sơ và Khám phá mới giữ nguyên. Bản bàn làm việc nằm ở commit `1686785`, đề bài và hình mẫu vẫn ở `docs/redesign-workspace`.
+- Trang Workspace vẫn là bản bàn làm việc. `desk.js` tự có các hàm nhỏ trước đây dùng chung với `explore.js`.
 
 ## 28/12/2026 · Khám phá: Sơ đồ toả nhánh
 - Nút Sơ đồ mở mindmap của lĩnh vực đang chọn: ảnh cửa ở giữa, nhóm nghề toả hai bên, mỗi nghề có ảnh tròn. Trỏ hoặc focus vào một nhóm thì nhánh đó đậm lên. Bấm nghề vẫn mở tấm xem nhanh.

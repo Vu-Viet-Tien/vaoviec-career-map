@@ -17,11 +17,10 @@
     },
     workspace: {
       label: "Workspace",
-      match: h => h.startsWith("#/workspace"),
+      // Bàn làm việc (desk.js) có thanh tab riêng, thanh này chỉ còn ở Thư viện bài làm.
+      match: h => h.startsWith("#/workspace") && h.includes("tab=thu-vien"),
       items: [
-        { label: "Đang thực hiện", scroll: "#hub-active" },
-        { label: "Đã nộp", scroll: "#hub-done" },
-        { label: "Mô phỏng có thể thử", scroll: "#hub-fresh" },
+        { label: "Bàn làm việc", href: "#/workspace" },
         { label: "Thư viện bài làm", href: "#/workspace?tab=thu-vien", on: h => h.includes("tab=thu-vien") }
       ]
     },
