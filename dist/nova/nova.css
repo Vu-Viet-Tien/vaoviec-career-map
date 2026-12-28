@@ -27,6 +27,14 @@
 body.laptop-mode .nova-root { --nova-bottom: 58px; }
 @media (max-width: 600px) { body.laptop-mode .nova-root { --nova-bottom: 64px; } }
 
+/* Đứng trên bàn ở trang Workspace: cuộn theo trang, nằm dưới header. */
+.nova-root.on-desk { --nova-size: var(--desk-w); position: absolute; left: var(--desk-x); top: var(--desk-y); right: auto; bottom: auto; z-index: 6; transition: none; }
+.nova-root:is(.on-desk, .off-desk) .nova-stage { animation: nv-pop .32s cubic-bezier(.2, .9, .3, 1.2); }
+.nova-root.off-desk .nova-stage { animation-name: nv-pop-corner; }
+@keyframes nv-pop { from { transform: scale(.7); opacity: 0; } }
+@keyframes nv-pop-corner { from { transform: scale(.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nova-root:is(.on-desk, .off-desk) .nova-stage { animation: none; } }
+
 /* ---------- Linh vật ---------- */
 .nova-mascot {
   all: unset;

@@ -82,6 +82,8 @@ class NovaAssistant {
     this.bubbles = 0;
     this.wear(wx.current);
     this.dressForJob();
+    this.desk();
+    addEventListener('vv:desk', () => this.desk());
     addEventListener('vv:weather', e => this.wear(e.detail, e.previous));
     this.bind();
     this.restore();
@@ -121,6 +123,45 @@ class NovaAssistant {
     this.job = parts ? roleId : null;
     wearJob(this.root, 'nova-m', parts);
     if (!parts) this.wear(wx.current);
+  }
+
+  // Trang Workspace (desk.js) đặt window.vvDesk = { el, role }: VaVi đứng trên bàn tại el, mặc đồ nghề role.
+  // Cuộn qua bàn hoặc mở khung chat thì VaVi về góc phải dưới như các trang khác.
+  desk() {
+    const d = window.vvDesk?.el?.isConnected ? window.vvDesk : null;
+    if (d?.el !== this.slot) {
+      this.slotSeen?.disconnect();
+      this.slotSize?.disconnect();
+      this.slot = d?.el ?? null;
+      this.slotOn = false;
+      if (this.slot) {
+        this.slotSeen = new IntersectionObserver(list => { this.slotOn = list.at(-1).isIntersecting; this.place(); }, { rootMargin: '-68px 0px 0px', threshold: .4 });
+        this.slotSeen.observe(this.slot);
+        this.slotSize = new ResizeObserver(() => this.place());
+        this.slotSize.observe(document.body);
+        this.slotSize.observe(this.slot);
+      }
+    }
+    const role = d?.role ?? null;
+    if (role !== (this.deskRole ?? null)) {
+      this.deskRole = role;
+      if (!role) this.setJob(null);
+      else import('/nghe/vavi-trang-phuc.js').then(() => { if (this.deskRole === role) this.setJob(role); }).catch(() => { /* giữ đồ thời tiết */ });
+    }
+    this.place();
+  }
+
+  place() {
+    const on = !!this.slot && this.slotOn && !this.open;
+    if (on) {
+      const r = this.slot.getBoundingClientRect();
+      this.root.style.setProperty('--desk-x', `${r.left + scrollX}px`);
+      this.root.style.setProperty('--desk-y', `${r.top + scrollY}px`);
+      this.root.style.setProperty('--desk-w', `${r.width}px`);
+    }
+    if (this.root.classList.contains('on-desk') === on) return;
+    this.root.classList.toggle('on-desk', on);
+    this.root.classList.toggle('off-desk', !on && !!this.slot);
   }
 
   // Một hành động hợp thời tiết, tránh lặp lại hành động vừa làm.
@@ -215,6 +256,7 @@ class NovaAssistant {
   show() {
     this.bubble.hide();
     this.root.classList.add('chat-open');
+    this.place();
     this.mascot.setAttribute('aria-expanded', 'true');
     this.mascot.setAttribute('aria-label', 'Đóng trợ lý VaVi');
     this.chat.minimize(false);
@@ -237,6 +279,7 @@ class NovaAssistant {
 
   close() {
     this.root.classList.remove('chat-open');
+    this.place();
     this.mascot.setAttribute('aria-expanded', 'false');
     this.mascot.setAttribute('aria-label', 'Mở trợ lý VaVi');
     if (!this.pending) this.anim.setBase('idle');

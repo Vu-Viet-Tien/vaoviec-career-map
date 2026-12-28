@@ -1,5 +1,12 @@
 # Changelog
 
+## 28/12/2026 · Workspace: bàn làm việc
+- Đầu trang là một bàn làm việc: màn hình lớn hiện bài gần nhất với một nút chính (Làm tiếp, Sửa và nộp lại, Thử bài này hoặc Bắt đầu), chồng ảnh các bài đang dở bên trái, VaVi đứng bên phải mặc đồ của nghề đang mở. Mã ở `desk.js`, kiểu ở `desk.css`.
+- Bốn tab Đang làm, Đã nộp, Chưa thử, Yêu thích, kèm tìm kiếm, lĩnh vực và nút Lọc (chế độ, đã lưu trữ). Trạng thái nằm trên đường dẫn; `?tab=thu-vien` giữ nguyên.
+- Làm lại từ đầu, Lưu trữ, Yêu thích nằm trong nút ba chấm. Làm lại nói rõ phần sẽ mất; lưu trữ có nút Hoàn tác.
+- Mỗi bài có thêm trường `hook` trong `app.js`: tình huống tối đa 50 ký tự, đã đối chiếu với nội dung bài.
+- Bỏ Hoạt động gần đây, kiểu xem lưới/danh sách và thẻ Nên làm tiếp ở trang này (Kế hoạch tuần thay thế). Cách lưu tiến độ và cách chấm không đổi.
+
 ## 28/12/2026 · Khám phá: mỗi lĩnh vực là một cánh cửa
 - Đầu trang dùng cảnh văn phòng, một ô tìm kiếm cho cả 83 nghề và sáu cửa ảnh. Danh sách nghề xem dạng Thẻ hoặc Sơ đồ, nhãn Đang làm / Đã nộp / Đã lưu. Mã ở `explore.js`, kiểu ở `explore.css`; bỏ sơ đồ cây và khung chi tiết bên phải. Đề bài và hình mẫu: `docs/redesign-kham-pha`.
 - Bấm một nghề mở tấm xem nhanh trượt từ phải, có nút Thử công việc / Làm tiếp / Xem kết quả. So sánh và Chia sẻ nằm trong nút ba chấm.

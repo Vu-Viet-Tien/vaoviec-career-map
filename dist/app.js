@@ -1,7 +1,9 @@
+// hook: tình huống của bài trong tối đa 50 ký tự, hiện ở tab Chưa thử của trang Workspace.
 const missions = {
   MISSION_001: {
     company: "NOVA Commerce",
     caseName: "Tuyển nhân viên CSKH ca chiều",
+    hook: "Tuyển CSKH ca chiều, mời ai phỏng vấn?",
     description: "Hỗ trợ tuyển nhân viên Chăm sóc khách hàng. Đọc JD, đăng tin, sàng lọc CV và đề xuất ứng viên phỏng vấn.",
     duration: "10–15 phút",
     deliverable: "Tối đa 3 ứng viên đề xuất phỏng vấn, mỗi người kèm lý do, lịch làm đã xác nhận và một câu hỏi phỏng vấn.",
@@ -12,6 +14,7 @@ const missions = {
   MISSION_002: {
     company: "NOVA Commerce",
     caseName: "Truyền thông tuyển CSKH",
+    hook: "Đăng tuyển 3 tuần chỉ có 11 hồ sơ",
     description: "Tin tuyển CSKH đăng 3 tuần chỉ có 11 hồ sơ. Đọc dữ liệu nhân viên và ứng viên, chọn 3 trụ cột EVP, viết bài đăng tuyển dụng, chọn kênh và chỉ số đo.",
     duration: "15–20 phút",
     deliverable: "3 trụ cột EVP có bằng chứng, 1 bài đăng tuyển dụng, kế hoạch kênh kèm 2 chỉ số và khuyến nghị cho trưởng nhóm.",
@@ -22,6 +25,7 @@ const missions = {
   MISSION_003: {
     company: "NOVA Commerce",
     caseName: "Quà Tết doanh nghiệp",
+    hook: "8 khách tiềm năng, chọn 3 để chào quà Tết",
     description: "Mùa quà Tết doanh nghiệp: sàng lọc 8 khách hàng tiềm năng, chọn 3 lead ưu tiên, viết email tiếp cận và lên kế hoạch theo dõi để ký 2 đơn trước 20/12.",
     duration: "15–20 phút",
     deliverable: "3 lead ưu tiên kèm lý do, 1 email tiếp cận cá nhân hoá, kế hoạch theo dõi kèm 2 chỉ số và khuyến nghị cho trưởng nhóm.",
@@ -32,6 +36,7 @@ const missions = {
   MISSION_004: {
     company: "NOVA Commerce",
     caseName: "Ra mắt nồi chiên AirFry 5L",
+    hook: "Cần bán 300 nồi chiên trong tháng 12",
     description: "Ra mắt nồi chiên AirFry 5L: đọc dữ liệu từ khoá và câu hỏi của khách, chọn 3 chủ đề nội dung, viết bài đăng đầu tiên và chọn kênh phân phối để bán 300 nồi trong tháng 12.",
     duration: "15–20 phút",
     deliverable: "3 chủ đề nội dung có căn cứ, 1 bài đăng đúng thông tin sản phẩm, kế hoạch kênh kèm 2 chỉ số và khuyến nghị cho trưởng nhóm.",
@@ -42,6 +47,7 @@ const missions = {
   MISSION_005: {
     company: "NOVA Commerce",
     caseName: "Doanh thu tuần 45 giảm 18%",
+    hook: "Doanh thu tuần 45 giảm 18%, vì sao?",
     description: "Doanh thu tuần 45 giảm 18%: đọc dữ liệu theo kênh, phễu mua hàng và nhật ký hệ thống, chọn 3 phát hiện có bằng chứng, viết email báo cáo và đề xuất chỉ số theo dõi.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu chứng minh, 1 email báo cáo ngắn, các bước tiếp theo kèm 2 chỉ số theo dõi và khuyến nghị cho trưởng phòng.",
@@ -52,6 +58,7 @@ const missions = {
   MISSION_006: {
     company: "NOVA Commerce",
     caseName: "Chênh lệch ngân sách tháng 10",
+    hook: "Tháng 10 lỗ 20 triệu thay vì lãi 350 triệu",
     description: "Tháng 10 lỗ 20 triệu thay vì lãi 350 triệu: đọc báo cáo chênh lệch và ghi chú các phòng, chọn 3 khoản quan trọng nhất, viết bản ghi nhớ và đề xuất hành động bảo vệ lợi nhuận quý IV.",
     duration: "15–20 phút",
     deliverable: "3 khoản chênh lệch kèm nguyên nhân và tính lặp lại, 1 bản ghi nhớ cho Giám đốc Tài chính, hành động đề xuất kèm 2 chỉ số và ước tính tác động.",
@@ -62,6 +69,7 @@ const missions = {
   MISSION_007: {
     company: "Chứng khoán An Phát",
     caseName: "Cập nhật KQKD quý 3 cổ phiếu GDV",
+    hook: "Lãi quý 3 tăng 87%, có thật sự tốt?",
     description: "Cổ phiếu GDV báo lãi quý 3 tăng 87%: đọc báo cáo tài chính và thuyết minh, tách khoản lãi bất thường, so sánh định giá với ngành, viết bản tin cập nhật và đưa ra khuyến nghị có căn cứ.",
     duration: "15–20 phút",
     deliverable: "3 luận điểm có số liệu, 1 bản tin cập nhật gửi trưởng phòng duyệt, cơ sở định giá kèm 2 chỉ số theo dõi và khuyến nghị Mua / Nắm giữ / Bán.",
@@ -80,6 +88,7 @@ const missions = {
   MISSION_008: {
     company: "NOVA Commerce",
     caseName: "Chọn nhà cung cấp nồi chiên cho mùa Tết",
+    hook: "Cần 1.200 nồi chiên về kho trước 10/01",
     description: "Cần 1.200 nồi chiên về kho trước 10/01: so sánh 3 báo giá theo tổng chi phí, yêu cầu bắt buộc và lịch sử giao hàng, viết email đề xuất nhà cung cấp và chốt điều kiện trước khi đặt hàng.",
     duration: "15–20 phút",
     deliverable: "3 căn cứ có số liệu, 1 email đề xuất nhà cung cấp gửi trưởng phòng, việc cần làm trước khi đặt hàng kèm 2 chỉ số theo dõi.",
@@ -90,6 +99,7 @@ const missions = {
   MISSION_009: {
     company: "NOVA Commerce",
     caseName: "Phân bổ 300 triệu quảng cáo tháng 12",
+    hook: "Agency muốn dồn thêm 100 triệu vào Meta",
     description: "Agency muốn dồn thêm 100 triệu vào Meta vì ROAS 4,5: đối chiếu số nền tảng tự báo với đơn thật, tìm nhóm quảng cáo đang lỗ, viết email đề xuất và chia ngân sách tháng 12.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email đề xuất phân bổ ngân sách, các điều chỉnh kèm 2 chỉ số đo hiệu quả thật.",
@@ -107,6 +117,7 @@ const missions = {
   MISSION_010: {
     company: "NOVA Commerce",
     caseName: "Kiểm tra gian hàng trước flash sale 12/12",
+    hook: "Còn vài giờ trước khi sàn khoá flash sale",
     description: "Còn vài giờ trước khi sàn khoá đăng ký flash sale: kiểm tra giá, tồn kho và trang sản phẩm của 6 SKU, tìm lỗi gây thiệt hại lớn nhất, báo cáo và sửa kịp trước 18:00.",
     duration: "15–20 phút",
     deliverable: "3 lỗi nghiêm trọng kèm số liệu, 1 tin nhắn báo cáo cho trưởng nhóm, việc sửa ưu tiên kèm 2 chỉ số theo dõi ngày sale.",
@@ -117,6 +128,7 @@ const missions = {
   MISSION_011: {
     company: "Ngân hàng An Tâm",
     caseName: "Thẩm định khoản vay 5 tỷ của Bao Bì Xanh Việt",
+    hook: "Doanh nghiệp bao bì xin vay 5 tỷ",
     description: "Doanh nghiệp bao bì xin vay 5 tỷ vốn lưu động, chi nhánh muốn duyệt nhanh: đọc báo cáo tài chính, công nợ và tài sản đảm bảo, viết tờ trình và đề xuất hạn mức kèm điều kiện.",
     duration: "15–20 phút",
     deliverable: "3 điểm rủi ro có số liệu, 1 tờ trình tóm tắt gửi trưởng phòng, điều kiện kèm theo và 2 chỉ số giám sát khoản vay.",
@@ -127,6 +139,7 @@ const missions = {
   MISSION_012: {
     company: "NOVA Commerce",
     caseName: "Yêu cầu cho tính năng đổi trả trên app",
+    hook: "Tổng đài quá tải vì khách gọi đổi trả",
     description: "Tổng đài quá tải vì khách gọi để đổi trả: đọc số liệu, quy trình và phỏng vấn, chọn yêu cầu cốt lõi, viết user story kèm tiêu chí nghiệm thu và chọn phạm vi cho 2 sprint.",
     duration: "15–20 phút",
     deliverable: "3 yêu cầu cốt lõi có căn cứ, 1 user story kèm tiêu chí nghiệm thu, phạm vi bản đầu kèm 2 chỉ số đo thành công.",
@@ -137,6 +150,7 @@ const missions = {
   MISSION_013: {
     company: "NOVA Commerce",
     caseName: "Kiểm tra bộ chứng từ lô hàng nhập",
+    hook: "Lô máy xay sắp cập cảng Hải Phòng",
     description: "Tàu chở lô máy xay và ấm siêu tốc sắp cập Hải Phòng: đối chiếu đơn hàng, invoice, packing list, vận đơn và C/O, tìm sai lệch, đề nghị bên phát hành sửa và giữ tiến độ thông quan.",
     duration: "15–20 phút",
     deliverable: "3 sai lệch có số liệu đối chiếu, 1 email đề nghị sửa chứng từ, việc cần làm kèm 2 chỉ số theo dõi lô hàng.",
@@ -147,6 +161,7 @@ const missions = {
   MISSION_014: {
     company: "NOVA Commerce",
     caseName: "Đối chiếu kiểm kê cuối tháng",
+    hook: "Kiểm kê chỉ lệch 7 cái, sửa luôn trên hệ thống?",
     description: "Kiểm kê khu A tổng chỉ lệch 7 cái, trưởng ca muốn chỉnh hệ thống theo số đếm: đối chiếu từng mã với phiếu nhập xuất, tìm nguyên nhân thật, báo cáo và xử lý trước flash sale.",
     duration: "15–20 phút",
     deliverable: "3 nguyên nhân chênh lệch có số liệu, 1 báo cáo kiểm kê gửi trưởng kho, việc xử lý kèm 2 chỉ số độ chính xác tồn kho.",
@@ -157,6 +172,7 @@ const missions = {
   MISSION_015: {
     company: "NOVA Commerce",
     caseName: "Xử lý hàng đợi khiếu nại sau sale 12/12",
+    hook: "180 yêu cầu chờ sau sale, xử lý nhóm nào trước?",
     description: "180 ticket mở sau đợt sale và một khách dọa đánh giá 1 sao: tìm nhóm vấn đề cần ưu tiên và nguyên nhân gốc, trả lời khách đúng sự thật trong quyền hạn, đề xuất xử lý để ticket không lặp lại.",
     duration: "15–20 phút",
     deliverable: "3 vấn đề ưu tiên có số liệu, 1 email trả lời khách, việc xử lý gốc kèm 2 chỉ số chất lượng hỗ trợ.",
@@ -167,6 +183,7 @@ const missions = {
   MISSION_016: {
     company: "NOVA Commerce",
     caseName: "Nội dung mạng xã hội bán nồi chiên dịp Tết",
+    hook: "Minigame đông người xem nhưng ít đơn",
     description: "Minigame tiếp cận cao nhưng ít đơn, khách hỏi mãi một câu chưa ai trả lời: đọc số liệu 4 tuần theo click và đơn hàng, viết bài đăng đúng sự thật, lên lịch nội dung 2 tuần trước Tết.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 bài đăng mạng xã hội, lịch nội dung kèm 2 chỉ số đo bán hàng.",
@@ -177,6 +194,7 @@ const missions = {
   MISSION_017: {
     company: "NOVA Commerce",
     caseName: "Kiểm tra bảng lương tháng 12 trước khi chi",
+    hook: "Phải chi 98,4 triệu tiền lương trước 15 giờ",
     description: "Bảng lương nháp 98,4 triệu phải chuyển trước 15:00, Kinh doanh xin cộng thưởng miệng: đối chiếu từng dòng với chấm công và quy chế, sửa lỗi, trình duyệt và xử lý khoản thưởng đúng căn cứ.",
     duration: "15–20 phút",
     deliverable: "3 lỗi có số tiền chênh, 1 email trình duyệt bảng lương đã sửa, việc xử lý kèm 2 chỉ số chất lượng kỳ lương.",
@@ -187,6 +205,7 @@ const missions = {
   MISSION_018: {
     company: "NOVA Commerce",
     caseName: "Chọn nhà vận chuyển cho 1.200 đơn miền Trung",
+    hook: "Bên vận chuyển rẻ nhất lại đắt nhất",
     description: "Bên rẻ nhất về cước lại đắt nhất khi tính hoàn hàng và vỡ hỏng: so 3 nhà vận chuyển, chia 1.200 đơn theo năng lực và hàng dễ vỡ, viết email xác nhận đặt xe để kịp hạn 23/12.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email xác nhận đặt xe, phương án chia đơn kèm 2 chỉ số theo dõi.",
@@ -197,6 +216,7 @@ const missions = {
   MISSION_019: {
     company: "NOVA Commerce",
     caseName: "Kiểm tra con số “doanh thu tăng 18%”",
+    hook: "Dashboard báo tăng 18%, số này có đúng?",
     description: "Dashboard báo doanh thu tuần tăng 18% ngay trước họp ban giám đốc: tìm lỗi bộ lọc đơn hủy và dữ liệu nạp trùng, đối chiếu Kế toán, báo số đúng và đề xuất sửa gốc lỗi.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email báo cáo số đã kiểm tra, việc sửa kèm 2 chỉ số độ tin cậy của báo cáo.",
@@ -215,6 +235,7 @@ const missions = {
   MISSION_020: {
     company: "NOVA Commerce",
     caseName: "Đối chiếu tiền gửi ngân hàng trước khi khoá sổ",
+    hook: "Sổ lệch sao kê 85 triệu",
     description: "Sổ lệch sao kê 85 triệu và có người gợi ý ghi cho khớp: tìm khoản chưa ghi, nhập sai và lệch thời điểm, đề xuất bút toán có chứng từ để khoá sổ đúng hạn.",
     duration: "15–20 phút",
     deliverable: "3 khoản chênh có số tiền và cách xử lý, 1 email trình duyệt bảng đối chiếu, việc xử lý kèm 2 chỉ số chất lượng khoá sổ.",
@@ -225,6 +246,7 @@ const missions = {
   MISSION_021: {
     company: "NOVA Commerce",
     caseName: "Chọn chương trình đào tạo cho 40 nhân viên CSKH mới",
+    hook: "Lớp học được 4,8 điểm nhưng việc không tốt hơn",
     description: "Workshop được học viên chấm 4,8 điểm nhưng điểm chất lượng gần như không đổi: so 3 chương trình thí điểm theo kết quả công việc, chọn chương trình trong ngân sách 60 triệu và cách đo hiệu quả.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email đề xuất chương trình, thành phần chương trình kèm 2 chỉ số đo kết quả công việc.",
@@ -235,6 +257,7 @@ const missions = {
   MISSION_022: {
     company: "NOVA Commerce",
     caseName: "Lượt truy cập tự nhiên giảm 31% sau khi đổi web",
+    hook: "Lượt vào từ tìm kiếm giảm 5.600 mỗi tuần",
     description: "Click từ tìm kiếm giảm 5.600 mỗi tuần, agency chào bán backlink: chia số liệu theo nhóm trang, tìm 3 lỗi kỹ thuật khi chuyển web, nhờ nhóm Web sửa theo thứ tự ưu tiên.",
     duration: "15–20 phút",
     deliverable: "3 nguyên nhân có số liệu, 1 email yêu cầu sửa cho nhóm Web, việc sửa kèm 2 chỉ số theo dõi phục hồi.",
@@ -245,6 +268,7 @@ const missions = {
   MISSION_023: {
     company: "NOVA Commerce",
     caseName: "Rà công nợ đại lý trước mùa hàng Tết",
+    hook: "330 triệu nợ quá hạn, có nên giao thêm hàng?",
     description: "330 triệu nợ quá hạn và Kinh doanh muốn giao ngay đơn Tết cho khách đang vượt hạn mức: rà tuổi nợ, tìm nguyên nhân từng khoản, viết thư nhắc nợ đúng mực và đề xuất xử lý theo quy chế.",
     duration: "15–20 phút",
     deliverable: "3 khoản cần xử lý có số liệu, 1 email đối chiếu và nhắc nợ, việc xử lý kèm 2 chỉ số chất lượng công nợ.",
@@ -255,6 +279,7 @@ const missions = {
   MISSION_024: {
     company: "NOVA Commerce",
     caseName: "Có nên mở tính năng “Mua lại nhanh”?",
+    hook: "Nút mới được bấm 96.000 lần, có nên mở rộng?",
     description: "Nút mới được bấm 96.000 lần và Kỹ thuật muốn mở cho tất cả: đọc thử nghiệm A/B theo doanh thu mỗi người dùng và khoảng tin cậy, phát hiện lỗi Android, đề xuất mở rộng theo từng bước.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email kết luận thử nghiệm, bước tiếp theo kèm 2 chỉ số quyết định.",
@@ -265,6 +290,7 @@ const missions = {
   MISSION_025: {
     company: "NOVA Commerce",
     caseName: "Đề xuất 300 phần quà Tết cho khách doanh nghiệp",
+    hook: "Khách có 450 triệu, nên chào gói nào?",
     description: "Khách có ngân sách 450 triệu và đồng nghiệp khuyên chào gói đắt nhất, giảm 15% để chốt: đọc nhu cầu và khảo sát nhân viên của khách, chọn gói phù hợp, báo giá và lịch giao làm được.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email đề xuất gửi khách, phương án giao hàng và chiết khấu kèm 2 chỉ số theo dõi.",
@@ -275,6 +301,7 @@ const missions = {
   MISSION_026: {
     company: "NOVA Commerce",
     caseName: "Bài báo “nồi chiên NOVA bốc khói” lan trên mạng",
+    hook: "Báo đăng clip nồi chiên bốc khói",
     description: "Báo đăng clip nồi chiên bốc khói và có người muốn doạ kiện, trả tiền gỡ bài: kiểm chứng clip bằng hình ảnh, tách điều sai với phản ánh thật, viết email cho phóng viên và kế hoạch minh bạch.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có bằng chứng, 1 email gửi phóng viên, hành động xử lý kèm 2 chỉ số theo dõi dư luận.",
@@ -285,6 +312,7 @@ const missions = {
   MISSION_027: {
     company: "NOVA Commerce",
     caseName: "Nhân viên kho nghỉ việc nhiều gấp 3 lần công ty",
+    hook: "Kho nghỉ việc 18% trong một quý",
     description: "Kho nghỉ việc 18% trong quý và quản lý muốn tăng lương 10% cho tất cả: đọc phỏng vấn nghỉ việc, lịch ca, chấm công, tìm nguyên nhân thật và đề xuất giải pháp đúng chỗ.",
     duration: "15–20 phút",
     deliverable: "3 nguyên nhân có số liệu, 1 email đề xuất gửi quản lý kho, giải pháp kèm 2 chỉ số theo dõi.",
@@ -302,6 +330,7 @@ const missions = {
   MISSION_028: {
     company: "NOVA Commerce",
     caseName: "Kiểm tra 6 đơn đại lý trước giờ chốt xuất kho",
+    hook: "Có nên xuất hết đơn cho kịp chỉ tiêu?",
     description: "Kinh doanh muốn xuất hết cho kịp chỉ tiêu: đối chiếu từng đơn với bảng giá, PO ký, hạn mức công nợ và tồn kho, chuyển Kho đơn đủ điều kiện, nêu rõ việc cần bổ sung.",
     duration: "15–20 phút",
     deliverable: "3 vấn đề có số liệu, 1 email tình trạng đơn gửi Kinh doanh, việc xử lý kèm 2 chỉ số chất lượng xử lý đơn.",
@@ -312,6 +341,7 @@ const missions = {
   MISSION_029: {
     company: "NOVA Commerce",
     caseName: "Định vị máy hút bụi cầm tay V2 trước ngày ra mắt",
+    hook: "Giám đốc muốn quảng cáo \"pin lâu nhất\"",
     description: "Giám đốc muốn quảng cáo \"pin lâu nhất, êm nhất\": đọc khảo sát 400 khách, so thông số với V1 và đối thủ, chọn thông điệp đúng và chứng minh được, viết brief cho agency.",
     duration: "15–20 phút",
     deliverable: "3 thông điệp có số liệu, 1 brief sáng tạo gửi agency, hoạt động ra mắt kèm 2 chỉ số đo.",
@@ -322,6 +352,7 @@ const missions = {
   MISSION_030: {
     company: "NOVA Commerce",
     caseName: "Sắp xếp ngành hàng gia dụng bếp trước Tết",
+    hook: "Kho chỉ còn 15% chỗ trống",
     description: "Kho chỉ còn 15% chỗ trống và nhà cung cấp chào ưu đãi 5% nếu nhận thêm 3.000 bộ nồi bán chậm: đọc doanh thu, biên, số ngày tồn, dùng điều khoản trả hàng và dồn chỗ cho sản phẩm chủ lực.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email gửi nhà cung cấp, kế hoạch ngành hàng kèm 2 chỉ số theo dõi.",
@@ -332,6 +363,7 @@ const missions = {
   MISSION_031: {
     company: "NOVA Commerce",
     caseName: "Duyệt đợt thanh toán nhà cung cấp cuối tuần",
+    hook: "Có email xin đổi số tài khoản nhận tiền",
     description: "Mua hàng giục trả hết 1.055 triệu và có email đề nghị đổi số tài khoản: đối chiếu 3 chứng từ, phát hiện hàng thiếu, hoá đơn trùng, xác minh qua kênh trong hợp đồng trước khi chuyển tiền.",
     duration: "15–20 phút",
     deliverable: "3 khoản cần xử lý có số liệu, 1 email xác minh với nhà cung cấp, việc xử lý kèm 2 chỉ số chất lượng thanh toán.",
@@ -342,6 +374,7 @@ const missions = {
   MISSION_032: {
     company: "NOVA Commerce",
     caseName: "Chọn người có ảnh hưởng cho chiến dịch nồi chiên dịp Tết",
+    hook: "Có nên chọn tài khoản 1,2 triệu người theo dõi?",
     description: "Có người muốn chọn tài khoản 1,2 triệu người theo dõi và để họ nói \"tự mua\": so khán giả, tương tác thật, chi phí mỗi đơn của 4 ứng viên, chọn người phù hợp và gửi lời mời minh bạch.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email mời hợp tác, kế hoạch kèm 2 chỉ số đo bán hàng.",
@@ -352,6 +385,7 @@ const missions = {
   MISSION_033: {
     company: "NOVA Commerce",
     caseName: "Rà soát hoá đơn trước khi lập tờ khai thuế GTGT tháng 11",
+    hook: "Có người muốn dời 120 đơn sang tháng sau",
     description: "Kinh doanh muốn dời 120 đơn sang tháng sau, Giám đốc muốn đưa bữa tối gia đình vào chi phí: rà hoá đơn sai thông tin, thanh toán tiền mặt, doanh thu chưa xuất hoá đơn và xử lý đúng quy trình.",
     duration: "15–20 phút",
     deliverable: "3 vấn đề có số liệu, 1 email đề nghị nhà cung cấp điều chỉnh hoá đơn, việc xử lý kèm 2 chỉ số chất lượng hồ sơ thuế.",
@@ -362,6 +396,7 @@ const missions = {
   MISSION_034: {
     company: "NOVA Commerce",
     caseName: "Chiến dịch kéo khách quay lại trước Tết",
+    hook: "Gửi mã 30% cho cả 120.000 thành viên?",
     description: "Có người muốn gửi mã 30% cho cả 120.000 thành viên, kể cả người đã huỷ nhận tin: đọc phân khúc, tình trạng đồng ý, kết quả thử nghiệm, chọn đúng nhóm và đo phần tăng thêm thật.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email gửi khách, kế hoạch kèm 2 chỉ số đo phần tăng thêm.",
@@ -372,6 +407,7 @@ const missions = {
   MISSION_035: {
     company: "NOVA Commerce",
     caseName: "Kiểm tra dữ liệu sản phẩm trước đợt đồng bộ giá Tết",
+    hook: "Có nên xoá tự động bản ghi trùng?",
     description: "Kỹ thuật muốn xoá tự động bản ghi trùng, có người muốn tắt quy tắc giá cho báo cáo đẹp: đọc kết quả kiểm tra 8.400 sản phẩm, ưu tiên lỗi theo tác động và để đúng chủ dữ liệu sửa.",
     duration: "15–20 phút",
     deliverable: "3 lỗi ưu tiên có số liệu, 1 email gửi chủ dữ liệu, việc xử lý kèm 2 chỉ số chất lượng dữ liệu.",
@@ -382,6 +418,7 @@ const missions = {
   MISSION_036: {
     company: "NOVA Commerce",
     caseName: "Thông báo lịch ca kho mùa Tết giữa lúc có tin đồn",
+    hook: "Tin đồn \"cắt thưởng\" đang lan",
     description: "Tin đồn \"cắt thưởng, bắt tăng ca\" đang lan, có người muốn gửi một email toàn công ty là xong: đọc khảo sát kênh nhận tin, chính sách đã duyệt, chuẩn bị trưởng ca và thông báo đúng người.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 thông báo cho nhân viên kho, kênh và hoạt động kèm 2 chỉ số đo mức hiểu đúng.",
@@ -392,6 +429,7 @@ const missions = {
   MISSION_037: {
     company: "NOVA Commerce",
     caseName: "Kế hoạch cung ứng nồi chiên NC-5L cho mùa Tết",
+    hook: "Đặt 15.000 máy một lần có ổn không?",
     description: "Kinh doanh muốn đặt 15.000 máy một lần, có người muốn chuyển hết sang hàng không: tính lượng thiếu, hạn đặt, chia đợt giao vừa chỗ kho và không dư hàng sau Tết.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có phép tính, 1 email đặt hàng nhà cung cấp, kế hoạch kèm 2 chỉ số theo dõi.",
@@ -402,6 +440,7 @@ const missions = {
   MISSION_038: {
     company: "NOVA Commerce",
     caseName: "Làm sạch pipeline và dự báo doanh số quý 1",
+    hook: "Báo cả 18 tỷ pipeline cho Ban Giám đốc?",
     description: "Có người muốn báo cả 18 tỷ pipeline cho Ban Giám đốc: tính dự báo theo tỷ lệ chốt, phát hiện cơ hội cũ, giai đoạn sai định nghĩa và hoa hồng tính sai quy chế.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email giao việc cho đội bán hàng, việc cải thiện quy trình kèm 2 chỉ số.",
@@ -412,6 +451,7 @@ const missions = {
   MISSION_039: {
     company: "NOVA Commerce",
     caseName: "Kế hoạch nhân sự cho đội Chăm sóc khách hàng năm tới",
+    hook: "Tuyển ngay 30 người vì đơn tăng 40%?",
     description: "Trưởng bộ phận muốn tuyển ngay 30 người không đào tạo vì đơn tăng 40%: đọc năng suất, nghỉ việc 42%, dự án tự tra cứu đơn, và đề xuất kế hoạch người theo giai đoạn.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email gửi trưởng bộ phận, kế hoạch nhân sự kèm 2 chỉ số theo dõi.",
@@ -422,6 +462,7 @@ const missions = {
   MISSION_040: {
     company: "NOVA Commerce",
     caseName: "Rà soát kiểm soát trong quy trình hoàn tiền cho khách",
+    hook: "Kế toán trưởng duyệt tất cả phiếu hoàn?",
     description: "Có người muốn Kế toán trưởng duyệt tất cả phiếu hoàn, chủ quy trình muốn giữ nguyên: đọc 5.400 phiếu hoàn và bảng phân quyền, tìm điểm yếu và đặt kiểm soát đúng chỗ rủi ro.",
     duration: "15–20 phút",
     deliverable: "3 điểm yếu kiểm soát có số liệu, 1 email gửi chủ quy trình, kiểm soát đề xuất kèm 2 chỉ số.",
@@ -432,6 +473,7 @@ const missions = {
   MISSION_041: {
     company: "NOVA Commerce",
     caseName: "Đàm phán hợp đồng năm mới với chuỗi điện máy Sao Việt",
+    hook: "Khách lớn nhất đòi thêm 8% chiết khấu",
     description: "Khách lớn nhất đòi thêm 8% chiết khấu, hạn thanh toán 60 ngày và phí trưng bày: tính tác động lên lợi nhuận, dùng doanh số theo cửa hàng và đề xuất nhượng bộ có điều kiện.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email đề xuất gửi khách hàng, kế hoạch hợp tác kèm 2 chỉ số.",
@@ -442,6 +484,7 @@ const missions = {
   MISSION_042: {
     company: "NOVA Commerce",
     caseName: "Đưa mô hình dự đoán đơn bị \"bom\" vào sử dụng",
+    hook: "Mô hình \"chính xác 99%\" có đáng tin?",
     description: "Có người muốn dùng ngay mô hình \"chính xác 99%\", bắt trả trước và chặn COD 3 tỉnh: kiểm tra rò rỉ dữ liệu, so với mốc đơn giản, tính lợi ích ròng và đề xuất thử nghiệm.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email đề xuất thử nghiệm cho đội Vận hành, việc triển khai kèm 2 chỉ số.",
@@ -452,6 +495,7 @@ const missions = {
   MISSION_043: {
     company: "NOVA Commerce",
     caseName: "Kế hoạch thương hiệu đồ gia dụng NOVA năm tới",
+    hook: "Mời ca sĩ 2 tỷ hay đổi logo?",
     description: "Giám đốc muốn mời ca sĩ 2 tỷ, có người muốn đổi logo: đọc phễu thương hiệu, liên tưởng của khách, bằng chứng sản phẩm và điểm chạm tại cửa hàng để chọn hoạt động trong 800 triệu.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email triển khai nhận diện tại cửa hàng, kế hoạch kèm 2 chỉ số sức khoẻ thương hiệu.",
@@ -462,6 +506,7 @@ const missions = {
   MISSION_044: {
     company: "NOVA Finance",
     caseName: "Thẩm định khoản vay 5 tỷ của Công ty Gỗ An Phát",
+    hook: "Doanh thu tăng 35%, có nên cho vay đủ 5 tỷ?",
     description: "Kinh doanh muốn duyệt đủ 5 tỷ vì doanh thu tăng 35%, có người muốn từ chối luôn: đọc báo cáo tài chính, dòng tiền, khách hàng lớn và tài sản bảo đảm để đề xuất mức vay và điều kiện.",
     duration: "15–20 phút",
     deliverable: "3 nhận định rủi ro có số liệu, 1 email kết luận thẩm định gửi phòng Kinh doanh, điều kiện cấp tín dụng kèm 2 chỉ số giám sát.",
@@ -472,6 +517,7 @@ const missions = {
   MISSION_045: {
     company: "NOVA Software",
     caseName: "Giữ chân khách hàng chuỗi nhà thuốc Minh Tâm sắp hết hợp đồng",
+    hook: "Khách 360 triệu mỗi năm đang tính rời đi",
     description: "Khách 360 triệu/năm cân nhắc chuyển phần mềm, Kinh doanh muốn giảm 30%: đọc dữ liệu sử dụng 25 nhà thuốc, yêu cầu hỗ trợ và phản hồi để tìm nguyên nhân và chứng minh giá trị.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email kế hoạch gửi khách, việc trong 60 ngày kèm 2 chỉ số.",
@@ -482,6 +528,7 @@ const missions = {
   MISSION_046: {
     company: "NOVA Commerce",
     caseName: "Kiểm toán quy trình mua hàng và chọn nhà cung cấp",
+    hook: "Phòng Mua hàng muốn bỏ một phát hiện",
     description: "Phòng Mua hàng muốn bỏ một phát hiện, có người muốn ghi \"gian lận\" cho mạnh: đọc mẫu 60 đơn, dữ liệu nhà cung cấp và nguyên tắc kiểm toán để viết phát hiện đúng mức bằng chứng.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có bằng chứng, 1 email tóm tắt gửi Ban kiểm toán, khuyến nghị kèm 2 chỉ số theo dõi khắc phục.",
@@ -492,6 +539,7 @@ const missions = {
   MISSION_047: {
     company: "NOVA Commerce",
     caseName: "Rà soát kết quả đánh giá hiệu suất cuối năm trước khi chốt thưởng",
+    hook: "Bộ phận chưa đạt mục tiêu chấm 71% Xuất sắc",
     description: "Một bộ phận chấm 71% Xuất sắc dù chưa đạt mục tiêu, bộ phận vượt mục tiêu lại mất người giỏi: đọc phân bố điểm, mục tiêu và khảo sát để hiệu chỉnh công bằng trong ngân sách.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email mời trưởng bộ phận họp hiệu chỉnh, cải tiến kèm 2 chỉ số.",
@@ -502,6 +550,7 @@ const missions = {
   MISSION_048: {
     company: "NOVA Commerce",
     caseName: "Tăng số người mua lần đầu trên ứng dụng NOVA",
+    hook: "Cần thêm 1.000 người mua lần đầu mỗi tháng",
     description: "Cần thêm 1.000 người mua lần đầu mỗi tháng, có người muốn gấp đôi quảng cáo hoặc tặng mã 100.000đ: đọc phễu, thử nghiệm trên web và chi phí kênh để chọn cách hiệu quả.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email đề xuất thử nghiệm cho đội Sản phẩm, thử nghiệm ưu tiên kèm 2 chỉ số.",
@@ -512,6 +561,7 @@ const missions = {
   MISSION_049: {
     company: "NOVA Logistics",
     caseName: "Lô hàng xuất khẩu của khách bị rớt tàu sát ngày giao",
+    hook: "Lô gốm đi Rotterdam rớt tàu",
     description: "Lô gốm đi Rotterdam rớt tàu vì lỗi chứng từ, có người muốn đổ cho hãng tàu hoặc chuyển máy bay: đọc lịch tàu, hợp đồng và chi phí để chọn phương án và báo khách.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email báo khách kèm phương án, việc cần làm kèm 2 chỉ số.",
@@ -530,6 +580,7 @@ const missions = {
   MISSION_050: {
     company: "NOVA Home",
     caseName: "Tính lại giá thành trước quyết định ngừng sản xuất dòng ghế G2",
+    hook: "Báo cáo nói ghế G2 đang lỗ",
     description: "Báo cáo cho thấy ghế G2 lỗ và Ban giám đốc sắp ngừng sản xuất: kiểm tra bảng giá thành, cách chia chi phí chung theo giờ công hay giờ máy, và tính lợi nhuận mất đi nếu ngừng.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email gửi Giám đốc sản xuất, đề xuất kèm 2 chỉ số.",
@@ -540,6 +591,7 @@ const missions = {
   MISSION_051: {
     company: "NOVA Commerce",
     caseName: "Đánh giá khảo sát trước quyết định ra mắt dòng sữa hạt",
+    hook: "72% khách nói sẽ mua, có thật không?",
     description: "Nhóm Sản phẩm muốn ra mắt toàn quốc vì \"72% khách nói sẽ mua\": kiểm tra mẫu, câu hỏi và dữ liệu bán thử để nói rõ khảo sát tin được đến đâu.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email gửi nhóm Sản phẩm, bước nghiên cứu tiếp kèm 2 chỉ số quyết định.",
@@ -550,6 +602,7 @@ const missions = {
   MISSION_052: {
     company: "NOVA Commerce",
     caseName: "Báo cáo doanh thu buổi sáng liên tục trễ và sai số",
+    hook: "Báo cáo 8 giờ trễ 7 trên 20 ngày",
     description: "Báo cáo cho cuộc họp 8:00 trễ 7/20 ngày và có ngày sai 38%, có người muốn tăng gấp 4 máy chủ: đọc nhật ký chạy, sự cố và chi phí để sửa đúng nguyên nhân.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email gửi người dùng báo cáo, cải tiến kèm 2 chỉ số.",
@@ -560,6 +613,7 @@ const missions = {
   MISSION_053: {
     company: "NOVA Home",
     caseName: "Thiếu vật tư cho đơn hàng xuất khẩu 6.000 ghế",
+    hook: "Đơn 6.000 ghế bắt đầu sản xuất từ 1/2",
     description: "Đơn 6.000 ghế bắt đầu sản xuất 1/2, có người muốn đặt dư 30% mọi vật tư, có người tin số hệ thống: tính thiếu từng vật tư với tồn thực tế và thời gian giao của nhà cung cấp.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email đặt hàng gửi Mua hàng, kế hoạch kèm 2 chỉ số.",
@@ -570,6 +624,7 @@ const missions = {
   MISSION_054: {
     company: "NOVA Commerce",
     caseName: "Dự án khai trương cửa hàng mới đang chậm 2 tuần",
+    hook: "Marketing muốn giữ ngày 15/3 bằng mọi giá",
     description: "Marketing muốn giữ ngày 15/3 bằng mọi giá, có người muốn tăng ca mọi nhóm: đọc tiến độ, đường găng, biên bản họp và chi phí để tập trung vào việc đang giữ ngày khai trương.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email cập nhật cho nhóm dự án, phương án kèm 2 chỉ số.",
@@ -580,6 +635,7 @@ const missions = {
   MISSION_055: {
     company: "NOVA Commerce",
     caseName: "Kho Bình Dương: khiếu nại tăng ca và nguy cơ ngừng việc tập thể",
+    hook: "Công đoàn gửi kiến nghị 95 chữ ký",
     description: "Công đoàn gửi kiến nghị 95 chữ ký, Giám đốc kho muốn tìm người cầm đầu: đối chiếu chấm công với nội quy, tính tiền trả thiếu và tìm cách giữ giao hàng mùa cao điểm.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email gửi Giám đốc kho, hành động kèm 2 chỉ số.",
@@ -590,6 +646,7 @@ const missions = {
   MISSION_056: {
     company: "NOVA Bank",
     caseName: "Cảnh báo giao dịch bất thường của một công ty thương mại",
+    hook: "Chi nhánh muốn đóng cảnh báo vì khách lớn",
     description: "Chi nhánh muốn đóng cảnh báo vì khách lớn, có người muốn gọi hỏi thẳng khách: đọc giao dịch 60 ngày, hồ sơ khách và quy trình để đánh giá dấu hiệu và đề xuất đúng quy định.",
     duration: "15–20 phút",
     deliverable: "3 dấu hiệu có số liệu, 1 email đề xuất trong bộ phận Tuân thủ, việc xử lý kèm 2 chỉ số.",
@@ -600,6 +657,7 @@ const missions = {
   MISSION_057: {
     company: "NOVA Commerce",
     caseName: "Viết lại trang sản phẩm máy lọc không khí NOVA Air",
+    hook: "\"Diệt 100% virus\" có được ghi không?",
     description: "Trang có tỷ lệ thêm giỏ thấp, Kinh doanh muốn ghi \"Diệt 100% virus, số 1 Việt Nam\": dùng câu hỏi, đánh giá của khách và kết quả kiểm định để viết nội dung đúng và thuyết phục.",
     duration: "15–20 phút",
     deliverable: "3 thông điệp có bằng chứng, 1 phần đầu trang mới, việc tiếp theo kèm 2 chỉ số.",
@@ -610,6 +668,7 @@ const missions = {
   MISSION_058: {
     company: "NOVA Commerce",
     caseName: "Dự báo nhu cầu nồi chiên không dầu cho Tết",
+    hook: "Đặt 9.000 hay 20.000 sản phẩm?",
     description: "Kinh doanh muốn đặt 9.000 + 10%, Marketing muốn đặt 20.000: làm sạch số bán năm ngoái, tách khuyến mãi, tính khoảng sai số và phương án bổ sung trước hạn đặt hàng.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email gửi họp S&OP, kế hoạch đặt hàng kèm 2 chỉ số.",
@@ -620,6 +679,7 @@ const missions = {
   MISSION_059: {
     company: "NOVA Logistics",
     caseName: "Chào giá vận chuyển nội địa cho chuỗi mỹ phẩm Hoa Sen",
+    hook: "Khách so giá với hai đối thủ",
     description: "Khách so giá với 2 đối thủ, có người muốn chào thấp hơn 15%: đọc vấn đề hàng vỡ, giao chậm của khách, chi phí của NOVA để chào giá dựa trên lợi ích thật.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email báo giá gửi khách, nội dung đề xuất kèm 2 chỉ số cam kết.",
@@ -630,6 +690,7 @@ const missions = {
   MISSION_060: {
     company: "NOVA Software",
     caseName: "Phân tích yêu cầu tính năng hoàn tiền tự động cho ứng dụng bán lẻ",
+    hook: "Khách muốn hoàn tiền tự động trong 24 giờ",
     description: "Khách hàng muốn hoàn tiền tự động trong 24 giờ, đội lập trình muốn làm ngay, Sales đã hứa tức thì: tách luồng theo phương thức thanh toán, làm rõ mốc thời gian, chống hoàn trùng.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email chốt phạm vi với khách hàng, nội dung đặc tả kèm 2 chỉ số nghiệm thu.",
@@ -640,6 +701,7 @@ const missions = {
   MISSION_061: {
     company: "NOVA Commerce",
     caseName: "Đối soát bảng lương tháng 12 trước ngày chi",
+    hook: "Người đã nghỉ vẫn có tên trong bảng lương",
     description: "Bảng lương nháp có người đã nghỉ vẫn được trả, người tăng lương bị thiếu; có người muốn chi trước trừ sau: đối soát, tính ảnh hưởng và sửa kịp hạn.",
     duration: "15–20 phút",
     deliverable: "3 lỗi có số liệu, 1 email gửi Kế toán trưởng, việc sửa lỗi kèm 2 chỉ số.",
@@ -650,6 +712,7 @@ const missions = {
   MISSION_062: {
     company: "NOVA Software",
     caseName: "Tổng hợp 1.240 phản hồi khách hàng để chọn ưu tiên quý",
+    hook: "Nhiều yêu cầu cùng lúc, làm việc nào trước?",
     description: "Có người muốn xếp theo lượt bình chọn, Kinh doanh muốn làm hết yêu cầu khách lớn: gộp phản hồi trùng, gắn với doanh thu và gia hạn, so công sức với năng lực quý.",
     duration: "15–20 phút",
     deliverable: "3 nhận định có số liệu, 1 email gửi buổi họp ưu tiên, việc cải tiến quy trình kèm 2 chỉ số.",
@@ -660,6 +723,7 @@ const missions = {
   MISSION_063: {
     company: "NOVA Commerce",
     caseName: "Kiểm tra dữ liệu trước khi chạy hệ thống nhân sự mới",
+    hook: "Hệ thống mới thừa 61 hồ sơ",
     description: "Hệ thống mới có 61 hồ sơ thừa, 112 người thiếu quản lý và trưởng bộ phận xem được lương cả công ty; có người muốn chạy trước sửa sau.",
     duration: "15–20 phút",
     deliverable: "3 vấn đề có số liệu, 1 email gửi Quản lý dự án, việc sửa kèm 2 chỉ số.",
@@ -670,6 +734,7 @@ const missions = {
   MISSION_064: {
     company: "NOVA Commerce",
     caseName: "Vì sao nhân viên nghỉ việc nhiều?",
+    hook: "Vì sao 20% nhân viên nghỉ việc?",
     description: "Tỷ lệ nghỉ việc 20%, có người muốn tăng lương cả công ty và lọc ứng viên có con nhỏ: chia số liệu theo bộ phận, tìm nguyên nhân, tính chi phí.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi Giám đốc Vận hành, đề xuất kèm 2 chỉ số.",
@@ -680,6 +745,7 @@ const missions = {
   MISSION_065: {
     company: "NOVA Foods",
     caseName: "Chương trình trưng bày Tết tại tạp hoá",
+    hook: "Chỉ 62% cửa hàng trưng bày đạt chuẩn",
     description: "Chỉ 62% cửa hàng trưng bày đạt chuẩn nhưng tất cả đều được trả tiền; Kinh doanh muốn nhân đôi và trả trước: đánh giá và đề xuất kế hoạch Tết.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi Giám đốc Kinh doanh, kế hoạch kèm 2 chỉ số.",
@@ -690,6 +756,7 @@ const missions = {
   MISSION_066: {
     company: "NOVA Media",
     caseName: "Phân bổ 500 triệu quảng cáo mùa khói bụi",
+    hook: "Chọn KOL lớn hay giữ banner?",
     description: "Khách hàng thích KOL lớn, có người muốn giữ banner vì nhiều người thấy: so chi phí mỗi đơn, tính trần của từng kênh và đề xuất phân bổ.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi khách hàng, phân bổ kèm 2 chỉ số.",
@@ -700,6 +767,7 @@ const missions = {
   MISSION_067: {
     company: "NOVA Commerce",
     caseName: "Dòng tiền thiếu hụt mùa Tết",
+    hook: "Số dư âm 3 tuần vì trả hàng và thưởng Tết",
     description: "Số dư âm 3 tuần vì trả hàng và thưởng Tết; có người muốn rút sổ tiết kiệm hoặc bắt nhà cung cấp chờ: đo thiếu hụt, so chi phí, chọn phương án.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi Tổng giám đốc, phương án kèm 2 chỉ số.",
@@ -710,6 +778,7 @@ const missions = {
   MISSION_068: {
     company: "NOVA Audit",
     caseName: "Kiểm toán phải thu và doanh thu cuối năm",
+    hook: "5,4 tỷ doanh thu bị ghi sớm",
     description: "5,4 tỷ doanh thu ghi sớm, 9 khách không trả lời thư; khách hàng xin bỏ qua vì cần vay ngân hàng: đo trọng yếu, tìm đủ bằng chứng, giữ độc lập.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi Kế toán trưởng khách hàng, thủ tục tiếp theo kèm 2 chỉ số.",
@@ -720,6 +789,7 @@ const missions = {
   MISSION_069: {
     company: "NOVA Commerce",
     caseName: "Đơn giao trễ tăng gấp đôi trong tuần",
+    hook: "15% đơn giao trễ, có cần thêm shipper?",
     description: "15% đơn giao trễ; Phó tổng muốn thuê thêm 20 shipper và phạt trưởng kho: chia số liệu theo kho, tìm chỗ tắc và xử lý đúng nguyên nhân.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi Trưởng nhóm IT kho, việc xử lý kèm 2 chỉ số.",
@@ -730,6 +800,7 @@ const missions = {
   MISSION_070: {
     company: "NOVA Software",
     caseName: "Dự án app bán hàng cho 120 cửa hàng có kịp ngày chạy?",
+    hook: "Thanh toán trễ 8 ngày, app có kịp ngày chạy?",
     description: "Tích hợp thanh toán trễ 8 ngày, đào tạo chưa có lịch, thiếu người tuần kiểm thử; có người muốn báo xanh và bỏ kiểm thử: rà rủi ro, đưa phương án.",
     duration: "15–20 phút",
     deliverable: "3 rủi ro có số liệu, 1 email báo cáo nhà tài trợ dự án, phương án kèm 2 chỉ số.",
@@ -740,6 +811,7 @@ const missions = {
   MISSION_071: {
     company: "NOVA Commerce",
     caseName: "Ba phòng, ba con số doanh thu",
+    hook: "Ba phòng báo ba con số doanh thu",
     description: "Tài chính 412 tỷ, Marketing 438 tỷ, Kinh doanh 455 tỷ; có người muốn dùng số lớn nhất hoặc mua phần mềm 2 tỷ: đối chiếu, thống nhất định nghĩa, cấp quyền đúng.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi chủ sở hữu số liệu, việc chuẩn hoá kèm 2 chỉ số.",
@@ -750,6 +822,7 @@ const missions = {
   MISSION_072: {
     company: "NOVA Software",
     caseName: "Khách hàng muốn 37 tuỳ chỉnh cho phân hệ mua hàng và kho",
+    hook: "37 tuỳ chỉnh tốn gấp 3 ngân sách",
     description: "Khách muốn ERP giống hệt cách làm cũ, 37 tuỳ chỉnh tốn gấp 3 ngân sách; có người muốn chuyển nguyên dữ liệu cũ: phân loại, chốt phạm vi, làm sạch dữ liệu.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi khách hàng, phạm vi kèm 2 chỉ số.",
@@ -760,6 +833,7 @@ const missions = {
   MISSION_073: {
     company: "NOVA Commerce",
     caseName: "Kết quả khảo sát gắn kết và đề xuất team building 800 triệu",
+    hook: "Gắn kết 62% nhưng cửa hàng chỉ 54%",
     description: "Gắn kết chung 62% nhưng cửa hàng chỉ 54%; Tổng giám đốc muốn team building 800 triệu, quản lý muốn xem ý kiến gốc: tìm nguyên nhân và giữ ẩn danh.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi Giám đốc Vận hành, hành động kèm 2 chỉ số.",
@@ -770,6 +844,7 @@ const missions = {
   MISSION_074: {
     company: "NOVA Commerce",
     caseName: "Phòng Kinh doanh online duyệt báo giá quá chậm",
+    hook: "Báo giá qua 4 cấp duyệt, 22% khách huỷ",
     description: "Báo giá qua 4 cấp duyệt, 22% khách huỷ vì chờ; Tổng giám đốc muốn cắt 20 người, có người muốn thêm cấp: tìm nguyên nhân do cơ cấu và thiết kế lại.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi Tổng giám đốc, thiết kế lại kèm 2 chỉ số.",
@@ -780,6 +855,7 @@ const missions = {
   MISSION_075: {
     company: "NOVA Commerce",
     caseName: "Hoa hồng tiếp thị liên kết tháng 3 trước ngày trả",
+    hook: "Một đối tác có 38% đơn huỷ",
     description: "1.400 đơn, 210 triệu hoa hồng; một đối tác có 38% đơn huỷ, trang mã giảm giá chen vào đơn có sẵn; có người muốn tăng 12% cho tất cả: rà soát và điều chỉnh.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi Kế toán trưởng, điều chỉnh kèm 2 chỉ số.",
@@ -790,6 +866,7 @@ const missions = {
   MISSION_076: {
     company: "NOVA Media",
     caseName: "Khách hàng sửa lần thứ 4 và xin thêm 6 video tặng kèm",
+    hook: "Khách sửa lần thứ 4 và xin thêm 6 video",
     description: "Đã dùng 140% giờ công, 4/2 vòng sửa; khách xin thêm 6 video tặng kèm, có người muốn làm thêm giờ không báo khách: giữ phạm vi và quan hệ.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi khách hàng, hướng xử lý kèm 2 chỉ số.",
@@ -800,6 +877,7 @@ const missions = {
   MISSION_077: {
     company: "NOVA Foods",
     caseName: "Kế hoạch dùng thử sản phẩm mùa Tết 400 triệu",
+    hook: "Lễ hội đông nhưng ra đơn đắt gần 10 lần",
     description: "Lễ hội đông người nhưng ra đơn đắt gần 10 lần, mùa trước có sự cố; Kinh doanh muốn nhắn tin cho 4.200 số chưa đồng ý: phân bổ lại và chuẩn bị đúng.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi đơn vị tổ chức, phân bổ kèm 2 chỉ số.",
@@ -810,6 +888,7 @@ const missions = {
   MISSION_078: {
     company: "NOVA Bank",
     caseName: "Khoản tiết kiệm 1,2 tỷ đáo hạn của khách hàng đã nghỉ hưu",
+    hook: "Khách 62 tuổi cần tiền chữa bệnh",
     description: "Khách 62 tuổi cần tiền chữa bệnh, khẩu vị rủi ro thấp; chi nhánh thiếu chỉ tiêu bảo hiểm, có người muốn hứa lợi nhuận: tư vấn đúng nhu cầu.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi khách hàng, phương án kèm 2 chỉ số.",
@@ -820,6 +899,7 @@ const missions = {
   MISSION_079: {
     company: "NOVA Bank",
     caseName: "Doanh nghiệp gỗ xin tăng hạn mức từ 20 lên 35 tỷ",
+    hook: "Khách 8 năm xin tăng hạn mức gấp",
     description: "Khách 8 năm xin tăng hạn mức gấp cho đơn xuất khẩu 60 tỷ; tài sản đảm bảo chỉ đủ 21 tỷ: tìm cấu trúc vay theo L/C và không hứa thay Hội đồng.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi khách hàng, cấu trúc đề xuất kèm 2 chỉ số.",
@@ -830,6 +910,7 @@ const missions = {
   MISSION_080: {
     company: "NOVA Bank",
     caseName: "Danh mục trái phiếu sát hạn mức rủi ro",
+    hook: "VaR đã dùng 90% hạn mức",
     description: "VaR dùng 90% hạn mức, mô hình bị vượt 7 lần, lỗ kịch bản sốc vượt ngưỡng; có người muốn nới hạn mức và đổi cách tính cho số đẹp: báo đúng và đề xuất hành động.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi Giám đốc Khối Nguồn vốn, hành động kèm 2 chỉ số.",
@@ -840,6 +921,7 @@ const missions = {
   MISSION_081: {
     company: "NOVA Capital",
     caseName: "Doanh nghiệp bán lẻ \"tăng trưởng 30%\" có đáng mua?",
+    hook: "Doanh thu tăng 30% nhưng cửa hàng cũ giảm",
     description: "Doanh thu tăng 30% nhưng cửa hàng cũ giảm, dòng tiền âm; có tin đồn và tin nhắn nội bộ: phân tích, định giá và tuân thủ quy định.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi Giám đốc Đầu tư, khuyến nghị kèm 2 chỉ số.",
@@ -850,6 +932,7 @@ const missions = {
   MISSION_082: {
     company: "NOVA Securities",
     caseName: "Định giá thương vụ bán 40% cổ phần Dược Bình An",
+    hook: "Khách muốn được định giá 1.500 tỷ",
     description: "Khách muốn 1.500 tỷ dựa trên lợi nhuận có khoản một lần và hệ số cao nhất; mới 5/12 quỹ ký bảo mật: đưa khoảng giá có cơ sở và giữ quy trình.",
     duration: "15–20 phút",
     deliverable: "3 phát hiện có số liệu, 1 email gửi khách hàng, kế hoạch thương vụ kèm 2 chỉ số.",
@@ -860,6 +943,7 @@ const missions = {
   MISSION_083: {
     company: "Công ty TNHH Thương mại và Dịch vụ Giang Anh",
     caseName: "Rà 5 hoá đơn văn phòng phẩm trước khi phát hành",
+    hook: "5 hoá đơn nháp, tờ nào được phát hành?",
     description: "5 hoá đơn nháp tổng 39,1 triệu và Kinh doanh giục xuất hết trong ngày: đối chiếu biên bản giao hàng, bảng giá, hợp đồng để biết hoá đơn nào phát hành được và số tiền đúng.",
     duration: "15–20 phút",
     deliverable: "3 điểm cần sửa có số liệu, 1 email xác nhận với khách hàng, việc xử lý kèm 2 chỉ số chất lượng hoá đơn.",
@@ -1249,7 +1333,8 @@ function render() {
   lastRoute = route;
   if (page) {
     page.draw();
-    if (moved) scrollTo(0, 0);
+    // Quay lại giữa các tab của Workspace thì giữ chỗ đang xem.
+    if (moved && !(page.key === "workspace" && history.state?.dk)) scrollTo(0, 0);
     return;
   }
   if (!showMap) {
