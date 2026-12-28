@@ -45,6 +45,7 @@
 .vv-wait #home .home-hero { --focus: 0; }
 #home .home-hero::before {
   content: ""; pointer-events: none; position: absolute; inset: -46% -33% -47%;
+  background: var(--veil, #ffffffc7); /* làm mờ màu trắng để chữ nổi trên ảnh văn phòng */
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 54%, #000 56%, #000d 68%, #0004 85%, transparent 100%);
   mask-image: radial-gradient(ellipse 50% 50% at 50% 54%, #000 56%, #000d 68%, #0004 85%, transparent 100%);
@@ -110,6 +111,7 @@
 
 /* ---------- Chế độ tối: cùng cảnh, hạ sáng; chữ đổi theo ---------- */
 html[data-theme="dark"] .vv-scene { filter: brightness(.42) saturate(1.15); }
+html[data-theme="dark"] #home .home-hero { --veil: #0b132266; }
 html[data-theme="dark"] #home .home-hero h1 { color: #f1f5fc; text-shadow: 0 2px 10px #050b1a99; }
 html[data-theme="dark"] #home .home-hero h1 em { color: #9cc2ff; }
 html[data-theme="dark"] #home .home-features li { border-color: #33486b; background: linear-gradient(118deg, #16213afa, #121b2ef7); box-shadow: 0 12px 26px #0007; }

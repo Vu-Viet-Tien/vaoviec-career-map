@@ -1,5 +1,8 @@
 # Changelog
 
+## 28/12/2026 · Chữ ở đầu Trang chủ rõ hơn
+- Vùng mờ sau logo và khẩu hiệu chuyển từ trong suốt sang trắng (chế độ tối: sẫm).
+
 ## 28/12/2026 · "Cách VAOVIEC hoạt động" thành lưới ô lớn
 - Bỏ dòng thời gian 1-2-3. Bốn ô: Bản đồ nghề nghiệp, Mô phỏng công việc, Hồ sơ năng lực và câu chốt trước cửa sổ thành phố; ba ô đầu bấm được để vào thẳng trang tương ứng. Kiểu nằm riêng ở `how.css`, đã gỡ kiểu `.pj` cũ khỏi `home.css`.
 
