@@ -1,5 +1,8 @@
 # Changelog
 
+## 29/12/2026 · Trang chủ: Thử công việc mở Workspace
+- Nút Thử công việc ở đầu trang chủ và nút cùng tên phía dưới dẫn tới `#/workspace`. Trang danh sách `#/trai-nghiem` vẫn mở được từ Khám phá.
+
 ## 28/12/2026 · Khám phá: quay lại Bản đồ nghề nghiệp
 - Đưa trang Khám phá về bản trước: hàng nút lĩnh vực, sơ đồ cây từ trái sang phải, khung thông tin nghề bên phải. Bỏ sáu cửa ảnh, mindmap toả nhánh và `explore.js`, `explore.css`. Bản đó nằm ở commit `2076f0f`, đề bài và hình mẫu vẫn ở `docs/redesign-kham-pha`.
 - Công tắc chia sẻ dưới bản đồ Dành cho bạn cũng hỏi xác nhận ở lần bật đầu, dùng chung hộp với trang Hồ sơ.
