@@ -1,13 +1,22 @@
 /* Career Map bổ sung (map-extras.js): lương & thị trường, % phù hợp kỹ năng, bình chọn, lọc công cụ/ngành, trắc nghiệm gợi ý nghề. */
 
 /* Tiêu đề + nút trắc nghiệm */
+.mx-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.mx-head h1 { margin-right: auto; }
 .mx-compass-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid #c3d3ea; border-radius: 999px; background: #fff; color: var(--vv-blue, #1b4fc4); font: 650 13.5px/1.2 var(--vv-font, system-ui); cursor: pointer; }
 .mx-compass-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
 a.mx-compass-btn { text-decoration: none; }
 .mx-compass-btn:hover { background: var(--vv-blue-soft, #e8f0fe); border-color: var(--vv-blue, #1b4fc4); }
 .mx-compass-btn:focus-visible, .mx-vote-btn:focus-visible, .mx-opt:focus-visible, .mx-major:focus-visible { outline: none; box-shadow: var(--vv-focus, 0 0 0 3px #fff, 0 0 0 5px #2f6fe0); }
 
+/* Bộ lọc công cụ / ngành học (cùng hàng với ô tìm kiếm) */
 .toolbar { flex-wrap: wrap; }
+.mx-select { border: 1px solid #cbd9ee; border-radius: 9px; padding: 8px 30px 8px 11px; max-width: 200px; background: #fff; color: inherit; font: 14px var(--vv-font, system-ui); }
+@media (max-width: 500px) { .mx-select { max-width: none; flex: 1 1 45%; } }
+
+/* Nghề được gợi ý trên cây */
+.role.compass-pick { box-shadow: 0 0 0 2px #f2a516, 0 6px 18px #f2a51633; }
+.role.compass-pick::after { content: "Gợi ý"; margin-left: 6px; padding: 1px 6px; border-radius: 99px; background: #fff3dc; color: #8a4b00; font-size: 11px; font-weight: 700; }
 
 /* Badge phù hợp kỹ năng + kỹ năng khớp */
 .badge.match { background: #eef2f8; color: #33415c; cursor: help; }
@@ -63,7 +72,7 @@ a.mx-compass-btn { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .mx-opt { transition: none; } }
 
 /* Chế độ tối */
-html[data-theme="dark"] :is(.mx-compass-btn, .mx-salary div, .mx-major, .mx-opt, .mx-results a) { background: #121b2e; border-color: #2a3a5c; color: #e6edf8; }
+html[data-theme="dark"] :is(.mx-compass-btn, .mx-select, .mx-salary div, .mx-major, .mx-opt, .mx-results a) { background: #121b2e; border-color: #2a3a5c; color: #e6edf8; }
 html[data-theme="dark"] .mx-compass-btn { color: #9cc2ff; }
 html[data-theme="dark"] :is(.mx-vote, .mx-pending) { background: #0f1729; border-color: #2a3a5c; }
 html[data-theme="dark"] :is(.mx-vote p, .mx-vote-count, .mx-qnum, .mx-results span, .mx-salary dt) { color: #9fb0cb; }
@@ -74,14 +83,59 @@ html[data-theme="dark"] .badge.match.hi { background: #1a2d55; color: #9cc2ff; }
 html[data-theme="dark"] .mx-vote-btn.on { background: #10352a; border-color: #1f6b4c; color: #7fdcb0; }
 html[data-theme="dark"] .mx-opt:hover { background: #1a2d55; }
 
-/* Dấu "Đã rà soát", nhãn mức gần và cửa sổ Chi tiết nghề */
-.crd-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+/* ---------- Refactor Khám phá 12/12 ---------- */
+/* Hàng lựa chọn: "Dành cho bạn" đứng đầu, có icon và màu nhận diện nhẹ. */
+#tabs .tab-you { display: inline-flex; align-items: center; gap: 6px; border-color: #b9d3f7; background: linear-gradient(90deg, #eef5ff, #f4f0ff); color: #1d4597; }
+#tabs .tab-you svg { width: 16px; height: 16px; fill: #6b8de6; }
+#tabs .tab-you.active { background: linear-gradient(90deg, #2454be, #5b4fd0); border-color: #2454be; color: #fff; }
+#tabs .tab-you.active svg { fill: #fff; }
+.layout:has(> .detail[hidden]) { grid-template-columns: 1fr; }
+
+/* Mind map "Dành cho bạn": ba nhánh màu xanh lá / xanh dương / vàng cam. */
+.tree-you .branch { display: grid; gap: 2px; text-align: left; border-color: var(--tier); background: color-mix(in srgb, var(--tier) 9%, #fff); }
+.tree-you .branch strong { color: var(--tier); font-size: 14px; }
+.tree-you .branch small { color: #4a5d77; font-weight: 500; font-size: 12px; line-height: 1.35; }
+.tree-you .root { background: linear-gradient(135deg, #e3edff, #efe9ff); }
+.role-more { cursor: pointer; border-style: dashed; color: #2454be; background: #f7faff; font-weight: 650; }
+.role-more:hover { background: #edf4ff; }
+.you-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: -6px 0 16px; padding: 10px 14px; border: 1px solid #dbe6f5; border-radius: 12px; background: #fff; font-size: 13px; }
+.you-meta p { margin: 0; }
+.you-update { position: relative; }
+.you-update summary { list-style: none; cursor: pointer; padding: 6px 12px; border: 1px solid #c4d5ef; border-radius: 9px; font-weight: 650; color: #1d4597; background: #fff; }
+.you-update summary::-webkit-details-marker { display: none; }
+.you-update[open] > div { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; display: grid; min-width: 240px; padding: 6px; border: 1px solid #d5e0f1; border-radius: 12px; background: #fff; box-shadow: 0 14px 30px #12305b22; }
+.you-update a { padding: 8px 10px; border-radius: 8px; color: #16284a; text-decoration: none; font-size: 13.5px; }
+.you-update a:hover, .you-update a:focus-visible { background: #edf4ff; }
+.you-outside { margin: -6px 0 14px; font-size: 13px; }
+.you-rules { margin-top: 18px; font-size: 13px; }
+.you-empty { max-width: 560px; margin: 36px auto; padding: 32px 26px; text-align: center; border: 1px solid #d5e0f1; border-radius: 18px; background: #fff; }
+.you-empty h2 { margin: 12px 0 8px; font-size: 22px; }
+.you-empty p { margin: 0 auto; max-width: 460px; }
+.you-empty-icon { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #e3edff, #efe9ff); }
+.you-empty-icon svg { width: 32px; height: 32px; fill: none; stroke: #2454be; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.you-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+.you-empty-actions .primary { width: auto; margin: 0; padding: 10px 20px; }
+.you-empty-actions .ghost { padding: 10px 18px; border: 1px solid #c4d5ef; border-radius: 8px; background: #fff; color: #1d4597; font-weight: 650; }
+
+/* Career Preview (khung bên phải): ngắn gọn, cuộn độc lập khi dài. */
+@media (min-width: 961px) { #explore .detail { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; } }
+.pv-field { font-size: 13px; color: #5b6b86; margin-top: 2px; }
+.pv-desc { margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pv-fit { margin-top: 14px; padding: 10px 12px; border: 1px solid #dbe6f5; border-radius: 12px; background: #f7faff; }
+.pv-fit-row, .crd-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .pv-fit-sum { margin-top: 6px; font-size: 12.5px; }
+.pv-fit-cta { margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: #f2f6fd; font-size: 13px; }
 .fit-tier { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 750; border: 1.5px solid var(--tier, #8193b0); color: var(--tier, #52637d); background: #fff; }
 .fit-best { --tier: #1b8a5a; } .fit-adjacent { --tier: #2467c2; } .fit-stretch { --tier: #b26b00; } .fit-out { --tier: #7a8aa3; }
 .fit-meter { padding: 4px 9px; border-radius: 999px; background: #edf3ff; color: #234884; font-size: 12px; }
+.pv-mission { display: grid; gap: 3px; padding: 12px; border-radius: 11px; background: #edf4ff; }
+.pv-mission p { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pv-mission-meta { font-size: 12.5px; color: #4a5d77; }
 .pv-reviewed { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 650; color: #17634a; }
 .pv-reviewed svg, .crd-mission .reviewed-ok svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.pv-actions { margin-top: 16px; }
+.pv-actions .primary { margin-top: 0; padding: 11px; }
+.pv-actions .role-actions { margin-top: 10px; }
 
 /* Career Details Modal: giữa màn hình, đầu và chân cố định, thân cuộn riêng. */
 html.crd-lock { overflow: hidden; }
@@ -128,20 +182,69 @@ html.crd-lock { overflow: hidden; }
   .crd-foot span { display: none; }
   .crd-foot .primary { flex: 1; }
 }
-html[data-theme="dark"] :is(.crd-modal, .crd-head, .crd-x, .fit-tier) { background: #121b2e; color: #e6edf8; border-color: #2a3a5c; }
-html[data-theme="dark"] :is(.crd-foot, .crd-cta, .crd-mission) { background: #16213a; border-color: #2a3a5c; }
-html[data-theme="dark"] :is(.crd-sec h4) { color: #e6edf8; }
+html[data-theme="dark"] :is(.crd-modal, .crd-head, .you-meta, .you-update summary, .you-update[open] > div, .you-empty, .crd-x, .fit-tier) { background: #121b2e; color: #e6edf8; border-color: #2a3a5c; }
+html[data-theme="dark"] :is(.crd-foot, .pv-fit, .pv-fit-cta, .crd-cta, .crd-mission, .pv-mission) { background: #16213a; border-color: #2a3a5c; }
+html[data-theme="dark"] :is(.crd-sec h4, .you-update a) { color: #e6edf8; }
 html[data-theme="dark"] .crd-sec { border-color: #22304d; }
+html[data-theme="dark"] .tree-you .branch { background: #16213a; }
+html[data-theme="dark"] .tree-you .branch small, html[data-theme="dark"] .pv-field { color: #9fb0c9; }
 html[data-theme="dark"] .fit-meter { background: #1b2a48; color: #b9d0ff; }
 .crd-head { height: auto; }
+.tree-you .role.tier-best, .tree-you .role.tier-adjacent, .tree-you .role.tier-stretch { box-shadow: inset 3px 0 0 var(--tier); }
 .crd-sec h3:not(:first-child) { margin: 14px 0 6px; font-size: 14px; color: #16284a; }
 html[data-theme="dark"] .crd-modal :is(p, li, dd, .crd-list) { color: #c9d5e8; }
 html[data-theme="dark"] .crd-modal .ref-note { color: #a9b8cf; }
 html[data-theme="dark"] .crd-modal :is(h2, h3, strong) { color: #eef3fb; }
 html[data-theme="dark"] .crd-modal .fit-tier { background: #16213a; color: color-mix(in srgb, var(--tier) 55%, #fff); }
 html[data-theme="dark"] .crd-sec > h3:first-child span { background: #1b2a48; color: #9cc0ff; }
-html[data-theme="dark"] .crd-foot span { color: #a9b8cf; }
+html[data-theme="dark"] .crd-foot span, html[data-theme="dark"] .pv-mission-meta { color: #a9b8cf; }
 
+/* ===== Tab "SỬA CV + MAP" 13/12: thanh công cụ gọn, % trên ô nghề, xem nhanh có "Vì sao gợi ý" ===== */
+.map .toolbar { gap: 10px; margin-bottom: 14px; }
+.map .toolbar #search { flex: 1 1 200px; max-width: 300px; }
+.filter-toggle b[hidden] { display: none; }
+.filter-toggle[aria-expanded="true"] { border-color: #6491e8; background: #edf4ff; color: #164baf; }
+.filter-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.filter-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-basis: 100%; padding: 10px 12px; border: 1px solid #dbe6f5; border-radius: 12px; background: #f7faff; }
+.filter-panel[hidden] { display: none; }
+.filter-panel input, .filter-panel select { width: auto; flex: 1 1 160px; min-width: 0; }
+/* Ô "Lọc theo kỹ năng" từng bị chữ đầu che (tab "Sửa hiển thị"): bỏ biểu tượng nền, chừa đủ lề trái. */
+#skill-filter, #search { padding-left: 12px !important; background-image: none !important; text-indent: 0 !important; }
+.you-tools[hidden] { display: none; }
+.you-tools { display: contents; }
+.you-meta { display: block; margin: -4px 0 12px; padding: 0; border: 0; background: none; }
+.you-basis-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 2px; border: 0; background: none; color: #2255bb; font: 650 13.5px/1.4 inherit; cursor: pointer; }
+.you-basis-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .15s; }
+.you-basis-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.you-meta p { margin: 6px 0 0; padding: 9px 12px; border: 1px solid #dbe6f5; border-radius: 10px; background: #fff; font-size: 13px; }
+.tree-you .groups { gap: 12px; }
+.tree-you .roles { gap: 6px; }
+.tree-you .role { display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 10px; }
+.role-pct { margin-left: auto; padding-left: 8px; color: #164baf; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+.tree-you .branch small { font-size: 11.5px; }
+.you-more { margin: 12px 0 0; text-align: center; }
+.you-more .text-link { font-weight: 700; }
+.you-empty-alt { margin-top: 12px; font-weight: 650; }
+.tree ~ .cm-share.compact, .you-more + .cm-share.compact { border-color: #dbe6f5; }
+.pv-why { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #f3f7ff; }
+.pv-why h3 { margin: 0 0 3px; font-size: 13px; color: #164baf; }
+.pv-why p { margin: 0; color: #22324f; font-size: 13.5px; line-height: 1.5; }
+.pv-sk { display: grid; gap: 6px; margin-top: 8px; }
+.pv-sk p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.pv-sk p > span { width: 100%; color: #5b6b86; font-size: 12px; font-weight: 650; }
+.pv-sk b { padding: 4px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 650; }
+.pv-sk b.ok { background: #e7f6ee; color: #157347; border: 1px solid #b7e2c8; }
+.pv-sk b.gap { background: #fff6e8; color: #9a5b00; border: 1px solid #f1d3a2; }
 .crd-next { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
 .crd-foot-acts { display: inline-flex; gap: 8px; align-items: center; }
 .crd-foot-acts .primary { width: auto; margin: 0; padding: 9px 16px; }
+@media (min-width: 961px) { .layout > .detail { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; } }
+html[data-theme="dark"] .filter-panel, html[data-theme="dark"] .you-meta p { background: #121b2e; border-color: #2a3a5c; }
+html[data-theme="dark"] .pv-why { background: #16213a; } html[data-theme="dark"] .pv-why p { color: #c9d5e8; } html[data-theme="dark"] .pv-why h3, html[data-theme="dark"] .role-pct, html[data-theme="dark"] .you-basis-btn { color: #8fb4ff; }
+html[data-theme="dark"] .pv-sk b.ok { background: #12352a; color: #6ee7a8; border-color: #1f5a43; } html[data-theme="dark"] .pv-sk b.gap { background: #3a2a10; color: #fcd38d; border-color: #5c4318; }
+.tree-you .role > :is(.role-saved, .role-play) { position: static; inset: auto; translate: none; transform: none; margin-left: 6px; flex: none; }
+.tree-you .role > :is(.role-saved, .role-play, .role-pct):first-of-type { margin-left: auto; }
+.tree-you .role-pct { margin-left: 8px; padding-left: 0; }
+.tree-you .role > .role-pct:first-of-type { margin-left: auto; }
+.map.is-you .toolbar > strong { display: none; }
+.map.is-you .toolbar #search { max-width: none; }

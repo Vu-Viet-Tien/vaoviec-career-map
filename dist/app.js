@@ -940,9 +940,20 @@ const basisNote = {
 
 const home = document.querySelector("#home");
 const explore = document.querySelector("#explore");
+const tabs = document.querySelector("#tabs");
+const tree = document.querySelector("#tree");
 const search = document.querySelector("#search");
 const detail = document.querySelector("#detail");
 
+// "Dành cho bạn" (refactor Khám phá 12/12) là lựa chọn đầu tiên trên hàng lĩnh vực: cùng mind map, dữ liệu lấy từ Career Matching.
+const FOR_YOU = "YOU";
+const firstIndustry = industries.keys().next().value;
+let industry = null; // chọn ở lần đầu mở bản đồ: "Dành cho bạn" nếu đã có kết quả đối chiếu
+const youMore = {};
+// Bộ lọc "Có thể trải nghiệm" (feedback 17/11): chỉ hiện nghề đã có mô phỏng, gom theo lĩnh vực.
+let playableOnly = false;
+// Nâng cấp 19/11: lọc nghề đã lưu, lọc theo kỹ năng, so sánh nghề.
+let savedOnly = false;
 const skillInput = document.querySelector("#skill-filter");
 const favRoles = () => window.vv?.fav("role");
 const isSaved = role => !!favRoles()?.has(role.role_slug);
@@ -952,6 +963,7 @@ const readCompare = () => { try { return JSON.parse(localStorage.getItem(COMPARE
 const writeCompare = list => { try { localStorage.setItem(COMPARE_KEY, JSON.stringify(list)); } catch {} };
 const isPlayable = role => role.simulation_status === "available" && !!missions[role.mission_id];
 let selected = null;
+let focusRole = false;
 
 const escape = value => String(value ?? "").replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -980,6 +992,180 @@ function matchesRole(role, query) {
   return queryWords.every(word => haystack.some(token => token.startsWith(word)));
 }
 
+const roleChip = (role, pct) => `
+            <a class="role${pct != null ? " has-pct" : ""}${role === selected ? " selected" : ""}${isPlayable(role) ? " playable" : ""}${window.mapX?.isPick(role) ? " compass-pick" : ""}${window.flows?.tierClass(role) ?? ""}" href="${escape(rolePath(role))}"
+              data-role="${escape(role.role_id)}"${role === selected ? ' aria-current="true"' : ""}>
+              ${escape(role.role_name)}${isSaved(role) ? '<span class="role-saved" title="Đã lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span class="sr-only"> (đã lưu)</span></span>' : ""}${isPlayable(role) ? '<span class="role-play" title="Có thể trải nghiệm"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.6v6.8L9.4 6Z"/></svg><span class="sr-only"> (có thể trải nghiệm)</span></span>' : ""}${pct != null ? `<span class="role-pct" title="Khớp hồ sơ"><span class="sr-only">, khớp hồ sơ </span>${pct}%</span>` : ""}
+            </a>`;
+function treeMarkup(industryId, matches) {
+  const groups = branches.filter(branch => branch.industry_id === industryId)
+    .map(branch => ({ branch, roles: matches.filter(role => role.function_id === branch.function_id) }))
+    .filter(group => group.roles.length);
+  return `
+    <div class="tree">
+      <div class="root">${escape(industries.get(industryId))}</div>
+      <div class="groups">${groups.map(group => `
+        <div class="group">
+          <div class="branch">${escape(group.branch.function)}</div>
+          <div class="roles">${group.roles.map(r => roleChip(r)).join("")}</div>
+        </div>`).join("")}</div>
+    </div>`;
+}
+
+function renderTree() {
+  const query = search.value.trim();
+  const skill = skillInput?.value.trim() ?? "";
+  renderFilter();
+  const extra = !!window.mapX?.active();
+  document.querySelector(".map .toolbar strong").textContent = industry === FOR_YOU ? "Nghề được đề xuất cho bạn" : "Các vị trí trong ngành";
+  document.querySelector(".map")?.classList.toggle("is-you", industry === FOR_YOU);
+  if (industry === FOR_YOU) return renderYouTree(query, skill, extra);
+  const youSlot = document.querySelector("#you-tools");
+  if (youSlot) youSlot.hidden = true;
+  if (!normalize(query) && !playableOnly && !savedOnly && !normalize(skill) && !extra) {
+    tree.innerHTML = treeMarkup(industry, roles.filter(role => role.industry_id === industry));
+    drawTreeLinks();
+    return;
+  }
+
+  // Có từ khóa hoặc đang lọc: tìm trên toàn bộ danh mục, gom kết quả theo lĩnh vực.
+  const matches = roles.filter(role => matchesRole(role, query) && (!playableOnly || isPlayable(role)) && (!savedOnly || isSaved(role)) && matchesSkill(role, skill) && (window.mapX?.pass(role) ?? true));
+  const found = [...industries.keys()].filter(id => matches.some(role => role.industry_id === id));
+  const what = [savedOnly ? "đã lưu" : "", playableOnly ? "có thể trải nghiệm" : "", normalize(skill) ? `cần kỹ năng “${escape(skill)}”` : "", extra ? escape(window.mapX.label()) : ""].filter(Boolean).join(", ");
+  if (savedOnly && !roles.some(isSaved)) {
+    tree.innerHTML = '<p class="vv-empty" role="status"><strong>Bạn chưa lưu nghề nào.</strong><span>Mở một nghề rồi bấm “Lưu nghề” để thêm vào danh sách này.</span><button class="text-link reset" type="button">Xem tất cả nghề</button></p>';
+    drawTreeLinks();
+    return;
+  }
+  tree.innerHTML = matches.length ? `
+    <p class="search-summary" role="status">${normalize(query) ? "Tìm thấy " : ""}${matches.length} vị trí${what ? " " + what : ""} trong ${found.length} lĩnh vực.
+      <button class="text-link reset" type="button">${playableOnly || savedOnly || normalize(skill) || extra ? "Bỏ bộ lọc" : "Xóa tìm kiếm"}</button></p>
+    <div class="trees">${found.map(id => treeMarkup(id, matches.filter(role => role.industry_id === id))).join("")}</div>` :
+    (playableOnly ? `<p class="vv-empty" role="status"><strong>Không có nghề có thể trải nghiệm nào khớp từ khoá.</strong><span>Bỏ bộ lọc để tìm trong toàn bộ ${roles.length} nghề.</span><button class="text-link reset" type="button">Xem tất cả nghề</button></p>` : '') ||
+    '<p class="vv-empty" role="status"><strong>Không tìm thấy vị trí phù hợp.</strong><span>Thử từ khoá ngắn hơn, ví dụ "tuyển dụng", "data" hoặc "marketing".</span><button class="text-link reset" type="button">Xóa tìm kiếm</button></p>';
+  drawTreeLinks();
+}
+
+// ---------- Dành cho bạn: mind map cá nhân hoá ----------
+// Gốc "Hồ sơ của bạn" → ba nhánh Best-fit / Adjacent / Stretch → mỗi nhánh 3 nghề (tab "SỬA CV + MAP" 13/12):
+// chọn theo thứ tự xếp hạng (hồ sơ + sở thích), ưu tiên nghề khác lĩnh vực/nhánh nghề đã chọn để có lựa chọn đáng cân nhắc.
+const YOU_PER_TIER = 3;
+function youEmpty(status) {
+  const box = {
+    unconfirmed: ["Bạn còn một bước nữa", "Trả lời 5 câu sở thích để VAOVIEC. hoàn tất bản đồ nghề dành cho bạn.", "#/career-matching?buoc=interest", "Tiếp tục tạo bản đồ"],
+    input: ["Bạn đã nhập một phần hồ sơ", "Thông tin đã nhập vẫn được giữ. Hoàn tất hồ sơ để xem những nghề phù hợp.", "#/career-matching?buoc=info", "Tiếp tục tạo bản đồ"]
+  }[status] ?? ["Nghề nghiệp nào phù hợp với bạn?", "Bạn có thể tải CV hoặc tự điền thông tin.", "#/career-matching?buoc=info", "Tạo bản đồ nghề của tôi"];
+  return `<div class="you-empty" role="region" aria-labelledby="you-empty-h">
+    <span class="you-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.9-3.6 3.7-5.6 7-5.6s6.1 2 7 5.6"/><path d="m18.5 3 .7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/></svg></span>
+    <h2 id="you-empty-h">${box[0]}</h2><p>${box[1]}</p>
+    <div class="you-empty-actions"><a class="primary" href="${box[2]}">${box[3]}</a></div>
+    <button type="button" class="text-link you-empty-alt" data-goto-industry="${escape(firstIndustry)}">Khám phá các lĩnh vực</button>
+  </div>`;
+}
+function youBasis(r) {
+  const items = r.a.items?.length ?? 0;
+  const q = r.bg.q ?? {};
+  return [r.a.major ? `ngành ${escape(r.a.major)}` : "", items ? `${items} trải nghiệm` : "", r.ev.done.length ? `${r.ev.done.length} mô phỏng đã làm` : "", (q.act?.length || q.style?.length || r.bg.likes?.length || r.bg.work?.length) ? "5 câu sở thích" : ""].filter(Boolean);
+}
+let youBasisOpen = false;
+function youMeta(r) {
+  const basis = youBasis(r);
+  return `<div class="you-meta"><button type="button" class="you-basis-btn" data-you-basis aria-expanded="${youBasisOpen}" aria-controls="you-basis">Đề xuất từ hồ sơ và sở thích của bạn<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+    <p id="you-basis"${youBasisOpen ? "" : " hidden"}>Căn cứ: ${basis.length ? basis.join(", ") : "hồ sơ bạn đã xác nhận"}. Cập nhật ${new Date(r.at || Date.now()).toLocaleDateString("vi-VN")}. Mỗi nhánh hiện ${YOU_PER_TIER} nghề tiêu biểu, khác hướng nhau để bạn có lựa chọn đáng cân nhắc.</p></div>`;
+}
+const youTools = () => `<details class="you-update"><summary>Cập nhật thông tin</summary><div role="menu"><a role="menuitem" href="#/career-matching?buoc=info">Sửa hồ sơ, CV và trải nghiệm</a><a role="menuitem" href="#/career-matching?buoc=interest">Sửa sở thích và mục tiêu</a></div></details>`;
+const tierShort = { best: "Gần với hồ sơ hiện tại", adjacent: "Tận dụng năng lực chuyển đổi", stretch: "Hướng tới nếu phát triển thêm" };
+function youTreeMarkup(groups) {
+  return `<div class="tree tree-you">
+    <div class="root">Hồ sơ của bạn</div>
+    <div class="groups">${groups.map(({ t, list }) => `
+      <div class="group">
+        <div class="branch tier-${t}"><strong>${escape(tierLabel(t))}</strong><small>${escape(tierShort[t])}</small></div>
+        <div class="roles">${list.map(x => roleChip(x.role, x.profile)).join("")}</div>
+      </div>`).join("")}</div>
+  </div>`;
+}
+// Chọn nghề tiêu biểu: theo thứ tự xếp hạng, ưu tiên nghề khác lĩnh vực và nhánh nghề với những nghề đã chọn.
+function pickDiverse(list, n, used) {
+  const out = [];
+  for (const pass of [x => !used.ind.has(x.role.industry_id) && !used.fn.has(x.role.function_id), x => !used.fn.has(x.role.function_id), () => true])
+    for (const x of list) { if (out.length >= n) break; if (!out.includes(x) && pass(x)) { out.push(x); used.ind.add(x.role.industry_id); used.fn.add(x.role.function_id); } }
+  return out;
+}
+function renderYouTree(query, skill, extra) {
+  const st = profileStatus();
+  const slot = document.querySelector("#you-tools");
+  if (slot) { slot.hidden = st !== "ready"; slot.innerHTML = st === "ready" ? youTools() : ""; }
+  if (st !== "ready") { tree.innerHTML = youEmpty(st); return; }
+  const r = window.flows.forYou();
+  const recs = r.list.filter(x => x.tier);
+  const filtering = !!(normalize(query) || playableOnly || savedOnly || normalize(skill) || extra);
+  const keep = x => matchesRole(x.role, query) && (!playableOnly || isPlayable(x.role)) && (!savedOnly || isSaved(x.role)) && matchesSkill(x.role, skill) && (window.mapX?.pass(x.role) ?? true);
+  const shown = recs.filter(keep);
+  const used = { ind: new Set(), fn: new Set() };
+  const groups = window.flows.TIERS.map(([t]) => {
+    const all = shown.filter(x => x.tier === t);
+    return { t, all: all.length, list: filtering ? all : pickDiverse(all, YOU_PER_TIER, used) };
+  }).filter(g => g.all);
+  // Tìm thấy nghề ngoài danh sách đề xuất: cho chuyển sang lĩnh vực tương ứng.
+  const outside = normalize(query) ? roles.filter(role => matchesRole(role, query) && !recs.some(x => x.role === role)) : [];
+  const outInds = [...new Set(outside.map(role => role.industry_id))];
+  const outNote = outside.length ? `<p class="you-outside">${outside.length} nghề khác khớp “${escape(query)}” nằm ngoài danh sách đề xuất: ${outInds.map(id => `<button type="button" class="text-link" data-goto-industry="${escape(id)}">${escape(industryTabs[id])}</button>`).join(" · ")}</p>` : "";
+  const what = [savedOnly ? "đã lưu" : "", playableOnly ? "có thể trải nghiệm" : "", normalize(skill) ? `cần kỹ năng “${escape(skill)}”` : "", extra ? escape(window.mapX.label()) : ""].filter(Boolean).join(", ");
+  const summary = filtering ? `<p class="search-summary" role="status">${shown.length} nghề được đề xuất${normalize(query) ? ` khớp “${escape(query)}”` : ""}${what ? " " + what : ""}. <button class="text-link reset" type="button">${normalize(query) && !what ? "Xóa tìm kiếm" : "Bỏ bộ lọc"}</button></p>` : "";
+  const body = !recs.length
+    ? `<p class="vv-empty" role="status"><strong>Chưa có nghề nào đủ điều kiện để đề xuất.</strong><span>Bổ sung trải nghiệm vào hồ sơ hoặc làm một mô phỏng để có thêm minh chứng.</span><a class="text-link" href="#/career-matching?buoc=info">Bổ sung trải nghiệm</a></p>`
+    : groups.length ? youTreeMarkup(groups) : '<p class="vv-empty" role="status"><strong>Không có nghề được đề xuất nào khớp bộ lọc.</strong><button class="text-link reset" type="button">Bỏ bộ lọc</button></p>';
+  const more = `<p class="you-more"><button type="button" class="text-link" data-goto-industry="${escape(firstIndustry)}">Khám phá thêm nghề →</button></p>`;
+  tree.innerHTML = youMeta(r) + summary + outNote + body + more + (window.flows.shareToggle?.(true) ?? "") + (window.flows.rulesHtml?.().replace("<details class=\"cm-rules\" open>", "<details class=\"cm-rules you-rules\">") ?? "");
+  drawTreeLinks();
+}
+
+// Đường nối cây nghề (feedback 14/11): đo vị trí thật của từng ô rồi vẽ đường cong SVG đồng nhất,
+// thay cho nét CSS cũ (bị thừa nét và không đều giữa các cấp).
+function curvePath(x1, y1, x2, y2) {
+  const mx = x1 + (x2 - x1) / 2;
+  return `M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
+}
+function drawTreeLinks() {
+  for (const treeEl of tree.querySelectorAll(".tree")) {
+    treeEl.querySelector(":scope > .tree-links")?.remove();
+    const box = treeEl.getBoundingClientRect();
+    if (!box.width) continue;
+    const at = (el, side) => {
+      const r = el.getBoundingClientRect();
+      return { x: (side === "right" ? r.right : side === "left" ? r.left : r.left + r.width / 2) - box.left, y: r.top + r.height / 2 - box.top, top: r.top - box.top, bottom: r.bottom - box.top, left: r.left - box.left };
+    };
+    const paths = [];
+    const root = treeEl.querySelector(".root");
+    const rootPt = at(root, "right");
+    const stacked = innerWidth <= 500;
+    for (const group of treeEl.querySelectorAll(".group")) {
+      const branch = group.querySelector(".branch");
+      const b = at(branch, "left");
+      if (!stacked) paths.push([curvePath(rootPt.x, rootPt.y, b.x, b.y), false]);
+      const bRight = at(branch, "right");
+      for (const role of group.querySelectorAll(".role")) {
+        const r = at(role, "left");
+        const on = role.classList.contains("selected");
+        // Màn hẹp: vị trí nằm dưới nhóm, nối bằng nét gấp khúc bo tròn từ cạnh trái nhóm.
+        const d = r.x > bRight.x + 4 ? curvePath(bRight.x, bRight.y, r.x, r.y)
+          : `M${b.x + 12} ${b.bottom}V${r.y - 8}Q${b.x + 12} ${r.y} ${b.x + 20} ${r.y}H${r.x}`;
+        paths.push([d, on]);
+      }
+    }
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "tree-links");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("width", box.width);
+    svg.setAttribute("height", box.height);
+    svg.innerHTML = paths.sort((a, b) => a[1] - b[1]).map(([d, on]) => `<path d="${d}"${on ? ' class="on"' : ""}/>`).join("");
+    treeEl.prepend(svg);
+  }
+}
+new ResizeObserver(() => requestAnimationFrame(drawTreeLinks)).observe(tree);
+document.fonts?.ready.then(drawTreeLinks);
+
 function renderHomeContinue() {
   const slot = document.querySelector("#home-continue");
   // Feedback 16/11: hiện nhiệm vụ làm GẦN NHẤT — ưu tiên đang làm dở (mới nhất trước), rồi tới bài đã nộp gần nhất.
@@ -996,7 +1182,7 @@ function renderHomeContinue() {
 }
 
 // ---------- Refactor Khám phá 12/12: hai cấp thông tin nghề ----------
-// Cấp 1 · Xem nhanh: tấm trượt từ phải (explore.js).
+// Cấp 1 · Career Preview: khung bên phải bản đồ, chỉ thông tin rút gọn.
 // Cấp 2 · Career Details: cửa sổ nổi trên bản đồ (openDetails), dùng chung cho mọi nghề và mọi cách xem bản đồ.
 const fitOf = role => window.flows?.fitOf(role) ?? null;
 const profileStatus = () => window.flows?.status() ?? "none";
@@ -1011,7 +1197,58 @@ function fitBadges(x, vi = false) {
   return `${x.tier ? `<span class="fit-tier fit-${x.tier}">${escape(tierLabel(x.tier))}</span>` : '<span class="fit-tier fit-out">Ngoài danh sách nghề được đề xuất</span>'}
     <span class="fit-meter" title="Profile Match: mức đáp ứng năng lực cốt lõi và ngành học">${vi ? "Khớp hồ sơ" : "Profile Match"} <b>${x.profile}%</b></span>${x.interest != null ? `<span class="fit-meter" title="Interest Match: mức gần với sở thích và mục tiêu bạn chọn">${vi ? "Khớp sở thích" : "Interest Match"} <b>${x.interest}%</b></span>` : ""}`;
 }
+function previewFit(role) {
+  const x = fitOf(role);
+  if (!x) {
+    const [text, url, label] = profileCta();
+    return `<p class="pv-fit-cta">${text} <a href="${url}">${label}</a></p>`;
+  }
+  const have = x.skills.filter(s => s.status !== "gap"), gap = x.skills.filter(s => s.status === "gap");
+  const why = x.tier ? window.flows.reason?.(x) : "";
+  return `${why ? `<div class="pv-why"><h3>Vì sao gợi ý cho bạn</h3><p>${escape(why)}</p></div>` : ""}
+    <div class="pv-fit"><div class="pv-fit-row">${fitBadges(x, true)}</div>
+    ${have.length || gap.length ? `<div class="pv-sk">${have.length ? `<p><span>Kỹ năng liên quan</span>${have.slice(0, 3).map(k => `<b class="ok">✓ ${escape(k.skill)}</b>`).join("")}</p>` : ""}${gap.length ? `<p><span>Cần bổ sung</span><b class="gap">${escape(gap[0].skill)}</b></p>` : ""}</div>` : ""}</div>`;
+}
 const reviewedLine = mission => mission.reviewer ? `<span class="pv-reviewed"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.4 10.2l2.4 2.4 4.8-5"/></svg>Đã rà soát chuyên môn</span>` : "";
+function renderDetail() {
+  if (!selected) {
+    detail.innerHTML = industry === FOR_YOU && profileStatus() !== "ready" ? "" : "<h2>Chọn một vị trí</h2><p>Bấm vào một nghề trên bản đồ để xem nhanh thông tin công việc.</p>";
+    detail.hidden = !detail.innerHTML;
+    return;
+  }
+  detail.hidden = false;
+  const role = selected;
+  window.vv?.recent.add({ type: "role", id: role.role_slug, title: role.role_name, sub: role.role_name_vi, url: "/" + rolePath(role) });
+  const mission = role.simulation_status === "available" ? missions[role.mission_id] : null;
+  const saved = isSaved(role), comparing = readCompare().includes(role.role_slug);
+  const x = fitOf(role);
+  const tags = role.required_skills.slice(0, 5);
+  const status = mission ? missionProgress(mission) : "new";
+  const note = { progress: "Bạn đang làm dở nhiệm vụ này.", submitted: "Bạn đã nộp bài nhiệm vụ này." }[status];
+  detail.innerHTML = `
+    <nav class="vv-crumbs" aria-label="Breadcrumb"><a href="#/career-map">Khám phá</a><span aria-hidden="true">/</span><a href="#/career-map" data-crumb-industry="${escape(role.industry_id)}">${escape(industryTabs[role.industry_id] ?? role.industry_group)}</a><span aria-hidden="true">/</span><span>${escape(role.function)}</span></nav>
+    <div class="badges"><span class="badge${mission ? "" : " off"}">${mission ? "Có thể trải nghiệm" : "Chưa có mô phỏng"}</span>${role.publication_status === "framework_or_listing_review" ? '<span class="badge review">Chờ rà soát chuyên môn</span>' : ""}</div>
+    <h2>${escape(role.role_name)}</h2>
+    <p class="role-subtitle">${escape(role.role_name_vi)}</p>
+    <p class="pv-field">${escape(role.industry_group)} · ${escape(role.function)}</p>
+    ${x ? previewFit(role) + `<p class="pv-desc">${escape(role.role_description)}</p>` : `<p class="pv-desc">${escape(role.role_description)}</p>${previewFit(role)}`}
+    ${tags.length && !x ? `<h3>Kỹ năng trọng tâm</h3><div class="skill-tags">${tags.map(s => { const ok = x?.skills.find(k => k.skill === s && k.status !== "gap"); return `<button type="button" class="skill-tag${ok ? " matched" : ""}" data-skill="${escape(s)}" title="Lọc các nghề cần kỹ năng này">${ok ? '<span aria-hidden="true">✓ </span>' : ""}${escape(s)}</button>`; }).join("")}</div>` : ""}
+    ${mission ? `<h3>Trải nghiệm công việc</h3><div class="pv-mission">
+      <strong>${escape(mission.caseName)}</strong>
+      <span class="pv-mission-meta">${escape(mission.company)} · ${escape(mission.duration)}</span>
+      ${reviewedLine(mission)}
+      <p>${escape(mission.description)}</p>
+      ${note ? `<p class="mission-status">${note}</p>` : ""}
+    </div>` : ""}
+    <div class="pv-actions">
+      <button type="button" class="primary" data-open-details="${escape(role.role_slug)}">Xem chi tiết công việc</button>
+      <div class="role-actions">
+        <button type="button" class="role-act${saved ? " on" : ""}" data-save-role="${escape(role.role_slug)}" aria-pressed="${saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>${saved ? "Đã lưu" : "Lưu nghề"}</button>
+        <button type="button" class="role-act${comparing ? " on" : ""}" data-compare-role="${escape(role.role_slug)}" aria-pressed="${comparing}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h4M16 16h4"/></svg>${comparing ? "Đang so sánh" : "So sánh"}</button>
+      </div>
+    </div>`;
+}
+
 // Cấp 2 · Career Details Modal. Không đổi đường dẫn khi mở để giữ nguyên trạng thái bản đồ;
 // #/roles/<slug>?chi-tiet (liên kết chia sẻ, đường dẫn Career Details cũ) mở thẳng cửa sổ này.
 let cdDialog = null, cdOpener = null;
@@ -1139,7 +1376,7 @@ function openDetails(role, opener) {
         const on = vv.fav("role").toggle(save.dataset.crdSave);
         window.vvToast?.(on ? "Đã lưu nghề. Xem lại bằng bộ lọc “Đã lưu”." : "Đã bỏ lưu nghề.", "success", 2600);
         save.classList.toggle("on", on); save.setAttribute("aria-pressed", on); save.lastChild.textContent = on ? "Đã lưu" : "Lưu nghề";
-        xpPaint(); xpButtons();
+        renderTree(); renderDetail();
         return;
       }
       const toggle = e.target.closest(".reviewed-toggle");
@@ -1150,8 +1387,7 @@ function openDetails(role, opener) {
       }
       const jump = e.target.closest("[data-crd-jump]");
       if (jump) { const h = cdDialog.querySelector("#crd-s" + jump.dataset.crdJump); h?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); h?.setAttribute("tabindex", "-1"); h?.focus({ preventScroll: true }); return; }
-      const major = e.target.closest("[data-mx-major]");
-      if (major) { closeDetails(false); openFilterPanel(true); xpGo({ ...XP_CLEAR, you: false, major: major.dataset.mxMajor }); }
+      if (e.target.closest("[data-mx-major]")) { closeDetails(); openFilterPanel(true); }
     });
   }
   cdOpener = opener ?? document.activeElement;
@@ -1192,7 +1428,7 @@ const pages = {
   "#/luyen-tap": { key: "practice", el: "#practice", title: "Luyện tập", desc: "Luyện tập mỗi ngày: bài ngắn, giao tiếp với AI, phỏng vấn theo JD, câu chuyện STAR, nhật ký nghề.", draw: () => practice.render() },
   "#/doanh-nghiep": { key: "explore", el: "#company", title: "Bên trong doanh nghiệp", desc: "Bên trong doanh nghiệp: theo một việc đi qua các bộ phận của NOVA Commerce.", draw: () => companyMap.render() },
   // Flow 1 · Career Matching và Flow 2 · Career Simulation (12/12): matching.js. Trang con: #/career-matching/<slug>, #/trai-nghiem/<slug>.
-  "#/career-matching": { key: "explore", el: "#matching", title: "Tạo hồ sơ nền tảng", desc: "Tải CV hoặc kể vài trải nghiệm để VAOVIEC. đề xuất nghề phù hợp trên Bản đồ nghề nghiệp, chia thành Hợp nhất, Nghề gần và Vươn xa.", draw: () => flows.render() },
+  "#/career-matching": { key: "explore", el: "#matching", title: "Tạo hồ sơ nền tảng", desc: "Tải CV hoặc kể vài trải nghiệm để VAOVIEC. đề xuất nghề phù hợp trên Bản đồ nghề nghiệp, chia thành Best-fit, Adjacent và Stretch.", draw: () => flows.render() },
   "#/trai-nghiem": { key: "explore", el: "#journey", title: "Trải nghiệm công việc", draw: () => flows.render() },
   "#/hanh-trinh": { key: "profile", el: "#journey", title: "Hành trình nghề nghiệp", draw: () => flows.render() },
   // Điều khoản và Chính sách bảo mật (12/12): legal.js. #/dieu-khoan?muc=<mục> cuộn tới mục.
@@ -1212,13 +1448,33 @@ const pages = {
   "#/thong-bao": { key: null, el: "#notifs", title: "Thông báo", draw: () => window.vv?.renderNotifPage() }
 };
 let lastRoute = null;
-// Tiêu đề và mô tả trang khi ở Khám phá; explore.js gọi lại khi mở, đóng xem nhanh.
-function mapMeta() {
-  document.title = selected ? `${selected.role_name} · Khám phá nghề · VAOVIEC.` : `Khám phá ${roles.length} nghề · VAOVIEC.`;
-  setDescription(selected ? `${selected.role_name} (${selected.role_name_vi}): công việc hằng ngày, kỹ năng, công cụ và lộ trình. ${selected.role_description ?? ""}`.slice(0, 160) : `${roles.length} nghề trong ${industries.size} lĩnh vực: ${[...industries.keys()].map(id => industryTabs[id]).join(", ")}.`);
-}
 function render() {
   let route = location.hash;
+  // Link "#/career-map?playable" mở sẵn bộ lọc Có thể trải nghiệm.
+  if (route === careerMapPath + "?playable") {
+    playableOnly = true;
+    search.value = "";
+    history.replaceState(null, "", careerMapPath);
+    route = careerMapPath;
+  }
+  // "#/career-map?for-you" (trang chủ, menu tài khoản): chưa có hồ sơ thì vào quy trình tạo hồ sơ, xong quay về "Dành cho bạn".
+  if (route === careerMapPath + "?for-you") {
+    const st = profileStatus();
+    if (st === "none") { location.replace("#/career-matching"); return; }
+    if (st !== "ready") { location.replace(st === "input" ? "#/career-matching?buoc=info" : "#/career-matching?buoc=interest"); return; }
+    industry = FOR_YOU; search.value = "";
+    history.replaceState(null, "", careerMapPath);
+    route = careerMapPath;
+  }
+  // "#/career-map?linh-vuc[=ID]": bỏ qua tạo hồ sơ, xem bản đồ theo lĩnh vực.
+  if (route.startsWith(careerMapPath + "?linh-vuc")) {
+    const qp = new URLSearchParams(route.split("?")[1]), id = qp.get("linh-vuc");
+    industry = industries.has(id) ? id : firstIndustry;
+    // "&trai-nghiem": bật sẵn bộ lọc Có thể trải nghiệm (bước "nộp một bài mô phỏng" của Hoàn thiện hồ sơ).
+    if (qp.has("trai-nghiem")) { playableOnly = true; openFilterPanel(true); }
+    history.replaceState(null, "", careerMapPath);
+    route = careerMapPath;
+  }
   // "#/roles/<slug>?chi-tiet": mở thẳng cửa sổ Career Details (liên kết chia sẻ, đường dẫn Career Details cũ).
   let openAfter = false;
   if (route.startsWith("#/roles/") && route.includes("?")) {
@@ -1227,8 +1483,7 @@ function render() {
     history.replaceState(null, "", route);
   }
   const page = pages[route.split("?")[0].split("/").slice(0, 2).join("/")];
-  const showMap = !page && (/^#\/(career-map|explore)(\?|$)/.test(route) || route.startsWith("#/roles/"));
-  const entering = showMap && explore.hidden, reloaded = lastRoute === null && scrollY > 0;
+  const showMap = !page && (route === careerMapPath || route === "#/explore" || route.startsWith("#/roles/"));
   home.hidden = showMap || !!page;
   document.querySelectorAll(".home-only").forEach(el => { el.hidden = showMap || !!page; });
   explore.hidden = !showMap;
@@ -1239,12 +1494,8 @@ function render() {
 
   selected = showMap ? roles.find(role => rolePath(role) === route) ?? null : null;
   renderSiteHeader({ active: showMap ? "explore" : page?.key ?? null, exploreUrl: careerMapPath });
-  if (showMap) mapMeta();
-  else {
-    document.title = page ? `${page.title} · VAOVIEC.` : "VAOVIEC. · Khám phá nghề qua trải nghiệm";
-    setDescription(page?.desc);
-    xpHide();
-  }
+  document.title = page ? `${page.title} · VAOVIEC.` : selected ? `${selected.role_name} · Career Map · VAOVIEC.` : showMap ? `Career Map ${roles.length} nghề · VAOVIEC.` : "VAOVIEC. · Khám phá nghề qua trải nghiệm";
+  setDescription(page?.desc ?? (selected ? `${selected.role_name} (${selected.role_name_vi}): công việc hằng ngày, kỹ năng, công cụ và lộ trình. ${selected.role_description ?? ""}`.slice(0, 160) : showMap ? `Bản đồ ${roles.length} nghề trong 6 lĩnh vực: Nhân sự, Marketing, Tài chính, Kinh doanh & Vận hành, Chuỗi cung ứng, Dữ liệu.` : null));
   const moved = lastRoute !== route;
   lastRoute = route;
   if (page) {
@@ -1257,12 +1508,85 @@ function render() {
     window.vvProgress?.paintHome();
     return;
   }
-  xpRoute(route);
-  // Vào Khám phá từ trang khác: về đầu trang, riêng "Dành cho bạn" thì tới thẳng phần gợi ý.
-  if (entering && !reloaded) xp.you ? xpToYou("instant") : scrollTo({ top: 0, behavior: "instant" });
+  // Lần đầu mở bản đồ: ưu tiên "Dành cho bạn" khi đã có kết quả đối chiếu.
+  if (!industry) industry = FOR_YOU; // Chốt 13/12: Khám phá mặc định chọn "Dành cho bạn".
+  if (selected && selected.industry_id !== industry && !(industry === FOR_YOU && window.flows?.tierOf(selected))) {
+    industry = selected.industry_id;
+    search.value = "";
+  }
+
+  tabs.innerHTML = `<button type="button" data-industry="${FOR_YOU}" aria-pressed="${industry === FOR_YOU}" class="tab-you${industry === FOR_YOU ? " active" : ""}" title="Nghề được đề xuất từ hồ sơ của bạn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="m18.5 15 .8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>Dành cho bạn</button>` + [...industries].map(([id, name]) => `
+    <button type="button" data-industry="${escape(id)}" aria-pressed="${id === industry}"
+      class="${id === industry ? "active" : ""}" title="${escape(name)}">${escape(industryTabs[id] ?? name)}</button>`).join("");
+  // Điện thoại: tab cuộn ngang, giữ tab đang chọn trong tầm nhìn.
+  const activeTab = tabs.querySelector(".active");
+  if (activeTab && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = activeTab.offsetLeft - (tabs.clientWidth - activeTab.offsetWidth) / 2;
+  renderTree();
+  renderDetail();
   if (openAfter && selected) openDetails(selected, detail.querySelector("[data-open-details]"));
+
+  if (focusRole && selected) {
+    if (innerWidth <= 960) detail.focus();
+    else (tree.querySelector(".selected") ?? detail).focus({ preventScroll: true });
+  }
+  focusRole = false;
 }
 
+tabs.addEventListener("click", event => {
+  const tab = event.target.closest("[data-industry]");
+  if (!tab) return;
+  industry = tab.dataset.industry;
+  search.value = "";
+  playableOnly = false;
+  if (location.hash !== careerMapPath) history.pushState(null, "", careerMapPath);
+  render();
+  tabs.querySelector(".active").focus();
+});
+
+tree.addEventListener("click", event => {
+  if (!event.target.closest(".reset")) return;
+  search.value = "";
+  playableOnly = false;
+  savedOnly = false;
+  if (skillInput) skillInput.value = "";
+  window.mapX?.reset();
+  renderTree();
+  search.focus();
+});
+
+explore.addEventListener("click", event => {
+  const link = event.target.closest("[data-role]");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  focusRole = true;
+  if (location.hash === link.hash) render();
+});
+
+function renderFilter() {
+  const btn = document.querySelector("#playable-filter");
+  if (!btn) return;
+  btn.setAttribute("aria-pressed", String(playableOnly));
+  btn.querySelector("b").textContent = roles.filter(isPlayable).length;
+  const sb = document.querySelector("#saved-filter");
+  if (sb) { sb.setAttribute("aria-pressed", String(savedOnly)); sb.querySelector("b").textContent = roles.filter(isSaved).length; }
+  tabs.classList.toggle("dimmed", playableOnly || savedOnly || !!normalize(skillInput?.value) || !!window.mapX?.active());
+  const nf = [playableOnly, !!normalize(skillInput?.value), ...(window.mapX?.activeList?.() ?? [!!window.mapX?.active()])].filter(Boolean).length;
+  const fb = document.querySelector("#filter-toggle b");
+  if (fb) { fb.hidden = !nf; fb.textContent = nf; }
+  window.mapX?.fillFilters();
+  window.flows?.paintMap();
+}
+// Đã xem gần đây + số nghề đã khám phá (lịch sử lưu ở ux.js).
+function renderRecentRoles() {
+  const box = document.querySelector("#map-recent");
+  if (!box || !window.vv) return;
+  const seen = vv.recent.list("role").map(r => ({ r, role: roles.find(x => x.role_slug === r.id) })).filter(x => x.role);
+  box.hidden = !seen.length;
+  if (!seen.length) return;
+  box.innerHTML = `<span class="map-recent-title">Đã xem gần đây</span>
+    <div class="map-recent-list">${seen.slice(0, 4).map(({ role }) => `<a href="${escape(rolePath(role))}" data-role="${escape(role.role_id)}"${role === selected ? ' aria-current="true"' : ""}>${escape(role.role_name)}</a>`).join("")}</div>
+    <span class="map-recent-meta">Đã khám phá <b>${seen.length}</b>/${roles.length} nghề</span>
+    <button type="button" class="text-link map-recent-clear" data-clear-recent-roles>Xoá lịch sử</button>`;
+}
 // So sánh nghề: tối đa 3, khay cố định ở cuối màn hình, mở bảng so sánh trong hộp thoại.
 function renderCompareTray() {
   const tray = document.querySelector("#compare-tray");
@@ -1304,15 +1628,17 @@ function openCompare() {
   dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });
   dlg.showModal();
 }
+document.querySelector("#saved-filter")?.addEventListener("click", () => { savedOnly = !savedOnly; renderTree(); });
+skillInput?.addEventListener("input", renderTree);
 const skillOptions = document.querySelector("#skill-options");
 if (skillOptions) skillOptions.innerHTML = [...new Set(roles.flatMap(r => r.required_skills))].sort((a, b) => a.localeCompare(b, "vi")).map(s => `<option value="${escape(s)}">`).join("");
-// Các nút trong tấm xem nhanh (dựng bởi explore.js).
-detail.addEventListener("click", event => {
+explore.addEventListener("click", event => {
   const save = event.target.closest("[data-save-role]");
   if (save && window.vv) {
     const on = vv.fav("role").toggle(save.dataset.saveRole);
     window.vvToast?.(on ? "Đã lưu nghề. Xem lại bằng bộ lọc “Đã lưu”." : "Đã bỏ lưu nghề.", "success", 2600);
-    xpPaint(); xpButtons();
+    renderTree(); renderDetail();
+    detail.querySelector("[data-save-role]")?.focus();
     return;
   }
   const cmp = event.target.closest("[data-compare-role]");
@@ -1321,19 +1647,45 @@ detail.addEventListener("click", event => {
     if (list.includes(slug)) writeCompare(list.filter(x => x !== slug));
     else if (list.length >= 3) { window.vvToast?.("Chỉ so sánh tối đa 3 nghề. Bỏ bớt một nghề trong khay so sánh.", "info"); return; }
     else writeCompare([...list, slug]);
-    xpButtons(); renderCompareTray();
-    detail.querySelector(".xp-menu summary")?.focus();
+    renderDetail(); renderCompareTray();
+    detail.querySelector("[data-compare-role]")?.focus();
     return;
   }
+  const sk = event.target.closest("[data-skill]");
+  if (sk && skillInput) { skillInput.value = sk.dataset.skill; search.value = ""; renderTree(); skillInput.scrollIntoView({ block: "nearest" }); return; }
   const open = event.target.closest("[data-open-details]");
   if (open) { openDetails(roles.find(r => r.role_slug === open.dataset.openDetails), open); return; }
+  const goto = event.target.closest("[data-goto-industry]");
+  if (goto) { industry = goto.dataset.gotoIndustry; if (location.hash !== careerMapPath) history.pushState(null, "", careerMapPath); render(); tabs.querySelector(".active")?.focus(); return; }
+  const basisBtn = event.target.closest("[data-you-basis]");
+  if (basisBtn) { youBasisOpen = !youBasisOpen; basisBtn.setAttribute("aria-expanded", String(youBasisOpen)); document.querySelector("#you-basis").hidden = !youBasisOpen; return; }
+  const crumb = event.target.closest("[data-crumb-industry]");
+  if (crumb) industry = crumb.dataset.crumbIndustry;
+  if (event.target.closest("[data-clear-recent-roles]")) { vv.recent.clear("role"); renderRecentRoles(); window.vvToast?.("Đã xoá lịch sử nghề đã xem.", "success", 2200); }
 });
 document.querySelector("#compare-tray")?.addEventListener("click", event => {
   const cmp = event.target.closest("[data-compare-role]");
-  if (cmp) { writeCompare(readCompare().filter(x => x !== cmp.dataset.compareRole)); renderCompareTray(); xpButtons(); return; }
-  if (event.target.closest("[data-compare-clear]")) { writeCompare([]); renderCompareTray(); xpButtons(); return; }
+  if (cmp) { writeCompare(readCompare().filter(x => x !== cmp.dataset.compareRole)); renderCompareTray(); if (selected) renderDetail(); return; }
+  if (event.target.closest("[data-compare-clear]")) { writeCompare([]); renderCompareTray(); if (selected) renderDetail(); return; }
   if (event.target.closest("[data-compare-open]")) openCompare();
 });
+// Nút "Lọc" gom các bộ lọc phụ (tab "SỬA CV + MAP" 13/12).
+function openFilterPanel(open) {
+  const panel = document.querySelector("#filter-panel"), btn = document.querySelector("#filter-toggle");
+  if (!panel || !btn) return;
+  panel.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+}
+document.querySelector("#filter-toggle")?.addEventListener("click", () => {
+  const open = document.querySelector("#filter-panel").hidden;
+  openFilterPanel(open);
+  if (open) document.querySelector("#skill-filter")?.focus();
+});
+document.querySelector("#playable-filter")?.addEventListener("click", () => {
+  playableOnly = !playableOnly;
+  renderTree();
+});
+
+search.addEventListener("input", renderTree);
 window.addEventListener("hashchange", render);
 render();
 
@@ -1347,3 +1699,14 @@ render();
   }, { threshold: .2 });
   sec.querySelectorAll(".hw-tile").forEach(t => io.observe(t));
 })();
+
+// Feedback 19/11: "Đã rà soát chuyên môn · Xem chi tiết" mở/thu thẻ người rà soát.
+detail.addEventListener("click", event => {
+  const toggle = event.target.closest(".reviewed-toggle");
+  if (!toggle) return;
+  const card = detail.querySelector("#" + toggle.getAttribute("aria-controls"));
+  const open = toggle.getAttribute("aria-expanded") !== "true";
+  toggle.setAttribute("aria-expanded", open);
+  toggle.firstChild.textContent = open ? "Thu gọn" : "Xem chi tiết";
+  card.hidden = !open;
+});

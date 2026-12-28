@@ -361,8 +361,8 @@ function psStrengthDialog() {
   });
 }
 // Công tắc nhà tuyển dụng đối tác: cùng dữ liệu với công tắc ở các trang khác. Lần đầu bật phải xem trước phạm vi rồi xác nhận.
-function psPartner() {
-  const apply = on => { flows.setShare(on); rerenderProfile('#profile [data-ps="partner"]'); };
+// Công tắc ở Bản đồ nghề (matching.js) dùng chung hộp này, truyền apply riêng để vẽ lại chỗ của nó.
+function psPartner(apply = on => { flows.setShare(on); rerenderProfile('#profile [data-ps="partner"]'); }) {
   if (flows.shareOn()) return apply(false);
   if (flows.shareChosen()) return apply(true);
   const p = window.vv ? vv.profile() : {}, rows = psJourneyData().rows.length, roles = pfPrefs().seek?.roles;

@@ -492,6 +492,7 @@ dialog.cm-dlg::backdrop { background: #0b1f4d59; backdrop-filter: blur(2px); }
   .cm-tag-add { flex-wrap: wrap; } .cm-tag-add input { flex-basis: 100%; }
   .cm-x-toggle { flex-direction: column; gap: 3px; } .cm-x-toggle small { max-width: 100%; }
   .cm-sheet .cm-foot { flex-direction: column-reverse; align-items: stretch; } .cm-sheet .cm-foot > :first-child { margin: 0 auto; }
+  .cm-share.compact { flex-wrap: wrap; }
 }
 html[data-theme="dark"] .cm-sheet { box-shadow: none; }
 html[data-theme="dark"] .cm-sheet :is(input:not([type="radio"], [type="checkbox"]), select, textarea) { background: #0f1729; }
@@ -499,6 +500,11 @@ html[data-theme="dark"] .cm-drop { border-color: #33558f; }
 html[data-theme="dark"] .cm-stepper .on b { background: #0f1729; color: #8fb4ff; }
 
 /* Công tắc chia sẻ dạng một dòng dưới bản đồ Dành cho bạn */
+.cm-share.compact { align-items: center; gap: 12px; margin: 14px 0 0; padding: 12px 16px; }
+.cm-share.compact > .cm-ic { color: var(--vv-blue); }
+.cm-share.compact strong { white-space: nowrap; font-size: 14.5px; }
+.cm-share.compact p { flex: 1; margin: 0 !important; padding-left: 12px; border-left: 1px solid var(--vv-line); color: var(--vv-muted) !important; font-size: 13.5px; }
+.cm-share.compact .cm-switch { margin: 0; }
 .cmo-flow .cm-stepper li { padding: 0; border: 0; border-radius: 0; background: none; }
 .cmo-flow .cm-stepper li.cm-sep { padding: 0; border-radius: 2px; background: var(--vv-line-strong, #c6d3e8); }
 .cmo-flow .cm-stepper [aria-current] { background: none; }

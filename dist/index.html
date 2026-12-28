@@ -30,11 +30,11 @@
 <script src="./hub-extras.js" defer></script>
 <script src="./qr.js" defer></script><script src="/nghe/nghe-data.js" defer></script><script src="./hub.js" defer></script><script src="./profile-data.js" defer></script><script src="./profile.js" defer></script>
 <script src="./recruit-test.js" defer></script><script src="./practice-data.js" defer></script><script src="./aptitude-data.js" defer></script><script src="./recruit-prep.js" defer></script><script src="./practice.js" defer></script><script src="./apply.js" defer></script><script src="./company-map.js" defer></script><script src="./matching.js" defer></script><script src="./legal.js" defer></script><script src="/discuss.js" defer></script><script src="./community-data.js" defer></script><script src="./community.js" defer></script><script src="./progress.js" defer></script><script src="./library.js" defer></script><script src="./guide-data.js" defer></script><script src="./guide.js" defer></script><script src="./pricing-config.js" defer></script><script src="./support.js" defer></script>
-<script src="./explore.js" defer></script><script src="./app.js" defer></script><script src="/hero-spark.js" defer></script>
+<script src="./app.js" defer></script><script src="/hero-spark.js" defer></script>
 <script src="/hero-door.js" defer></script><script src="./subnav.js" defer></script>
 <link rel="stylesheet" href="/nova/nova.css">
 <script type="module" src="/nova/nova-assistant.js"></script>
-<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./profile.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./community.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./guide.css"><link rel="stylesheet" href="./support.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="/weather/hero-weather.css"><link rel="stylesheet" href="/hero-door.css"><link rel="stylesheet" href="/how.css"><script type="module" src="/weather/hero-weather.js"></script></head>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./profile.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./community.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./guide.css"><link rel="stylesheet" href="./support.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"><link rel="stylesheet" href="/weather/hero-weather.css"><link rel="stylesheet" href="/hero-door.css"><link rel="stylesheet" href="/how.css"><script type="module" src="/weather/hero-weather.js"></script></head>
 <body>
 <header class="site-header"></header>
 <main id="home">
@@ -144,28 +144,18 @@
     </div>
   </div>
 </section>
-<main id="explore" class="xp" hidden>
-<section class="xp-top" aria-labelledby="xp-h">
-<div class="xp-bg" aria-hidden="true"><img id="xp-bg" alt="" width="1672" height="941" decoding="async"></div>
-<div class="xp-w">
-<h1 id="xp-h">Mở cửa vào <em id="xp-total"></em></h1>
-<div class="xp-find"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="search" type="search" placeholder="Tìm nghề, kỹ năng, công việc" aria-label="Tìm nghề trong tất cả lĩnh vực" autocomplete="off" enterkeyhint="search"></label><button id="xp-you" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>Dành cho bạn</button></div>
-<div id="xp-doors" class="xp-doors" role="group" aria-label="Chọn lĩnh vực"></div>
+<main id="explore" hidden>
+<div class="mx-head"><h1>Bản đồ nghề nghiệp</h1></div>
+<nav id="tabs" aria-label="Lĩnh vực"></nav>
+<div class="layout">
+<section class="map" aria-label="Các vị trí trong ngành">
+<div class="toolbar"><strong>Các vị trí trong ngành</strong><span id="you-tools" class="you-tools" hidden></span><input id="search" type="search" placeholder="Tìm trong tất cả lĩnh vực…" aria-label="Tìm vị trí trong tất cả lĩnh vực"><button id="saved-filter" class="filter-chip saved-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>Đã lưu <b>0</b></button><button id="filter-toggle" class="filter-chip filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Lọc<b hidden>0</b></button>
+<div id="filter-panel" class="filter-panel" hidden><button id="playable-filter" class="filter-chip" type="button" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.6v6.8L9.4 6Z"/></svg>Có thể trải nghiệm <b>0</b></button><input id="skill-filter" type="search" list="skill-options" placeholder="Lọc theo kỹ năng…" aria-label="Lọc nghề theo kỹ năng"><datalist id="skill-options"></datalist><select id="tool-filter" class="mx-select" aria-label="Lọc theo công cụ thường dùng"><option value="">Mọi công cụ</option></select><select id="major-filter" class="mx-select" aria-label="Lọc theo ngành học gợi ý"><option value="">Mọi ngành học</option></select></div></div>
+<div id="tree"></div>
+</section>
+<aside class="detail" id="detail" aria-label="Chi tiết nghề" tabindex="-1"></aside>
 </div>
-</section>
-<div class="xp-main"><div class="xp-w">
-<p id="xp-live" class="sr-only" role="status"></p>
-<section id="xp-field" aria-labelledby="xp-title">
-<div class="xp-bar"><h2 id="xp-title"></h2><button id="filter-toggle" class="xp-btn" type="button" aria-expanded="false" aria-controls="filter-panel">Lọc<b hidden>0</b></button><button id="saved-filter" class="xp-btn" type="button" aria-pressed="false">Đã lưu <b>0</b></button><div id="xp-view" class="xp-seg" role="group" aria-label="Cách xem"><button type="button" data-view="the" aria-pressed="true">Thẻ</button><button type="button" data-view="so-do" aria-pressed="false">Sơ đồ</button></div></div>
-<div id="filter-panel" class="xp-filters" hidden><label>Kỹ năng<input id="skill-filter" type="search" list="skill-options" placeholder="Ví dụ: Excel"></label><datalist id="skill-options"></datalist><label>Công cụ<select id="tool-filter"><option value="">Mọi công cụ</option></select></label><label>Ngành học<select id="major-filter"><option value="">Mọi ngành học</option></select></label></div>
-<div id="xp-groups" class="xp-groups" role="group" aria-label="Nhóm nghề"></div>
-<div id="xp-list"></div>
-</section>
-<section id="xp-foryou" aria-label="Dành cho bạn" hidden></section>
-<p class="xp-foot"><a href="#/doanh-nghiep">Bên trong doanh nghiệp: các bộ phận phối hợp ra sao</a></p>
-</div></div>
 </main>
-<aside id="detail" class="xp-panel" role="dialog" aria-labelledby="xp-p-title" tabindex="-1" inert></aside>
 <div id="compare-tray" class="compare-tray" hidden></div>
 <main id="hub" class="hub-page" hidden></main>
 <main id="profile" class="hub-page" hidden></main>

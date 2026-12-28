@@ -141,7 +141,24 @@ body:has(.hub-page:not([hidden])) {
 /* ---------- Career Map: bộ lọc "Có thể trải nghiệm" ---------- */
 .toolbar { flex-wrap: wrap; }
 .toolbar strong { margin-right: auto; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px;
+  border: 1px solid var(--vv-line-strong); background: var(--vv-surface); color: var(--vv-ink);
+  font-size: 13.5px; font-weight: 650; box-shadow: var(--vv-shadow-sm);
+}
+.filter-chip[hidden] { display: none; } /* 20/12: mọi nghề đều đã có mô phỏng nên ẩn nút lọc này */
+.filter-chip svg { width: 12px; height: 12px; fill: #16a36a; }
+.filter-chip b { min-width: 22px; padding: 1px 7px; border-radius: 99px; background: #e3f7ec; color: #136c3f; font-size: 12px; }
+.filter-chip:hover { border-color: #16a36a; }
+.filter-chip[aria-pressed=true] { background: #16a36a; border-color: #16a36a; color: #fff; box-shadow: 0 6px 16px #16a36a40; }
+.filter-chip[aria-pressed=true] svg { fill: #fff; }
+.filter-chip[aria-pressed=true] b { background: #ffffff33; color: #fff; }
+#tabs.dimmed button { opacity: .55; }
 .role.playable { padding-right: 34px; }
+.role-play { position: absolute; right: 8px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e3f7ec; }
+.role-play svg { width: 10px; height: 10px; fill: #16a36a; }
+.role.selected .role-play { background: #16a36a; }
+.role.selected .role-play svg { fill: #fff; }
 
 /* Trang chủ: dòng "đang làm dở" */
 .home-continue strong { color: #08234d; }
@@ -172,6 +189,7 @@ html[data-theme="dark"] body:has(.hub-page:not([hidden])) { background: radial-g
 html[data-theme="dark"] .hub-page { --vv-navy: #eef3fb; }
 html[data-theme="dark"] .hub-photo { filter: brightness(.88); }
 html[data-theme="dark"] .hub-chip[style] { background: color-mix(in srgb, var(--tone) 22%, #0b1220); color: color-mix(in srgb, var(--tone) 55%, #fff); }
+html[data-theme="dark"] .filter-chip b, html[data-theme="dark"] .role-play { background: #12352a; }
 html[data-theme="dark"] .home-continue strong { color: #eef3fb; }
 
 /* Chữ chỉ dành cho trình đọc màn hình. */
@@ -216,6 +234,11 @@ html[data-theme="dark"] .detail .ref-note, html[data-theme="dark"] .role-sources
 html[data-theme="dark"] .role-sources { border-color: #24324d; }
 html[data-theme="dark"] .role-sources summary { color: #8db6f2; }
 /* 6 lĩnh vực trên điện thoại: một hàng cuộn ngang thay vì 4 hàng nút. */
+@media (max-width: 640px) {
+  #tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -10px; padding: 2px 10px 6px; scroll-padding-inline: 10px; }
+  #tabs::-webkit-scrollbar { display: none; }
+  #tabs button { flex: none; white-space: nowrap; }
+}
 
 /* Feedback 19/11: dòng rà soát chuyên môn và thẻ người rà soát trong khối nhiệm vụ. */
 .reviewed { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 2px 0 9px; font-size: 13px; }
@@ -326,7 +349,25 @@ html[data-theme="dark"] .pf-share-url input { background: #0f1729; border-color:
 }
 
 /* ---------- Nâng cấp 19/11: Career Map ---------- */
+.saved-chip svg { width: 13px; height: 13px; fill: none; stroke: #c98a00; stroke-width: 2; }
+.saved-chip b { background: #fff3d6; color: #8a5a00; }
+.saved-chip:hover { border-color: #e0a020; }
+.saved-chip[aria-pressed=true] { background: #e0a020; border-color: #e0a020; color: #fff; box-shadow: 0 6px 16px #e0a02040; }
+.saved-chip[aria-pressed=true] svg { stroke: #fff; fill: #fff; }
+#skill-filter { border: 1px solid #cbd9ee; border-radius: 9px; padding: 8px 11px; width: 180px; font: inherit; font-size: 14px; }
+.role-saved { display: inline-grid; margin-left: 6px; vertical-align: -2px; }
+.role-saved svg { width: 13px; height: 13px; fill: #e0a020; stroke: #e0a020; stroke-width: 1.5; }
+.map-recent { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: -4px 0 16px; padding: 10px 14px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-md); background: var(--vv-surface); box-shadow: var(--vv-shadow-sm); font-size: 13.5px; }
+.map-recent[hidden] { display: none; }
+.map-recent-title { font-weight: 700; color: var(--vv-ink); }
+.map-recent-list { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+.map-recent-list a { padding: 4px 11px; border-radius: 999px; background: #f0f5ff; color: #1d4597; font-weight: 600; font-size: 13px; text-decoration: none; }
+.map-recent-list a:hover, .map-recent-list a[aria-current] { background: var(--vv-blue); color: #fff; }
+.map-recent-meta { color: var(--vv-muted); }
+.map-recent-meta b { color: var(--vv-blue); }
+.map-recent-clear { font-size: 13px; }
 .detail .vv-crumbs { margin-bottom: 8px; font-size: 12.5px; }
+.role-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 2px; }
 .role-act { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border: 1px solid var(--vv-line-strong); border-radius: 999px; background: var(--vv-surface); color: var(--vv-ink); font: 650 13px var(--vv-font); cursor: pointer; }
 .role-act svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .role-act:hover { border-color: var(--vv-blue); color: var(--vv-blue); }
@@ -362,14 +403,19 @@ dialog.vv-compare { width: min(1080px, calc(100vw - 24px)); }
 .ct-table ul { margin: 0; padding-left: 18px; }
 .ct-none { color: #9aa8c0; }
 
-html[data-theme="dark"] :is(.compare-tray, .role-act, .ct-table thead th) { background: #121b2e; border-color: #2a3a5c; color: #e6edf8; }
-html[data-theme="dark"] :is(.skill-tag, .ct-chip) { background: #1b2a48; border-color: #2f4778; color: #b9d0ff; }
+html[data-theme="dark"] :is(.map-recent, .compare-tray, .role-act, .ct-table thead th) { background: #121b2e; border-color: #2a3a5c; color: #e6edf8; }
+html[data-theme="dark"] :is(.map-recent-list a, .skill-tag, .ct-chip) { background: #1b2a48; border-color: #2f4778; color: #b9d0ff; }
 html[data-theme="dark"] .role-act.on { background: #2a2210; border-color: #5c4a14; color: #f5d98a; }
 html[data-theme="dark"] .role-act.on[data-compare-role] { background: #1b2a48; border-color: #2f4778; color: #8db6f2; }
-html[data-theme="dark"] :is(.ct-title, .ct-table thead th a) { color: #eef3fb; }
+html[data-theme="dark"] :is(.ct-title, .map-recent-title, .ct-table thead th a) { color: #eef3fb; }
 html[data-theme="dark"] .ct-table :is(th, td) { border-color: #1e2a42; color: #c9d6ec; }
+html[data-theme="dark"] #skill-filter { background: #0f1729; border-color: #33466b; color: #e6edf8; }
 
 @media (max-width: 640px) {
+  #skill-filter { width: 100%; }
+  .map-recent { padding: 10px 12px; }
+  .map-recent-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .map-recent-list a { flex: none; }
   .compare-tray { bottom: 10px; padding: 10px 12px; }
   .ct-go { width: 100%; }
   .ct-table tbody th { width: 110px; }
