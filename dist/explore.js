@@ -79,6 +79,50 @@ function xpRows(list) {
   const rows = branches.map(b => [b, list.filter(r => r.function_id === b.function_id)]).filter(([, l]) => l.length);
   return `<div class="xp-map">${rows.map(([b, l]) => `<div class="xp-row"><h3>${escape(b.function)}</h3><i aria-hidden="true"></i><div>${l.map(r => `<a ${xpLink(r, "xp-node")}>${xpImg(r.role_id)}<span>${escape(r.role_name)}</span>${xpTags(r)}</a>`).join("")}</div></div>`).join("")}</div>`;
 }
+// Sơ đồ của một lĩnh vực: ảnh cửa ở giữa, nhóm nghề toả hai bên (nửa đầu bên phải). Dưới 1080px, CSS đưa về dạng hàng.
+function xpMind(list) {
+  const rows = branches.map(b => [b, list.filter(r => r.function_id === b.function_id)]).filter(([, l]) => l.length);
+  const cost = l => l.length + .8, total = rows.reduce((n, [, l]) => n + cost(l), 0);
+  let cut = 1, best = Infinity;
+  for (let i = 1, sum = 0; i < rows.length; i++) { sum += cost(rows[i - 1][1]); const gap = Math.abs(total - 2 * sum); if (gap < best) { best = gap; cut = i; } }
+  const [photo, at] = XP_DOORS[xp.ind] ?? [list[0].role_id, "50% 50%"];
+  const side = (part, cls) => `<div class="xp-side ${cls}">${part.map(([b, l]) => `<div class="xp-row"><h3>${escape(b.function)}</h3><i aria-hidden="true"></i><div>${l.map(r => `<a ${xpLink(r, "xp-node")}>${xpImg(r.role_id)}<span>${escape(r.role_name)}</span>${xpTags(r)}</a>`).join("")}</div></div>`).join("")}</div>`;
+  return `<div class="xp-map xp-mind"><svg class="xp-lines" aria-hidden="true"></svg><div class="xp-hub" aria-hidden="true" style="--at:${at}">${xpImg(photo, false)}<b>${escape(industryTabs[xp.ind])}</b><small>${list.length} nghề</small></div>${side(rows.slice(0, cut), "right")}${side(rows.slice(cut), "left")}</div>`;
+}
+// Vẽ nhánh cong theo vị trí thật của các ô; chạy lại khi khung đổi kích thước.
+function xpLines(map) {
+  const svg = map.querySelector(".xp-lines"), hub = map.querySelector(".xp-hub img");
+  if (!hub?.offsetWidth) { svg.innerHTML = ""; return; }
+  const o = map.getBoundingClientRect(), box = el => { const r = el.getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, y: r.top - o.top + r.height / 2 }; };
+  const curve = (x1, y1, x2, y2) => { const m = (x1 + x2) / 2; return `M${x1.toFixed(1)} ${y1.toFixed(1)}C${m.toFixed(1)} ${y1.toFixed(1)} ${m.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
+  const c = box(hub), w = Math.round(o.width), h = Math.round(o.height);
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML = [...map.querySelectorAll(".xp-row")].map(row => {
+    const right = row.parentElement.classList.contains("right"), g = box(row.querySelector("h3"));
+    const leaves = [...row.querySelectorAll(".xp-node img")].map(img => { const n = box(img); return curve(right ? g.r : g.l, g.y, right ? n.l : n.r, n.y); }).join("");
+    return `<g><path class="trunk" pathLength="1" d="${curve((c.l + c.r) / 2, c.y, right ? g.l : g.r, g.y)}"/><path class="twig" d="${leaves}"/></g>`;
+  }).join("");
+}
+const xpResize = new ResizeObserver(list => list.forEach(e => e.target.isConnected && xpLines(e.target)));
+function xpWatchMind() {
+  const map = document.querySelector("#xp-list .xp-mind");
+  if (map === xp.mind) return;
+  xpResize.disconnect();
+  xp.mind = map;
+  if (map) { xpResize.observe(map); document.fonts?.ready.then(() => map.isConnected && xpLines(map)); }
+}
+// Trỏ hoặc focus vào một nhóm: nhánh đó đậm lên, các nhánh khác nhạt đi.
+function xpFocusBranch(event) {
+  const map = event.target.closest?.(".xp-mind"), row = event.target.closest?.(".xp-row");
+  if (!xp.mind || (xp.mindRow ?? null) === ((map && row) || null)) return;
+  xp.mindRow = (map && row) || null;
+  const rows = [...xp.mind.querySelectorAll(".xp-row")], on = rows.indexOf(xp.mindRow);
+  xp.mind.classList.toggle("focus", on >= 0);
+  rows.forEach((r, i) => r.classList.toggle("on", i === on));
+  xp.mind.querySelectorAll(".xp-lines g").forEach((g, i) => g.classList.toggle("on", i === on));
+}
+document.addEventListener("pointerover", xpFocusBranch);
+document.addEventListener("focusin", xpFocusBranch);
 // Chỉ thay HTML khi có đổi, để giữ focus và không nháy ảnh.
 function xpSet(el, html) { if (el.xpHtml !== html) { el.xpHtml = html; el.innerHTML = html; } }
 
@@ -131,7 +175,8 @@ function xpPaintField() {
   const empty = xp.saved && !roles.some(isSaved)
     ? '<p class="xp-empty">Bạn chưa lưu nghề nào. Mở một nghề rồi bấm “Lưu nghề”.</p>'
     : '<p class="xp-empty">Chưa có nghề nào khớp. Thử một từ ngắn hơn, ví dụ "kế toán".</p>';
-  xpSet(xpEl("xp-list"), note + (!list.length ? empty : xp.view === "so-do" ? xpRows(list) : xpGrid(list.map(r => xpCard(r)))));
+  xpSet(xpEl("xp-list"), note + (!list.length ? empty : xp.view === "so-do" ? (global ? xpRows(list) : xpMind(list)) : xpGrid(list.map(r => xpCard(r)))));
+  xpWatchMind();
   xpSay(`${xpEl("xp-title").textContent}: ${list.length} nghề`);
 }
 function xpSay(text) { const el = xpEl("xp-live"); if (el.textContent !== text) el.textContent = text; }

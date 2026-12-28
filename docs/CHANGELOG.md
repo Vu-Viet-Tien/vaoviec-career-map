@@ -1,5 +1,9 @@
 # Changelog
 
+## 28/12/2026 · Khám phá: Sơ đồ toả nhánh
+- Nút Sơ đồ mở mindmap của lĩnh vực đang chọn: ảnh cửa ở giữa, nhóm nghề toả hai bên, mỗi nghề có ảnh tròn. Trỏ hoặc focus vào một nhóm thì nhánh đó đậm lên. Bấm nghề vẫn mở tấm xem nhanh.
+- Dưới 1080px, và khi tìm hoặc lọc trên cả sáu lĩnh vực, vẫn là dạng hàng. Mặc định vẫn là Thẻ.
+
 ## 28/12/2026 · Hồ sơ: thẻ nhân viên
 - Đầu trang là một thẻ nhân viên treo trước vách kính: ảnh bìa, ảnh đại diện, tên, ngành, trường. Bên cạnh là ba điểm mạnh lấy từ kinh nghiệm đã khai; hệ thống gợi ý mục có con số, người dùng đồng ý rồi mới hiện. Con số giữ nguyên văn.
 - Hai tab thay cho năm mục cuộn: Mọi người thấy (Bài làm nổi bật, Kinh nghiệm và thành tích, Năng lực) và Chỉ bạn thấy (việc tiếp theo, đánh giá nghề, bài đã nộp, tạo CV). Bài chưa đạt 2/4 chỉ chủ hồ sơ thấy, ảnh xám. Kinh nghiệm hiện đủ mọi mục, xếp ba cột. Năng lực gộp tên trùng nghĩa, đổi sang tiếng Việt.
