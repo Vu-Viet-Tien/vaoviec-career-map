@@ -5,7 +5,7 @@ import { createMascotSVG } from './nova-mascot.js';
 import { NovaAnimation } from './nova-animation.js';
 import { NovaSpeechBubble } from './nova-speech-bubble.js';
 import { NovaChatWindow } from './nova-chat-window.js';
-import { dress } from './nova-outfits.js';
+import { dress, wearJob } from './nova-outfits.js';
 import { ACTIONS, actionsFor } from './nova-actions.js';
 import { contextLines, greeting, changeLine } from './nova-lines.js';
 import * as wx from '../weather/weather-service.js';
@@ -81,6 +81,7 @@ class NovaAssistant {
     this.lastInteraction = Date.now();
     this.bubbles = 0;
     this.wear(wx.current);
+    this.dressForJob();
     addEventListener('vv:weather', e => this.wear(e.detail, e.previous));
     this.bind();
     this.restore();
@@ -89,6 +90,7 @@ class NovaAssistant {
 
   // Thay đồ theo thời tiết và ngày. Tắt hiệu ứng thời tiết thì VaVi về hình gốc.
   wear(s, previous) {
+    if (this.job) return;
     const occasion = wx.prefs.on ? wx.today() : '';
     const extras = [];
     if (s?.sunlit || (s?.outfit === 'hot' && s.day)) extras.push('nonla');
@@ -103,9 +105,27 @@ class NovaAssistant {
     if (this.bubbles < 4) { this.bubbles++; this.lastBubble = Date.now(); this.bubble.say(rainbow ? 'Tạnh mưa rồi, cầu vồng kìa! 🌈' : changeLine(s), 4200); }
   }
 
+  // Trong /workspace/<bài>: tìm nghề của bài rồi mặc đồ nghề. Trang khác không tải tủ đồ.
+  async dressForJob() {
+    const slug = location.pathname.match(/^\/workspace\/([\w-]+?)(?:\.html)?\/?$/)?.[1];
+    if (!slug) return;
+    try {
+      await Promise.all([import('/nghe/nghe-data.js'), import('/nghe/vavi-trang-phuc.js')]);
+      this.setJob(Object.keys(window.vvNghe).find(id => window.vvNghe[id].slug === slug));
+    } catch { /* không tải được tủ đồ: giữ đồ thời tiết */ }
+  }
+
+  // Mặc đồ theo nghề thay cho đồ thời tiết. Nghề chưa có trang phục hoặc roleId trống thì mặc lại theo thời tiết.
+  setJob(roleId) {
+    const parts = roleId ? window.vaviOutfit?.(roleId) : null;
+    this.job = parts ? roleId : null;
+    wearJob(this.root, 'nova-m', parts);
+    if (!parts) this.wear(wx.current);
+  }
+
   // Một hành động hợp thời tiết, tránh lặp lại hành động vừa làm.
   pickAction() {
-    if (!wx.prefs.on) return null;
+    if (!wx.prefs.on || this.job) return null; // các hành động này vẽ tay áo theo đồ thời tiết
     const all = actionsFor(wx.current);
     const fresh = all.filter(a => a !== this.lastAction);
     const list = fresh.length ? fresh : all;

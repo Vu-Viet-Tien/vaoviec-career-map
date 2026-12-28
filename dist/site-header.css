@@ -235,3 +235,7 @@ html[data-theme="dark"] .account-sync { color: #6ee7a8 !important; border-color:
 .site-header > .site-header-tools:not(:empty) { margin-inline-start: auto; }
 .site-header > .site-header-tools:empty + .theme-toggle { margin-inline-start: auto; }
 .site-header > .site-header-tools:not(:empty) ~ :is(.theme-toggle, .site-header-account) { margin-inline-start: 0 !important; }
+/* Trang mô phỏng trên điện thoại vẫn giữ menu trên cùng (không có thanh dưới): bớt mục Khám phá để không tràn ngang, trang đã có link "Quay lại Career Map". */
+@media (max-width: 440px) {
+  body:not(.has-bottomnav) .site-header-nav a:first-child { display: none; }
+}

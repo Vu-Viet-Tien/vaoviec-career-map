@@ -24,6 +24,9 @@
 .lg-def { padding: 12px 16px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-sm); background: var(--vv-surface); }
 .lg-def dt { margin: 0 0 4px; font-weight: 700; color: var(--vv-navy); }
 .lg-def dd { margin: 0; line-height: 1.6; color: var(--vv-ink); }
+.lg-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; font-size: 14.5px; }
+.lg-photos li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--vv-line); color: var(--vv-ink); }
+.lg-photos a { flex: none; max-width: 60%; overflow-wrap: anywhere; text-align: right; }
 html[data-theme="dark"] .lg-cards strong, html[data-theme="dark"] .lg-def dt, html[data-theme="dark"] .lg-table td:first-child { color: #e6edf8; }
 @media (max-width: 880px) {
   .lg-layout { grid-template-columns: 1fr; gap: 18px; }

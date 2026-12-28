@@ -131,3 +131,29 @@ export function dress(root, prefix, outfit = '', occasion = '', extras = []) {
     if (change && g.innerHTML) { void g.getBoundingClientRect(); g.classList.add('nv-new'); }
   }
 }
+
+// Đồ theo nghề (nghe/vavi-trang-phuc.js): cởi đồ thời tiết rồi gắn từng mảnh vào đúng khớp để đồ chuyển động theo tay và đầu.
+// parts = null thì chỉ gỡ đồ nghề; NovaAssistant mặc lại đồ thời tiết.
+export function wearJob(root, prefix, parts) {
+  const svg = root.querySelector('.nova-svg');
+  svg.querySelectorAll('.nv-job').forEach(g => g.remove());
+  dress(root, prefix);
+  root.classList.toggle('has-prop', !!parts?.hand);
+  if (!parts) return;
+  const $ = q => svg.querySelector(q);
+  const put = (html, parent, before = null) => {
+    if (!html) return;
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'nv-job');
+    g.innerHTML = html;
+    parent.insertBefore(g, before);
+  };
+  put(parts.torso, $('.nv-torso'));
+  for (const [side, k] of [['l', 'L'], ['r', 'R']]) {
+    put(parts['arm' + k], $(`.nv-arm-${side}`));
+    put(parts['fore' + k], $(`.nv-arm-${side} .nv-forearm`), $(`.nv-arm-${side} .nv-hand`));
+  }
+  put(parts.hand, $('.nv-arm-r .nv-hand'), $('.nv-arm-r .nv-hand').firstChild);
+  put(parts.neck, $('.nv-rig'), $('.nv-head-look'));
+  put(parts.head, $('.nv-head'));
+}

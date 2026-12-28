@@ -60,7 +60,14 @@ body:has(.hub-page:not([hidden])) {
 .hub-pill { display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 .hub-pill.ok { background: var(--vv-ok-bg); color: var(--vv-ok); }
 .hub-pill.warn { background: var(--vv-warn-bg); color: var(--vv-warn); }
-.hub-illus { display: block; width: 100%; height: auto; border-radius: 14px; }
+.hub-illus { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 16px; background: var(--tone-soft); isolation: isolate; }
+.hub-fresh .hub-star-float { display: grid; place-items: center; background: var(--vv-surface); box-shadow: 0 2px 8px #0b1f4d40; border-radius: 10px; }
+.hub-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.hub-illus::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #0b1f4d00 45%, #0b1f4d57); }
+.hub-vavi { position: absolute; z-index: 1; right: -3%; bottom: -5%; width: auto; height: 76%; filter: drop-shadow(0 3px 5px #0b1f4d61); transition: translate .25s var(--vv-ease); }
+.hub-illus.is-left::after { transform: scaleX(-1); }
+.hub-illus.is-left .hub-vavi { right: auto; left: -1%; }
+.hub-card:hover .hub-vavi { translate: 0 -4px; }
 
 .hub-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
@@ -75,17 +82,18 @@ body:has(.hub-page:not([hidden])) {
 .hub-link:hover { text-decoration: underline; }
 
 /* Thẻ đang làm: hình | nội dung | nút */
-.hub-active { grid-template-columns: 220px 1fr auto; }
+.hub-active { grid-template-columns: 248px 1fr auto; }
 .hub-active::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: var(--tone); }
-.hub-art { display: block; border-radius: 14px; }
-.hub-art:hover .hub-illus { transform: scale(1.02); }
-.hub-art .hub-illus { transition: transform .3s var(--vv-ease); }
+.hub-art { display: block; border-radius: 16px; }
 .hub-progress { height: 9px; margin-top: 14px; border-radius: 99px; background: color-mix(in srgb, var(--tone) 12%, var(--vv-bg)); overflow: hidden; max-width: 520px; }
 .hub-progress i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 70%, #fff), var(--tone)); transition: width .6s var(--vv-ease); }
 .hub-step { font-size: 14px; margin-top: 8px !important; color: var(--vv-ink) !important; font-weight: 550; }
 
-/* Thẻ đã nộp: điểm | nội dung | nút */
-.hub-done { grid-template-columns: auto 1fr; gap: 16px 18px; }
+/* Thẻ đã nộp: ảnh kèm vòng điểm | nội dung | nút */
+.hub-done-art { position: relative; }
+.hub-done-art .hub-score { --size: 56px; position: absolute; z-index: 2; top: -8px; left: -8px; box-shadow: 0 0 0 4px var(--vv-surface); }
+.hub-done-art:has(.is-left) .hub-score { left: auto; right: -8px; }
+.hub-done { grid-template-columns: 190px 1fr; gap: 16px 18px; }
 .hub-done .hub-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding-top: 14px; border-top: 1px dashed var(--vv-line); }
 .hub-done .hub-btn { padding: 9px 16px; font-size: 14px; }
 
@@ -158,7 +166,7 @@ body:has(.hub-page:not([hidden])) {
 
 /* ---------- Màn hẹp ---------- */
 @media (max-width: 860px) {
-  .hub-active { grid-template-columns: 150px 1fr; }
+  .hub-active { grid-template-columns: 190px 1fr; }
   .hub-active > .hub-btn { grid-column: 1 / -1; }
   .hub-grid.two { grid-template-columns: 1fr; }
 }
@@ -166,20 +174,20 @@ body:has(.hub-page:not([hidden])) {
   .hub-page { padding: 24px 16px 48px; }
   .hub-stats li { padding: 6px 11px; }
   .hub-active { grid-template-columns: 1fr; gap: 14px; }
-  .hub-art { max-width: 260px; }
-  .hub-done { grid-template-columns: auto 1fr; }
+  .hub-done { grid-template-columns: 1fr; }
   .hub-done .hub-actions { flex-wrap: wrap; }
   .hub-grid { grid-template-columns: 1fr; }
   .hub-section h2 .hub-more { margin-left: 0; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hub-card, .hub-btn, .hub-progress i, .hub-art .hub-illus { transition: none; }
+  .hub-card, .hub-btn, .hub-progress i, .hub-vavi { transition: none; }
+  .hub-card:hover .hub-vavi { translate: none; }
 }
 
 /* ---------- Chế độ tối ---------- */
 html[data-theme="dark"] body:has(.hub-page:not([hidden])) { background: radial-gradient(1100px 420px at 50% -120px, #13284d 0%, #0e1a33 45%, transparent 75%), var(--vv-bg); }
 html[data-theme="dark"] .hub-page { --vv-navy: #eef3fb; }
-html[data-theme="dark"] .hub-illus > rect:first-child { opacity: .9; }
+html[data-theme="dark"] .hub-photo { filter: brightness(.88); }
 html[data-theme="dark"] .hub-chip[style] { background: color-mix(in srgb, var(--tone) 22%, #0b1220); color: color-mix(in srgb, var(--tone) 55%, #fff); }
 html[data-theme="dark"] .filter-chip b, html[data-theme="dark"] .role-play { background: #12352a; }
 html[data-theme="dark"] .home-continue strong { color: #eef3fb; }
@@ -283,7 +291,12 @@ html[data-theme="dark"] .reviewer-avatar { box-shadow: 0 0 0 2px #0f1a30, 0 0 0 
 .hub-sections.is-list .hub-fresh-link .hub-start { grid-column: 3; grid-row: 1 / 4; align-self: center; white-space: nowrap; }
 .hub-sections.is-list .hub-fresh-link p { -webkit-line-clamp: 1; }
 .hub-sections.is-list .hub-star-float { top: 50%; translate: 0 -50%; right: 14px; }
+.hub-sections.is-list .hub-vavi, .hub-sections.is-list .hub-illus::after { display: none; }
+.hub-sections.is-list .hub-illus { border-radius: 12px; }
 .hub-sections.is-list .hub-done { grid-template-columns: auto 1fr auto; }
+.hub-sections.is-list .hub-done-art { display: flex; align-items: center; gap: 14px; }
+.hub-sections.is-list .hub-done-art .hub-art { width: 120px; }
+.hub-sections.is-list .hub-done-art .hub-score { position: relative; inset: auto; box-shadow: none; }
 .hub-sections.is-list .hub-done .hub-actions { grid-column: auto; padding-top: 0; border-top: 0; flex-wrap: wrap; justify-content: flex-end; }
 .hub-aside-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 34px; }
 .hub-panel { padding: 18px 18px 14px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-lg); background: var(--vv-surface); box-shadow: var(--vv-shadow-sm); }
@@ -327,6 +340,7 @@ html[data-theme="dark"] .pf-share-url input { background: #0f1729; border-color:
   .hub-sections.is-list .hub-active .hub-side { grid-column: 1 / -1; }
   .hub-sections.is-list .hub-fresh-link .hub-start { display: none; }
   .hub-sections.is-list .hub-done { grid-template-columns: auto 1fr; }
+  .hub-sections.is-list .hub-done-art .hub-art { width: 84px; }
   .hub-sections.is-list .hub-done .hub-actions { grid-column: 1 / -1; justify-content: flex-start; }
 }
 @media (max-width: 640px) {

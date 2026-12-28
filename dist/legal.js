@@ -1,8 +1,8 @@
 // Trang Điều khoản và Chính sách bảo mật (#/dieu-khoan), theo tab "chính sách & điều khoản" của tài liệu Flow 1+2 (bản biên tập 1.1, 12/12/2026).
-// #/dieu-khoan?muc=<id> cuộn tới mục tương ứng: dieu-khoan, du-lieu, quyen, chia-se, phi, an-toan, lien-he.
+// #/dieu-khoan?muc=<id> cuộn tới mục tương ứng: dieu-khoan, du-lieu, quyen, chia-se, phi, an-toan, lien-he, nguon-anh.
 const legalPage = (() => {
   const VERSION = "1.1", DATE = "12/12/2026", CONTACT = "nhiphamyen.work@gmail.com";
-  const TOC = [["dieu-khoan", "Điều khoản sử dụng"], ["du-lieu", "Dữ liệu và AI"], ["quyen", "Quyền của bạn"], ["chia-se", "Chia sẻ với doanh nghiệp"], ["phi", "Phí và hoàn tiền"], ["an-toan", "An toàn và khiếu nại"], ["lien-he", "Trợ giúp"]];
+  const TOC = [["dieu-khoan", "Điều khoản sử dụng"], ["du-lieu", "Dữ liệu và AI"], ["quyen", "Quyền của bạn"], ["chia-se", "Chia sẻ với doanh nghiệp"], ["phi", "Phí và hoàn tiền"], ["an-toan", "An toàn và khiếu nại"], ["lien-he", "Trợ giúp"], ["nguon-anh", "Nguồn ảnh"]];
   const sec = (id, n, title, body) => `<section class="lg-sec" id="lg-${id}" tabindex="-1" aria-labelledby="lg-h-${id}"><h2 id="lg-h-${id}"><span>${n}</span>${title}</h2>${body}</section>`;
   const def = (term, text) => `<div class="lg-def"><dt>${term}</dt><dd>${text}</dd></div>`;
 
@@ -102,6 +102,8 @@ const legalPage = (() => {
         <h3>Báo cáo mạo danh và lừa đảo</h3>
         <p>Khi nhận được lời mời tự nhận là đối tác của VAOVIEC., hãy kiểm tra tên doanh nghiệp, vị trí và kênh liên hệ trước khi gửi hồ sơ. Đừng gửi mã OTP, mật khẩu, ảnh thẻ ngân hàng hoặc chuyển khoản theo yêu cầu “giữ chỗ”. Khi báo sự việc, hãy kèm đường dẫn, thời điểm và ảnh chụp đã che thông tin riêng.</p>`)}
       ${sec("lien-he", "7", "Liên hệ", `<p>Hỗ trợ người dùng và quyền riêng tư: <a href="mailto:${CONTACT}">${CONTACT}</a></p>`)}
+      ${sec("nguon-anh", "8", "Nguồn ảnh", `<p>Ảnh minh họa nghề ở Workspace do các tác giả sau chia sẻ trên Unsplash. Người trong ảnh không liên quan tới VAOVIEC.</p>
+        <ul class="lg-photos">${roles.filter(r => window.vvNghe?.[r.role_id]).map(r => { const p = vvNghe[r.role_id]; return `<li><span>${escape(r.role_name)}</span><a href="${escape(p.page)}" target="_blank" rel="noopener" aria-label="Ảnh nghề ${escape(r.role_name)} của @${escape(p.author)} trên Unsplash">@${escape(p.author)}</a></li>`; }).join("")}</ul>`)}
       </div>
     </div>`;
 

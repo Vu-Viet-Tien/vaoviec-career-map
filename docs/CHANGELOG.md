@@ -1,5 +1,14 @@
 # Changelog
 
+## 28/12/2026 · Ảnh thật cho 83 nghề, VaVi mặc đồ theo nghề
+- Workspace: thẻ Đang thực hiện, Đã nộp và Có thể thử dùng ảnh nghề kèm VaVi mặc đồ nghề, lưu tại `dist/nghe`. Bỏ hình vẽ cũ (khoảng 70 nghề dùng chung hình 3 thẻ ứng viên).
+- Trong trang mô phỏng, VaVi mặc đồ của nghề đó thay cho đồ thời tiết. Nghề chưa có đồ thì giữ đồ thời tiết.
+- Điện thoại: đầu trang mô phỏng hết tràn ngang (ẩn mục Khám phá ở màn hình hẹp), VaVi không còn bị cắt.
+- Thêm mục Nguồn ảnh ở trang Điều khoản. Thêm nghề mới: cập nhật `docs/anh-nghe/anh-nghe.json`, chạy `tai-anh.mjs` rồi `tao-du-lieu.mjs`.
+
+## 28/12/2026 · Trả lại kiểu ba nút bắt đầu cũ, chỉ còn tên
+- Nền trắng, viền mảnh và biểu tượng nét xanh như trước cho hợp cảnh văn phòng; bỏ dòng mô tả, giữ cỡ gọn. Thanh "làm dở" cùng viền với ba nút.
+
 ## 28/12/2026 · Thanh điều hướng dưới trên điện thoại
 - Bốn nút trải đều cả thanh (trước chừa trống một ô bên phải) và thanh nằm sát đáy màn hình.
 
