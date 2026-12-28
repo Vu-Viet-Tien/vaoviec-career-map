@@ -142,7 +142,8 @@ class NovaAssistant {
         this.slotSize.observe(this.slot);
       }
     }
-    const role = d?.role ?? null;
+    // Trang Hồ sơ (profile.js) chỉ chọn trang phục, không có chỗ đứng: { page, role }.
+    const role = d?.role ?? (window.vvDesk?.page && !window.vvDesk.page.hidden ? window.vvDesk.role : null);
     if (role !== (this.deskRole ?? null)) {
       this.deskRole = role;
       if (!role) this.setJob(null);

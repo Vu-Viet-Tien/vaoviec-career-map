@@ -403,6 +403,12 @@ const flows = (() => {
     </details>`;
   // Công tắc chia sẻ hồ sơ với nhà tuyển dụng (tab "chỗ tick đồng ý" mục 3): mặc định tắt, dùng chung trạng thái ở mọi nơi.
   const shareOn = () => !!read(SHARE_KEY, {})?.on;
+  // Chưa từng chọn: trang Hồ sơ hỏi xác nhận trước khi bật lần đầu.
+  const shareChosen = () => read(SHARE_KEY, null) != null;
+  function setShare(on) {
+    write(SHARE_KEY, { on, at: Date.now() });
+    window.vvToast?.(on ? "Đã bật chia sẻ hồ sơ tuyển dụng với nhóm nhà tuyển dụng đối tác." : "Đã tắt chia sẻ. Đối tác không còn xem được hồ sơ của bạn trên VAOVIEC.", "success", 4200);
+  }
   function shareToggle() {
     const on = shareOn(), signed = typeof readAccount === "function" && !!readAccount()?.id;
     return `<div class="cm-share"><button type="button" role="switch" aria-checked="${on}" class="cm-switch" data-cm="share" aria-labelledby="cm-share-l" aria-describedby="cm-share-d"><i aria-hidden="true"></i></button>
@@ -1141,9 +1147,8 @@ const flows = (() => {
     if (cm === "mapview") { location.hash = "#/career-map?for-you"; return; }
     if (cm === "share") {
       const on = !shareOn();
-      write(SHARE_KEY, { on, at: Date.now() });
+      setShare(on);
       document.querySelectorAll('[data-cm="share"]').forEach(b => b.setAttribute("aria-checked", String(on)));
-      window.vvToast?.(on ? "Đã bật chia sẻ hồ sơ tuyển dụng với nhóm nhà tuyển dụng đối tác." : "Đã tắt chia sẻ. Đối tác không còn xem được hồ sơ của bạn trên VAOVIEC.", "success", 4200);
       const box = t.closest(".cm-share"); if (box) { const main = box.closest("main"); box.outerHTML = shareToggle(); main?.querySelector('.cm-share [data-cm="share"]')?.focus(); }
       return;
     }
@@ -1215,20 +1220,16 @@ const flows = (() => {
     window.vvToast?.(ui.step === "interest" ? "Đã điền sẵn sở thích từ trắc nghiệm. Kiểm tra rồi bấm Xem nghề dành cho bạn." : "Đã điền sẵn sở thích từ trắc nghiệm. Thêm CV hoặc vài trải nghiệm để phân tích.", "success", 4200);
   }
   // Hành trình nghề nghiệp trên trang Hồ sơ (profile.js). Tách rõ ba nguồn: tự khai, AI suy ra, đã làm được.
-  // Tên năng lực do AI trả về đôi khi là tiếng Anh: đổi sang tiếng Việt khi hiện, dữ liệu đã lưu giữ nguyên.
-  const COMP_VI = {
-    "academic achievement": "Thành tích học tập", "mathematical problem solving": "Giải quyết bài toán", "leadership": "Lãnh đạo", "project management": "Quản lý dự án", "algorithm design": "Thiết kế thuật toán",
-    "problem solving": "Giải quyết vấn đề", "critical thinking": "Tư duy phản biện", "analytical thinking": "Tư duy phân tích", "communication": "Giao tiếp", "teamwork": "Làm việc nhóm", "collaboration": "Phối hợp", "data analysis": "Phân tích dữ liệu",
-    "software development": "Phát triển phần mềm", "programming": "Lập trình", "system design": "Thiết kế hệ thống", "research": "Nghiên cứu", "presentation": "Thuyết trình", "time management": "Quản lý thời gian", "team leadership": "Dẫn dắt nhóm", "negotiation": "Đàm phán", "planning": "Lập kế hoạch", "creativity": "Sáng tạo", "adaptability": "Khả năng thích nghi", "customer service": "Chăm sóc khách hàng"
-  };
   function journeyData() {
     const d = data(), a = d.analysis?.confirmed === false ? null : d.analysis, bg = d.input?.bg ?? {};
     // Chưa phân tích hồ sơ: dùng thẳng các trải nghiệm người dùng đã nhập.
-    const exps = a?.items?.length ? a.items.map(i => i.text) : (bg.exps ?? []).map(x => [x.role, x.org].filter(Boolean).join(" · ") || x.did);
+    // rows: từng mục kèm tiêu đề, nơi, loại để trang Hồ sơ xếp cột. Thứ tự và chữ giữ như dữ liệu đã lưu.
+    const rows = (a?.items?.length ? a.items.map(i => ({ kind: i.kind ?? "", title: i.title ?? "", org: i.org ?? "", text: i.text ?? "" }))
+      : (bg.exps ?? []).map(x => ({ kind: typeLabel(x.type), title: x.role ?? "", org: x.org ?? "", text: x.did || [x.role, x.org].filter(Boolean).join(" · ") }))).filter(r => r.text || r.title);
     const r = cached();
     return {
-      self: [...exps, ...(bg.strengths ?? []).map(g => `Thế mạnh: ${groupName(g)}`)].filter(Boolean),
-      inferred: [...new Set((a?.items ?? []).flatMap(i => i.competencies ?? []).map(c => COMP_VI[norm(c)] ?? c))],
+      rows, strengths: (bg.strengths ?? []).map(groupName),
+      inferred: [...new Set((a?.items ?? []).flatMap(i => i.competencies ?? []))],
       hasBasis: !!d.input?.bg, picks: r?.list.filter(x => x.tier).map(x => x.role) ?? []
     };
   }
@@ -1240,6 +1241,6 @@ const flows = (() => {
   }
   const forYou = () => status() === "ready" ? cached() : null;
   const fitOf = role => forYou()?.list.find(x => x.role === role) ?? null;
-  return { status, forYou, fitOf, reason, whyList, competencyHtml, rulesHtml, tierName, TIERS, statusLabel, majorsOf, render: route, renderTry, renderJourney, roleBanner, compute, tierOf, tierClass, paintMap, prefill, journeyData, shareToggle };
+  return { status, forYou, fitOf, reason, whyList, competencyHtml, rulesHtml, tierName, TIERS, statusLabel, majorsOf, render: route, renderTry, renderJourney, roleBanner, compute, tierOf, tierClass, paintMap, prefill, journeyData, shareToggle, shareOn, shareChosen, setShare };
 })();
 window.flows = flows;

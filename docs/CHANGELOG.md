@@ -1,5 +1,13 @@
 # Changelog
 
+## 28/12/2026 · Hồ sơ: thẻ nhân viên
+- Đầu trang là một thẻ nhân viên treo trước vách kính: ảnh bìa, ảnh đại diện, tên, ngành, trường. Bên cạnh là ba điểm mạnh lấy từ kinh nghiệm đã khai; hệ thống gợi ý mục có con số, người dùng đồng ý rồi mới hiện. Con số giữ nguyên văn.
+- Hai tab thay cho năm mục cuộn: Mọi người thấy (Bài làm nổi bật, Kinh nghiệm và thành tích, Năng lực) và Chỉ bạn thấy (việc tiếp theo, đánh giá nghề, bài đã nộp, tạo CV). Bài chưa đạt 2/4 chỉ chủ hồ sơ thấy, ảnh xám. Kinh nghiệm hiện đủ mọi mục, xếp ba cột. Năng lực gộp tên trùng nghĩa, đổi sang tiếng Việt.
+- Công tắc cho nhà tuyển dụng đối tác dùng chung lựa chọn cũ; lần đầu bật phải xem phạm vi rồi xác nhận.
+- Xem như nhà tuyển dụng ghi rõ chỗ khác với liên kết chia sẻ. Nội dung liên kết chia sẻ không đổi.
+- Bỏ khỏi trang: danh sách đang làm (đã có ở Workspace), ô số liệu, Nghề nên thử tiếp. `?muc=` cũ vẫn mở đúng mục; `?muc=bai-lam` chuyển sang Workspace.
+- Mã ở `profile.js`, phần xếp chữ ở `profile-data.js`. Đề bài: `docs/redesign-ho-so`.
+
 ## 28/12/2026 · Workspace: bàn làm việc
 - Đầu trang là một bàn làm việc: màn hình lớn hiện bài gần nhất với một nút chính (Làm tiếp, Sửa và nộp lại, Thử bài này hoặc Bắt đầu), chồng ảnh các bài đang dở bên trái, VaVi đứng bên phải mặc đồ của nghề đang mở. Mã ở `desk.js`, kiểu ở `desk.css`.
 - Bốn tab Đang làm, Đã nộp, Chưa thử, Yêu thích, kèm tìm kiếm, lĩnh vực và nút Lọc (chế độ, đã lưu trữ). Trạng thái nằm trên đường dẫn; `?tab=thu-vien` giữ nguyên.

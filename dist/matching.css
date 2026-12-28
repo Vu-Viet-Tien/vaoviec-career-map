@@ -249,7 +249,6 @@ b.cm-tag-tier { font-size: 12px; padding: 1px 7px; }
 .cm-analysis[open] > summary { margin-bottom: 12px; }
 /* Công tắc chia sẻ hồ sơ với nhà tuyển dụng */
 .cm-share { display: flex; gap: 14px; align-items: flex-start; margin: 18px 0; padding: 14px 18px; border: 1px solid var(--vv-line); border-radius: var(--vv-r-md); background: var(--vv-surface); }
-.ps-aside .cm-share { margin: 0; }
 .cm-share strong { color: var(--vv-navy); }
 .cm-share p { margin: 2px 0 4px !important; color: var(--vv-ink) !important; line-height: 1.5; }
 .cm-share small { display: block; color: var(--vv-muted); font-size: 13px; line-height: 1.5; }
