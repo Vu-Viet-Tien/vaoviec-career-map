@@ -2,7 +2,8 @@
 
 ## 28/12/2026 · Khám phá: Sơ đồ toả nhánh
 - Nút Sơ đồ mở mindmap của lĩnh vực đang chọn: ảnh cửa ở giữa, nhóm nghề toả hai bên, mỗi nghề có ảnh tròn. Trỏ hoặc focus vào một nhóm thì nhánh đó đậm lên. Bấm nghề vẫn mở tấm xem nhanh.
-- Dưới 1080px, và khi tìm hoặc lọc trên cả sáu lĩnh vực, vẫn là dạng hàng. Mặc định vẫn là Thẻ.
+- Bấm một cửa lĩnh vực thì mở Sơ đồ và trượt xuống đó. Sơ đồ là kiểu xem mặc định; ai đã chọn Thẻ thì lần sau vào vẫn là Thẻ. Đường dẫn luôn ghi `xem=so-do` hoặc `xem=the`.
+- Dưới 1080px, sơ đồ chạy dọc: thân bên trái, chạm vào nhóm nghề để mở nhánh, nhóm đầu mở sẵn. Khi tìm hoặc lọc trên cả sáu lĩnh vực vẫn là dạng hàng.
 
 ## 28/12/2026 · Hồ sơ: thẻ nhân viên
 - Đầu trang là một thẻ nhân viên treo trước vách kính: ảnh bìa, ảnh đại diện, tên, ngành, trường. Bên cạnh là ba điểm mạnh lấy từ kinh nghiệm đã khai; hệ thống gợi ý mục có con số, người dùng đồng ý rồi mới hiện. Con số giữ nguyên văn.

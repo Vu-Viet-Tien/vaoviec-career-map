@@ -1,6 +1,6 @@
 // Trang Khám phá (#/career-map): mỗi lĩnh vực là một cánh cửa (docs/redesign-kham-pha).
 // Nạp TRƯỚC app.js; dùng roles, branches, missions, matchesRole, missionActions, flows, mapX… khi được gọi.
-// Trạng thái nằm trên URL: ?linh-vuc=&nhom=&q=&xem=so-do&da-luu&ky-nang=&cong-cu=&nganh=, hoặc ?for-you.
+// Trạng thái nằm trên URL: ?linh-vuc=&nhom=&q=&xem=so-do|the&da-luu&ky-nang=&cong-cu=&nganh=, hoặc ?for-you.
 const XP_DOORS = { // ảnh cửa và điểm giữ khung để không cắt mất mặt người
   HR: ["HR_003", "97% 50%"], MKT: ["MKT_001", "78% 50%"], FIN: ["FIN_007", "46% 50%"],
   OPS: ["OPS_012", "72% 50%"], SC: ["SC_002", "48% 50%"], DATA: ["DATA_002", "38% 50%"]
@@ -9,13 +9,14 @@ const XP_DEFAULT = "MKT";
 const XP_VIEW_KEY = "vaoviec-explore-view";
 const XP_PER_TIER = 4;
 const XP_PHONE = matchMedia("(max-width: 860px)");
+const XP_WIDE = matchMedia("(min-width: 1080px)"); // đủ rộng để sơ đồ toả hai bên; hẹp hơn thì sơ đồ chạy dọc
 const xp = { ind: XP_DEFAULT, fn: "", q: "", view: "the", saved: false, skill: "", you: false, tier: "", all: false, ready: false, scroll: null };
 const xpEl = id => document.getElementById(id);
 const xpIcon = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const xpImg = (id, lazy = true) => `<img src="/nghe/${id}.webp" alt="" width="880" height="587"${lazy ? ' loading="lazy"' : ""} decoding="async" onerror="this.remove()">`;
 
 // ---------- Trạng thái và đường dẫn ----------
-const xpStoredView = () => { try { return localStorage.getItem(XP_VIEW_KEY) === "so-do" ? "so-do" : "the"; } catch { return "the"; } };
+const xpStoredView = () => { try { return localStorage.getItem(XP_VIEW_KEY) === "the" ? "the" : "so-do"; } catch { return "so-do"; } };
 const xpFiltering = () => !!(xp.saved || normalize(xp.skill) || window.mapX?.active());
 const xpGlobal = () => !!normalize(xp.q) || xpFiltering(); // tìm và lọc chạy trên toàn bộ lĩnh vực
 function xpRead(route) {
@@ -24,7 +25,7 @@ function xpRead(route) {
   xp.ind = industries.has(ind) ? ind : XP_DEFAULT;
   xp.fn = branches.some(b => b.industry_id === xp.ind && b.function_id === fn) ? fn : "";
   xp.q = p.get("q") ?? "";
-  xp.view = p.get("xem") === "so-do" ? "so-do" : xpStoredView();
+  xp.view = ["so-do", "the"].includes(p.get("xem")) ? p.get("xem") : xp.fn ? "the" : xpStoredView();
   xp.saved = p.has("da-luu");
   xp.skill = p.get("ky-nang") ?? "";
   window.mapX?.set({ tool: p.get("cong-cu") ?? "", major: p.get("nganh") ?? "" });
@@ -34,7 +35,7 @@ function xpUrl() {
   const f = window.mapX?.filters() ?? {}, out = [];
   const add = (k, v) => { if (v) out.push(k + "=" + encodeURIComponent(v)); };
   add("linh-vuc", xp.ind); add("nhom", xp.fn); add("q", xp.q.trim());
-  if (xp.view === "so-do") add("xem", "so-do");
+  add("xem", xp.view);
   if (xp.saved) out.push("da-luu");
   add("ky-nang", xp.skill.trim()); add("cong-cu", f.tool); add("nganh", f.major);
   return careerMapPath + "?" + out.join("&");
@@ -79,15 +80,18 @@ function xpRows(list) {
   const rows = branches.map(b => [b, list.filter(r => r.function_id === b.function_id)]).filter(([, l]) => l.length);
   return `<div class="xp-map">${rows.map(([b, l]) => `<div class="xp-row"><h3>${escape(b.function)}</h3><i aria-hidden="true"></i><div>${l.map(r => `<a ${xpLink(r, "xp-node")}>${xpImg(r.role_id)}<span>${escape(r.role_name)}</span>${xpTags(r)}</a>`).join("")}</div></div>`).join("")}</div>`;
 }
-// Sơ đồ của một lĩnh vực: ảnh cửa ở giữa, nhóm nghề toả hai bên (nửa đầu bên phải). Dưới 1080px, CSS đưa về dạng hàng.
+// Sơ đồ của một lĩnh vực. Màn hình rộng: ảnh cửa ở giữa, nhóm nghề toả hai bên (nửa đầu bên phải).
+// Hẹp hơn: thân chạy dọc bên trái, chạm vào nhóm nghề để mở nhánh, nhóm đầu mở sẵn.
 function xpMind(list) {
   const rows = branches.map(b => [b, list.filter(r => r.function_id === b.function_id)]).filter(([, l]) => l.length);
   const cost = l => l.length + .8, total = rows.reduce((n, [, l]) => n + cost(l), 0);
   let cut = 1, best = Infinity;
   for (let i = 1, sum = 0; i < rows.length; i++) { sum += cost(rows[i - 1][1]); const gap = Math.abs(total - 2 * sum); if (gap < best) { best = gap; cut = i; } }
   const [photo, at] = XP_DOORS[xp.ind] ?? [list[0].role_id, "50% 50%"];
-  const side = (part, cls) => `<div class="xp-side ${cls}">${part.map(([b, l]) => `<div class="xp-row"><h3>${escape(b.function)}</h3><i aria-hidden="true"></i><div>${l.map(r => `<a ${xpLink(r, "xp-node")}>${xpImg(r.role_id)}<span>${escape(r.role_name)}</span>${xpTags(r)}</a>`).join("")}</div></div>`).join("")}</div>`;
-  return `<div class="xp-map xp-mind"><svg class="xp-lines" aria-hidden="true"></svg><div class="xp-hub" aria-hidden="true" style="--at:${at}">${xpImg(photo, false)}<b>${escape(industryTabs[xp.ind])}</b><small>${list.length} nghề</small></div>${side(rows.slice(0, cut), "right")}${side(rows.slice(cut), "left")}</div>`;
+  const wide = XP_WIDE.matches;
+  const head = (b, l) => wide ? `<h3>${escape(b.function)}</h3>` : `<h3><button type="button" data-branch aria-expanded="${b === rows[0][0]}">${escape(b.function)}<small aria-label="${l.length} nghề">${l.length}</small>${xpIcon('<path d="m6 9 6 6 6-6"/>')}</button></h3>`;
+  const side = (part, cls) => `<div class="xp-side ${cls}">${part.map(([b, l]) => `<div class="xp-row">${head(b, l)}<div${wide || b === rows[0][0] ? "" : " hidden"}>${l.map(r => `<a ${xpLink(r, "xp-node")}>${xpImg(r.role_id)}<span>${escape(r.role_name)}</span>${xpTags(r)}</a>`).join("")}</div></div>`).join("")}</div>`;
+  return `<div class="xp-map xp-mind ${wide ? "wide" : "tall"}"><svg class="xp-lines" aria-hidden="true"></svg><div class="xp-hub" aria-hidden="true" style="--at:${at}">${xpImg(photo, false)}<b>${escape(industryTabs[xp.ind])}</b><small>${list.length} nghề</small></div>${side(rows.slice(0, cut), "right")}${side(rows.slice(cut), "left")}</div>`;
 }
 // Vẽ nhánh cong theo vị trí thật của các ô; chạy lại khi khung đổi kích thước.
 function xpLines(map) {
@@ -97,12 +101,18 @@ function xpLines(map) {
   const curve = (x1, y1, x2, y2) => { const m = (x1 + x2) / 2; return `M${x1.toFixed(1)} ${y1.toFixed(1)}C${m.toFixed(1)} ${y1.toFixed(1)} ${m.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
   const c = box(hub), w = Math.round(o.width), h = Math.round(o.height);
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const wide = map.classList.contains("wide"), x = (c.l + c.r) / 2;
+  const elbow = (x1, y1, x2, y2) => { const k = Math.min(14, x2 - x1, Math.max(0, y2 - y1)); return `M${x1.toFixed(1)} ${y1.toFixed(1)}V${(y2 - k).toFixed(1)}Q${x1.toFixed(1)} ${y2.toFixed(1)} ${(x1 + k).toFixed(1)} ${y2.toFixed(1)}H${x2.toFixed(1)}`; };
   svg.innerHTML = [...map.querySelectorAll(".xp-row")].map(row => {
-    const right = row.parentElement.classList.contains("right"), g = box(row.querySelector("h3"));
-    const leaves = [...row.querySelectorAll(".xp-node img")].map(img => { const n = box(img); return curve(right ? g.r : g.l, g.y, right ? n.l : n.r, n.y); }).join("");
-    return `<g><path class="trunk" pathLength="1" d="${curve((c.l + c.r) / 2, c.y, right ? g.l : g.r, g.y)}"/><path class="twig" d="${leaves}"/></g>`;
+    const right = row.parentElement.classList.contains("right"), g = box(row.querySelector("h3")), imgs = [...row.querySelectorAll(".xp-node img")].filter(n => n.offsetWidth).map(box);
+    const trunk = wide ? curve(x, c.y, right ? g.l : g.r, g.y) : elbow(x, c.y, g.l, g.y);
+    const twig = imgs.map(n => wide ? curve(right ? g.r : g.l, g.y, right ? n.l : n.r, n.y) : elbow(g.l + 20, g.y, n.l, n.y)).join("");
+    return `<g><path class="trunk" pathLength="1" d="${trunk}"/><path class="twig" d="${twig}"/></g>`;
   }).join("");
+  // Nhánh chỉ chạy ra ở lần vẽ đầu, không chạy lại khi đổi kích thước hoặc mở nhóm.
+  if (!map.dataset.drawn) { map.dataset.drawn = "1"; setTimeout(() => map.classList.add("drawn"), 900); }
 }
+XP_WIDE.addEventListener("change", () => { if (xp.ready && !explore.hidden) xpPaint(); });
 const xpResize = new ResizeObserver(list => list.forEach(e => e.target.isConnected && xpLines(e.target)));
 function xpWatchMind() {
   const map = document.querySelector("#xp-list .xp-mind");
@@ -114,7 +124,7 @@ function xpWatchMind() {
 // Trỏ hoặc focus vào một nhóm: nhánh đó đậm lên, các nhánh khác nhạt đi.
 function xpFocusBranch(event) {
   const map = event.target.closest?.(".xp-mind"), row = event.target.closest?.(".xp-row");
-  if (!xp.mind || (xp.mindRow ?? null) === ((map && row) || null)) return;
+  if (!xp.mind?.classList.contains("wide") || (xp.mindRow ?? null) === ((map && row) || null)) return;
   xp.mindRow = (map && row) || null;
   const rows = [...xp.mind.querySelectorAll(".xp-row")], on = rows.indexOf(xp.mindRow);
   xp.mind.classList.toggle("focus", on >= 0);
@@ -238,8 +248,9 @@ function xpPaintYou() {
   xpSay(`Dành cho bạn: ${recs.length} nghề`);
 }
 // Phần gợi ý nằm dưới sáu cánh cửa: cuộn tới để thấy ngay.
-function xpToYou(behavior) {
-  scrollTo({ top: xpEl("xp-foryou").getBoundingClientRect().top + scrollY - 84, behavior });
+function xpToEl(id) {
+  const top = xpEl(id).getBoundingClientRect().top + scrollY - 84;
+  scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
 }
 function xpRules() {
   const r = window.flows.forYou(), q = r.bg.q ?? {}, items = r.a.items?.length ?? 0;
@@ -359,7 +370,16 @@ document.addEventListener("click", event => {
   }
   const b = t.closest("button");
   if (!b) return;
-  if (b.dataset.door) return xpGo({ ...XP_CLEAR, ind: b.dataset.door, fn: "", you: false });
+  if (b.dataset.door) { // cửa dẫn thẳng xuống sơ đồ của lĩnh vực đó
+    xpGo({ ...XP_CLEAR, ind: b.dataset.door, fn: "", you: false, view: "so-do" });
+    return xpToEl("xp-field");
+  }
+  if (b.dataset.branch != null) {
+    const leaves = b.closest(".xp-row").lastElementChild, open = leaves.hidden;
+    leaves.hidden = !open;
+    b.setAttribute("aria-expanded", String(open));
+    return xpLines(b.closest(".xp-mind"));
+  }
   if (b.dataset.fn != null) return xpGo({ fn: b.dataset.fn });
   if (b.dataset.view) {
     try { localStorage.setItem(XP_VIEW_KEY, b.dataset.view); } catch { /* chặn lưu: chỉ không nhớ cho lần sau */ }
@@ -367,7 +387,7 @@ document.addEventListener("click", event => {
   }
   if (b.id === "xp-you") {
     xpGo(xp.you ? { you: false } : { ...XP_CLEAR, you: true });
-    if (xp.you) xpToYou(matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
+    if (xp.you) xpToEl("xp-foryou");
     return;
   }
   if (b.id === "saved-filter") return xpGo({ saved: !xp.saved });
