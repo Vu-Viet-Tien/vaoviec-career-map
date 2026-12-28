@@ -1688,37 +1688,15 @@ search.addEventListener("input", renderTree);
 window.addEventListener("hashchange", render);
 render();
 
-// Product Journey (tab "Sửa hiển thị" 13/12): mỗi giai đoạn hiện dần khi cuộn tới (một lần mỗi lượt xem);
-// đường timeline tô xanh theo tiến độ cuộn, nút số chuyển sang nền xanh khi đường đi qua.
+// Mục "Cách VAOVIEC hoạt động" (how.css): từng ô hiện dần khi cuộn tới, một lần mỗi lượt xem.
 (() => {
-  const sec = document.querySelector("#how.pj");
-  if (!sec) return;
-  sec.classList.add("pj-anim");
-  const steps = [...sec.querySelectorAll(".pj-step")];
-  const fill = sec.querySelector(".pj-track i");
+  const sec = document.querySelector("#how.hw");
+  if (!sec || !window.IntersectionObserver) return;
+  sec.classList.add("hw-anim");
   const io = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-  }, { threshold: .3, rootMargin: "0px 0px -8% 0px" });
-  steps.forEach(s => io.observe(s));
-  [sec.querySelector(".pj-close"), ...sec.querySelectorAll(".pj-eyebrow, #pj-title, .pj-sub")].forEach(el => el && io.observe(el));
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    if (sec.hidden || !sec.offsetParent) return;
-    const track = fill.parentElement.getBoundingClientRect();
-    const mark = innerHeight * .6;
-    const p = Math.min(1, Math.max(0, (mark - track.top) / track.height));
-    fill.style.transform = `scaleY(${p})`;
-    steps.forEach(s => {
-      const n = s.querySelector(".pj-node").getBoundingClientRect();
-      s.classList.toggle("is-on", n.top + n.height / 2 <= mark);
-    });
-  };
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
-  addEventListener("hashchange", () => setTimeout(update, 60));
-  update();
+  }, { threshold: .2 });
+  sec.querySelectorAll(".hw-tile").forEach(t => io.observe(t));
 })();
 
 // Feedback 19/11: "Đã rà soát chuyên môn · Xem chi tiết" mở/thu thẻ người rà soát.

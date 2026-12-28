@@ -34,7 +34,7 @@
 <script src="/hero-door.js" defer></script><script src="./subnav.js" defer></script>
 <link rel="stylesheet" href="/nova/nova.css">
 <script type="module" src="/nova/nova-assistant.js"></script>
-<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./profile.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./community.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./guide.css"><link rel="stylesheet" href="./support.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"><link rel="stylesheet" href="/weather/hero-weather.css"><link rel="stylesheet" href="/hero-door.css"><script type="module" src="/weather/hero-weather.js"></script></head>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="./hub.css"><link rel="stylesheet" href="./profile.css"><link rel="stylesheet" href="./apply.css"><link rel="stylesheet" href="./practice.css"><link rel="stylesheet" href="./matching.css"><link rel="stylesheet" href="./legal.css"><link rel="stylesheet" href="/discuss.css"><link rel="stylesheet" href="./community.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./guide.css"><link rel="stylesheet" href="./support.css"><link rel="stylesheet" href="./map-extras.css"><link rel="stylesheet" href="/ux.css"><link rel="stylesheet" href="/theme-dark.css"><link rel="stylesheet" href="/weather/hero-weather.css"><link rel="stylesheet" href="/hero-door.css"><link rel="stylesheet" href="/how.css"><script type="module" src="/weather/hero-weather.js"></script></head>
 <body>
 <header class="site-header"></header>
 <main id="home">
@@ -85,83 +85,63 @@
   <canvas class="vv-spark" aria-hidden="true"></canvas>
   <div class="vv-controls" hidden><button type="button">Bỏ qua</button></div>
 </main>
-<!-- Tab "Sửa hiển thị" 13/12: gộp "đồng hành" và "Cách VAOVIEC hoạt động" thành một Product Journey dạng timeline dọc. -->
-<section id="how" class="pj home-only" aria-labelledby="pj-title">
-  <div class="pj-inner">
-    <p class="pj-eyebrow">Cách VAOVIEC hoạt động</p>
-    <h2 id="pj-title">Từ hiểu nghề đến <span>làm được việc.</span></h2>
-    <p class="pj-sub">Một hành trình, từ nền tảng của bạn đến minh chứng năng lực.</p>
-    <ol class="pj-steps">
-      <li class="pj-track" aria-hidden="true"><i></i></li>
-      <li class="pj-step">
-        <span class="pj-node" aria-hidden="true">01</span>
-        <div class="pj-text">
-          <p class="pj-kicker">Khám phá nghề phù hợp</p>
-          <h3>Bản đồ nghề nghiệp</h3>
+<!-- 28/12: lưới ô lớn thay cho dòng thời gian 1-2-3 (how.css). -->
+<section id="how" class="hw home-only" aria-labelledby="hw-title">
+  <div class="hw-inner">
+    <h2 id="hw-title">Từ hiểu nghề đến <span>làm được việc.</span></h2>
+    <p class="hw-sub">Một hành trình, từ nền tảng của bạn đến minh chứng năng lực.</p>
+    <div class="hw-grid">
+      <article class="hw-tile hw-map">
+        <div class="hw-copy">
+          <h3><a href="#/career-map?for-you">Bản đồ nghề nghiệp</a></h3>
           <p>Tìm những hướng đi phù hợp với nền tảng và sở thích của bạn.</p>
+          <ul class="hw-key" aria-label="Ba nhóm nghề gợi ý"><li class="best"><i></i>Best-fit</li><li class="near"><i></i>Adjacent</li><li class="far"><i></i>Stretch</li></ul>
         </div>
-        <figure class="pj-art pj-map" aria-label="Minh hoạ bản đồ nghề: từ hồ sơ của bạn mở ra ba nhóm Best-fit, Adjacent, Stretch và các nghề gợi ý">
-          <span class="pj-art-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.2 4.4.3-3.4 2.8 1.1 4.3L8 10.7l-3.7 2.4 1.1-4.3L2 6l4.4-.3z"/></svg>Dành cho bạn</span>
-          <svg viewBox="0 0 400 230" aria-hidden="true" focusable="false">
-            <g class="pj-lines" fill="none" stroke-width="2" stroke-linecap="round">
-              <path pathLength="1" d="M96 115C118 115 112 44 138 44" stroke="#22a06b"/>
-              <path pathLength="1" d="M96 115H138" stroke="#2f6fe0"/>
-              <path pathLength="1" d="M96 115C118 115 112 186 138 186" stroke="#e08a1e"/>
-              <path pathLength="1" d="M222 44C234 44 230 30 242 30M222 44C234 44 230 60 242 60" stroke="#22a06b"/>
-              <path pathLength="1" d="M222 115C234 115 230 101 242 101M222 115C234 115 230 131 242 131" stroke="#2f6fe0"/>
-              <path pathLength="1" d="M222 186H242" stroke="#e08a1e"/>
-            </g>
-            <g class="pj-root"><rect x="12" y="92" width="84" height="46" rx="10" fill="#eef4ff" stroke="#b9cff6"/><text x="54" y="111" text-anchor="middle" class="t-b">Hồ sơ</text><text x="54" y="127" text-anchor="middle" class="t-b">của bạn</text></g>
-            <g class="pj-tier"><rect x="138" y="30" width="84" height="28" rx="7" fill="#e9f8f0" stroke="#9fdcbd"/><text x="180" y="48" text-anchor="middle" class="t-tier" fill="#14804f">Best-fit</text></g>
-            <g class="pj-tier"><rect x="138" y="101" width="84" height="28" rx="7" fill="#eaf1fe" stroke="#a9c4f3"/><text x="180" y="119" text-anchor="middle" class="t-tier" fill="#2457c5">Adjacent</text></g>
-            <g class="pj-tier"><rect x="138" y="172" width="84" height="28" rx="7" fill="#fdf3e6" stroke="#f0c98f"/><text x="180" y="190" text-anchor="middle" class="t-tier" fill="#b06612">Stretch</text></g>
-            <g class="pj-role"><rect x="242" y="19" width="152" height="22" rx="6"/><text x="250" y="34">Content Marketing</text><text x="386" y="34" text-anchor="end" class="t-pct">82%</text></g>
-            <g class="pj-role"><rect x="242" y="49" width="152" height="22" rx="6"/><text x="250" y="64">Employer Branding</text><text x="386" y="64" text-anchor="end" class="t-pct">76%</text></g>
-            <g class="pj-role"><rect x="242" y="90" width="152" height="22" rx="6"/><text x="250" y="105">Business Operations</text><text x="386" y="105" text-anchor="end" class="t-pct">64%</text></g>
-            <g class="pj-role"><rect x="242" y="120" width="152" height="22" rx="6"/><text x="250" y="135">Sales Operations</text><text x="386" y="135" text-anchor="end" class="t-pct">58%</text></g>
-            <g class="pj-role"><rect x="242" y="175" width="152" height="22" rx="6"/><text x="250" y="190">Data Analyst</text><text x="386" y="190" text-anchor="end" class="t-pct">47%</text></g>
-          </svg>
-        </figure>
-      </li>
-      <li class="pj-step">
-        <span class="pj-node" aria-hidden="true">02</span>
-        <div class="pj-text">
-          <p class="pj-kicker">Kiểm chứng qua trải nghiệm</p>
-          <h3>Mô phỏng công việc</h3>
+        <span class="hw-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <div class="hw-sky" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="90" rx="54" ry="80"/><ellipse cx="50" cy="90" rx="40" ry="57"/><ellipse cx="50" cy="90" rx="26" ry="33"/></svg>
+          <span class="hw-job best" style="--x:27%;--y:74%;--i:0"><i></i>Content Marketing</span>
+          <span class="hw-job best" style="--x:74%;--y:72%;--i:1"><i></i>Employer Branding</span>
+          <span class="hw-job near" style="--x:27%;--y:44%;--i:2"><i></i>Business Operations</span>
+          <span class="hw-job near" style="--x:75%;--y:45%;--i:3"><i></i>Sales Operations</span>
+          <span class="hw-job far" style="--x:55%;--y:11%;--i:4"><i></i>Data Analyst</span>
+          <span class="hw-you"><svg viewBox="-12 -12 24 24"><path d="M0-11Q2-2 9.4 0Q2 2 0 11Q-2 2-9.4 0Q-2-2 0-11Z" fill="#ffcc50" stroke="#d98a12" stroke-width=".7"/><path d="M0-6.5Q1.2-1.2 5.6 0Q1.2 1.2 0 6.5Q-1.2 1.2-5.6 0Q-1.2-1.2 0-6.5Z" fill="#fffbe6"/></svg></span>
+        </div>
+      </article>
+      <article class="hw-tile hw-sim">
+        <div class="hw-copy">
+          <h3><a href="#/trai-nghiem">Mô phỏng công việc</a></h3>
           <p>Thử những nhiệm vụ đặc trưng của nghề, thực hành và nhận phản hồi.</p>
         </div>
-        <figure class="pj-art pj-mail" aria-label="Minh hoạ Workspace: email giao nhiệm vụ từ quản lý trực tiếp và ba bước thực hiện">
-          <div class="pj-mail-bar"><i></i><i></i><i></i><span>Workspace · Hộp thư</span></div>
-          <div class="pj-mail-body">
-            <div class="pj-mail-from"><span class="pj-av" aria-hidden="true">QL</span><div><b>Quản lý trực tiếp</b><small>NOVA Commerce · 9:02</small></div></div>
-            <p class="pj-mail-subj">Nhiệm vụ: Tuyển nhân viên CSKH ca chiều</p>
-            <p class="pj-mail-txt">Em đọc JD, sàng lọc CV và đề xuất tối đa 3 ứng viên phỏng vấn giúp chị nhé.</p>
-            <ol class="pj-mail-steps">
-              <li><span>1</span>Đọc brief và tài liệu</li>
-              <li><span>2</span>Thực hiện nhiệm vụ</li>
-              <li><span>3</span>Nộp bài và nhận phản hồi</li>
-            </ol>
-          </div>
-        </figure>
-      </li>
-      <li class="pj-step">
-        <span class="pj-node" aria-hidden="true">03</span>
-        <div class="pj-text">
-          <p class="pj-kicker">Phát triển đúng năng lực</p>
-          <h3>Hồ sơ năng lực</h3>
+        <span class="hw-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <div class="hw-mail" aria-hidden="true">
+          <div class="hw-from"><span>QL</span><div><b>Quản lý trực tiếp</b><small>NOVA Commerce · 9:02</small></div></div>
+          <p>Tuyển nhân viên CSKH ca chiều</p>
+          <ul class="hw-todo">
+            <li class="done"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></i>Đọc brief và tài liệu</li>
+            <li class="now"><i></i>Thực hiện nhiệm vụ</li>
+            <li><i></i>Nộp bài và nhận phản hồi</li>
+          </ul>
+        </div>
+      </article>
+      <article class="hw-tile hw-prof">
+        <div class="hw-copy">
+          <h3><a href="#/ho-so">Hồ sơ năng lực</a></h3>
           <p>Lưu minh chứng từ bài làm, nhận diện kỹ năng cần bổ sung và theo dõi tiến bộ.</p>
         </div>
-        <figure class="pj-art pj-prof" aria-label="Minh hoạ Hồ sơ năng lực: ba nguồn thông tin, minh chứng thực hành được đánh dấu đã có">
-          <p class="pj-art-head">Hồ sơ năng lực</p>
-          <ul>
-            <li><span class="pj-dot self" aria-hidden="true"></span><div><b>Kinh nghiệm &amp; hoạt động</b><small>Do bạn cung cấp</small></div></li>
-            <li><span class="pj-dot ai" aria-hidden="true"></span><div><b>Năng lực suy luận</b><small>Từ hồ sơ, chưa kiểm chứng</small></div></li>
-            <li class="pj-proof"><span class="pj-dot ok" aria-hidden="true"></span><div><b>Minh chứng thực hành</b><small>Từ kết quả mô phỏng</small></div><svg class="pj-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="m7 12.5 3.2 3.2L17 9"/></svg></li>
-          </ul>
-        </figure>
-      </li>
-    </ol>
-    <p class="pj-close">Hiểu mình. Sẵn sàng cho công việc. Kết nối nhà tuyển dụng.</p>
+        <span class="hw-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <div class="hw-stack" aria-hidden="true">
+          <div class="hw-layer"><div><b>Kinh nghiệm &amp; hoạt động</b><small>Do bạn cung cấp</small></div></div>
+          <div class="hw-layer"><div><b>Năng lực suy luận</b><small>Từ hồ sơ, chưa kiểm chứng</small></div></div>
+          <div class="hw-layer"><div><b>Minh chứng thực hành</b><small>Từ kết quả mô phỏng</small></div><span class="hw-check"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></div>
+        </div>
+      </article>
+      <article class="hw-tile hw-end">
+        <img src="/hero/office-city.webp" width="1672" height="941" alt="" loading="lazy">
+        <p><span>Hiểu mình.</span> <span>Sẵn sàng cho công việc.</span> <span>Kết nối nhà tuyển dụng.</span></p>
+        <a class="hw-cta" href="#/trai-nghiem">Thử công việc <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
   </div>
 </section>
 <main id="explore" hidden>

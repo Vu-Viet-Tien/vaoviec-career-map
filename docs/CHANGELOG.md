@@ -1,5 +1,8 @@
 # Changelog
 
+## 28/12/2026 · "Cách VAOVIEC hoạt động" thành lưới ô lớn
+- Bỏ dòng thời gian 1-2-3. Bốn ô: Bản đồ nghề nghiệp, Mô phỏng công việc, Hồ sơ năng lực và câu chốt trước cửa sổ thành phố; ba ô đầu bấm được để vào thẳng trang tương ứng. Kiểu nằm riêng ở `how.css`, đã gỡ kiểu `.pj` cũ khỏi `home.css`.
+
 ## 28/12/2026 · Trang chủ liền một tông xanh, thêm đốm sáng
 - Lúc cửa kính mở, một đốm sáng vàng bay vào văn phòng rồi đậu vào ngôi sao trong logo (`hero-spark.js`). Tắt khi máy bật giảm chuyển động.
 - Ảnh văn phòng mới có cửa kính nhìn ra thành phố (`hero/office-city.webp`), thay `office-azure.webp`.
