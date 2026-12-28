@@ -1,5 +1,11 @@
 # Changelog
 
+## 28/12/2026 · Thanh điều hướng dưới trên điện thoại
+- Bốn nút trải đều cả thanh (trước chừa trống một ô bên phải) và thanh nằm sát đáy màn hình.
+
+## 28/12/2026 · Ba nút bắt đầu và thanh "làm dở" kiểu mới
+- Ba nút nhỏ một hàng (cả trên điện thoại), chỉ còn biểu tượng và tên, cùng bộ màu với lưới ô bên dưới. Dòng "làm dở" rút thành một thanh ngắn có nút Tiếp tục.
+
 ## 28/12/2026 · Chữ ở đầu Trang chủ rõ hơn
 - Vùng mờ sau logo và khẩu hiệu chuyển từ trong suốt sang trắng (chế độ tối: sẫm).
 

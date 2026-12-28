@@ -1174,10 +1174,11 @@ function renderHomeContinue() {
   slot.hidden = !top;
   if (!top) return;
   const action = missionActions(missions[top.role.mission_id], top.role);
-  const step = top.info.status === "progress" && top.info.progress ? ` · ${escape(top.info.progress.label)}` : "";
   const count = active.length + done.length;
-  slot.innerHTML = `${top.info.status === "submitted" ? "Bạn vừa hoàn thành" : "Bạn đang làm dở"} <strong>${escape(top.role.role_name)}</strong>${step}.
-    <a class="text-link" href="${escape(action.url)}">${action.label} →</a>${count > 1 ? ` <a class="text-link home-continue-all" href="#/trai-nghiem?trang-thai=da-bat-dau">Xem ${count} bài bạn đã bắt đầu (${active.length} đang làm · ${done.length} đã nộp)</a>` : ""}`;
+  slot.innerHTML = `<span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3.2 2M21 12a9 9 0 1 1-2.6-6.3M21 3v4h-4"/></svg></span>
+    <span class="hc-text"><span>${top.info.status === "submitted" ? "Vừa xong" : "Đang làm dở"}</span> <strong>${escape(top.role.role_name)}</strong></span>
+    ${count > 1 ? `<a class="home-continue-all" href="#/trai-nghiem?trang-thai=da-bat-dau" aria-label="Xem ${count} bài bạn đã bắt đầu: ${active.length} đang làm, ${done.length} đã nộp">Cả ${count} bài</a>` : ""}
+    <a class="hc-go" href="${escape(action.url)}">${action.label.replace(" trải nghiệm", "")}</a>`;
 }
 
 // ---------- Refactor Khám phá 12/12: hai cấp thông tin nghề ----------
